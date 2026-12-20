@@ -242,7 +242,9 @@
     @media (max-width: 650px) {
       .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-  .languages .vietnamese-link { display:inline-block; padding:8px 12px; color:#1B4D3E; font-weight:700; white-space:nowrap; }
+  .group-discount { display:flex; align-items:center; justify-content:center; gap:10px; max-width:720px; margin:28px auto 0; padding:16px 22px; border-radius:14px; background:linear-gradient(100deg, #2B6A56, #12362B); color:#ffffff; font-size:15px; font-weight:700; line-height:1.55; box-shadow:0 10px 26px #1B4D3E2b; }
+  .group-discount .group-discount-icon { font-size:21px; line-height:1; flex:0 0 auto; }
+  @media (max-width: 650px) { .group-discount { padding:14px 16px; margin-top:22px; font-size:14px; text-align:left; } }
   #externalBooking[hidden] { display: none; }
 </style>
 </head>
@@ -259,7 +261,7 @@
     <button id="zh" onclick="setLang('zh')">繁體中文</button>
     <button id="zh-Hans" onclick="setLang('zh-Hans')">简体中文</button>
     <button id="en" onclick="setLang('en')">English</button>
-    <a class="vietnamese-link" href="./vi/" lang="vi">Tiếng Việt</a>
+    <button id="vi" onclick="setLang('vi')">Tiếng Việt</button>
   </div>
 </header>
 
@@ -267,7 +269,7 @@
 <div style="max-width:1100px; margin:0 auto 30px;">
   <img src="./image.png" alt="Withmate Edu" style="width:100%; height:auto; display:block; border-radius:18px;">
 </div>
-  <div class="eyebrow">
+  <div class="eyebrow" id="eyebrow">
     WITHMATE EDU · KOREAN LESSONS
   </div>
 
@@ -283,6 +285,11 @@
     >Book a lesson</a>
     <a class="secondary" id="externalBooking" hidden></a>
     <a class="secondary" id="inquiryButton" href="#consult"></a>
+  </div>
+
+  <div class="group-discount" id="groupDiscount" role="note">
+    <span class="group-discount-icon" aria-hidden="true">👥</span>
+    <span id="groupDiscountText"></span>
   </div>
 
   <div class="services">
@@ -377,7 +384,7 @@
 </details>
 </main>
 
-<footer>
+<footer id="footerText">
   © 2026 Withmate Edu · Personalized Korean Learning
 </footer>
 
@@ -417,6 +424,43 @@
       ["韩语面试实战练习", "\"老师带我像真实面试一样练习，帮了非常大的忙，非常推荐这堂课！\"", "匿名 · 2025-11-24 · 韩语面试"],
       ["温柔引导·量身定制的课程", "\"老师很温柔，上课时候就算说得不好也不会让人觉得尴尬，而且会根据我的程度制订适合我的内容和目标，推荐喔！\"", "匿名 · 中级 · 繁体原文"],
       ["毫不犹豫的直接推荐", "\"千万不要犹豫到底要选哪个老师，直接选준쌤的课，你一定可以学到很多！\"", "匿名 · 中高级 · 繁体原文"]
+    ]
+  };
+
+  content['vi'] = {
+    headline: "Từ những câu tiếng Hàn đầu tiên, đến chuẩn bị du học và xin việc",
+    intro: "Các lớp tiếng Hàn từ cơ bản đến nâng cao, được thiết kế theo mục tiêu của bạn. Học trực tuyến hoặc trực tiếp, một kèm một hoặc học theo nhóm.",
+    button: "Đặt lịch lớp trực tuyến 1:1",
+    services: [
+      ["Tiếng Hàn từ cơ bản đến nâng cao", "Từ bảng chữ cái Hangul, phát âm và ngữ pháp đến giao tiếp hằng ngày và những cuộc trò chuyện sâu sắc"],
+      ["Luyện thi TOPIK", "Học tập, làm đề và chữa bài viết theo cấp độ mục tiêu"],
+      ["Trường ngôn ngữ · Du học", "Tiếng Hàn trước khi nhập học, cùng những mẫu câu cần thiết cho việc học và đời sống tại Hàn Quốc"],
+      ["Chuẩn bị làm việc tại Hàn Quốc", "Chữa kỹ sơ yếu lý lịch và thư giới thiệu bản thân · Xây dựng câu trả lời phỏng vấn · Phỏng vấn thử"]
+    ],
+    note: "Trực tuyến qua Zoom · Trực tiếp tại Seoul và Gyeonggi\nCả trực tuyến và trực tiếp đều có lớp 1:1, nhóm nhỏ và nhóm lớn · Thời gian và địa điểm sẽ được thỏa thuận",
+    inquiry: "Liên hệ lớp nhóm · lớp trực tiếp",
+    teacherTitle: "Giáo viên đồng hành cùng mục tiêu của bạn",
+    stats: ["1,623 đánh giá", "Tỷ lệ học lại 72% · Mức độ hài lòng 100%", "Khoảng 5,000+ buổi", "8 năm", "Tiếng Trung"],
+    labels: ["5★ 99.9% · Đánh giá thật từ học viên", "Tỷ lệ học viên quay lại · Mức độ hài lòng", "Kinh nghiệm giảng dạy tích lũy", "Kinh nghiệm giảng dạy", "Có thể giải thích và trao đổi bằng tiếng Trung"],
+    teacherBio: "Với kinh nghiệm du học tại Trung Quốc, thầy giải thích từng bước những ngữ pháp và cách diễn đạt khó hiểu bằng tiếng Trung. Thầy đồng hành cùng bạn từ giao tiếp hằng ngày đến chuẩn bị du học và xin việc, dựa trên trình độ hiện tại và mục tiêu của bạn.",
+    consultTitle: "Liên hệ lớp nhóm · lớp trực tiếp",
+    consultIntro: "Bạn có thể điền và sao chép thông tin khóa học mong muốn tại đây. Biểu mẫu này chưa tự động gửi đi, vui lòng dán nội dung đã sao chép vào kênh liên lạc bạn đang dùng với giáo viên.",
+    fields: ["Khóa học mong muốn", "Hình thức học", "Số lượng học viên", "Khu vực · địa điểm mong muốn", "Thời gian mong muốn", "Yêu cầu thêm"],
+    courses: ["Tiếng Hàn cơ bản", "Tiếng Hàn trung cấp · nâng cao", "Luyện thi TOPIK", "Trường ngôn ngữ · Du học", "Chuẩn bị làm việc tại Hàn Quốc"],
+    formats: ["Trực tuyến 1:1", "Trực tuyến nhóm · tập thể", "Trực tiếp 1:1", "Trực tiếp nhóm · tập thể"],
+    copy: "Sao chép nội dung liên hệ",
+    copied: "Đã sao chép. Vui lòng dán và gửi qua kênh liên lạc bạn đang dùng với giáo viên.",
+    fallback: "Vui lòng chọn và sao chép nội dung bên dưới rồi gửi cho giáo viên.",
+    teacherRole: "| Withmate Edu Giám đốc giáo dục",
+    teacherSpecialty: "Giảng dạy tiếng Hàn · Tư vấn chuẩn bị du học và xin việc",
+    teachingMaterials: "Lớp học cá nhân hóa với giáo trình theo trình độ và tài liệu tự biên soạn",
+    reviewHeading: "Trải nghiệm học thật từ các học viên",
+    reviewBadge: "1,623 đánh giá · 5★ 99.9%",
+    reviewSource: "Đánh giá thật từ học viên · Đã ẩn danh để bảo vệ quyền riêng tư",
+    reviews: [
+      ["Luyện phỏng vấn tiếng Hàn thực tế", "\"Thầy cho mình luyện tập giống hệt buổi phỏng vấn thật nên mình đã được giúp rất nhiều. Mình xin giới thiệu lớp học này!\"", "Ẩn danh · 2025-11-24 · Phỏng vấn tiếng Hàn"],
+      ["Giải thích tận tình và lộ trình riêng", "\"Thầy rất tận tình, nói chưa trôi chảy cũng không làm mình thấy ngại. Thầy còn đặt nội dung và mục tiêu phù hợp với trình độ của mình nên mình rất khuyên các bạn học!\"", "Ẩn danh · Trung cấp · Nguyên văn tiếng Trung phồn thể"],
+      ["Lời khuyên chọn ngay không do dự", "\"Đừng bao giờ do dự chọn giáo viên nào nữa — chọn ngay lớp của thầy Jun là bạn chắc chắn học được rất nhiều!\"", "Ẩn danh · Trung cao cấp · Nguyên văn tiếng Trung phồn thể"]
     ]
   };
 
@@ -468,6 +512,18 @@
       careerTitle: "Resume Editing & Interview Coaching",
       careerDescription: "Polish your Korean resume and personal statement for the role you want, then practice interview answers in a mock interview.",
       careerInquiry: "Please enquire about coaching options and pricing."
+    },
+    vi: {
+      pricingTitle: "Lớp tiếng Hàn 1:1 trực tuyến",
+      pricingDetails: "Zoom · 50 phút mỗi buổi · USD",
+      pricingBadge: "Ưu đãi ra mắt",
+      pricingSaving: "Tiết kiệm $15 so với mua lẻ 10 buổi",
+      pricingTrial: "Học viên mới được học thử miễn phí 25 phút 1 lần (mỗi người 1 lần), vui lòng liên hệ riêng.",
+      plans: ["1 buổi", "5 buổi", "10 buổi", "20 buổi"],
+      rate: "Mỗi buổi",
+      careerTitle: "Chỉnh sửa sơ yếu lý lịch · Tư vấn phỏng vấn",
+      careerDescription: "Chỉnh sửa sơ yếu lý lịch và thư giới thiệu bản thân bằng tiếng Hàn theo đúng công ty và vị trí bạn ứng tuyển, đồng thời cùng chuẩn bị câu trả lời phỏng vấn và phỏng vấn thử.",
+      careerInquiry: "Vui lòng liên hệ riêng để biết cách thức và chi phí."
     }
   };
 
@@ -484,7 +540,14 @@
     });
   }
 
-  const homeGuide = {"ko":["휴대폰 홈 화면에 추가","갤럭시 · Android — Chrome에서 에듀 메인 열기 → ⋮ → 홈 화면에 추가","아이폰 · iPhone — Safari에서 에듀 메인 열기 → 공유 → 홈 화면에 추가"],"en":["Add Withmate Edu to your home screen","Android — Open Withmate Edu in Chrome → ⋮ → Add to home screen","iPhone — Open Withmate Edu in Safari → Share → Add to Home Screen","Download the illustrated guide (PDF)","home-guide-en.pdf"],"zh":["把 Withmate Edu 加到手機主畫面","Android — 用 Chrome 開啟首頁 → ⋮ → 新增至主畫面","iPhone — 用 Safari 開啟首頁 → 分享 → 加入主畫面","下載圖解指南（PDF）","home-guide-zh.pdf"],"zh-Hans":["将 Withmate Edu 添加到手机主屏幕","Android — 用 Chrome 打开首页 → ⋮ → 添加到主屏幕","iPhone — 用 Safari 打开首页 → 分享 → 添加到主屏幕"]};
+  const homeGuide = {"ko":["휴대폰 홈 화면에 추가","갤럭시 · Android — Chrome에서 에듀 메인 열기 → ⋮ → 홈 화면에 추가","아이폰 · iPhone — Safari에서 에듀 메인 열기 → 공유 → 홈 화면에 추가"],"en":["Add Withmate Edu to your home screen","Android — Open Withmate Edu in Chrome → ⋮ → Add to home screen","iPhone — Open Withmate Edu in Safari → Share → Add to Home Screen","Download the illustrated guide (PDF)","home-guide-en.pdf"],"zh":["把 Withmate Edu 加到手機主畫面","Android — 用 Chrome 開啟首頁 → ⋮ → 新增至主畫面","iPhone — 用 Safari 開啟首頁 → 分享 → 加入主畫面","下載圖解指南（PDF）","home-guide-zh.pdf"],"zh-Hans":["将 Withmate Edu 添加到手机主屏幕","Android — 用 Chrome 打开首页 → ⋮ → 添加到主屏幕","iPhone — 用 Safari 打开首页 → 分享 → 添加到主屏幕"],"vi":["Thêm Withmate Edu vào màn hình chính","Android — Mở Withmate Edu bằng Chrome → ⋮ → Thêm vào màn hình chính","iPhone — Mở Withmate Edu bằng Safari → Chia sẻ → Thêm vào màn hình chính"]};
+  const uiText = {
+    ko: { eyebrow: "WITHMATE EDU · 한국어 수업", footer: "© 2026 Withmate Edu · 맞춤 한국어 학습", inquiryAria: "문의 내용", groupDiscount: "3명 이상 단체수업 시 대폭 할인! 친구·동료와 함께 문의해 주세요." },
+    zh: { eyebrow: "WITHMATE EDU · 韓語課程", footer: "© 2026 Withmate Edu · 個人化韓語學習", inquiryAria: "洽詢內容", groupDiscount: "3 人以上團體課程享大幅優惠！歡迎揪朋友、同事一起報名洽詢。" },
+    'zh-Hans': { eyebrow: "WITHMATE EDU · 韩语课程", footer: "© 2026 Withmate Edu · 个性化韩语学习", inquiryAria: "咨询内容", groupDiscount: "3 人以上团体课程享大幅优惠！欢迎约朋友、同事一起咨询报名。" },
+    en: { eyebrow: "WITHMATE EDU · KOREAN LESSONS", footer: "© 2026 Withmate Edu · Personalized Korean Learning", inquiryAria: "Inquiry text", groupDiscount: "Big discount for group lessons of 3 or more! Message us to learn with friends or colleagues." },
+    vi: { eyebrow: "WITHMATE EDU · LỚP HỌC TIẾNG HÀN", footer: "© 2026 Withmate Edu · Học tiếng Hàn cá nhân hóa", inquiryAria: "Nội dung liên hệ", groupDiscount: "Giảm giá đặc biệt khi đăng ký lớp nhóm từ 3 học viên trở lên! Liên hệ để nhận ưu đãi cùng bạn bè nhé." }
+  };
   function setLang(lang) {
     const [guideTitle, android, ios, pdfLabel, pdfPath] = homeGuide[lang] || homeGuide.en;
     document.getElementById('home-guide-title').textContent = guideTitle;
@@ -522,7 +585,8 @@
         ko: '브라우저 앱에서 예약 열기',
         zh: '在瀏覽器開啟預約',
         'zh-Hans': '在浏览器打开预约',
-        en: 'Open booking in browser'
+        en: 'Open booking in browser',
+        vi: 'Mở đặt lịch trong trình duyệt'
       })[lang];
       externalBooking.hidden = false;
     }
@@ -533,6 +597,12 @@
 
     document.documentElement.lang =
       lang === 'zh' ? 'zh-Hant' : lang;
+
+    const ui = uiText[lang];
+    document.getElementById('eyebrow').textContent = ui.eyebrow;
+    document.getElementById('footerText').textContent = ui.footer;
+    document.getElementById('copyFallback').setAttribute('aria-label', ui.inquiryAria);
+    document.getElementById('groupDiscountText').textContent = ui.groupDiscount;
 
     document.getElementById('headline').textContent =
       t.headline;
@@ -579,7 +649,13 @@
     try{await navigator.clipboard.writeText(message);document.getElementById('copyStatus').textContent=t.copied;}
     catch{const field=document.getElementById('copyFallback');field.value=message;field.hidden=false;field.focus();field.select();document.getElementById('copyStatus').textContent=t.fallback;}
   });
-  setLang('zh');
+  const requestedLang = new URLSearchParams(location.search).get('lang');
+  const langAlias = { 'zh-hant': 'zh', 'zh-tw': 'zh', 'zh-cn': 'zh-Hans', 'vi-vn': 'vi' };
+  const normalizedLang = requestedLang ? (langAlias[requestedLang.toLowerCase()] || requestedLang) : '';
+  const initialLang = Object.keys(content).find(
+    code => code.toLowerCase() === normalizedLang.toLowerCase()
+  ) || 'zh';
+  setLang(initialLang);
 </script>
 
 </body>
