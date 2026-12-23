@@ -378,6 +378,35 @@
   .pdf-card.wide .pdf-arrow{flex:0 0 auto;color:var(--green)}
   .pdf-card.wide .pdf-arrow svg{width:20px;height:20px;display:block}
 
+  /* follow + class bonus banner (under PDF cards) */
+  .section.dm-section{margin-top:14px}
+  .dm-banner{
+    display:block;
+    background:var(--green-soft);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+    transition:transform .12s ease, border-color .12s ease;
+  }
+  .dm-banner:active{transform:scale(.985)}
+  .dm-banner:hover{border-color:#9FBFB0}
+  .dm-banner-title{
+    display:block;
+    font-size:14.5px;
+    font-weight:800;
+    color:var(--green-deep);
+    line-height:1.3;
+    letter-spacing:-.1px;
+  }
+  .dm-banner-sub{
+    display:block;
+    margin-top:4px;
+    font-size:12.5px;
+    font-weight:600;
+    color:#3F574E;
+    line-height:1.45;
+  }
+
   /* list buttons */
   .stack{display:flex;flex-direction:column;gap:12px}
   .btn{
@@ -611,6 +640,16 @@
       </div>
     </section>
 
+    <!-- FOLLOW + 1:1 CLASS BONUS -->
+    <section class="section dm-section" aria-label="Follow and class bonus">
+      <a class="dm-banner" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener"
+         data-i18n-aria="dmAria"
+         aria-label="Follow @withmate__korean and DM SAMPLE for a free preview — full packs included with 1:1 classes">
+        <span class="dm-banner-title" data-i18n="dmTitle">Want TOPIK &amp; News Korean PDFs?</span>
+        <span class="dm-banner-sub" data-i18n="dmSub">Follow @withmate__korean &amp; DM "SAMPLE" for a free preview · Full packs included with 1:1 classes →</span>
+      </a>
+    </section>
+
     <!-- SOCIAL & WEBSITE -->
     <section class="section" aria-labelledby="social-heading">
       <div class="section-head">
@@ -732,6 +771,9 @@
       pdf3Sub: "From beginner to everyday conversation",
       pdf3Aria: "Download free PDF: 1,000 Core Korean Words (Traditional Chinese, 122 pages)",
       openPdf: "Open PDF",
+      dmTitle: "Want TOPIK & News Korean PDFs?",
+      dmSub: "Follow @withmate__korean & DM \"SAMPLE\" for a free preview · Full packs included with 1:1 classes →",
+      dmAria: "Follow @withmate__korean and DM SAMPLE for a free preview — full packs included with 1:1 classes",
       socialHeading: "FOLLOW & MORE",
       igSub: "Reels & daily Korean",
       igAria: "Instagram @withmate__korean",
@@ -778,6 +820,9 @@
       pdf3Sub: "從初級到日常會話的 1,000 個必備單字",
       pdf3Aria: "下載免費 PDF：1,000 核心單字（繁體中文，122 頁）",
       openPdf: "打開 PDF",
+      dmTitle: "想拿 TOPIK・各級時事韓語講義？",
+      dmSub: "追蹤 @withmate__korean 私訊「SAMPLE」領試閱版 · 報名一對一課程贈完整版全套教材 →",
+      dmAria: "追蹤 @withmate__korean 並私訊「SAMPLE」領取試閱版 — 報名一對一課程贈完整版全套教材",
       socialHeading: "追蹤與更多",
       igSub: "Reels · 單字卡 · 每日韓語",
       igAria: "Instagram @withmate__korean",
