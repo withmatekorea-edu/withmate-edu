@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WITHMATE KOREAN · Links</title>
-<meta name="description" content="1:1 Korean lessons, a free trial class, free study PDFs, and all WITHMATE KOREAN social channels in one place.">
+<meta name="description" content="1:1 Korean lessons, a free 25-min trial class, free study PDFs, and all WITHMATE KOREAN social channels in one place.">
 <link rel="icon" type="image/png" href="./logo.png">
 <link rel="apple-touch-icon" href="./logo.png">
 <meta name="theme-color" content="#1B4D3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WITHMATE KOREAN">
 <meta property="og:title" content="WITHMATE KOREAN · Links">
-<meta property="og:description" content="Free trial class · 1:1 Korean lessons · free study PDFs · Instagram, TikTok & Threads.">
+<meta property="og:description" content="Free 25-min trial class · 1:1 Korean lessons · free study PDFs · Instagram, TikTok &amp; Threads.">
 <meta property="og:url" content="https://withmatekorea-edu.github.io/withmate-edu/links/">
 <meta property="og:image" content="https://withmatekorea-edu.github.io/withmate-edu/links/logo.png">
 <meta name="twitter:card" content="summary">
@@ -249,6 +249,23 @@
     border-radius:999px;
     line-height:1.25;
     letter-spacing:.8px;
+  }
+
+  /* Android-only helper link under the booking card */
+  .android-open{
+    margin:-3px 4px 0;
+    text-align:right;
+    font-size:12.5px;
+    font-weight:700;
+    line-height:1.4;
+  }
+  .android-open[hidden]{display:none}
+  .android-open a{
+    display:inline-block;
+    padding:6px 2px;
+    color:var(--green);
+    text-decoration:underline;
+    text-underline-offset:2px;
   }
 
   /* Hero 1:1 card: deep green bg, white text */
@@ -493,20 +510,20 @@
       <a class="card card-trial" id="trial"
          href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener"
          data-i18n-aria="trialAria"
-         aria-label="Free trial class — DM WITHMATE KOREAN on Instagram to book">
+         aria-label="Free 25-min trial class — DM WITHMATE KOREAN on Instagram to book">
         <div class="card-row">
           <span class="icon-circle" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.7 8.7 0 0 1-3.8-.9L3 21l2.2-5.2A8 8 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5z"/><path d="M12 7.6l1.2 2.5 2.7.4-2 1.9.5 2.7L12 13.8l-2.4 1.3.5-2.7-2-1.9 2.7-.4z" fill="currentColor" stroke="none"/></svg>
           </span>
           <div class="card-text">
-            <p class="kicker" data-i18n="trialKicker">FREE · 1:1 LESSON</p>
-            <h2 class="card-title" data-i18n="trialTitle">Free Trial Class</h2>
+            <p class="kicker" data-i18n="trialKicker">FREE · 25-MIN 1:1 LESSON</p>
+            <h2 class="card-title" data-i18n="trialTitle">Free 25-Min Trial Class</h2>
           </div>
           <span class="arrow-circle" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </span>
         </div>
-        <p class="card-sub" data-i18n="trialSub">First 1:1 lesson is free — DM us on Instagram to book</p>
+        <p class="card-sub" data-i18n="trialSub">First 25-min 1:1 lesson is free — DM us on Instagram to book</p>
         <div class="card-foot">
           <span class="mini">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>
@@ -519,13 +536,13 @@
       <a class="card card-hero" id="class"
          href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener"
          data-i18n-aria="heroAria"
-         aria-label="Book a 1:1 Korean class — free 15-minute consultation">
+         aria-label="Book a 1:1 Korean class — free 25-min trial available">
         <div class="card-row">
           <span class="icon-circle" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15.2l2 2 4-4"/></svg>
           </span>
           <div class="card-text">
-            <p class="kicker kicker-row"><span data-i18n="heroKicker">1:1 KOREAN LESSON</span><span class="badge-free">FREE</span></p>
+            <p class="kicker kicker-row"><span data-i18n="heroKicker">1:1 KOREAN LESSON</span></p>
             <h2 class="card-title" data-i18n="heroTitle">Book a 1:1 Korean Class</h2>
           </div>
           <span class="arrow-circle" aria-hidden="true">
@@ -534,10 +551,17 @@
         </div>
         <p class="card-sub" data-i18n="heroSub">Online · Zoom or VooV · Tailored to your level &amp; goals</p>
         <div class="card-foot">
-          <span data-i18n="heroFoot">Free 15-minute consultation</span>
+          <span data-i18n="heroFoot">Free 25-min trial available</span>
           <span class="mini" data-i18n="heroFootRight">Book online</span>
         </div>
       </a>
+
+      <p class="android-open" id="android-open" hidden>
+        <a id="open-in-browser"
+           href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec"
+           target="_self"
+           data-i18n="androidOpen">Button not opening? Open in browser app →</a>
+      </p>
     </section>
 
     <!-- FREE PDFs -->
@@ -551,7 +575,7 @@
            href="https://drive.google.com/file/d/1KHRK_p_nRbiZ8vWAoM3JUc9sQenimhKM/view" target="_blank" rel="noopener"
            data-i18n-aria="pdf1Aria" aria-label="Download free PDF: 30 Essential Korean Grammar (English)">
           <span class="pdf-badge" data-i18n="pdf1Badge">PDF · EN</span>
-          <h3 class="pdf-title" data-i18n="pdf1Title">30 Essential Korean Grammar</h3>
+          <h3 class="pdf-title" data-i18n="pdf1Title">Korean Grammar 30 (EN)</h3>
           <p class="pdf-sub" data-i18n="pdf1Sub">Grammar points explained simply</p>
           <span class="pdf-foot"><span data-i18n="openPdf">Open PDF</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
@@ -562,7 +586,7 @@
            href="https://drive.google.com/file/d/1xMWeZrhXonKQhE2nZFoT4tB3p7AL7NCS/view" target="_blank" rel="noopener"
            data-i18n-aria="pdf2Aria" aria-label="Download free PDF: Korean Grammar 30 (Traditional Chinese)">
           <span class="pdf-badge" data-i18n="pdf2Badge">PDF · 繁體中文</span>
-          <h3 class="pdf-title" data-i18n="pdf2Title">Korean Grammar 30</h3>
+          <h3 class="pdf-title" data-i18n="pdf2Title">Korean Grammar 30 (繁體)</h3>
           <p class="pdf-sub" data-i18n="pdf2Sub">30 must-know grammar points</p>
           <span class="pdf-foot"><span data-i18n="openPdf">Open PDF</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
@@ -688,28 +712,29 @@
     en: {
       htmlLang: "en",
       pageTitle: "WITHMATE KOREAN · Links",
-      pageDesc: "1:1 Korean lessons, a free trial class, free study PDFs, and all WITHMATE KOREAN social channels in one place.",
+      pageDesc: "1:1 Korean lessons, a free 25-min trial class, free study PDFs, and all WITHMATE KOREAN social channels in one place.",
       tagline: "Real Korean, real life",
       subeyebrow: "1:1 Korean Lessons · Korean life & travel help",
-      trialKicker: "FREE · 1:1 LESSON",
-      trialTitle: "Free Trial Class",
-      trialSub: "First 1:1 lesson is free — DM us on Instagram to book",
+      trialKicker: "FREE · 25-MIN 1:1 LESSON",
+      trialTitle: "Free 25-Min Trial Class",
+      trialSub: "First 25-min 1:1 lesson is free — DM us on Instagram to book",
       trialCta: "DM to book →",
-      trialAria: "Free trial class — DM WITHMATE KOREAN on Instagram to book",
+      trialAria: "Free 25-min trial class — DM WITHMATE KOREAN on Instagram to book",
       heroKicker: "1:1 KOREAN LESSON",
       heroTitle: "Book a 1:1 Korean Class",
       heroSub: "Online · Zoom or VooV · Tailored to your level & goals",
-      heroFoot: "Free 15-minute consultation",
+      heroFoot: "Free 25-min trial available",
       heroFootRight: "Book online",
-      heroAria: "Book a 1:1 Korean class — free 15-minute consultation",
+      heroAria: "Book a 1:1 Korean class — free 25-min trial available",
+      androidOpen: "Button not opening? Open in browser app →",
       pdfHeading: "FREE STUDY PDFs",
       pdfNote: "Free download",
       pdf1Badge: "PDF · EN",
-      pdf1Title: "30 Essential Korean Grammar",
+      pdf1Title: "Korean Grammar 30 (EN)",
       pdf1Sub: "Grammar points explained simply",
       pdf1Aria: "Download free PDF: 30 Essential Korean Grammar (English)",
       pdf2Badge: "PDF · 繁體中文",
-      pdf2Title: "Korean Grammar 30",
+      pdf2Title: "Korean Grammar 30 (繁體)",
       pdf2Sub: "30 must-know grammar points",
       pdf2Aria: "Download free PDF: Korean Grammar 30 (Traditional Chinese)",
       pdf3Badge: "PDF · 繁體中文 · 122 pages",
@@ -735,20 +760,21 @@
     zh: {
       htmlLang: "zh-Hant",
       pageTitle: "WITHMATE KOREAN｜連結總覽",
-      pageDesc: "一對一韓語課程、免費體驗課、免費學習講義，以及 WITHMATE KOREAN 的所有社群平台連結。",
+      pageDesc: "一對一韓語課程、免費 25 分鐘體驗課、免費學習講義，以及 WITHMATE KOREAN 的所有社群平台連結。",
       tagline: "真實韓語，生活即用",
       subeyebrow: "一對一韓語課程 · 韓國生活與旅遊協助",
-      trialKicker: "免費 · 一對一課程",
+      trialKicker: "免費 · 25 分鐘一對一",
       trialTitle: "免費體驗課",
-      trialSub: "第一堂一對一課程免費 — 私訊 Instagram 預約",
+      trialSub: "第一堂 25 分鐘一對一課程免費 — 私訊 Instagram 預約",
       trialCta: "私訊預約 →",
-      trialAria: "免費體驗課 — 透過 Instagram 私訊預約",
+      trialAria: "免費 25 分鐘體驗課 — 透過 Instagram 私訊預約",
       heroKicker: "一對一韓語課程",
       heroTitle: "預約一對一韓語課程",
       heroSub: "線上授課 · Zoom／VooV · 依程度與目標量身安排",
-      heroFoot: "15 分鐘免費諮詢",
+      heroFoot: "可預約免費 25 分鐘體驗課",
       heroFootRight: "線上預約",
-      heroAria: "預約一對一韓語課程 — 15 分鐘免費諮詢",
+      heroAria: "預約一對一韓語課程 — 可預約免費 25 分鐘體驗課",
+      androidOpen: "無法開啟？改用瀏覽器開啟 →",
       pdfHeading: "免費學習講義",
       pdfNote: "免費下載",
       pdf1Badge: "PDF · 英文",
@@ -815,6 +841,29 @@
       else { url.searchParams.delete("lang"); }
       window.history.replaceState(null, "", url.pathname + (url.search || "") + url.hash);
     }catch(e){}
+  }
+
+  // Android: in-app browsers (Instagram, chat apps) often ignore target="_blank",
+  // so open the booking page in the same tab and offer an explicit browser-app handoff.
+  var BOOKING_URL = document.getElementById("class") ? document.getElementById("class").href : "";
+  var classCard = document.getElementById("class");
+  var androidOpen = document.getElementById("android-open");
+  var openInBrowser = document.getElementById("open-in-browser");
+  if (/Android/i.test(navigator.userAgent) && BOOKING_URL) {
+    if (classCard) {
+      classCard.setAttribute("target", "_self");
+      classCard.removeAttribute("rel");
+    }
+    if (openInBrowser) {
+      var browserPkg = /SamsungBrowser/i.test(navigator.userAgent)
+        ? "com.sec.android.app.sbrowser"
+        : "com.android.chrome";
+      openInBrowser.setAttribute("href",
+        "intent://" + BOOKING_URL.replace(/^https:\/\//, "") +
+        "#Intent;scheme=https;action=android.intent.action.VIEW;package=" + browserPkg +
+        ";S.browser_fallback_url=" + encodeURIComponent(BOOKING_URL) + ";end");
+    }
+    if (androidOpen) androidOpen.hidden = false;
   }
 
   btnEn.addEventListener("click", function(){ apply("en"); });
