@@ -17,6 +17,17 @@
 <meta property="og:image" content="https://withmatekorean.com/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preconnect" href="https://fzgidwqczzsookivmjef.supabase.co" crossorigin>
+<script>
+/* Kick off the fast Supabase availability read as early as possible — the calendar renders from it.
+   Publishable key only (RLS: booking_availability is read-only for anon). Query-param apikey keeps this
+   a simple GET (no CORS preflight). */
+window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/booking_availability?id=eq.1&select=today,days,updated_at&apikey=sb_publishable_Y1pXg4hAzWoVJrpBR-5JaA_YyDlDgV0", { cache: "no-store" })
+  .then(function (res) { return res.ok ? res.json() : null; })
+  .then(function (rows) { return Array.isArray(rows) ? rows[0] : null; })
+  .catch(function () { return null; });
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Noto+Serif+KR:wght@500;600&family=Noto+Serif+SC:wght@500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
@@ -2129,21 +2140,25 @@
 
   /* ── Priority 1: Supabase REST (Tokyo, ~0.1s) — publishable key, RLS read-only ── */
   function apiGetSupabaseAvailability() {
+    // The <head> script already started this GET; reuse its promise when present.
+    var pre = window.__wmAvailFast;
+    window.__wmAvailFast = null;
+    if (pre && typeof pre.then === "function") {
+      return pre.then(function (row) {
+        if (!row || typeof row.today !== "string" || !row.days || typeof row.days !== "object") throw new Error("no_row");
+        return row;
+      });
+    }
     return new Promise(function (resolve, reject) {
       if (!window.fetch) { reject(new Error("no_fetch")); return; }
       var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
       var done = false;
       var timer = window.setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } finish(reject, new Error("timeout")); }, SUPABASE_TIMEOUT_MS);
       function finish(fn, val) { if (done) return; done = true; window.clearTimeout(timer); fn(val); }
-      fetch(SUPABASE_URL + "/rest/v1/booking_availability?id=eq.1&select=today,days,updated_at", {
+      // Query-param apikey → simple GET, no CORS preflight.
+      fetch(SUPABASE_URL + "/rest/v1/booking_availability?id=eq.1&select=today,days,updated_at&apikey=" + encodeURIComponent(SUPABASE_ANON_KEY), {
         method: "GET",
-        cache: "no-store",
-        headers: {
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": "Bearer " + SUPABASE_ANON_KEY,
-          "Accept": "application/json"
-        },
-        signal: ctrl ? ctrl.signal : undefined
+        cache: "no-store"
       }).then(function (res) {
         if (!res.ok) throw new Error("http_" + res.status);
         return res.json();
@@ -2828,8 +2843,8 @@
     startInitialAvailability();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  // The inline script sits at the end of <body>, so the whole DOM is already parsed — start right away.
+  init();
 })();
 </script>
 </body>
