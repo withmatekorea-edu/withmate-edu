@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Portal — WITHMATE KOREAN</title>
+<meta name="description" content="Your WITHMATE KOREAN student portal — 1:1 messages with your teacher, lesson notes, study files and your lesson pass.">
+<meta name="theme-color" content="#163F33">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Noto+Serif+KR:wght@500;600&family=Noto+Serif+SC:wght@500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5F0;
+    --surface:#FFFFFF;
+    --forest:#163F33;
+    --forest-deep:#0E2B23;
+    --forest-hover:#0F3026;
+    --ink:#141816;
+    --muted:#5C6560;
+    --gold:#B89758;
+    --gold-soft:#D9C08D;
+    --gold-ink:#8A6B31;
+    --line:rgba(20,24,22,.08);
+    --line-strong:rgba(22,63,51,.28);
+    --stone:#EFECE4;
+    --sage:#E9F0EC;
+    --alert:#B4452F;
+    --serif:'Cormorant Garamond','Noto Serif KR','Noto Serif TC','Noto Serif SC','Noto Serif JP',Georgia,'Times New Roman',serif;
+    --sans:'Inter','Noto Sans KR','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  html[lang="zh-Hant"]{--sans:'Inter','Noto Sans TC','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--serif:'Cormorant Garamond','Noto Serif TC','Noto Serif KR',Georgia,serif}
+  html[lang="zh-Hans"]{--sans:'Inter','Noto Sans SC','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--serif:'Cormorant Garamond','Noto Serif SC','Noto Serif KR',Georgia,serif}
+  html[lang="ja"]{--sans:'Inter','Noto Sans JP','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--serif:'Cormorant Garamond','Noto Serif JP','Noto Serif KR',Georgia,serif}
+  html[lang="ko"]{--sans:'Inter','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif}
+  html[lang="vi"]{--sans:'Inter','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif}
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:14px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 480px at 92% -12%, rgba(22,63,51,.08), transparent 60%),
+      radial-gradient(760px 440px at -8% 110%, rgba(184,151,88,.11), transparent 62%);
+  }
+  button,input,textarea{font-family:inherit}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  [hidden]{display:none !important}
+  .eyebrow-g{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+  .eyebrow-g::before{content:"";width:20px;height:1px;background:var(--gold);flex:none}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .eyebrow-g{letter-spacing:.12em}
+
+  /* ── Top bar ─────────────────────────────────────────────── */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(247,245,240,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1360px;margin:0 auto;padding:0 28px;height:70px;display:flex;align-items:center;gap:14px}
+  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+  .brand-mark{height:30px;width:auto;display:block}
+  .brand-word{display:flex;flex-direction:column;line-height:1}
+  .brand-name{font-size:13.5px;font-weight:600;letter-spacing:.24em;color:var(--ink)}
+  .brand-sub{font-size:9px;font-weight:500;letter-spacing:.36em;color:var(--muted);margin-top:4px}
+  .brand-div{width:1px;height:26px;background:var(--line);margin:0 6px}
+  .portal-tag{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);white-space:nowrap}
+  .portal-tag::before{content:"";width:5px;height:5px;border-radius:99px;background:var(--gold)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .portal-tag{letter-spacing:.12em}
+  .mode-pill{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid rgba(184,151,88,.6);border-radius:999px;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.12em;color:var(--gold-ink);text-transform:uppercase}
+  .topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
+  .lang-seg{display:inline-flex;align-items:center;padding:2px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.62)}
+  .lang-seg button{appearance:none;border:0;background:transparent;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1;padding:7px 9px;border-radius:999px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+  .lang-seg button:hover{color:var(--ink)}
+  .lang-seg button.on{background:var(--forest);color:#F7F5F0}
+  .user-chip{display:flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:999px;background:#fff;flex:none}
+  .avatar{width:30px;height:30px;border-radius:999px;background:var(--forest);color:#F7F5F0;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.02em;flex:none}
+  .u-name{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  .shell{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:26px 28px 18px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px;align-items:start}
+  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:94px}
+
+  /* ── Pass card ───────────────────────────────────────────── */
+  .pass{position:relative;overflow:hidden;border-radius:8px;padding:22px 24px 22px;color:#F7F5F0;
+    background:radial-gradient(130% 95% at 100% 0%, rgba(184,151,88,.30), transparent 56%),linear-gradient(158deg,#1B4C3E 0%,#163F33 46%,#0E2B23 100%);
+    box-shadow:0 22px 44px -24px rgba(14,43,35,.6),0 1px 0 rgba(14,43,35,.12)}
+  .pass::after{content:"";position:absolute;inset:7px;border:1px solid rgba(184,151,88,.30);border-radius:4px;pointer-events:none}
+  .pass>*{position:relative;z-index:1}
+  .pass-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .pass .eyebrow-g{color:var(--gold-soft)}
+  .pass-name{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.1;color:rgba(247,245,240,.94);margin-top:8px;letter-spacing:.005em}
+  .pass-mark{width:54px;height:44px;border-radius:5px;background:#F7F5F0;display:flex;align-items:center;justify-content:center;padding:5px 6px;flex:none}
+  .pass-mark img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+  .pass-num{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+  .pass-num b{font-family:var(--serif);font-weight:500;font-size:76px;line-height:.86;letter-spacing:-.025em;color:#F7F5F0}
+  .pass-num .of{font-family:var(--serif);font-size:20px;color:var(--gold-soft);letter-spacing:.02em}
+  .pass-remain{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,245,240,.62);margin-top:9px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-remain{letter-spacing:.1em}
+  .pass-segs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:13px}
+  .pass-segs i{height:4px;border-radius:1px;background:rgba(247,245,240,.15)}
+  .pass-segs i.on{background:var(--gold-soft)}
+  .pass-used{margin-top:8px;font-size:11.5px;color:rgba(247,245,240,.62);letter-spacing:.01em}
+  .pass-meta{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 14px;margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(247,245,240,.13)}
+  .pass-meta dt{font-size:8.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,245,240,.48)}
+  .pass-meta dd{margin:4px 0 0;font-size:12.5px;font-weight:500;color:rgba(247,245,240,.94);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pass-meta dd.mono{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.05em;color:var(--gold-soft)}
+  .pass-next{margin-top:16px;padding-top:15px;border-top:1px dashed rgba(184,151,88,.5)}
+  .pass-next .eyebrow-g{color:var(--gold-soft)}
+  .next-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:8px}
+  .next-date{font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.05;color:#F7F5F0;letter-spacing:.005em}
+  .next-chip{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid rgba(217,192,141,.5);border-radius:999px;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap;margin-bottom:4px}
+  .next-sub{margin-top:6px;font-size:12px;color:rgba(247,245,240,.74);letter-spacing:.01em}
+  .next-sub b{font-weight:600;color:#F7F5F0}
+  .pass-book{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:15px;padding:15px 16px;background:#F7F5F0;color:var(--forest);border-radius:2px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .15s,transform .15s}
+  .pass-book:hover{background:#fff}
+  .pass-book svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-book{letter-spacing:.06em;font-size:11.5px}
+
+  /* ── Side tabs ───────────────────────────────────────────── */
+  .tabs{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:2px}
+  .tab{display:flex;align-items:center;gap:11px;padding:12px 12px;border-radius:5px;border:0;background:transparent;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);text-align:left;position:relative;transition:background .15s,color .15s;width:100%}
+  .tab>svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .tab:hover{background:#FAF8F4;color:var(--ink)}
+  .tab.on{background:var(--stone);color:var(--forest)}
+  .tab.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--gold);border-radius:2px}
+  .tab .count{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:rgba(20,24,22,.05)}
+  .tab .badge{margin-left:auto;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--alert);color:#fff;font-family:var(--mono);font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(180,69,47,.16)}
+  .side-note{border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.55);padding:14px 16px 13px}
+  .side-note b{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);margin-bottom:5px}
+  .side-note p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+  .side-note a{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--forest);text-decoration:none;border-bottom:1px solid rgba(184,151,88,.6);padding-bottom:1px}
+  .side-note a svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .side-note a:hover{color:var(--gold-ink);border-color:var(--gold)}
+
+  /* ── Panel ───────────────────────────────────────────────── */
+  .panel{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 118px);min-height:600px;max-height:900px;box-shadow:0 28px 60px -48px rgba(14,43,35,.5)}
+  .view{display:none;flex-direction:column;min-height:0;flex:1}
+  .view.on{display:flex}
+
+  /* Chat */
+  .chat-head{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+  .chat-ava{width:44px;height:44px;border-radius:999px;background:var(--forest);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;color:#F7F5F0;flex:none;box-shadow:inset 0 0 0 1px rgba(184,151,88,.5)}
+  .chat-name{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.05;color:var(--ink)}
+  .chat-status{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;color:var(--muted)}
+  .dot-on{width:6px;height:6px;border-radius:99px;background:#3D8F6E;box-shadow:0 0 0 3px rgba(61,143,110,.16);flex:none}
+  .chat-next{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+  .chat-next .k{font-size:8.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+  .chat-next .v{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .chat-next .v span{color:var(--muted);font-weight:500}
+  .chat-body{flex:1;min-height:0;overflow-y:auto;padding:12px 26px 8px;background:linear-gradient(180deg,#FBF9F5 0%,#FAF8F4 100%);scrollbar-width:thin;scrollbar-color:rgba(20,24,22,.18) transparent}
+  .chat-body::-webkit-scrollbar{width:8px}
+  .chat-body::-webkit-scrollbar-thumb{background:rgba(20,24,22,.16);border-radius:99px}
+  .day{display:flex;align-items:center;gap:14px;margin:2px 0 8px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .day:first-child{margin-top:0}
+  .day::before,.day::after{content:"";height:1px;background:var(--line);flex:1}
+  .msg{display:flex;gap:10px;margin-bottom:9px;align-items:flex-end}
+  .msg.student{flex-direction:row-reverse}
+  .msg-ava{width:28px;height:28px;border-radius:99px;background:var(--stone);color:var(--forest);font-family:var(--serif);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)}
+  .msg-ava.ghost{visibility:hidden}
+  .msg-col{max-width:75%;display:flex;flex-direction:column;align-items:flex-start}
+  .msg.student .msg-col{align-items:flex-end}
+  .bubble{padding:10px 14px;font-size:13.5px;line-height:1.56;border-radius:2px 14px 14px 14px;background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 0 rgba(20,24,22,.03);white-space:pre-wrap;word-break:break-word}
+  .msg.student .bubble{background:var(--forest);color:#F7F5F0;border-color:var(--forest);border-radius:14px 2px 14px 14px}
+  .msg.unread .bubble{border-color:rgba(184,151,88,.75);background:#FFFCF4;box-shadow:0 0 0 3px rgba(184,151,88,.10)}
+  .msg-meta{display:flex;align-items:center;gap:6px;margin-top:3px;padding:0 2px;font-size:10.5px;color:var(--muted);letter-spacing:.01em}
+  .msg-meta .ticks{display:inline-flex;align-items:center;gap:3px;color:var(--forest);font-weight:600}
+  .msg-meta .ticks svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .msg-meta .ticks.pending{color:var(--muted);font-weight:500}
+  .msg-meta .newtag{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+  .msg-meta .newtag::before{content:"";width:5px;height:5px;border-radius:99px;background:var(--gold)}
+  .attach{display:flex;align-items:center;gap:10px;margin-top:9px;padding:8px 9px 8px 8px;border:1px solid var(--line);border-radius:4px;background:#FBF9F5;min-width:260px;max-width:100%;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+  .attach:hover{border-color:var(--line-strong);background:#fff}
+  .pdf-tile{width:34px;height:40px;border-radius:3px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.06em;color:var(--alert);flex:none}
+  .attach-info{min-width:0;flex:1}
+  .attach-name{display:block;font-size:12.3px;font-weight:600;line-height:1.3;word-break:break-all}
+  .attach-size{display:block;margin-top:1px;font-size:10px;color:var(--muted)}
+  .attach-dl{width:28px;height:28px;border-radius:99px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--forest);flex:none;background:#fff}
+  .attach-dl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .composer{border-top:1px solid var(--line);padding:11px 16px 9px;background:#fff;flex:none}
+  .attach-preview{display:none;align-items:center;gap:8px;margin-bottom:8px;padding:6px 8px 6px 10px;border:1px solid var(--line);border-radius:4px;background:#FBF9F5;font-size:12px;color:var(--ink)}
+  .attach-preview.on{display:flex}
+  .attach-preview .file-ready{margin-left:auto;font-size:10px;color:var(--gold-ink);letter-spacing:.03em;white-space:nowrap}
+  .attach-preview button{appearance:none;border:0;background:transparent;width:22px;height:22px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;flex:none}
+  .attach-preview button:hover{background:var(--stone);color:var(--ink)}
+  .attach-preview button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .composer-row{display:flex;align-items:center;gap:8px}
+  .icon-btn{width:40px;height:40px;border-radius:99px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--forest);cursor:pointer;flex:none;transition:background .15s,border-color .15s}
+  .icon-btn:hover{background:var(--stone);border-color:var(--line-strong)}
+  .icon-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #msgInput{flex:1;min-width:0;border:0;background:transparent;font-size:14px;color:var(--ink);padding:10px 4px;outline:none}
+  #msgInput::placeholder{color:#8A918C}
+  .send-btn{width:42px;height:42px;border-radius:99px;border:0;background:var(--forest);color:#F7F5F0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .15s,opacity .15s}
+  .send-btn:hover{background:var(--forest-hover)}
+  .send-btn:disabled{opacity:.35;cursor:default}
+  .send-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .composer-hint{display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding:0 2px;font-size:10px;color:var(--muted)}
+
+  /* Notes / Files views */
+  .view-head{padding:19px 26px 15px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex:none}
+  .view-title{font-family:var(--serif);font-size:31px;font-weight:500;letter-spacing:-.012em;line-height:1.02;color:var(--ink);margin:0}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .view-title{letter-spacing:-.01em}
+  .view-sub{margin-top:5px;font-size:12.5px;color:var(--muted)}
+  .view-body{flex:1;min-height:0;overflow-y:auto;padding:20px 26px 26px;background:#FBF9F5;scrollbar-width:thin;scrollbar-color:rgba(20,24,22,.18) transparent}
+  .view-body::-webkit-scrollbar{width:8px}
+  .view-body::-webkit-scrollbar-thumb{background:rgba(20,24,22,.16);border-radius:99px}
+
+  .note{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px 18px;margin-bottom:14px}
+  .note.upcoming{border:1px dashed rgba(184,151,88,.7);background:linear-gradient(180deg,#FFFDF7,#fff)}
+  .note-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .note-date{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--gold-ink)}
+  .note-pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .note-pill.up{background:var(--forest);color:#F7F5F0}
+  .note-pill.lesson{border:1px solid var(--line-strong);color:var(--forest)}
+  .note-title{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.14;letter-spacing:-.01em;margin:9px 0 0;color:var(--ink)}
+  .note-sec{margin-top:14px}
+  .note-label{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .note-label::before{content:"";width:15px;height:1px;background:var(--gold);flex:none}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .note-label{letter-spacing:.1em}
+  .note-text{font-size:13.4px;line-height:1.7;color:#2A302D}
+  .hw{background:#EEF4F0;border-left:2px solid var(--forest);border-radius:0 4px 4px 0;padding:12px 15px;margin-top:14px}
+  .hw.agenda{background:#FBF6EA;border-left-color:var(--gold)}
+  .hw ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .hw li{position:relative;padding-left:21px;font-size:12.8px;line-height:1.55;color:#243029}
+  .hw li::before{content:"";position:absolute;left:0;top:2.5px;width:11px;height:11px;border:1.5px solid var(--forest);border-radius:2px;opacity:.5}
+  .hw.agenda li::before{border-radius:99px;border-color:var(--gold);opacity:.9}
+  .vocab{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:2px}
+  .vocab div{display:flex;gap:9px;align-items:baseline;font-size:12.8px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .vocab b{font-weight:600;color:var(--forest);white-space:nowrap}
+  .vocab span{color:var(--muted)}
+  .empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:13px}
+
+  .files-sec{margin-bottom:18px}
+  .files-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .files-sec h3 em{font-style:normal;font-family:var(--mono);color:var(--gold-ink)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .files-sec h3{letter-spacing:.1em}
+  .file-row{display:flex;align-items:center;gap:13px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;transition:border-color .15s,box-shadow .15s}
+  .file-row:hover{border-color:var(--line-strong);box-shadow:0 12px 26px -22px rgba(14,43,35,.5)}
+  .file-row .pdf-tile{width:36px;height:42px}
+  .file-info{min-width:0;flex:1}
+  .file-name{font-size:13.4px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .file-meta{margin-top:2px;font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .file-meta .new{font-size:8px;font-weight:700;letter-spacing:.12em;color:var(--gold-ink);border:1px solid rgba(184,151,88,.55);padding:1px 5px;border-radius:99px;text-transform:uppercase}
+  .btn-ghost{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:2px;background:transparent;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);cursor:pointer;text-decoration:none;white-space:nowrap;flex:none;transition:background .15s,color .15s,border-color .15s}
+  .btn-ghost:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .btn-ghost svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .btn-ghost{letter-spacing:.04em;font-size:10.5px}
+  .dropzone{display:flex;align-items:center;gap:14px;padding:16px 17px;border:1px dashed rgba(22,63,51,.35);border-radius:6px;background:rgba(255,255,255,.6);cursor:pointer;text-align:left;width:100%;transition:border-color .15s,background .15s;margin-top:4px}
+  .dropzone:hover{border-color:var(--forest);background:#fff}
+  .dropzone .ic{width:40px;height:40px;border-radius:99px;background:var(--stone);display:flex;align-items:center;justify-content:center;color:var(--forest);flex:none}
+  .dropzone .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dropzone b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+  .dropzone span{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
+
+  /* ── Footer / toast / gate ───────────────────────────────── */
+  .foot{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:4px 28px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+  .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot a:hover{color:var(--ink)}
+  .foot .linkbtn{appearance:none;border:0;background:none;padding:0;font-size:11px;color:var(--muted);text-decoration:underline;cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--forest-deep);color:#F7F5F0;padding:11px 18px;border-radius:3px;font-size:12.5px;letter-spacing:.01em;box-shadow:0 18px 44px -18px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:min(92vw,560px);text-align:center;border:1px solid rgba(184,151,88,.42)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+  .gate-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px 30px 26px;box-shadow:0 30px 70px -40px rgba(14,43,35,.45)}
+  .gate-card img{height:34px;width:auto;display:block;margin-bottom:18px}
+  .gate-card h1{font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
+  .gate-card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 16px}
+  .gate-card label{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .gate-card input{width:100%;padding:12px 12px;border:1px solid var(--line-strong);border-radius:2px;font-size:14px;color:var(--ink);background:#fff;outline:none;margin-bottom:12px}
+  .gate-card input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(22,63,51,.12)}
+  .gate-card button{width:100%;padding:14px;border:0;border-radius:2px;background:var(--forest);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .gate-card button:hover{background:var(--forest-hover)}
+  .gate-msg{margin:14px 0 0 !important;padding:10px 12px;background:var(--sage);border-left:2px solid var(--forest);color:var(--forest) !important;font-size:12.5px !important}
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width:1120px){
+    .shell{grid-template-columns:300px minmax(0,1fr);gap:18px;padding:20px 18px 14px}
+    .topbar-in{padding:0 18px}
+    .foot{padding:4px 18px 20px}
+    .lang-seg button{padding:7px 7px;font-size:10.5px}
+  }
+  @media (max-width:960px){
+    .shell{grid-template-columns:1fr}
+    .side{position:static}
+    .panel{height:auto;min-height:0;max-height:none}
+    .view.on{min-height:0}
+    .chat-body{height:58vh;flex:none}
+    .view-body{max-height:70vh}
+  }
+  @media (max-width:760px){
+    .topbar-in{height:auto;padding:10px 14px;flex-wrap:wrap;gap:8px 10px}
+    .brand-div,.portal-tag{display:none}
+    .topbar-right{width:100%;margin-left:0;flex-wrap:wrap;justify-content:space-between}
+    .lang-seg{order:2;overflow-x:auto;max-width:100%}
+    .user-chip .u-name{display:none}
+    .user-chip{padding:4px}
+    .shell{padding:14px 12px 10px;gap:12px}
+    .chat-body{padding:16px 14px 12px}
+    .view-head{padding:16px 16px 12px}
+    .view-body{padding:16px 14px 20px}
+    .chat-head{padding:12px 14px}
+    .chat-next{display:none}
+    .msg-col{max-width:86%}
+    .vocab{grid-template-columns:1fr}
+    .attach{min-width:0}
+    .composer-hint span:last-child{display:none}
+    .foot{padding:4px 14px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ TOP BAR ══════════ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://withmatekorean.com/" aria-label="WITHMATE KOREAN">
+      <img class="brand-mark" src="../logo-mark.png" alt="" width="817" height="390">
+      <span class="brand-word">
+        <span class="brand-name">WITHMATE</span>
+        <span class="brand-sub">KOREAN</span>
+      </span>
+    </a>
+    <span class="brand-div" aria-hidden="true"></span>
+    <span class="portal-tag"><span data-i18n="brand.sub">Student Portal</span> <span class="mode-pill" id="modePill" data-i18n="mode.demo">Demo</span></span>
+
+    <div class="topbar-right">
+      <div class="lang-seg" id="langSeg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="on">EN</button>
+        <button type="button" data-lang="zh-Hant">繁中</button>
+        <button type="button" data-lang="zh-Hans">简中</button>
+        <button type="button" data-lang="vi">VI</button>
+        <button type="button" data-lang="ja">日本語</button>
+        <button type="button" data-lang="ko">한국어</button>
+      </div>
+      <div class="user-chip">
+        <span class="avatar" id="userAva">CL</span>
+        <span class="u-name" id="userName">Chloe Lin</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="shell">
+  <!-- LEFT: pass + tabs -->
+  <aside class="side">
+    <section class="pass" aria-labelledby="passEyebrow">
+      <div class="pass-top">
+        <div>
+          <div class="eyebrow-g" id="passEyebrow" data-i18n="pass.eyebrow">My Lesson Pass</div>
+          <div class="pass-name" id="passName">10-Lesson Pass</div>
+        </div>
+        <div class="pass-mark"><img src="../logo-mark.png" alt="" width="817" height="390"></div>
+      </div>
+
+      <div class="pass-num">
+        <b id="passRemaining">7</b>
+        <span class="of" id="passTotal">/ 10</span>
+      </div>
+      <div class="pass-remain" data-i18n="pass.remaining">lessons remaining</div>
+      <div class="pass-segs" id="passSegs" aria-hidden="true"></div>
+      <div class="pass-used" id="passUsed">3 used · 7 left</div>
+
+      <dl class="pass-meta">
+        <div>
+          <dt data-i18n="pass.student">Student</dt>
+          <dd id="passStudent">Chloe Lin</dd>
+        </div>
+        <div>
+          <dt data-i18n="pass.code">Pass code</dt>
+          <dd class="mono" id="passCode">WM-7K4Q-92XD</dd>
+        </div>
+      </dl>
+
+      <div class="pass-next" id="passNext">
+        <div class="eyebrow-g" data-i18n="pass.next">Next Lesson</div>
+        <div class="next-row">
+          <div class="next-date" id="nextDate">Today</div>
+          <span class="next-chip" id="nextChip">Lesson 4</span>
+        </div>
+        <div class="next-sub" id="nextSub">22:00 KST · 50 min · Zoom / VooV</div>
+        <a class="pass-book" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
+          <span data-i18n="pass.book">Book Next Lesson</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <nav class="tabs" id="tabs" aria-label="Portal sections">
+      <button type="button" class="tab on" data-tab="chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span data-i18n="tab.chat">1:1 Messages</span>
+        <span id="chatBadge"></span>
+      </button>
+      <button type="button" class="tab" data-tab="notes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span data-i18n="tab.notes">Lesson Notes</span>
+        <span class="count" id="notesCount">4</span>
+      </button>
+      <button type="button" class="tab" data-tab="files">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
+        <span data-i18n="tab.files">Study Files</span>
+        <span class="count" id="filesCount">5</span>
+      </button>
+    </nav>
+
+    <div class="side-note">
+      <b data-i18n="side.noteTitle">Booking &amp; changes</b>
+      <p data-i18n="side.noteBody">Book a new lesson or check your pass on the booking page.</p>
+      <a href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
+        <span data-i18n="side.noteLink">Open the Book page</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- RIGHT: panel -->
+  <section class="panel">
+
+    <!-- ── CHAT ── -->
+    <div class="view on" id="view-chat">
+      <div class="chat-head">
+        <span class="chat-ava" aria-hidden="true">준</span>
+        <div>
+          <div class="chat-name">Jun · <span style="color:var(--muted);font-size:15px;font-family:var(--sans);font-weight:500">WITHMATE KOREAN</span></div>
+          <div class="chat-status"><span class="dot-on" aria-hidden="true"></span><span data-i18n="chat.role">Your Korean teacher</span> · <span data-i18n="chat.status">Usually replies within a few hours</span></div>
+        </div>
+        <div class="chat-next">
+          <span class="k" data-i18n="pass.next">Next Lesson</span>
+          <span class="v" id="chatNextVal"></span>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chatBody" role="log" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="attach-preview" id="attachPreview">
+          <span class="pdf-tile" style="width:26px;height:30px;font-size:7px">PDF</span>
+          <span id="attachName"></span>
+          <span class="file-ready" data-i18n="chat.fileReady">Attached — press send to share</span>
+          <button type="button" id="attachRemove" data-i18n-aria="chat.remove" aria-label="Remove">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="composer-row">
+          <button type="button" class="icon-btn" id="attachBtn" data-i18n-aria="chat.attach" aria-label="Attach a file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <input type="file" id="chatFile" hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.txt">
+          <input type="text" id="msgInput" data-i18n-placeholder="chat.placeholder" placeholder="Write a message…" autocomplete="off">
+          <button type="button" class="send-btn" id="sendBtn" data-i18n-aria="chat.send" aria-label="Send message">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div class="composer-hint">
+          <span data-i18n="chat.attachHint">PDF, images, DOCX · up to 20 MB</span>
+          <span data-i18n="chat.enterHint">Enter to send · Shift + Enter for a new line</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOTES ── -->
+    <div class="view" id="view-notes">
+      <div class="view-head">
+        <div>
+          <h2 class="view-title" data-i18n="notes.title">Lesson Notes</h2>
+          <p class="view-sub" data-i18n="notes.sub">Summaries, homework and vocabulary from every lesson.</p>
+        </div>
+      </div>
+      <div class="view-body" id="notesBody"></div>
+    </div>
+
+    <!-- ── FILES ── -->
+    <div class="view" id="view-files">
+      <div class="view-head">
+        <div>
+          <h2 class="view-title" data-i18n="files.title">Study Files</h2>
+          <p class="view-sub" data-i18n="files.sub">Worksheets and PDFs shared between you and your teacher.</p>
+        </div>
+      </div>
+      <div class="view-body" id="filesBody"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-i18n="foot.demo">Prototype v1 · Demo data stays in this browser</span>
+  <span><span data-i18n="foot.rights">© 2026 Withmate Edu · withmatekorean.com</span> · <button type="button" class="linkbtn" id="signOutBtn" hidden data-i18n="auth.signout">Sign out</button></span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Sign-in gate (only appears when Supabase is configured and there is no session) -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <img src="../logo-mark.png" alt="WITHMATE KOREAN" width="817" height="390">
+    <h1 data-i18n="auth.title">Sign in to your portal</h1>
+    <p data-i18n="auth.sub">Enter the email you booked with and we’ll send you a one-time sign-in link.</p>
+    <form id="gateForm" novalidate>
+      <label for="gateEmail" data-i18n="auth.email">Email address</label>
+      <input id="gateEmail" type="email" autocomplete="email" required>
+      <button type="submit" data-i18n="auth.send">Send sign-in link</button>
+    </form>
+    <p class="gate-msg" id="gateMsg" hidden data-i18n="auth.sent">Check your inbox — the link is valid for a few minutes.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script>
+/* ============================================================================
+   WITHMATE KOREAN — Student Portal (prototype v1 · 2026-12-24)
+   ────────────────────────────────────────────────────────────────────────────
+   1) DEMO MODE  : works right now with built-in sample data (no network).
+   2) LIVE MODE  : paste your Supabase Project URL + anon key below and the
+                   same screen loads real data (RLS-protected) and subscribes
+                   to realtime messages. See ../SETUP.md.
+   ========================================================================== */
+const WM_CONFIG = {
+  SUPABASE_URL: 'https://fzgidwqczzsookivmjef.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_Y1pXg4hAzWoVJrpBR-5JaA_YyDlDgV0'  // publishable (anon) key — safe in browser; RLS protects the data
+};
+
+const TZ = 'Asia/Seoul';
+const BOOK_URL = 'https://withmatekorean.com/book/';
+const MAX_FILE = 20 * 1024 * 1024;
+const LOCALE = { en:'en-US', 'zh-Hant':'zh-TW', 'zh-Hans':'zh-CN', vi:'vi-VN', ja:'ja-JP', ko:'ko-KR' };
+
+/* ── i18n ─────────────────────────────────────────────────────────────────── */
+const I18N = {
+  en: {
+    'doc.title':'My Portal — WITHMATE KOREAN',
+    'brand.sub':'Student Portal', 'mode.demo':'Demo', 'mode.live':'Live',
+    'pass.eyebrow':'My Lesson Pass', 'pass.name':'{total}-Lesson Pass', 'pass.remaining':'lessons remaining',
+    'pass.ofTotal':'of {total}', 'pass.used':'{used} used · {left} left', 'pass.student':'Student', 'pass.code':'Pass code',
+    'pass.next':'Next Lesson', 'pass.none':'No lesson booked yet', 'pass.duration':'{n} min', 'pass.platform':'Zoom / VooV',
+    'pass.book':'Book Next Lesson', 'pass.lessonNo':'Lesson {n}', 'pass.today':'Today', 'pass.tomorrow':'Tomorrow',
+    'tab.chat':'1:1 Messages', 'tab.notes':'Lesson Notes', 'tab.files':'Study Files',
+    'side.noteTitle':'Booking & changes', 'side.noteBody':'Book a new lesson or check your pass on the booking page.', 'side.noteLink':'Open the Book page',
+    'chat.role':'Your Korean teacher', 'chat.status':'Usually replies within a few hours', 'chat.placeholder':'Write a message…',
+    'chat.send':'Send message', 'chat.attach':'Attach a file', 'chat.attachHint':'PDF, images, DOCX · up to 20 MB',
+    'chat.enterHint':'Enter to send · Shift + Enter for a new line', 'chat.today':'Today', 'chat.yesterday':'Yesterday',
+    'chat.read':'Read', 'chat.sent':'Sent', 'chat.new':'New', 'chat.download':'Download', 'chat.remove':'Remove',
+    'chat.fileReady':'Attached — press send to share',
+    'notes.title':'Lesson Notes', 'notes.sub':'Summaries, homework and vocabulary from every lesson.', 'notes.upcoming':'Upcoming',
+    'notes.past':'Past Lesson', 'notes.summary':'Summary', 'notes.homework':'Homework', 'notes.vocab':'Words & Notes',
+    'notes.agenda':'What we’ll cover', 'notes.bring':'Bring', 'notes.empty':'Your lesson notes will appear here after your first class.',
+    'files.title':'Study Files', 'files.sub':'Worksheets and PDFs shared between you and your teacher.',
+    'files.fromTeacher':'From your teacher', 'files.fromMe':'Shared by you', 'files.upload':'Upload',
+    'files.dropTitle':'Share a PDF or photo with your teacher', 'files.dropHint':'Click to browse · PDF, image or DOCX · up to 20 MB',
+    'files.empty':'No files yet.', 'files.you':'You',
+    'toast.demoFile':'Demo preview — real downloads work once Supabase is connected.', 'toast.uploaded':'File added (demo).',
+    'toast.sent':'Message sent (demo).', 'toast.tooBig':'That file is over 20 MB.',
+    'foot.demo':'Prototype v1 · Demo data stays in this browser', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
+    'auth.title':'Sign in to your portal', 'auth.sub':'Enter the email you booked with and we’ll send you a one-time sign-in link.',
+    'auth.email':'Email address', 'auth.send':'Send sign-in link', 'auth.sent':'Check your inbox — the link is valid for a few minutes.', 'auth.signout':'Sign out'
+  },
+  'zh-Hant': {
+    'doc.title':'我的專區 — WITHMATE KOREAN',
+    'brand.sub':'學生專區', 'mode.demo':'示範', 'mode.live':'線上',
+    'pass.eyebrow':'我的課程券', 'pass.name':'{total} 堂課程券', 'pass.remaining':'剩餘堂數',
+    'pass.ofTotal':'共 {total} 堂', 'pass.used':'已上 {used} 堂 · 剩 {left} 堂', 'pass.student':'學生', 'pass.code':'課程券代碼',
+    'pass.next':'下一堂課', 'pass.none':'尚未預約課程', 'pass.duration':'{n} 分鐘', 'pass.platform':'Zoom / VooV',
+    'pass.book':'預約下一堂課', 'pass.lessonNo':'第 {n} 堂', 'pass.today':'今天', 'pass.tomorrow':'明天',
+    'tab.chat':'1:1 訊息', 'tab.notes':'課程筆記', 'tab.files':'學習資料',
+    'side.noteTitle':'預約與更改', 'side.noteBody':'在預約頁面預約新課程或查看剩餘堂數。', 'side.noteLink':'前往預約頁面',
+    'chat.role':'你的韓語老師', 'chat.status':'通常在幾小時內回覆', 'chat.placeholder':'輸入訊息…',
+    'chat.send':'傳送訊息', 'chat.attach':'附加檔案', 'chat.attachHint':'PDF、圖片、DOCX · 最大 20 MB',
+    'chat.enterHint':'Enter 傳送 · Shift + Enter 換行', 'chat.today':'今天', 'chat.yesterday':'昨天',
+    'chat.read':'已讀', 'chat.sent':'已送出', 'chat.new':'新訊息', 'chat.download':'下載', 'chat.remove':'移除',
+    'chat.fileReady':'已附加 — 按傳送分享',
+    'notes.title':'課程筆記', 'notes.sub':'每堂課的摘要、作業與單字筆記。', 'notes.upcoming':'即將到來',
+    'notes.past':'已上課程', 'notes.summary':'課程摘要', 'notes.homework':'作業', 'notes.vocab':'單字與筆記',
+    'notes.agenda':'本堂內容', 'notes.bring':'請準備', 'notes.empty':'第一堂課後，筆記會顯示在這裡。',
+    'files.title':'學習資料', 'files.sub':'你和老師之間分享的講義與 PDF。',
+    'files.fromTeacher':'老師分享', 'files.fromMe':'你上傳的', 'files.upload':'上傳',
+    'files.dropTitle':'傳一份 PDF 或照片給老師', 'files.dropHint':'點擊選擇檔案 · PDF、圖片或 DOCX · 最大 20 MB',
+    'files.empty':'尚無檔案。', 'files.you':'你',
+    'toast.demoFile':'示範模式 — 連接 Supabase 後即可下載。', 'toast.uploaded':'檔案已加入（示範）。',
+    'toast.sent':'訊息已傳送（示範）。', 'toast.tooBig':'檔案超過 20 MB。',
+    'foot.demo':'Prototype v1 · 示範資料僅保存在此瀏覽器', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
+    'auth.title':'登入你的學習專區', 'auth.sub':'輸入預約時使用的電子郵件，我們會寄送一次性登入連結給你。',
+    'auth.email':'電子郵件', 'auth.send':'寄送登入連結', 'auth.sent':'請查看信箱 — 連結在幾分鐘內有效。', 'auth.signout':'登出'
+  },
+  'zh-Hans': {
+    'doc.title':'我的专区 — WITHMATE KOREAN',
+    'brand.sub':'学生专区', 'mode.demo':'演示', 'mode.live':'线上',
+    'pass.eyebrow':'我的课程券', 'pass.name':'{total} 节课程券', 'pass.remaining':'剩余课时',
+    'pass.ofTotal':'共 {total} 节', 'pass.used':'已上 {used} 节 · 剩 {left} 节', 'pass.student':'学生', 'pass.code':'课程券代码',
+    'pass.next':'下一节课', 'pass.none':'尚未预约课程', 'pass.duration':'{n} 分钟', 'pass.platform':'Zoom / VooV',
+    'pass.book':'预约下一节课', 'pass.lessonNo':'第 {n} 节', 'pass.today':'今天', 'pass.tomorrow':'明天',
+    'tab.chat':'1:1 消息', 'tab.notes':'课程笔记', 'tab.files':'学习资料',
+    'side.noteTitle':'预约与更改', 'side.noteBody':'在预约页面预约新课程或查看剩余课时。', 'side.noteLink':'前往预约页面',
+    'chat.role':'你的韩语老师', 'chat.status':'通常在几小时内回复', 'chat.placeholder':'输入消息…',
+    'chat.send':'发送消息', 'chat.attach':'添加附件', 'chat.attachHint':'PDF、图片、DOCX · 最大 20 MB',
+    'chat.enterHint':'Enter 发送 · Shift + Enter 换行', 'chat.today':'今天', 'chat.yesterday':'昨天',
+    'chat.read':'已读', 'chat.sent':'已发送', 'chat.new':'新消息', 'chat.download':'下载', 'chat.remove':'移除',
+    'chat.fileReady':'已附加 — 按发送分享',
+    'notes.title':'课程笔记', 'notes.sub':'每节课的摘要、作业与单词笔记。', 'notes.upcoming':'即将到来',
+    'notes.past':'已上课程', 'notes.summary':'课程摘要', 'notes.homework':'作业', 'notes.vocab':'单词与笔记',
+    'notes.agenda':'本节内容', 'notes.bring':'请准备', 'notes.empty':'第一节课后，笔记会显示在这里。',
+    'files.title':'学习资料', 'files.sub':'你和老师之间分享的讲义与 PDF。',
+    'files.fromTeacher':'老师分享', 'files.fromMe':'你上传的', 'files.upload':'上传',
+    'files.dropTitle':'传一份 PDF 或照片给老师', 'files.dropHint':'点击选择文件 · PDF、图片或 DOCX · 最大 20 MB',
+    'files.empty':'暂无文件。', 'files.you':'你',
+    'toast.demoFile':'演示模式 — 连接 Supabase 后即可下载。', 'toast.uploaded':'文件已添加（演示）。',
+    'toast.sent':'消息已发送（演示）。', 'toast.tooBig':'文件超过 20 MB。',
+    'foot.demo':'Prototype v1 · 演示数据仅保存在此浏览器', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
+    'auth.title':'登录你的学习专区', 'auth.sub':'输入预约时使用的邮箱，我们会发送一次性登录链接。',
+    'auth.email':'电子邮箱', 'auth.send':'发送登录链接', 'auth.sent':'请查看邮箱 — 链接几分钟内有效。', 'auth.signout':'退出登录'
+  },
+  vi: {
+    'doc.title':'Trang học viên — WITHMATE KOREAN',
+    'brand.sub':'Khu học viên', 'mode.demo':'Demo', 'mode.live':'Trực tuyến',
+    'pass.eyebrow':'Thẻ học của tôi', 'pass.name':'Gói {total} buổi', 'pass.remaining':'buổi còn lại',
+    'pass.ofTotal':'trong {total} buổi', 'pass.used':'Đã học {used} · còn {left}', 'pass.student':'Học viên', 'pass.code':'Mã thẻ',
+    'pass.next':'Buổi học tiếp theo', 'pass.none':'Chưa đặt lịch buổi học nào', 'pass.duration':'{n} phút', 'pass.platform':'Zoom / VooV',
+    'pass.book':'Đặt buổi học tiếp theo', 'pass.lessonNo':'Buổi {n}', 'pass.today':'Hôm nay', 'pass.tomorrow':'Ngày mai',
+    'tab.chat':'Tin nhắn 1:1', 'tab.notes':'Ghi chú bài học', 'tab.files':'Tài liệu học tập',
+    'side.noteTitle':'Đặt lịch & thay đổi', 'side.noteBody':'Đặt buổi học mới hoặc kiểm tra thẻ học ở trang đặt lịch.', 'side.noteLink':'Mở trang đặt lịch',
+    'chat.role':'Giáo viên tiếng Hàn của bạn', 'chat.status':'Thường trả lời trong vài giờ', 'chat.placeholder':'Nhập tin nhắn…',
+    'chat.send':'Gửi tin nhắn', 'chat.attach':'Đính kèm tệp', 'chat.attachHint':'PDF, ảnh, DOCX · tối đa 20 MB',
+    'chat.enterHint':'Enter để gửi · Shift + Enter xuống dòng', 'chat.today':'Hôm nay', 'chat.yesterday':'Hôm qua',
+    'chat.read':'Đã xem', 'chat.sent':'Đã gửi', 'chat.new':'Mới', 'chat.download':'Tải xuống', 'chat.remove':'Xóa',
+    'chat.fileReady':'Đã đính kèm — nhấn gửi để chia sẻ',
+    'notes.title':'Ghi chú bài học', 'notes.sub':'Tóm tắt, bài tập và từ vựng của từng buổi học.', 'notes.upcoming':'Sắp tới',
+    'notes.past':'Buổi đã học', 'notes.summary':'Tóm tắt', 'notes.homework':'Bài tập về nhà', 'notes.vocab':'Từ vựng & ghi chú',
+    'notes.agenda':'Nội dung buổi học', 'notes.bring':'Chuẩn bị', 'notes.empty':'Ghi chú bài học sẽ xuất hiện ở đây sau buổi đầu tiên.',
+    'files.title':'Tài liệu học tập', 'files.sub':'Phiếu bài tập và PDF được chia sẻ giữa bạn và giáo viên.',
+    'files.fromTeacher':'Từ giáo viên', 'files.fromMe':'Bạn đã tải lên', 'files.upload':'Tải lên',
+    'files.dropTitle':'Chia sẻ PDF hoặc ảnh với giáo viên', 'files.dropHint':'Nhấn để chọn tệp · PDF, ảnh hoặc DOCX · tối đa 20 MB',
+    'files.empty':'Chưa có tệp nào.', 'files.you':'Bạn',
+    'toast.demoFile':'Chế độ demo — tải xuống thật hoạt động sau khi kết nối Supabase.', 'toast.uploaded':'Đã thêm tệp (demo).',
+    'toast.sent':'Đã gửi tin nhắn (demo).', 'toast.tooBig':'Tệp vượt quá 20 MB.',
+    'foot.demo':'Prototype v1 · Dữ liệu demo chỉ lưu trong trình duyệt này', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
+    'auth.title':'Đăng nhập vào khu học viên', 'auth.sub':'Nhập email bạn đã dùng khi đặt lịch — chúng tôi sẽ gửi liên kết đăng nhập một lần.',
+    'auth.email':'Địa chỉ email', 'auth.send':'Gửi liên kết đăng nhập', 'auth.sent':'Hãy kiểm tra hộp thư — liên kết có hiệu lực trong vài phút.', 'auth.signout':'Đăng xuất'
+  },
+  ja: {
+    'doc.title':'マイページ — WITHMATE KOREAN',
+    'brand.sub':'受講生ページ', 'mode.demo':'デモ', 'mode.live':'ライブ',
+    'pass.eyebrow':'マイレッスンパス', 'pass.name':'{total}回レッスンパス', 'pass.remaining':'残り回数',
+    'pass.ofTotal':'全 {total} 回', 'pass.used':'受講済み {used} 回 · 残り {left} 回', 'pass.student':'受講生', 'pass.code':'パスコード',
+    'pass.next':'次のレッスン', 'pass.none':'まだ予約がありません', 'pass.duration':'{n}分', 'pass.platform':'Zoom / VooV',
+    'pass.book':'次のレッスンを予約', 'pass.lessonNo':'第{n}回', 'pass.today':'今日', 'pass.tomorrow':'明日',
+    'tab.chat':'1:1 メッセージ', 'tab.notes':'レッスンノート', 'tab.files':'学習資料',
+    'side.noteTitle':'予約・変更', 'side.noteBody':'新しいレッスンの予約や残り回数の確認は予約ページから。', 'side.noteLink':'予約ページを開く',
+    'chat.role':'あなたの韓国語の先生', 'chat.status':'数時間以内に返信します', 'chat.placeholder':'メッセージを入力…',
+    'chat.send':'メッセージを送信', 'chat.attach':'ファイルを添付', 'chat.attachHint':'PDF・画像・DOCX · 最大20MB',
+    'chat.enterHint':'Enterで送信・Shift + Enterで改行', 'chat.today':'今日', 'chat.yesterday':'昨日',
+    'chat.read':'既読', 'chat.sent':'送信済み', 'chat.new':'新着', 'chat.download':'ダウンロード', 'chat.remove':'削除',
+    'chat.fileReady':'添付済み — 送信で共有',
+    'notes.title':'レッスンノート', 'notes.sub':'毎回のまとめ・宿題・単語メモ。', 'notes.upcoming':'予定',
+    'notes.past':'受講済み', 'notes.summary':'まとめ', 'notes.homework':'宿題', 'notes.vocab':'単語とメモ',
+    'notes.agenda':'今回の内容', 'notes.bring':'持ち物', 'notes.empty':'最初のレッスン後、ここにノートが表示されます。',
+    'files.title':'学習資料', 'files.sub':'先生とあなたの間で共有された教材とPDF。',
+    'files.fromTeacher':'先生から', 'files.fromMe':'あなたが共有', 'files.upload':'アップロード',
+    'files.dropTitle':'PDFや写真を先生に共有', 'files.dropHint':'クリックして選択 · PDF・画像・DOCX · 最大20MB',
+    'files.empty':'まだファイルはありません。', 'files.you':'あなた',
+    'toast.demoFile':'デモ表示 — Supabase接続後にダウンロードできます。', 'toast.uploaded':'ファイルを追加しました（デモ）。',
+    'toast.sent':'メッセージを送信しました（デモ）。', 'toast.tooBig':'20MBを超えています。',
+    'foot.demo':'Prototype v1 · デモデータはこのブラウザのみに保存', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
+    'auth.title':'受講生ページにログイン', 'auth.sub':'予約に使ったメールアドレスを入力してください。一度だけ使えるログインリンクをお送りします。',
+    'auth.email':'メールアドレス', 'auth.send':'ログインリンクを送信', 'auth.sent':'受信箱をご確認ください — リンクの有効期限は数分です。', 'auth.signout':'ログアウト'
+  },
+  ko: {
+    'doc.title':'내 수업 공간 — WITHMATE KOREAN',
+    'brand.sub':'학생 포털', 'mode.demo':'DEMO', 'mode.live':'LIVE',
+    'pass.eyebrow':'내 수업 이용권', 'pass.name':'{total}회 수업권', 'pass.remaining':'남은 수업',
+    'pass.ofTotal':'총 {total}회', 'pass.used':'{used}회 사용 · {left}회 남음', 'pass.student':'학생', 'pass.code':'이용권 코드',
+    'pass.next':'다음 수업', 'pass.none':'아직 예약한 수업이 없어요', 'pass.duration':'{n}분', 'pass.platform':'Zoom / VooV',
+    'pass.book':'다음 수업 예약하기', 'pass.lessonNo':'{n}번째 수업', 'pass.today':'오늘', 'pass.tomorrow':'내일',
+    'tab.chat':'1:1 대화방', 'tab.notes':'수업 노트', 'tab.files':'PDF 자료함',
+    'side.noteTitle':'예약과 변경', 'side.noteBody':'새 수업 예약과 남은 횟수 확인은 예약 페이지에서 할 수 있어요.', 'side.noteLink':'예약 페이지 열기',
+    'chat.role':'나의 한국어 선생님', 'chat.status':'보통 몇 시간 안에 답장해요', 'chat.placeholder':'메시지를 입력하세요…',
+    'chat.send':'메시지 보내기', 'chat.attach':'파일 첨부', 'chat.attachHint':'PDF·이미지·DOCX · 최대 20MB',
+    'chat.enterHint':'Enter 전송 · Shift + Enter 줄바꿈', 'chat.today':'오늘', 'chat.yesterday':'어제',
+    'chat.read':'읽음', 'chat.sent':'전송됨', 'chat.new':'새 메시지', 'chat.download':'다운로드', 'chat.remove':'삭제',
+    'chat.fileReady':'첨부됨 — 보내기를 누르세요',
+    'notes.title':'수업 노트', 'notes.sub':'매 수업의 요약, 숙제, 단어 메모.', 'notes.upcoming':'예정',
+    'notes.past':'지난 수업', 'notes.summary':'수업 요약', 'notes.homework':'숙제', 'notes.vocab':'단어 & 메모',
+    'notes.agenda':'오늘 다룰 내용', 'notes.bring':'준비물', 'notes.empty':'첫 수업 후에 노트가 여기에 표시돼요.',
+    'files.title':'PDF 자료함', 'files.sub':'선생님과 주고받은 자료와 PDF.',
+    'files.fromTeacher':'선생님이 올린 자료', 'files.fromMe':'내가 올린 자료', 'files.upload':'올리기',
+    'files.dropTitle':'PDF나 사진을 선생님께 보내기', 'files.dropHint':'클릭해서 선택 · PDF·이미지·DOCX · 최대 20MB',
+    'files.empty':'아직 자료가 없어요.', 'files.you':'나',
+    'toast.demoFile':'데모 미리보기 — Supabase 연결 후 실제 다운로드가 돼요.', 'toast.uploaded':'파일이 추가됐어요 (데모).',
+    'toast.sent':'메시지가 전송됐어요 (데모).', 'toast.tooBig':'20MB를 넘는 파일이에요.',
+    'foot.demo':'Prototype v1 · 데모 데이터는 이 브라우저에만 저장돼요', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
+    'auth.title':'학생 포털 로그인', 'auth.sub':'예약할 때 쓴 이메일을 입력하면 일회용 로그인 링크를 보내드려요.',
+    'auth.email':'이메일 주소', 'auth.send':'로그인 링크 보내기', 'auth.sent':'메일함을 확인하세요 — 링크는 몇 분간 유효해요.', 'auth.signout':'로그아웃'
+  }
+};
+
+/* ── helpers ──────────────────────────────────────────────────────────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state = { lang: 'en', tab: 'chat', pending: null, data: null, live: false, user: null, channel: null };
+
+function t(key, vars) {
+  const dict = I18N[state.lang] || I18N.en;
+  let s = dict[key] != null ? dict[key] : (I18N.en[key] != null ? I18N.en[key] : key);
+  if (vars) for (const k in vars) s = s.replaceAll('{' + k + '}', vars[k]);
+  return s;
+}
+function fmtTime(d) { return new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d); }
+function fmtDayMonth(d) { return new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, month: 'short', day: 'numeric' }).format(d); }
+function fmtLongDay(d) { return new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' }).format(d); }
+function kstKey(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); }
+function fmtSize(b) {
+  if (b == null) return '';
+  if (b >= 1048576) return (b / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB';
+  if (b >= 1024) return Math.round(b / 1024) + ' KB';
+  return b + ' B';
+}
+function initials(name) {
+  const w = String(name || '').trim().split(/\s+/);
+  if (w.length === 1) return w[0].slice(0, 2).toUpperCase();
+  return (w[0][0] + w[w.length - 1][0]).toUpperCase();
+}
+/* KST date helper: n days from today (in KST) at hh:mm KST */
+function kstDate(daysFromToday, hh, mm) {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2] + daysFromToday, hh, mm, 0) - 9 * 3600 * 1000);
+}
+function todayAt(hh, mm, fallbackAgoMin) {
+  const d = kstDate(0, hh, mm);
+  return (d.getTime() < Date.now() - 60000) ? d : new Date(Date.now() - fallbackAgoMin * 60000);
+}
+
+/* ── toast ────────────────────────────────────────────────────────────────── */
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+}
+
+/* ── demo data ────────────────────────────────────────────────────────────── */
+function buildDemoData() {
+  const now = new Date();
+  let next = kstDate(0, 22, 0);
+  if (next.getTime() <= now.getTime()) next = kstDate(1, 22, 0);
+
+  const messages = [
+    { id: 'd1', role: 'teacher', at: kstDate(-2, 21, 40), read: true,
+      body: 'Great lesson today, Chloe! Your pronunciation of -아요/어요 is getting much clearer. Homework is on the Notes tab — no rush, just send me a photo before our next class 😊' },
+    { id: 'd2', role: 'student', at: kstDate(-2, 21, 47), read: true,
+      body: 'Thank you teacher! I’ll record the morning-routine voice note tomorrow.' },
+    { id: 'd3', role: 'teacher', at: kstDate(-1, 10, 15), read: true,
+      body: 'I’ve uploaded our next worksheet under Study Files — “Ordering Food”. Try the first page before class 🍜',
+      attachment: { name: 'Lesson_04_Ordering_Food_Worksheet.pdf', size: 1468006, path: 'demo/Lesson_04_Ordering_Food_Worksheet.pdf' } },
+    { id: 'd4', role: 'student', at: kstDate(-1, 10, 31), read: true,
+      body: 'I downloaded it! The menu vocabulary is fun.' },
+    { id: 'd5', role: 'teacher', at: todayAt(9, 5, 175), read: true,
+      body: 'Quick question for tonight — would you like to practice ordering at a café, a restaurant, or both?' },
+    { id: 'd6', role: 'student', at: todayAt(9, 12, 170), read: true,
+      body: 'Both please! Especially café drinks 🥤' },
+    { id: 'd7', role: 'teacher', at: todayAt(19, 48, 14), read: false,
+      body: 'Perfect — we’ll do both. See you tonight at 22:00 KST! If anything comes up, message me here anytime.' }
+  ];
+
+  const notes = [
+    { id: 'n4', date: next, upcoming: true, title: 'Lesson 4 · Ordering food & polite requests',
+      summary: 'Tonight we’ll put everything together in real situations: ordering at a café and a restaurant, reading a Korean menu, and choosing between 주세요 and 주시겠어요? for polite requests.',
+      agenda: 'Ordering at a café and a restaurant\nPoliteness: 주세요 vs 주시겠어요?\nReading a Korean menu\nListening practice: a café order',
+      bring: 'The “Ordering Food” worksheet (Study Files)\nA notebook and a glass of water 😊',
+      homework: '', vocab: '' },
+    { id: 'n3', date: kstDate(-2, 22, 0), upcoming: false, title: 'Lesson 3 · Daily routine & -아요/어요',
+      summary: 'Today we practiced the polite present-tense ending -아요/어요 with daily-routine verbs. You did really well with 시간이 있어요 / 시간이 없어요. Next time we’ll connect sentences with -고 and move on to ordering food.',
+      homework: 'Workbook p. 42–43\nRecord a 60-second voice note: your morning routine\nWrite 5 sentences using -고 (…and…) and send a photo',
+      vocab: '일어나다 — to get up\n씻다 — to wash up\n출근하다 — to go to work\n점심을 먹다 — to eat lunch\n퇴근하다 — to leave work\n자다 — to sleep' },
+    { id: 'n2', date: kstDate(-6, 22, 0), upcoming: false, title: 'Lesson 2 · Shopping & numbers',
+      summary: 'We practiced Sino-Korean numbers for prices and the phrases you need in any shop: 얼마예요? / 이거 주세요 / 너무 비싸요. Great questions about how to ask for a discount politely.',
+      homework: 'Read numbers 1–10,000 aloud twice\nWrite 5 short shopping dialogues\nWatch the pronunciation clip on the Files tab',
+      vocab: '얼마예요? — How much is it?\n비싸다 — to be expensive\n싸다 — to be cheap\n깎다 — to give a discount\n이거 주세요 — I’ll take this one' },
+    { id: 'n1', date: kstDate(-9, 22, 0), upcoming: false, title: 'Lesson 1 · Hangul review & first conversation',
+      summary: 'A quick check of Hangul reading, then we introduced ourselves and talked about your plan to spend spring in Seoul on a working holiday. You already read 받침 well — we’ll keep building speed.',
+      homework: 'Re-read the “Hangul in 10 Minutes” PDF twice\nIntroduce yourself in three written sentences',
+      vocab: '안녕하세요 — Hello\n저는 ~예요 — I am ~\n반갑습니다 — Nice to meet you\n취미 — hobby\n여행 — travel' }
+  ];
+
+  const files = [
+    { id: 'f1', name: 'Lesson_04_Ordering_Food_Worksheet.pdf', size: 1468006, by: 'teacher', at: kstDate(-1, 10, 15), path: 'demo/Lesson_04_Ordering_Food_Worksheet.pdf' },
+    { id: 'f2', name: 'Polite_Requests_Cheatsheet.pdf', size: 696320, by: 'teacher', at: kstDate(-2, 22, 5), path: 'demo/Polite_Requests_Cheatsheet.pdf' },
+    { id: 'f3', name: 'Daily_Routine_Vocab_List.pdf', size: 430080, by: 'teacher', at: kstDate(-2, 21, 55), path: 'demo/Daily_Routine_Vocab_List.pdf' },
+    { id: 'f4', name: 'My_Homework_Lesson3.pdf', size: 317440, by: 'student', at: kstDate(-1, 20, 10), path: 'demo/My_Homework_Lesson3.pdf' },
+    { id: 'f5', name: 'Hangul_in_10_Minutes.pdf', size: 1258291, by: 'teacher', at: kstDate(-9, 12, 0), path: 'demo/Hangul_in_10_Minutes.pdf' }
+  ];
+
+  return {
+    student: { id: 's-demo', name: 'Chloe Lin', email: 'chloe.lin@example.com', lang: 'zh-Hant', remaining: 7, total: 10, code: 'WM-7K4Q-92XD' },
+    thread: { id: 't-demo' },
+    nextLesson: { at: next, duration: 50, no: 4, platform: 'Zoom / VooV' },
+    messages, notes, files
+  };
+}
+
+/* ── unread count (teacher messages not yet read by the student) ──────────── */
+function unreadForStudent() {
+  if (!state.data) return 0;
+  return state.data.messages.filter(m => m.role === 'teacher' && !m.read).length;
+}
+
+/* ── render: pass card + tabs ─────────────────────────────────────────────── */
+function renderPass() {
+  const d = state.data; const st = d.student;
+  $('#userName').textContent = st.name;
+  $('#userAva').textContent = initials(st.name);
+  $('#passName').textContent = t('pass.name', { total: st.total });
+  $('#passRemaining').textContent = st.remaining;
+  $('#passTotal').textContent = t('pass.ofTotal', { total: st.total });
+  $('#passUsed').textContent = t('pass.used', { used: Math.max(0, st.total - st.remaining), left: st.remaining });
+  $('#passStudent').textContent = st.name;
+  $('#passCode').textContent = st.code || '—';
+
+  const segs = $('#passSegs'); segs.innerHTML = '';
+  for (let i = 0; i < st.total; i++) {
+    const el = document.createElement('i');
+    if (i < st.remaining) el.className = 'on';
+    segs.appendChild(el);
+  }
+
+  const nl = d.nextLesson;
+  const block = $('#passNext');
+  if (nl) {
+    block.hidden = false;
+    const nowKey = kstKey(new Date()); const key = kstKey(nl.at);
+    const tomorrowKey = kstKey(new Date(Date.now() + 86400000));
+    let label = fmtLongDay(nl.at);
+    if (key === nowKey) label = t('pass.today');
+    else if (key === tomorrowKey) label = t('pass.tomorrow');
+    if (label === t('pass.today') || label === t('pass.tomorrow')) $('#nextDate').textContent = label;
+    else $('#nextDate').textContent = label;
+    if (nl.no) { $('#nextChip').textContent = t('pass.lessonNo', { n: nl.no }); $('#nextChip').hidden = false; } else $('#nextChip').hidden = true;
+    $('#nextSub').innerHTML = '<b>' + esc(fmtTime(nl.at)) + ' KST</b> · ' + esc(t('pass.duration', { n: nl.duration })) + ' · ' + esc(nl.platform || t('pass.platform'));
+    $('#chatNextVal').innerHTML = esc(label) + ' <span>· ' + esc(fmtTime(nl.at)) + ' KST</span>';
+  } else {
+    $('#nextDate').textContent = t('pass.none');
+    $('#nextChip').hidden = true;
+    $('#nextSub').textContent = '';
+    $('#chatNextVal').innerHTML = '<span>' + esc(t('pass.none')) + '</span>';
+  }
+}
+
+function renderTabs() {
+  const unread = unreadForStudent();
+  const b = $('#chatBadge');
+  b.innerHTML = unread > 0 ? '<span class="badge">' + unread + '</span>' : '';
+  $('#notesCount').textContent = state.data.notes.length;
+  $('#filesCount').textContent = state.data.files.length;
+}
+
+/* ── render: chat ─────────────────────────────────────────────────────────── */
+function attachmentHtml(att) {
+  if (!att) return '';
+  const sz = att.size != null ? '<span class="attach-size">' + esc(fmtSize(att.size)) + '</span>' : '';
+  const nm = att.name || 'file';
+  const tile = /\.pdf$/i.test(nm) ? 'PDF' : 'FILE';
+  return '<a class="attach" href="#" data-dl="' + esc(att.path || '') + '" data-name="' + esc(nm) + '">' +
+    '<span class="pdf-tile">' + tile + '</span>' +
+    '<span class="attach-info"><span class="attach-name">' + esc(nm) + '</span>' + sz + '</span>' +
+    '<span class="attach-dl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span>' +
+    '</a>';
+}
+
+function renderChat(scroll) {
+  const d = state.data;
+  const body = $('#chatBody');
+  const msgs = d.messages.slice().sort((a, b) => a.at - b.at);
+  const todayKey = kstKey(new Date());
+  const yesterdayKey = kstKey(new Date(Date.now() - 86400000));
+  let html = ''; let lastDay = null; let prevRole = null;
+
+  msgs.forEach(m => {
+    const key = kstKey(m.at);
+    if (key !== lastDay) {
+      let label;
+      if (key === todayKey) label = t('chat.today');
+      else if (key === yesterdayKey) label = t('chat.yesterday');
+      else label = fmtLongDay(m.at);
+      html += '<div class="day">' + esc(label) + '</div>';
+      lastDay = key; prevRole = null;
+    }
+    const isStudent = m.role === 'student';
+    const unread = !isStudent && !m.read;
+    const showAva = !isStudent && prevRole !== 'teacher';
+    html += '<div class="msg ' + (isStudent ? 'student' : 'teacher') + (unread ? ' unread' : '') + '" data-id="' + esc(m.id) + '">';
+    if (!isStudent) html += '<span class="msg-ava' + (showAva ? '' : ' ghost') + '" aria-hidden="true">준</span>';
+    html += '<div class="msg-col">';
+    const text = m.body ? m.body : '';
+    if (text) html += '<div class="bubble">' + esc(text) + attachmentHtml(m.attachment) + '</div>';
+    else if (m.attachment) html += '<div class="bubble" style="padding:9px">' + attachmentHtml(m.attachment) + '</div>';
+    html += '<div class="msg-meta">';
+    if (unread) html += '<span class="newtag">' + esc(t('chat.new')) + '</span><span>·</span>';
+    html += '<span>' + esc(fmtTime(m.at)) + '</span>';
+    if (isStudent) {
+      html += m.read
+        ? '<span>·</span><span class="ticks"><svg viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>' + esc(t('chat.read')) + '</span>'
+        : '<span>·</span><span class="ticks pending">' + esc(t('chat.sent')) + '</span>';
+    }
+    html += '</div></div></div>';
+    prevRole = m.role;
+  });
+
+  body.innerHTML = html;
+  if (scroll !== false) body.scrollTop = body.scrollHeight;
+}
+
+/* ── render: notes ────────────────────────────────────────────────────────── */
+function lines(s) { return String(s || '').split('\n').map(x => x.trim()).filter(Boolean); }
+function vocabPairs(s) {
+  return lines(s).map(line => {
+    const i = line.indexOf(' — ');
+    if (i >= 0) return { k: line.slice(0, i), v: line.slice(i + 3) };
+    const j = line.indexOf(' - ');
+    if (j >= 0) return { k: line.slice(0, j), v: line.slice(j + 3) };
+    return { k: line, v: '' };
+  });
+}
+
+function renderNotes() {
+  const d = state.data;
+  const body = $('#notesBody');
+  if (!d.notes || !d.notes.length) { body.innerHTML = '<div class="empty">' + esc(t('notes.empty')) + '</div>'; return; }
+  const notes = d.notes.slice().sort((a, b) => b.date - a.date);
+  const todayKey = kstKey(new Date());
+  let html = '';
+  notes.forEach(n => {
+    const key = kstKey(n.date);
+    const up = n.upcoming || key >= todayKey;
+    html += '<article class="note' + (up ? ' upcoming' : '') + '">';
+    html += '<div class="note-top"><span class="note-date">' + esc(fmtDayMonth(n.date)) + ' · ' + key.slice(0, 4) + '</span>';
+    html += up ? '<span class="note-pill up">' + esc(t('notes.upcoming')) + '</span>' : '<span class="note-pill lesson">' + esc(t('notes.past')) + '</span>';
+    html += '</div>';
+    html += '<h3 class="note-title">' + esc(n.title) + '</h3>';
+    if (n.summary) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.summary')) + '</div><div class="note-text">' + esc(n.summary) + '</div></div>';
+    if (n.agenda) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.agenda')) + '</div><div class="hw agenda"><ul>' + lines(n.agenda).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>';
+    if (n.bring) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.bring')) + '</div><div class="note-text">' + lines(n.bring).map(esc).join('<br>') + '</div></div>';
+    if (n.homework) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.homework')) + '</div><div class="hw"><ul>' + lines(n.homework).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>';
+    if (n.vocab) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.vocab')) + '</div><div class="vocab">' + vocabPairs(n.vocab).map(p => '<div><b>' + esc(p.k) + '</b><span>' + esc(p.v) + '</span></div>').join('') + '</div></div>';
+    html += '</article>';
+  });
+  body.innerHTML = html;
+}
+
+/* ── render: files ────────────────────────────────────────────────────────── */
+function isNewFile(f) { return f.by === 'teacher' && (Date.now() - f.at.getTime()) < 36 * 3600000; }
+
+function fileRowHtml(f) {
+  const meta = [fmtSize(f.size), fmtDayMonth(f.at)].filter(Boolean).join(' · ');
+  return '<div class="file-row">' +
+    '<span class="pdf-tile">' + (/\.pdf$/i.test(f.name) ? 'PDF' : 'FILE') + '</span>' +
+    '<div class="file-info"><div class="file-name" title="' + esc(f.name) + '">' + esc(f.name) + '</div>' +
+    '<div class="file-meta">' + (isNewFile(f) ? '<span class="new">' + esc(t('chat.new')) + '</span>' : '') +
+    '<span>' + esc(meta) + '</span><span>·</span><span>' + esc(f.by === 'teacher' ? t('files.fromTeacher') : t('files.you')) + '</span></div></div>' +
+    '<button type="button" class="btn-ghost" data-dl="' + esc(f.path) + '" data-name="' + esc(f.name) + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>' + esc(t('chat.download')) + '</button></div>';
+}
+
+function renderFiles() {
+  const d = state.data;
+  const body = $('#filesBody');
+  const files = d.files.slice().sort((a, b) => b.at - a.at);
+  if (!files.length) {
+    body.innerHTML = '<div class="empty">' + esc(t('files.empty')) + '</div>' +
+      '<button type="button" class="dropzone" id="dropZone2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span><span><b>' + esc(t('files.dropTitle')) + '</b><span>' + esc(t('files.dropHint')) + '</span></span></button>';
+    return;
+  }
+  const teacher = files.filter(f => f.by === 'teacher');
+  const mine = files.filter(f => f.by !== 'teacher');
+  let html = '';
+  if (teacher.length) html += '<div class="files-sec"><h3>' + esc(t('files.fromTeacher')) + ' <em>' + teacher.length + '</em></h3>' + teacher.map(fileRowHtml).join('') + '</div>';
+  if (mine.length) html += '<div class="files-sec"><h3>' + esc(t('files.fromMe')) + ' <em>' + mine.length + '</em></h3>' + mine.map(fileRowHtml).join('') + '</div>';
+  html += '<button type="button" class="dropzone" id="dropZone"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span><span><b>' + esc(t('files.dropTitle')) + '</b><span>' + esc(t('files.dropHint')) + '</span></span></button>';
+  body.innerHTML = html;
+}
+
+let fileInput = null;
+function pickFile(onPick) {
+  if (!fileInput) { fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.hidden = true; fileInput.accept = '.pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.txt'; document.body.appendChild(fileInput); }
+  fileInput.value = '';
+  fileInput.onchange = () => { const f = fileInput.files && fileInput.files[0]; if (f) onPick(f); };
+  fileInput.click();
+}
+
+/* ── render all ───────────────────────────────────────────────────────────── */
+function renderAll(scroll) {
+  $('#modePill').textContent = t(state.live ? 'mode.live' : 'mode.demo');
+  renderPass(); renderTabs(); renderChat(scroll); renderNotes(); renderFiles();
+}
+
+/* ── i18n apply ───────────────────────────────────────────────────────────── */
+function applyLang() {
+  const lang = state.lang;
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.title = t('doc.title');
+  $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  if (state.data) renderAll();
+}
+
+/* ── tabs ─────────────────────────────────────────────────────────────────── */
+function setTab(name) {
+  state.tab = name;
+  $$('#tabs .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + name));
+  if (name === 'chat') {
+    const body = $('#chatBody'); body.scrollTop = body.scrollHeight;
+  }
+  if (name === 'chat' && state.live) markReadLive();
+}
+
+/* ── send message ─────────────────────────────────────────────────────────── */
+async function sendMessage() {
+  const input = $('#msgInput');
+  const body = input.value.trim();
+  const att = state.pending;
+  if (!body && !att) return;
+  $('#sendBtn').disabled = true;
+  try {
+    if (state.live) {
+      await liveSend(body, att);
+    } else {
+      const msg = { id: 'm' + Date.now(), role: 'student', body, at: new Date(), read: false,
+        attachment: att ? { name: att.name, size: att.size, path: att.path || ('demo/' + att.name) } : null };
+      state.data.messages.push(msg);
+      state.data.messages.forEach(m => { if (m.role === 'teacher') m.read = true; });
+      input.value = '';
+      clearPending();
+      renderChat(); renderTabs();
+      showToast(t('toast.sent'));
+      setTimeout(() => { msg.read = true; renderChat(); }, 1100);
+    }
+    input.value = '';
+    clearPending();
+    input.focus();
+  } catch (e) {
+    console.warn(e);
+    showToast(String(e.message || e));
+  } finally {
+    $('#sendBtn').disabled = false;
+  }
+}
+
+function setPending(file) {
+  if (file.size > MAX_FILE) { showToast(t('toast.tooBig')); return; }
+  state.pending = { name: file.name, size: file.size, file };
+  if (state.live) { state.pending.path = null; } else { state.pending.path = 'demo/' + file.name; }
+  $('#attachName').textContent = file.name + ' · ' + fmtSize(file.size);
+  $('#attachPreview').classList.add('on');
+  $('#sendBtn').disabled = false;
+}
+function clearPending() {
+  state.pending = null;
+  $('#attachPreview').classList.remove('on');
+  $('#attachName').textContent = '';
+  const f = $('#chatFile'); if (f) f.value = '';
+}
+
+/* ── upload from Files tab ────────────────────────────────────────────────── */
+async function uploadStudyFile(file) {
+  if (file.size > MAX_FILE) { showToast(t('toast.tooBig')); return; }
+  try {
+    if (state.live) {
+      await liveUploadFile(file);
+    } else {
+      state.data.files.push({ id: 'f' + Date.now(), name: file.name, size: file.size, by: 'student', at: new Date(), path: 'demo/' + file.name });
+      renderFiles(); renderTabs();
+      showToast(t('toast.uploaded'));
+    }
+  } catch (e) { console.warn(e); showToast(String(e.message || e)); }
+}
+
+/* ── downloads ────────────────────────────────────────────────────────────── */
+async function downloadFile(path, name) {
+  if (!path) return;
+  if (state.live) {
+    try {
+      const { data, error } = await sb.storage.from('shared-files').createSignedUrl(path, 300);
+      if (error) throw error;
+      window.open(data.signedUrl, '_blank', 'noopener');
+    } catch (e) { console.warn(e); showToast(String(e.message || e)); }
+  } else {
+    showToast(t('toast.demoFile'));
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   SUPABASE LIVE ADAPTER  (active only when WM_CONFIG is filled in)
+   ════════════════════════════════════════════════════════════════════════════ */
+let sb = null;
+function liveConfigured() { return !!(WM_CONFIG.SUPABASE_URL && WM_CONFIG.SUPABASE_ANON_KEY && window.supabase && window.supabase.createClient); }
+function cleanName(n) { return String(n).replace(/[^\w.\-가-힣]+/g, '_').slice(-80); }
+
+function mapLiveMessage(m) {
+  return {
+    id: m.id, role: m.sender_role, body: m.body || '', at: new Date(m.created_at),
+    read: m.sender_role === 'student' ? true : !!m.read_at,
+    attachment: m.attachment_url ? { name: m.attachment_name || 'file', size: null, path: m.attachment_url } : null
+  };
+}
+function mapLiveNote(n) {
+  const [y, mo, d] = String(n.lesson_date).split('-').map(Number);
+  return { id: n.id, date: new Date(Date.UTC(y, mo - 1, d, 3, 0, 0)), title: n.title, summary: n.summary || '', homework: n.homework || '', vocab: n.vocab_notes || '', upcoming: false };
+}
+
+async function loadLiveData() {
+  const { data: rows, error } = await sb.from('students').select('*').limit(1);
+  if (error) throw error;
+  const st = rows && rows[0];
+  if (!st) throw new Error('No student record is linked to this email yet.');
+  const { data: thread, error: te } = await sb.from('threads').select('*').eq('student_id', st.id).maybeSingle();
+  if (te) throw te;
+  const { data: msgs } = await sb.from('messages').select('*').eq('thread_id', thread.id).order('created_at', { ascending: true });
+  const { data: notes } = await sb.from('lesson_notes').select('*').eq('student_id', st.id).order('lesson_date', { ascending: false });
+  const { data: files } = await sb.from('shared_files').select('*').eq('student_id', st.id).order('created_at', { ascending: false });
+
+  state.data = {
+    student: { id: st.id, name: st.name, email: st.email, lang: st.language, remaining: st.remaining_credits, total: st.total_credits, code: st.booking_code || ('ID ' + String(st.id).slice(0, 8).toUpperCase()) },
+    thread: { id: thread.id },
+    nextLesson: null,
+    messages: (msgs || []).map(mapLiveMessage),
+    notes: (notes || []).map(mapLiveNote),
+    files: (files || []).map(f => ({ id: f.id, name: f.file_name, size: f.file_size, by: f.uploaded_by, at: new Date(f.created_at), path: f.storage_path }))
+  };
+  if (st.language && !new URLSearchParams(location.search).get('lang')) {
+    const saved = safeGet('wm_lang'); if (!saved && I18N[st.language]) state.lang = st.language;
+  }
+}
+
+async function markReadLive() {
+  if (!state.live || !state.data || !state.data.thread) return;
+  try {
+    await sb.rpc('mark_thread_read', { p_thread: state.data.thread.id });
+    state.data.messages.forEach(m => { if (m.role === 'teacher') m.read = true; });
+    renderChat(false); renderTabs();
+  } catch (e) { console.warn(e); }
+}
+
+async function liveSend(body, att) {
+  let path = null, name = null;
+  if (att && att.file) {
+    path = state.data.student.id + '/' + Date.now() + '_' + cleanName(att.name);
+    const up = await sb.storage.from('shared-files').upload(path, att.file, { upsert: false });
+    if (up.error) throw up.error;
+    name = att.name;
+  }
+  const { data: row, error } = await sb.from('messages').insert({
+    thread_id: state.data.thread.id, sender_role: 'student', body, attachment_url: path, attachment_name: name
+  }).select().single();
+  if (error) throw error;
+  const m = mapLiveMessage(row);
+  if (!state.data.messages.some(x => x.id === m.id)) state.data.messages.push(m);
+  renderChat(); renderTabs();
+}
+
+async function liveUploadFile(file) {
+  const path = state.data.student.id + '/' + Date.now() + '_' + cleanName(file.name);
+  const up = await sb.storage.from('shared-files').upload(path, file, { upsert: false });
+  if (up.error) throw up.error;
+  const { data: row, error } = await sb.from('shared_files').insert({
+    student_id: state.data.student.id, uploaded_by: 'student', file_name: file.name, storage_path: path, file_size: file.size
+  }).select().single();
+  if (error) throw error;
+  state.data.files.unshift({ id: row.id, name: row.file_name, size: row.file_size, by: row.uploaded_by, at: new Date(row.created_at), path: row.storage_path });
+  renderFiles(); renderTabs();
+  showToast(t('toast.uploaded'));
+}
+
+function subscribeLive() {
+  const threadId = state.data.thread.id;
+  if (state.channel) sb.removeChannel(state.channel);
+  state.channel = sb.channel('portal-thread-' + threadId)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'thread_id=eq.' + threadId }, payload => {
+      const m = mapLiveMessage(payload.new);
+      if (!state.data.messages.some(x => x.id === m.id)) {
+        state.data.messages.push(m);
+        renderChat(); renderTabs();
+      }
+    })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages', filter: 'thread_id=eq.' + threadId }, payload => {
+      const idx = state.data.messages.findIndex(x => x.id === payload.new.id);
+      if (idx >= 0) { state.data.messages[idx] = mapLiveMessage(payload.new); renderChat(false); renderTabs(); }
+    })
+    .subscribe();
+}
+
+function showGate() {
+  $('#gate').hidden = false;
+  $('#gateForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const email = $('#gateEmail').value.trim();
+    if (!email) return;
+    try {
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0] } });
+      if (error) throw error;
+      $('#gateMsg').hidden = false;
+      $('#gateMsg').textContent = t('auth.sent');
+    } catch (e) { $('#gateMsg').hidden = false; $('#gateMsg').textContent = String(e.message || e); }
+  });
+}
+
+/* ── boot ─────────────────────────────────────────────────────────────────── */
+function safeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+
+async function boot() {
+  const q = new URLSearchParams(location.search).get('lang');
+  const saved = safeGet('wm_lang');
+  state.lang = (q && I18N[q]) ? q : ((saved && I18N[saved]) ? saved : 'en');
+
+  if (liveConfigured()) {
+    sb = window.supabase.createClient(WM_CONFIG.SUPABASE_URL, WM_CONFIG.SUPABASE_ANON_KEY);
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { applyLang(); showGate(); return; }
+      state.live = true; state.user = session.user;
+      await loadLiveData();
+      $('#signOutBtn').hidden = false;
+      applyLang();
+      setTab('chat');
+      subscribeLive();
+      await markReadLive();
+      return;
+    } catch (e) {
+      console.warn('[portal] live mode failed — falling back to demo:', e);
+      state.live = false;
+    }
+  }
+  state.data = buildDemoData();
+  applyLang();
+  setTab('chat');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const b = $('#chatBody'); if (b) b.scrollTop = b.scrollHeight; });
+}
+
+/* ── events ───────────────────────────────────────────────────────────────── */
+$('#langSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-lang]'); if (!b) return;
+  state.lang = b.dataset.lang; safeSet('wm_lang', state.lang); applyLang();
+});
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab'); if (!b) return; setTab(b.dataset.tab);
+});
+$('#sendBtn').addEventListener('click', sendMessage);
+$('#msgInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+$('#attachBtn').addEventListener('click', () => pickFile(setPending));
+$('#attachRemove').addEventListener('click', clearPending);
+
+document.addEventListener('click', (e) => {
+  const dl = e.target.closest('[data-dl]');
+  if (dl) { e.preventDefault(); downloadFile(dl.dataset.dl, dl.dataset.name); return; }
+  const dz = e.target.closest('#dropZone, #dropZone2');
+  if (dz) { pickFile(uploadStudyFile); return; }
+});
+$('#signOutBtn').addEventListener('click', async () => { try { await sb.auth.signOut(); } catch {} location.reload(); });
+
+window.addEventListener('withmate:ready', () => {});
+boot();
+</script>
+</body>
+</html>
