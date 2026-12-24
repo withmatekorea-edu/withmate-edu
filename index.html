@@ -1,662 +1,2392 @@
-
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WITHMATE KOREAN — Private 1:1 Korean Lessons &amp; Career Coaching</title>
+<meta name="description" content="Private 1:1 Korean coaching built around your level and goals — conversation, TOPIK, business Korean and career preparation in Korea. Free 25-minute trial lesson.">
+<meta name="theme-color" content="#163F33">
+<link rel="icon" type="image/png" href="./logo.png">
+<link rel="apple-touch-icon" href="./logo.png">
 
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" href="./icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-  <meta name="theme-color" content="#1B4D3E">
-  <title>Withmate Edu | 1:1 Korean Lessons</title>
-
-  <meta name="description"
-        content="Personalized Korean lessons, TOPIK, interview coaching and Korean resume review.">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Withmate Edu">
-  <meta property="og:title"
-        content="Withmate Edu | 1:1 Korean Lessons">
-  <meta property="og:description"
-        content="韓語一對一課程 · 韓國面試準備 · 履歷修改 · Learn Korean with Withmate Edu.">
-  <meta property="og:url"
-        content="https://withmatekorea-edu.github.io/withmate-edu/">
-<meta property="og:image" content="https://withmatekorea-edu.github.io/withmate-edu/image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WITHMATE KOREAN">
+<meta property="og:title" content="WITHMATE KOREAN — Private 1:1 Korean Lessons That Sound Natural">
+<meta property="og:description" content="1:1 private Korean coaching · Free 25-minute trial · Free study PDFs · Korea concierge by WITHMATE KOREA.">
+<meta property="og:url" content="https://withmatekorean.com/">
+<meta property="og:image" content="https://withmatekorean.com/logo.png">
 <meta name="twitter:card" content="summary_large_image">
- 
-  <meta name="twitter:title"
-        content="Withmate Edu | Korean Lessons">
-  <meta name="twitter:description"
-        content="Personalized Korean lessons and career preparation.">
 
-  <meta name="theme-color" content="#1B4D3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Noto+Serif+KR:wght@500;600&family=Noto+Serif+SC:wght@500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+  :root{
+    --bg:#F7F5F0;
+    --surface:#FFFFFF;
+    --forest:#163F33;
+    --forest-deep:#0E2B23;
+    --forest-hover:#0F3026;
+    --ink:#141816;
+    --muted:#5C6560;
+    --gold:#B89758;
+    --gold-soft:#D9C08D;
+    --line:rgba(20,24,22,.08);
+    --line-strong:rgba(22,63,51,.28);
+    --serif:'Cormorant Garamond','Noto Serif KR','Noto Serif TC','Noto Serif SC','Noto Serif JP',Georgia,'Times New Roman',serif;
+    --sans:'Inter','Noto Sans KR','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --container:1200px;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --stone:#EFECE4;
+  }
+  html[lang="zh-Hant"]{
+    --sans:'Inter','Noto Sans TC','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif TC','Noto Serif KR',Georgia,serif;
+  }
+  html[lang="zh-Hans"]{
+    --sans:'Inter','Noto Sans SC','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif SC','Noto Serif KR',Georgia,serif;
+  }
+  html[lang="ja"]{
+    --sans:'Inter','Noto Sans JP','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif JP','Noto Serif KR',Georgia,serif;
+  }
+  html[lang="ko"]{
+    --sans:'Inter','Noto Sans KR','Noto Sans TC',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif KR','Noto Serif TC',Georgia,serif;
+  }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, "Microsoft JhengHei", sans-serif;
-      color: #182521;
-      background: linear-gradient(145deg, #F7F5EE, #F2EFE6);
-    }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+  }
+  body.menu-open{overflow:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit}
+  h1,h2,h3,p,figure,blockquote{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  ::selection{background:rgba(184,151,88,.28)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  section[id]{scroll-margin-top:84px}
 
-    header {
-      max-width: 1100px;
-      margin: auto;
-      padding: 25px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
+  .icon{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .icon-fill{fill:currentColor;stroke:none}
 
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: #12362B;
-      letter-spacing: -1px;
-    }
+  /* ---------- Buttons & links ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:1px solid transparent;border-radius:2px;cursor:pointer;text-decoration:none;
+    font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .btn svg{width:15px;height:15px}
+  .btn-primary{background:var(--forest);color:#fff;padding:16px 28px}
+  .btn-primary:hover{background:var(--forest-hover)}
+  .btn-lg{padding:19px 32px}
+  .btn-sm{padding:11px 17px;font-size:11px;letter-spacing:.1em}
+  .btn-light{background:#F7F5F0;color:var(--forest);padding:17px 28px}
+  .btn-light:hover{background:#fff}
+  .btn-outline{border-color:var(--line-strong);color:var(--forest);background:transparent;padding:14px 22px}
+  .btn-outline:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .btn{letter-spacing:.05em}
 
-    .logo span {
-      color: #2B6A56;
-    }
+  .link-arrow{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--forest);
+    font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 0;border-bottom:1px solid rgba(22,63,51,.3);transition:border-color .2s ease,color .2s ease;
+  }
+  .link-arrow svg{width:14px;height:14px}
+  .link-arrow:hover{border-color:var(--forest)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .link-arrow{letter-spacing:.05em}
 
-    .languages {
-      display: flex;
-      gap: 7px;
-    }
+  /* ---------- Shared ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--forest);
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);flex:0 0 auto}
+  .sec-no{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;line-height:1;color:var(--gold)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .eyebrow{letter-spacing:.14em}
 
-    .languages button {
-      padding: 9px 12px;
-      background: white;
-      border: 1px solid #D5DDD6;
-      border-radius: 30px;
-      color: #182521;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+  .section{padding:118px 0}
+  .section-inner{max-width:var(--container);margin:0 auto;padding:0 32px}
+  .band-white{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band-stone{background:var(--stone);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 48px;margin-bottom:54px}
+  .section-head > div{flex:0 1 auto}
+  .section-title{
+    font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.8vw,52px);line-height:1.06;letter-spacing:-.012em;
+    color:var(--ink);margin-top:16px;
+  }
+  .section-sub{margin:0;max-width:430px;flex:0 1 430px;font-size:15px;line-height:1.75;color:var(--muted)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .section-title{line-height:1.2;letter-spacing:-.01em}
+  /* keep CJK display headings from splitting inside a word (e.g. 一對一) */
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) :is(.section-title,.hero-title,.track-name,.career-name,.kitem h3,.flow-t){word-break:keep-all;overflow-wrap:anywhere}
 
-    .languages button.active {
-      background: #1B4D3E;
-      color: white;
-    }
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,245,240,.88);
+    -webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);
+    border-bottom:1px solid transparent;transition:border-color .25s ease;
+  }
+  .site-header.is-scrolled{border-bottom-color:var(--line)}
+  .header-inner{max-width:var(--container);margin:0 auto;padding:0 32px;height:76px;display:flex;align-items:center;gap:22px}
+  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+  .brand-mark{height:30px;width:auto}
+  .brand-word{display:flex;flex-direction:column;line-height:1}
+  .brand-name{font-size:13.5px;font-weight:600;letter-spacing:.24em;color:var(--ink)}
+  .brand-sub{font-size:9px;font-weight:500;letter-spacing:.36em;color:var(--muted);margin-top:4px}
+  .nav{display:flex;align-items:center;gap:25px;margin:0 auto}
+  .nav a{
+    position:relative;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;
+    padding:6px 0;white-space:nowrap;transition:color .2s ease;
+  }
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .nav a:hover{color:var(--ink)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .header-controls{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .seg{display:inline-flex;align-items:center;padding:2px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55)}
+  .seg button{
+    appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1;padding:7px 10px;border-radius:999px;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .seg button:hover{color:var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--forest);color:#fff}
 
-    main {
-      max-width: 960px;
-      margin: 45px auto 65px;
-      padding: 20px;
-      text-align: center;
-    }
+  /* Language dropdown (6 languages, compact) */
+  .lang-dd{position:relative}
+  .lang-btn{
+    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 11px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);
+    color:var(--ink);cursor:pointer;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1;
+    white-space:nowrap;transition:border-color .2s ease,background-color .2s ease;
+  }
+  .lang-btn:hover{border-color:var(--line-strong)}
+  .lang-btn .globe{width:15px;height:15px;color:var(--forest)}
+  .lang-btn .chev{width:12px;height:12px;color:var(--muted);transition:transform .2s ease}
+  .lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .lang-menu{
+    position:absolute;right:0;top:calc(100% + 10px);z-index:70;min-width:176px;padding:6px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 26px 54px -26px rgba(22,63,51,.4),0 2px 6px rgba(20,24,22,.05);
+  }
+  .lang-menu[hidden]{display:none}
+  .lang-menu button{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
+    appearance:none;border:0;background:transparent;cursor:pointer;text-align:left;
+    padding:10px 12px;border-radius:9px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink);line-height:1.3;
+  }
+  .lang-menu button:hover{background:var(--bg)}
+  .lang-menu button[aria-current="true"]{background:var(--bg);color:var(--forest);font-weight:600}
+  .lang-menu button svg{width:14px;height:14px;color:var(--forest);opacity:0;flex:0 0 auto}
+  .lang-menu button[aria-current="true"] svg{opacity:1}
 
-    .eyebrow {
-      display: inline-block;
-      padding: 10px 20px;
-      background: #E6EFEA;
-      border-radius: 30px;
-      color: #1B4D3E;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
+  .menu-btn{
+    display:none;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.6);
+    width:40px;height:40px;border-radius:999px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);
+  }
+  .menu-btn svg{width:18px;height:18px}
 
-    h1 {
-      margin: 28px auto 20px;
-      font-size: clamp(34px, 6vw, 57px);
-      line-height: 1.25;
-      color: #1B4D3E;
-      letter-spacing: -1px;
-    }
+  .mobile-panel{
+    position:fixed;inset:76px 0 0 0;z-index:55;background:var(--bg);
+    padding:18px 32px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:24px;
+  }
+  .mobile-panel[hidden]{display:none}
+  .mobile-nav{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .mobile-nav a{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--serif);font-size:30px;font-weight:500;color:var(--ink);text-decoration:none;
+    padding:15px 0;border-bottom:1px solid var(--line);
+  }
+  .mobile-nav a svg{width:18px;height:18px;color:var(--gold)}
+  .mobile-label{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .seg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:16px}
+  .seg-grid button{padding:11px 6px;font-size:12.5px;border-radius:13px;letter-spacing:0}
+  .mobile-cta{width:100%;justify-content:center;padding:18px 20px}
 
-    .intro {
-      max-width: 670px;
-      margin: 0 auto;
-      color: #586660;
-      font-size: 17px;
-      line-height: 1.9;
-    }
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden}
+  .hero-inner{
+    max-width:var(--container);margin:0 auto;padding:50px 32px 66px;
+    display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;align-items:center;
+  }
+  .hero-copy{padding-top:4px}
+  .hero-title{
+    font-family:var(--serif);font-weight:500;font-size:clamp(46px,5.5vw,80px);line-height:1;letter-spacing:-.015em;
+    color:var(--ink);margin-top:22px;
+  }
+  .hero-title em{font-style:italic;color:var(--forest)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .hero-title{line-height:1.16;letter-spacing:-.02em;font-size:clamp(42px,4.9vw,70px)}
+  html[lang="ja"] .hero-title{font-size:clamp(36px,4.6vw,66px);line-height:1.2}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .hero-title em{font-style:normal}
+  .hero-sub{margin-top:26px;max-width:520px;font-size:16.5px;line-height:1.75;color:var(--muted)}
+  .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px 24px;margin-top:36px}
+  .hero-note{
+    display:flex;align-items:center;gap:9px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
+    max-width:440px;font-size:12.5px;color:var(--muted);letter-spacing:.01em;
+  }
+  .hero-note svg{width:15px;height:15px;color:var(--forest)}
 
-    .actions {
-      margin-top: 32px;
-    }
+  .hero-visual{position:relative;display:flex;justify-content:flex-end;padding:20px 10px 46px 28px}
+  .mock-frame{
+    position:absolute;right:-8px;top:46px;width:calc(100% - 44px);max-width:438px;height:calc(100% - 72px);
+    border:1px solid rgba(184,151,88,.55);border-radius:22px;pointer-events:none;
+  }
+  .mock-stage{position:relative;width:100%;max-width:430px;margin-right:22px}
+  .mock-card{
+    position:relative;width:100%;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;
+    box-shadow:0 48px 90px -42px rgba(22,63,51,.38),0 2px 6px rgba(20,24,22,.04);
+  }
+  .mock-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .mock-brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .mock-brand img{height:19px;width:auto}
+  .mock-brand span{font-size:9.5px;font-weight:600;letter-spacing:.2em;color:var(--ink);white-space:nowrap}
+  .mock-pill{
+    font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);
+    border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap;background:var(--bg);
+  }
+  .mock-divider{height:1px;background:var(--line);margin:18px 0 20px}
+  .mock-label-row{display:flex;justify-content:space-between;align-items:center}
+  .mock-label{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .mock-label-row svg{width:16px;height:16px;color:var(--forest)}
+  .mock-date{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin-top:8px}
+  .mock-times{display:flex;align-items:center;gap:8px;margin-top:16px}
+  .mock-time{font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;white-space:nowrap}
+  .mock-time.is-active{background:var(--forest);border-color:var(--forest);color:#fff}
+  .mock-tz{font-size:10px;letter-spacing:.14em;color:var(--muted);margin-left:3px}
+  .mock-meta{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--muted)}
+  .mock-meta span{display:inline-flex;align-items:center;gap:7px}
+  .mock-meta svg{width:15px;height:15px;color:var(--forest)}
+  .mock-focus{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .mock-focus-title{margin-bottom:10px;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .mock-focus li{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.45;color:var(--ink)}
+  .mock-focus li + li{margin-top:9px}
+  .mock-focus li svg{width:14px;height:14px;color:var(--gold)}
+  .mock-btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;
+    background:var(--forest);color:#fff;border-radius:2px;padding:14px 18px;
+    font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .mock-btn svg{width:14px;height:14px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .mock-btn,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .mock-pill,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .mock-label,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .mock-focus-title{letter-spacing:.06em}
 
-    .primary {
-      display: inline-block;
-      padding: 17px 42px;
-      border-radius: 13px;
-      background: linear-gradient(100deg, #2B6A56, #12362B);
-      color: white;
-      text-decoration: none;
-      font-size: 17px;
-      font-weight: bold;
-      box-shadow: 0 12px 28px #1B4D3E30;
-      transition: 0.2s;
-    }
+  .mock-float{
+    position:absolute;display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 15px;
+    font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap;
+    box-shadow:0 18px 36px -18px rgba(22,63,51,.38);
+  }
+  .mock-float svg{width:13px;height:13px;color:var(--gold)}
+  .mock-float-rating{right:-16px;top:106px;z-index:2}
+  .mock-float-trial{left:-18px;bottom:-36px;z-index:2}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;flex:0 0 auto}
 
-    .primary:hover {
-      opacity: 0.9;
-      transform: translateY(-2px);
-    }
+  /* ---------- Trust strip ---------- */
+  .trust{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust-inner{max-width:var(--container);margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(4,1fr)}
+  .trust-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:26px 14px;text-align:center;border-left:1px solid var(--line)}
+  .trust-item:first-child{border-left:0}
+  .trust-num{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1;letter-spacing:-.01em;color:var(--forest);white-space:nowrap}
+  .trust-num .star{font-family:var(--sans);font-size:.5em;color:var(--gold);vertical-align:.35em;margin-left:2px}
+  .trust-sub{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted);vertical-align:.2em}
+  .trust-label{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .trust-label{letter-spacing:.06em}
 
-    .services {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 65px;
-      text-align: left;
-    }
+  /* ---------- Korean Classes tracks ---------- */
+  .tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .track{
+    position:relative;display:flex;flex-direction:column;background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:30px 28px 26px;
+    box-shadow:0 16px 38px -32px rgba(22,63,51,.28);
+    transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,border-color .3s ease;
+  }
+  .track:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.6);box-shadow:0 34px 60px -34px rgba(22,63,51,.42)}
+  .track-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .track-icon{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--forest);background:var(--bg);flex:0 0 auto}
+  .track-icon svg{width:20px;height:20px}
+  .track-tag{font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--bg);white-space:nowrap}
+  .track-name{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.12;letter-spacing:-.005em;color:var(--ink);margin:24px 0 10px}
+  .track-desc{font-size:14.5px;line-height:1.75;color:var(--muted)}
+  .track-list{margin:20px 0 24px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .track-list li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .track-list svg{width:14px;height:14px;color:var(--gold);flex:0 0 auto;margin-top:3px}
+  .track-cta{margin-top:auto;align-self:flex-start}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .track-tag{letter-spacing:.06em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .track-name{line-height:1.28}
 
-    .service {
-      background: white;
-      border: 1px solid #D5DDD6;
-      border-radius: 19px;
-      padding: 27px;
-      box-shadow: 0 10px 30px #1B4D3E0a;
-    }
+  /* How it works — compact flow strip */
+  .mini-label{margin:34px 0 12px;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+  .flow-item{display:flex;align-items:flex-start;gap:14px;padding:22px 24px}
+  .flow-item + .flow-item{border-left:1px solid var(--line)}
+  .flow-num{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2;color:var(--gold);letter-spacing:.02em}
+  .flow-t{font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+  .flow-d{margin-top:4px;font-size:12.5px;line-height:1.6;color:var(--muted)}
 
-    .service-icon {
-      font-size: 29px;
-    }
+  /* ---------- Lesson Pricing ---------- */
+  .pkgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:12px}
+  .pkg{
+    position:relative;display:flex;flex-direction:column;background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:28px 24px 24px;
+    box-shadow:0 16px 38px -32px rgba(22,63,51,.3);
+    transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,border-color .3s ease;
+  }
+  .pkg:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.6);box-shadow:0 34px 60px -34px rgba(22,63,51,.42)}
+  .pkg.featured{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 36px 60px -30px rgba(22,63,51,.5)}
+  .pkg.featured:hover{border-color:var(--forest);box-shadow:0 44px 72px -32px rgba(22,63,51,.58)}
+  .pkg-badge{
+    position:absolute;top:-12px;left:22px;background:var(--gold);color:#12261F;border-radius:999px;
+    font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;padding:6px 12px;white-space:nowrap;
+  }
+  .pkg-name{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .pkg.featured .pkg-name{color:rgba(255,255,255,.72)}
+  .pkg-price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .pkg-price{font-family:var(--serif);font-size:46px;font-weight:500;line-height:1;letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
+  .pkg.featured .pkg-price{color:#fff}
+  .pkg-cur{font-family:var(--sans);font-size:.5em;font-weight:600;letter-spacing:0;vertical-align:.38em;margin-right:4px}
+  .pkg-was{
+    font-family:var(--serif);font-size:22px;font-weight:500;line-height:1;color:var(--muted);letter-spacing:-.005em;
+    text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(184,151,88,.95);
+    white-space:nowrap;padding-bottom:2px;
+  }
+  .pkg.featured .pkg-was{color:rgba(255,255,255,.55);text-decoration-color:var(--gold-soft)}
+  .pkg-was[hidden]{display:none}
+  .pkg-per{margin-top:12px;font-size:13px;color:var(--muted)}
+  .pkg.featured .pkg-per{color:rgba(255,255,255,.72)}
+  .pkg-discount{
+    display:inline-flex;align-self:flex-start;align-items:center;margin-top:14px;padding:6px 11px;border-radius:999px;
+    background:rgba(184,151,88,.13);border:1px solid rgba(184,151,88,.42);color:var(--forest);
+    font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1.2;white-space:nowrap;
+  }
+  .pkg.featured .pkg-discount{background:rgba(217,192,141,.16);border-color:rgba(217,192,141,.52);color:#EEDDB8}
+  .pkg-discount[hidden]{display:none}
+  .pkg-spacer{flex:1 1 auto;min-height:24px}
+  .pkg-cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:14px 10px;border:1px solid var(--line-strong);border-radius:2px;text-decoration:none;text-align:center;
+    font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.25;color:var(--forest);
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .pkg-cta svg{width:14px;height:14px}
+  .pkg-cta:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+  .pkg.featured .pkg-cta{background:#F7F5F0;border-color:#F7F5F0;color:var(--forest)}
+  .pkg.featured .pkg-cta:hover{background:var(--gold);border-color:var(--gold);color:#12261F}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pkg-name,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pkg-cta,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pkg-badge,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pkg-discount{letter-spacing:.05em}
 
-    .service h2 {
-      font-size: 18px;
-      margin: 15px 0 9px;
-    }
+  .pkg-notes{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+  .pkg-trial{font-size:14px;line-height:1.65;color:var(--ink)}
+  .pkg-trial a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(22,63,51,.35)}
+  .pkg-trial a:hover{text-decoration-color:var(--forest)}
+  .fx{font-size:12px;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+  .pkg-fine{margin-top:14px;max-width:880px;font-size:12px;line-height:1.7;color:var(--muted)}
 
-    .service p {
-      color: #586660;
-      font-size: 14px;
-      line-height: 1.7;
-      margin: 0;
-    }
+  /* ---------- Career Center ---------- */
+  .career-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;padding-top:12px}
+  .career-card{
+    position:relative;display:flex;flex-direction:column;background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:32px 28px 26px;
+    box-shadow:0 16px 38px -32px rgba(22,63,51,.28);
+    transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,border-color .3s ease;
+  }
+  .career-card:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.6);box-shadow:0 34px 60px -34px rgba(22,63,51,.4)}
+  .career-card.featured-gold{border-color:rgba(184,151,88,.6);box-shadow:0 30px 56px -34px rgba(184,151,88,.5)}
+  .career-card.featured-gold:hover{border-color:var(--gold);box-shadow:0 38px 64px -32px rgba(184,151,88,.55)}
+  .career-card.vip{background:var(--forest);border-color:rgba(184,151,88,.5);color:#fff;box-shadow:0 36px 60px -30px rgba(22,63,51,.5)}
+  .career-card.vip::after{content:"";position:absolute;inset:9px;border:1px solid rgba(217,192,141,.24);border-radius:12px;pointer-events:none}
+  .career-card.vip:hover{border-color:rgba(184,151,88,.85);box-shadow:0 44px 72px -32px rgba(22,63,51,.6)}
+  .career-badge{
+    position:absolute;top:-12px;left:26px;background:var(--gold);color:#12261F;border-radius:999px;
+    font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;padding:6px 12px;white-space:nowrap;
+  }
+  .career-tier{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .career-card.vip .career-tier{color:var(--gold-soft)}
+  .career-name{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.005em;color:var(--ink);margin-top:10px}
+  .career-card.vip .career-name{color:#fff}
+  .career-dur{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--forest)}
+  .career-card.vip .career-dur{color:var(--gold-soft)}
+  .career-price{margin-top:22px;font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
+  .career-card.vip .career-price{color:#fff}
+  .career-note{display:block;margin-top:9px;font-size:12px;letter-spacing:.03em;color:var(--muted)}
+  .career-card.vip .career-note{color:rgba(255,255,255,.6)}
+  .career-note[hidden]{display:none}
+  .career-list{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:11px}
+  .career-card.vip .career-list{border-top-color:rgba(255,255,255,.16)}
+  .career-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:var(--ink)}
+  .career-card.vip .career-list li{color:rgba(247,245,239,.92)}
+  .career-list svg{width:14px;height:14px;color:var(--gold);flex:0 0 auto;margin-top:3px}
+  .career-spacer{flex:1 1 auto;min-height:26px}
+  .career-cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:14px 10px;border:1px solid var(--line-strong);border-radius:2px;text-decoration:none;text-align:center;
+    font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.25;color:var(--forest);
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .career-cta svg{width:14px;height:14px}
+  .career-cta:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+  .career-card.featured-gold .career-cta{background:var(--forest);border-color:var(--forest);color:#fff}
+  .career-card.featured-gold .career-cta:hover{background:var(--forest-hover);border-color:var(--forest-hover)}
+  .career-card.vip .career-cta{background:#F7F5F0;border-color:#F7F5F0;color:var(--forest)}
+  .career-card.vip .career-cta:hover{background:var(--gold);border-color:var(--gold);color:#12261F}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .career-tier,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .career-badge,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .career-cta{letter-spacing:.05em}
 
-    .note {
-      white-space: pre-line;
-      margin: 35px auto 0;
-      font-size: 14px;
-      line-height: 1.8;
-      color: #586660;
-    }
+  /* ---------- Reviews ---------- */
+  .rating-badge{
+    display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap;
+    border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;
+    font-size:12px;font-weight:600;color:var(--ink);
+  }
+  .rating-badge svg{width:14px;height:14px;color:var(--gold)}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .review{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px 26px;box-shadow:0 16px 38px -32px rgba(22,63,51,.26);transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,border-color .3s ease}
+  .review:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.55);box-shadow:0 30px 54px -32px rgba(22,63,51,.36)}
+  .stars{display:flex;gap:3px;color:var(--gold);margin-bottom:20px}
+  .stars svg{width:15px;height:15px}
+  .review-title{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.2;letter-spacing:-.005em;color:var(--ink);margin-bottom:12px}
+  .review-quote p{font-size:16.5px;line-height:1.7;color:var(--ink)}
+  html:is([lang="en"],[lang="vi"]) .review-quote{font-family:var(--serif);font-size:22px;line-height:1.45;font-style:italic;letter-spacing:.002em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .review-quote{font-family:var(--serif);font-size:18px;line-height:1.85;margin-top:-2px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .review-title{letter-spacing:0;line-height:1.32}
+  .review-meta{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+  .review-quote{margin-bottom:24px}
 
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #586660;
-      font-size: 12px;
-    }
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:52px;align-items:start}
+  .about-copy .section-title{max-width:600px}
+  .about-lead{margin-top:26px;font-size:17.5px;line-height:1.75;color:var(--ink)}
+  .about-copy p.about-p{margin-top:16px;font-size:15px;line-height:1.85;color:var(--muted)}
+  .about-sign{display:flex;align-items:baseline;gap:12px;margin-top:26px;font-size:13px;color:var(--muted)}
+  .about-sign .sig{font-family:var(--serif);font-size:26px;font-style:italic;font-weight:600;color:var(--forest);line-height:1}
+  .about-actions{margin-top:30px}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .fact{display:flex;flex-direction:column;justify-content:flex-start;padding:28px 24px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:138px}
+  .fact-num{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;letter-spacing:-.015em;color:var(--forest);white-space:nowrap}
+  .fact-num.is-mid{font-size:27px;line-height:1.25;padding-top:6px;white-space:normal}
+  .fact-num.is-text{font-size:20px;line-height:1.35;letter-spacing:0;padding-top:9px;white-space:normal}
+  .fact-label{margin-top:12px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .fact-label{letter-spacing:.06em}
+  .about-side-note{margin-top:18px;font-size:12.5px;line-height:1.75;color:var(--muted)}
 
-    @media (max-width: 440px) {
-      header { flex-wrap: wrap; }
-      .languages { flex-wrap: wrap; }
-    }
+  /* ---------- Guides ---------- */
+  .guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .guide{
+    display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;
+    padding:26px 24px 22px;text-decoration:none;color:var(--ink);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .guide:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.6);box-shadow:0 30px 54px -32px rgba(22,63,51,.38)}
+  .guide-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:26px}
+  .guide-icon{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:var(--forest);flex:0 0 auto}
+  .guide-icon svg{width:21px;height:21px}
+  .guide-badge{font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--surface);white-space:nowrap}
+  .guide-title{font-family:var(--serif);font-size:29px;font-weight:600;line-height:1.12;letter-spacing:-.005em}
+  .guide-desc{margin:10px 0 24px;font-size:14px;line-height:1.7;color:var(--muted)}
+  .guide-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+  .guide-foot svg{width:16px;height:16px;transition:transform .2s ease}
+  .guide:hover .guide-foot svg{transform:translate(2px,-2px)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .guide-badge,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .guide-foot{letter-spacing:.05em}
+  .guide-strip{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:22px;padding:24px 28px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+  .guide-strip-title{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.25;color:var(--ink)}
+  .guide-strip-sub{margin-top:6px;max-width:640px;font-size:13.5px;line-height:1.65;color:var(--muted)}
 
-    @media (max-width: 650px) {
-      header {
-        padding: 20px 15px;
-      }
+  /* ---------- Korea band ---------- */
+  .korea{position:relative;overflow:hidden;background:var(--forest);color:#F2EFE7;padding:108px 0 98px}
+  .korea::before{content:"";position:absolute;right:-190px;top:-190px;width:560px;height:560px;border:1px solid rgba(255,255,255,.08);border-radius:50%;pointer-events:none}
+  .korea-inner{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:64px;align-items:start}
+  .eyebrow-gold{color:var(--gold-soft)}
+  .eyebrow-gold::before{background:var(--gold)}
+  .korea-title{color:#F7F5EF;margin-top:18px;font-size:clamp(36px,4vw,54px)}
+  .korea-sub{margin-top:22px;max-width:460px;font-size:16px;line-height:1.8;color:rgba(247,245,239,.74)}
+  .korea-actions{margin-top:32px}
+  .korea-note{margin-top:18px;font-size:12px;letter-spacing:.04em;color:rgba(247,245,239,.55)}
+  .korea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
+  .kitem{padding:28px 26px 26px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .kitem:nth-child(even){padding-left:26px;padding-right:0;border-left:1px solid rgba(255,255,255,.14)}
+  .kicon{width:42px;height:42px;border:1px solid rgba(255,255,255,.22);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--gold-soft)}
+  .kicon svg{width:19px;height:19px}
+  .kitem h3{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.2;color:#F7F5EF;margin:18px 0 9px}
+  .kitem p{font-size:14px;line-height:1.75;color:rgba(247,245,239,.7)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .kitem h3{line-height:1.35}
 
-      .logo {
-        font-size: 20px;
-      }
+  /* ---------- Footer ---------- */
+  .footer{background:var(--forest-deep);color:rgba(247,245,239,.72);border-top:1px solid rgba(184,151,88,.32)}
+  .footer-inner{max-width:var(--container);margin:0 auto;padding:56px 32px 44px;display:grid;grid-template-columns:1.3fr 1fr 1.25fr;gap:48px}
+  .brand-footer{gap:12px}
+  .brand-tile{display:inline-flex;align-items:center;justify-content:center;width:58px;height:44px;border-radius:10px;background:#F7F5EE;padding:6px 8px;flex:0 0 auto}
+  .brand-tile img{height:100%;width:auto}
+  .brand-footer .brand-name{color:#fff}
+  .brand-footer .brand-sub{color:rgba(247,245,239,.6)}
+  .footer-tagline{margin-top:18px;max-width:300px;font-size:14px;line-height:1.7;color:rgba(247,245,239,.66)}
+  .footer-label{margin-bottom:14px;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,245,239,.48)}
+  .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+  .footer-col a{display:inline-flex;align-items:baseline;gap:8px;font-size:13.5px;color:rgba(247,245,239,.82);text-decoration:none;transition:color .2s ease}
+  .footer-col a:hover{color:#fff}
+  .fl-name{font-weight:600;color:#F7F5EF}
+  .fl-handle{font-size:12.5px;color:rgba(247,245,239,.56)}
+  .footer-bottom{
+    max-width:var(--container);margin:0 auto;padding:22px 32px 30px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.02em;color:rgba(247,245,239,.55);
+  }
+  .footer-bottom .domain{font-weight:600;letter-spacing:.06em;color:rgba(247,245,239,.8)}
 
-      .languages button {
-        padding: 8px;
-      }
+  /* ---------- Interior depth: border sheen, dark About band, scroll reveal ---------- */
+  .track::before,.pkg::before,.career-card::before,.guide::before{
+    content:"";position:absolute;left:22px;right:22px;top:-1px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(184,151,88,.9),transparent);
+    opacity:0;transition:opacity .3s ease;pointer-events:none;
+  }
+  .track:hover::before,.pkg:hover::before,.career-card:hover::before,.guide:hover::before{opacity:1}
 
-      main {
-        margin-top: 25px;
-      }
+  .about-band{position:relative;overflow:hidden;background:var(--forest);color:#F2EFE7}
+  .about-band::before{content:"";position:absolute;left:-210px;bottom:-240px;width:560px;height:560px;border:1px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+  .about-band .section-inner{position:relative}
+  .about-band .section-title{color:#F7F5EF;font-size:clamp(30px,3.2vw,46px)}
+  .about-band .eyebrow{color:var(--gold-soft)}
+  .about-band .eyebrow::before{background:var(--gold)}
+  .about-band .about-lead{color:rgba(247,245,239,.94)}
+  .about-band p.about-p{color:rgba(247,245,239,.7)}
+  .about-band .about-sign{color:rgba(247,245,239,.6)}
+  .about-band .about-sign .sig{color:var(--gold-soft)}
+  .about-band .facts{border-top-color:rgba(255,255,255,.2);border-left-color:rgba(255,255,255,.14)}
+  .about-band .fact{border-right-color:rgba(255,255,255,.14);border-bottom-color:rgba(255,255,255,.14)}
+  .about-band .fact-num{color:var(--gold-soft)}
+  .about-band .fact-label{color:rgba(247,245,239,.58)}
+  .about-band .about-side-note{color:rgba(247,245,239,.55)}
+  .about-band .btn-outline{border-color:rgba(247,245,239,.42);color:#F7F5EF}
+  .about-band .btn-outline:hover{background:var(--gold);border-color:var(--gold);color:#12261F}
 
-      .intro {
-        font-size: 15px;
-      }
+  .js-reveal .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.22,.61,.36,1) var(--d,0ms),transform .75s cubic-bezier(.22,.61,.36,1) var(--d,0ms)}
+  .js-reveal .reveal.is-in{opacity:1;transform:none}
 
-      .services {
-        grid-template-columns: 1fr;
-      }
-
-      .service {
-        padding: 23px;
-      }
-    }
-  
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.secondary{display:inline-block;padding:17px 24px;border:1px solid #1B4D3E;border-radius:13px;color:#1B4D3E;background:white;text-decoration:none;font-weight:bold;font-size:17px}.profile,.consult{margin-top:48px;padding:32px;background:white;border:1px solid #D5DDD6;border-radius:19px;text-align:left}.profile h2,.consult h2{margin-top:0;color:#1B4D3E}.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:24px 0}.stat{padding:20px 10px;border-radius:14px;background:#E6EFEA;text-align:center;display:flex;flex-direction:column;justify-content:center}.stat strong{display:block;color:#1B4D3E;font-size:27px;line-height:1.2;text-wrap:balance}.stat span{display:block;font-size:13px;margin-top:8px;color:#586660;line-height:1.45}.stat.featured{grid-column:span 3;background:#1B4D3E;box-shadow:0 10px 24px #1B4D3E26}.stat.featured strong{color:#ffffff}.stat.featured span{color:#CFE0D8}.stat.trio{grid-column:span 2}.profile p,.consult p{line-height:1.8;color:#586660}.consult label{display:block;font-size:14px;font-weight:bold;margin:18px 0 6px}.consult input,.consult select,.consult textarea{width:100%;padding:12px;border:1px solid #D5DDD6;border-radius:9px;font:inherit;background:white;color:#182521}.consult button{cursor:pointer;border:0;margin-top:18px}.status{font-size:14px;min-height:24px}#consult{scroll-margin-top:20px}@media(max-width:860px){.stat.featured{grid-column:span 6}}@media(max-width:650px){.profile,.consult{padding:23px}.stats{gap:8px}.stat{padding:16px 8px}.stat strong{font-size:21px}.stat.featured strong{font-size:22px}.stat span{font-size:12px;margin-top:6px}.stat.trio{padding:14px 4px}.stat.trio strong{font-size:17px}.secondary,.primary{font-size:15px;padding:15px 20px}}
-.teacher-layout{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:30px;align-items:start}.teacher-photo{display:block;width:100%;height:auto;border-radius:12px}.teacher-name{font-size:30px;color:#1B4D3E;margin:0 0 12px}.teacher-name span{font-size:18px;font-weight:500;display:inline-block}.teacher-specialty{margin:0}.teacher-info{min-width:0}.teacher-info .stat strong{font-size:24px}.teacher-info .stat.featured strong{font-size:25px}@media(max-width:650px){.teacher-layout{grid-template-columns:1fr;gap:23px}.teacher-photo{max-width:290px;margin:auto}.teacher-name{font-size:28px}.teacher-name span{font-size:17px}.teacher-info .stat strong{font-size:20px}.teacher-info .stat.featured strong{font-size:22px}}
-.reviews-section{margin-top:48px;text-align:left}.reviews-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.reviews-section h2{font-size:26px;color:#1B4D3E;margin:0}.review-badge{display:inline-block;background:#1B4D3E;color:#ffffff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap}.review-source{font-size:13px;color:#586660;line-height:1.8;margin:8px 0 0}.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.review-card{background:white;border:1px solid #D5DDD6;border-top:4px solid #2B6A56;border-radius:16px;padding:24px;display:flex;flex-direction:column;box-shadow:0 10px 30px #1B4D3E0a}.review-card h3{font-size:18px;color:#1B4D3E;margin:0 0 16px}.review-card blockquote{margin:0;color:#182521;line-height:1.9;font-size:15px}.review-meta{font-size:12px;color:#586660;margin:20px 0 0;padding-top:15px;margin-top:auto}.review-card blockquote{padding-bottom:20px}@media(max-width:650px){.review-grid{grid-template-columns:1fr}.reviews-section h2{font-size:23px}}
-    .pricing { margin: 36px 0; text-align: center; }
-    .pricing h2, .career h2 { color: #1B4D3E; margin: 0 0 8px; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0 16px; }
-    .pricing-card { display: grid; align-content: center; gap: 7px; padding: 16px 8px; border: 1px solid #D5DDD6; border-radius: 14px; }
-    .pricing-card h3, .pricing-card p { margin: 0; }
-    .pricing-card strong { font-size: clamp(23px, 4vw, 36px); color: #1B4D3E; }
-    .pricing-card.featured { border: 2px solid #1B4D3E; background: #E6EFEA; }
-    .pricing-badge { justify-self: center; background: #1B4D3E; color: white; border-radius: 24px; padding: 4px 10px; font-size: 13px; }
-    .pricing-saving { color: #1B4D3E; font-weight: 700; }
-    .career { background: #E6EFEA; border-radius: 14px; padding: 22px; margin: 28px 0; }
-    .career p { margin: 8px 0 0; }
-    @media (max-width: 650px) {
-      .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-  .group-discount { display:flex; align-items:center; justify-content:center; gap:10px; max-width:720px; margin:28px auto 0; padding:16px 22px; border-radius:14px; background:linear-gradient(100deg, #2B6A56, #12362B); color:#ffffff; font-size:15px; font-weight:700; line-height:1.55; box-shadow:0 10px 26px #1B4D3E2b; }
-  .group-discount .group-discount-icon { font-size:21px; line-height:1; flex:0 0 auto; }
-  @media (max-width: 650px) { .group-discount { padding:14px 16px; margin-top:22px; font-size:14px; text-align:left; } }
-  #externalBooking[hidden] { display: none; }
+  /* ---------- Responsive ---------- */
+  @media (max-width:1180px){
+    .nav,.lang-dd,.header-controls > .seg{display:none}
+    .menu-btn{display:inline-flex}
+    .header-controls{margin-left:auto}
+  }
+  @media (max-width:1020px){
+    .pkgs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+    .tracks{grid-template-columns:1fr}
+    .career-grid{grid-template-columns:1fr;row-gap:28px}
+    .flow{grid-template-columns:1fr}
+    .flow-item + .flow-item{border-left:0;border-top:1px solid var(--line)}
+  }
+  @media (max-width:960px){
+    .section{padding:78px 0}
+    .section-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:40px}
+    .section-sub{max-width:560px;flex:none}
+    .hero-inner{grid-template-columns:1fr;gap:46px;padding:40px 24px 58px}
+    .hero-copy{max-width:640px}
+    .hero-visual{justify-content:center;padding:6px 8px 40px}
+    .mock-stage{margin:0 auto}
+    .mock-frame{display:none}
+    .mock-float-rating{right:-10px}
+    .mock-float-trial{left:-8px;bottom:-34px}
+    .reviews-grid,.guides-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .korea{padding:78px 0}
+    .korea-inner{grid-template-columns:1fr;gap:44px}
+    .footer-inner{grid-template-columns:1fr;gap:34px;padding:44px 24px 32px}
+  }
+  @media (max-width:640px){
+    .section-inner{padding:0 20px}
+    .header-inner{padding:0 18px;height:64px;gap:10px}
+    .brand{gap:9px}
+    .brand-mark{height:24px}
+    .brand-name{font-size:11.5px;letter-spacing:.2em}
+    .brand-sub{font-size:8px;letter-spacing:.3em}
+    .btn-sm{padding:10px 13px;font-size:10.5px}
+    .menu-btn{width:38px;height:38px}
+    .mobile-panel{inset:64px 0 0 0;padding:12px 20px 36px}
+    .mobile-nav a{font-size:26px;padding:13px 0}
+    section[id]{scroll-margin-top:72px}
+    .hero-inner{padding:34px 20px 48px;gap:38px}
+    .hero-title{font-size:clamp(40px,11.4vw,54px)}
+    html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .hero-title{font-size:clamp(36px,9.6vw,46px)}
+    .hero-sub{font-size:15.5px;margin-top:22px}
+    .hero-actions{margin-top:28px;gap:16px}
+    .btn-lg{padding:17px 22px;font-size:11.5px}
+    .hero-note{margin-top:26px}
+    .mock-brand{gap:6px}
+    .mock-brand img{height:16px}
+    .mock-brand span{font-size:8.5px;letter-spacing:.13em}
+    .mock-pill{font-size:8px;letter-spacing:.1em;padding:4px 8px}
+    .mock-label{font-size:9px;letter-spacing:.12em}
+    .mock-card{padding:22px 20px 20px;max-width:none}
+    .mock-frame{display:none}
+    .mock-date{font-size:32px}
+    .mock-float-rating{top:84px;right:-2px;padding:8px 12px;font-size:10.5px}
+    .mock-float-trial{left:-2px;bottom:-28px;padding:8px 12px;font-size:10.5px}
+    .trust-inner{grid-template-columns:repeat(2,1fr);padding:0 20px}
+    .trust-item{padding:20px 8px;border-left:0}
+    .trust-item:nth-child(even){border-left:1px solid var(--line)}
+    .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+    .trust-num{font-size:32px}
+    .track{padding:26px 22px 22px}
+    .track-name{font-size:28px;margin-top:20px}
+    .flow-item{padding:18px 20px}
+    .pkgs{grid-template-columns:1fr;row-gap:28px}
+    .pkg{padding:26px 22px 22px}
+    .pkg-price{font-size:42px}
+    .pkg-was{font-size:20px}
+    .career-card{padding:28px 22px 22px}
+    .career-name{font-size:27px}
+    .career-price{font-size:40px}
+    .review{padding:26px 22px 22px}
+    .guide{padding:24px 20px 20px}
+    .guide-strip{padding:22px 20px}
+    .guide-strip .btn{width:100%}
+    .fact{padding:22px 18px 20px;min-height:120px}
+    .fact-num{font-size:38px}
+    .fact-num.is-mid{font-size:23px}
+    .fact-num.is-text{font-size:17px}
+    .fx{white-space:normal}
+    .korea-grid{grid-template-columns:1fr}
+    .kitem{padding:24px 0 22px}
+    .kitem:nth-child(even){padding-left:0;border-left:0}
+    .korea-actions .btn{width:100%}
+    .footer-bottom{padding:18px 20px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .js-reveal .reveal{opacity:1!important;transform:none!important}
+  }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">
-    Withmate <span>Edu</span>
-  </div>
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="WITHMATE KOREAN — home">
+      <img class="brand-mark" src="./logo-mark.png" alt="" width="817" height="390">
+      <span class="brand-word">
+        <span class="brand-name">WITHMATE</span>
+        <span class="brand-sub">KOREAN</span>
+      </span>
+    </a>
 
-  <div class="languages">
-    <button id="ko" onclick="setLang('ko')">한국어</button>
-    <button id="zh" onclick="setLang('zh')">繁體中文</button>
-    <button id="zh-Hans" onclick="setLang('zh-Hans')">简体中文</button>
-    <button id="en" onclick="setLang('en')">English</button>
-    <button id="vi" onclick="setLang('vi')">Tiếng Việt</button>
+    <nav class="nav" aria-label="Primary">
+      <a href="#classes" data-i18n="nav.classes">Classes</a>
+      <a href="#career" data-i18n="nav.career">Career</a>
+      <a href="#guides" data-i18n="nav.resources">Resources</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang-dd" id="langDD">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language" data-i18n-aria="a11y.lang">
+          <svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+          <span id="langBtnLabel">EN</span>
+          <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" hidden>
+          <li><button type="button" data-lang="en" lang="en" aria-current="true"><span>English</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button type="button" data-lang="zh-Hant" lang="zh-Hant" aria-current="false"><span>繁體中文</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button type="button" data-lang="zh-Hans" lang="zh-Hans" aria-current="false"><span>简体中文</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button type="button" data-lang="vi" lang="vi" aria-current="false"><span>Tiếng Việt</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button type="button" data-lang="ja" lang="ja" aria-current="false"><span>日本語</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button type="button" data-lang="ko" lang="ko" aria-current="false"><span>한국어</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        </ul>
+      </div>
+      <div class="seg cur-seg" role="group" aria-label="Currency" data-i18n-aria="a11y.currency">
+        <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+        <button type="button" data-cur="TWD" aria-pressed="false">TWD</button>
+        <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+      </div>
+      <a class="btn btn-primary btn-sm header-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener" data-i18n="cta.bookTrial">Book Trial</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobilePanel" aria-label="Menu" data-i18n-aria="a11y.menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
-<div style="max-width:1100px; margin:0 auto 30px;">
-  <img src="./image.png" alt="Withmate Edu" style="width:100%; height:auto; display:block; border-radius:18px;">
+<!-- ============ MOBILE PANEL ============ -->
+<div class="mobile-panel" id="mobilePanel" hidden>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="#classes"><span data-i18n="nav.classes">Classes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a href="#career"><span data-i18n="nav.career">Career</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a href="#guides"><span data-i18n="nav.resources">Resources</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a href="#about"><span data-i18n="nav.about">About</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a href="#reviews"><span data-i18n="nav.reviews">Reviews</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </nav>
+  <div class="mobile-group">
+    <p class="mobile-label" data-i18n="a11y.lang">Language</p>
+    <div class="seg seg-grid lang-seg" role="group" aria-label="Language" data-i18n-aria="a11y.lang">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh-Hant" lang="zh-Hant" aria-pressed="false">繁體</button>
+      <button type="button" data-lang="zh-Hans" lang="zh-Hans" aria-pressed="false">简体</button>
+      <button type="button" data-lang="vi" lang="vi" aria-pressed="false">VI</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+  <div class="mobile-group">
+    <p class="mobile-label" data-i18n="a11y.currency">Currency</p>
+    <div class="seg seg-grid cur-seg" role="group" aria-label="Currency" data-i18n-aria="a11y.currency">
+      <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+      <button type="button" data-cur="TWD" aria-pressed="false">TWD</button>
+      <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+    </div>
+  </div>
+  <a class="btn btn-primary mobile-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener" data-i18n="cta.bookTrial">Book Trial</a>
 </div>
-  <div class="eyebrow" id="eyebrow">
-    WITHMATE EDU · KOREAN LESSONS
-  </div>
 
-  <h1 id="headline"></h1>
+<main id="main">
 
-  <p class="intro" id="intro"></p>
-
-  <div class="actions">
-    <a
-      class="primary"
-      id="bookingButton"
-      href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec"
-    >Book a lesson</a>
-    <a class="secondary" id="externalBooking" hidden></a>
-    <a class="secondary" id="inquiryButton" href="#consult"></a>
-  </div>
-
-  <div class="group-discount" id="groupDiscount" role="note">
-    <span class="group-discount-icon" aria-hidden="true">👥</span>
-    <span id="groupDiscountText"></span>
-  </div>
-
-  <div class="services">
-
-    <div class="service">
-      <div class="service-icon">🎓</div>
-      <h2 id="s1"></h2>
-      <p id="d1"></p>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="hero.eyebrow">1:1 Private Korean Coaching</p>
+      <h1 class="hero-title" data-i18n-html="hero.headline">Speak Korean that <em>actually</em> sounds natural.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Private one-to-one lessons shaped around your level and goals — from your first Hangul syllable to confident conversation, TOPIK, study abroad and job interviews in Korea.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+          <span data-i18n="hero.cta1">Book 25-Min Free Trial</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="link-arrow" href="#guides">
+          <span data-i18n="hero.cta2">Explore Free Guides</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+        </a>
+      </div>
+      <p class="hero-note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+        <span data-i18n="hero.note">50-min lessons · Zoom · VooV for mainland China</span>
+      </p>
     </div>
 
-    <div class="service">
-      <div class="service-icon">💼</div>
-      <h2 id="s2"></h2>
-      <p id="d2"></p>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-frame"></div>
+      <div class="mock-stage">
+      <div class="mock-card">
+        <div class="mock-top">
+          <div class="mock-brand">
+            <img src="./logo-mark.png" alt="" width="817" height="390">
+            <span>WITHMATE KOREAN</span>
+          </div>
+          <span class="mock-pill" data-i18n="mock.tag">1:1 Private Lesson</span>
+        </div>
+        <div class="mock-divider"></div>
+        <div class="mock-label-row">
+          <span class="mock-label" data-i18n="mock.label">Next available lesson</span>
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg>
+        </div>
+        <div class="mock-date" data-i18n="mock.date">Tue, 29 Dec</div>
+        <div class="mock-times">
+          <span class="mock-time">09:00</span>
+          <span class="mock-time">14:30</span>
+          <span class="mock-time is-active">19:00</span>
+          <span class="mock-tz">KST</span>
+        </div>
+        <div class="mock-meta">
+          <span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="mock.dur">50 minutes</span></span>
+          <span><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg><span data-i18n="mock.platform">1:1 · Zoom / VooV</span></span>
+        </div>
+        <div class="mock-focus">
+          <p class="mock-focus-title" data-i18n="mock.focusTitle">Today's focus</p>
+          <ul>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="mock.focus1">Natural pronunciation &amp; rhythm</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="mock.focus2">Everyday conversation</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="mock.focus3">Feedback notes after class</span></li>
+          </ul>
+        </div>
+        <div class="mock-btn">
+          <span data-i18n="mock.btn">Save this slot</span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="mock-float mock-float-rating">
+        <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span data-i18n="mock.rating">5.0 ★ · 1,623 reviews</span>
+      </div>
+      <div class="mock-float mock-float-trial">
+        <span class="dot"></span>
+        <span data-i18n="mock.trial">Free 25-min trial · New students</span>
+      </div>
+      </div>
     </div>
-
-    <div class="service">
-      <div class="service-icon">📄</div>
-      <h2 id="s3"></h2>
-      <p id="d3"></p>
-    </div>
-
-    <div class="service">
-      <div class="service-icon">🌏</div>
-      <h2 id="s4"></h2>
-      <p id="d4"></p>
-    </div>
-
   </div>
-
-  <div class="note" id="note"></div>
-<section class="pricing" aria-labelledby="pricingTitle">
-  <h2 id="pricingTitle"></h2>
-  <p id="pricingDetails"></p>
-  <div class="pricing-grid">
-    <article class="pricing-card">
-      <h3 id="plan1"></h3>
-      <strong>$18</strong>
-      <p><span class="pricing-rate"></span> $18</p>
-    </article>
-    <article class="pricing-card">
-      <h3 id="plan5"></h3>
-      <strong>$85</strong>
-      <p><span class="pricing-rate"></span> $17</p>
-    </article>
-    <article class="pricing-card featured">
-      <span class="pricing-badge" id="pricingBadge"></span>
-      <h3 id="plan10"></h3>
-      <strong>$165</strong>
-      <p class="pricing-saving" id="pricingSaving"></p>
-      <p><span class="pricing-rate"></span> $16.50</p>
-    </article>
-    <article class="pricing-card">
-      <h3 id="plan20"></h3>
-      <strong>$320</strong>
-      <p><span class="pricing-rate"></span> $16</p>
-    </article>
-  </div>
-  <p id="pricingTrial"></p>
 </section>
-<section class="career" aria-labelledby="careerTitle">
-  <h2 id="careerTitle"></h2>
-  <p id="careerDescription"></p>
-  <p id="careerInquiry"></p>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust" aria-label="Trust indicators">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-num">1,623</span>
+      <span class="trust-label" data-i18n="trust.l1">Verified reviews</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">5.0<span class="star">★</span> <span class="trust-sub">(99.9%)</span></span>
+      <span class="trust-label" data-i18n="trust.l2">Five-star rating</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">72%</span>
+      <span class="trust-label" data-i18n="trust.l3">Returning students</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">5,000+</span>
+      <span class="trust-label" data-i18n="trust.l4">Lessons taught</span>
+    </div>
+  </div>
 </section>
-<section class="profile" aria-labelledby="teacherTitle">
-<h2 id="teacherTitle"></h2>
-<div class="teacher-layout"><img class="teacher-photo" src="./teacher.webp" alt="JUN"><div class="teacher-info"><h3 class="teacher-name">JUN <span id="teacherRole"></span></h3><p id="teacherSpecialty" class="teacher-specialty"></p>
-<div class="stats"><div class="stat featured"><strong id="stat1"></strong><span id="statLabel1"></span></div><div class="stat featured"><strong id="stat2"></strong><span id="statLabel2"></span></div><div class="stat trio"><strong id="stat3"></strong><span id="statLabel3"></span></div><div class="stat trio"><strong id="stat4"></strong><span id="statLabel4"></span></div><div class="stat trio"><strong id="stat5"></strong><span id="statLabel5"></span></div></div>
-<p id="teacherBio"></p>
-<p id="teachingMaterials" style="padding:14px 18px;background:#E6EFEA;border-radius:10px;color:#1B4D3E;font-weight:600"></p>
 
-</div></div></section>
-<section class="reviews-section" aria-labelledby="reviewHeading"><div class="reviews-head"><h2 id="reviewHeading"></h2><span class="review-badge" id="reviewBadge"></span></div><p id="reviewSource" class="review-source"></p><div class="review-grid"><article class="review-card"><h3 id="reviewTitle0"></h3><blockquote id="reviewText0"></blockquote><p class="review-meta" id="reviewMeta0"></p></article><article class="review-card"><h3 id="reviewTitle1"></h3><blockquote id="reviewText1"></blockquote><p class="review-meta" id="reviewMeta1"></p></article><article class="review-card"><h3 id="reviewTitle2"></h3><blockquote id="reviewText2"></blockquote><p class="review-meta" id="reviewMeta2"></p></article></div></section>
-<section class="consult" id="consult" aria-labelledby="consultTitle">
-<h2 id="consultTitle"></h2><p id="consultIntro"></p>
-<form id="inquiryForm">
-<label for="course" id="courseLabel"></label><select id="course" required></select>
-<label for="format" id="formatLabel"></label><select id="format" required></select>
-<label for="people" id="peopleLabel"></label><input id="people" type="number" min="1" max="1000" value="1" required>
-<label for="location" id="locationLabel"></label><input id="location" maxlength="100">
-<label for="schedule" id="scheduleLabel"></label><input id="schedule" maxlength="200">
-<label for="details" id="detailsLabel"></label><textarea id="details" rows="3" maxlength="2000"></textarea>
-<button class="primary" type="submit" id="copyButton"></button><p class="status" id="copyStatus" role="status"></p><textarea id="copyFallback" rows="8" readonly hidden aria-label="Inquiry text"></textarea>
-</form></section>
-<div class="actions"><a class="primary" id="bottomBooking" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec">Book a lesson</a><a class="secondary" id="bottomInquiry" href="#consult"></a></div>
+<!-- ============ KOREAN CLASSES ============ -->
+<section class="section band-stone" id="classes">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="sec-no">01</span><span data-i18n="trk.eyebrow">Korean Classes</span></p>
+        <h2 class="section-title" data-i18n="trk.title">Three tracks. Private, every time.</h2>
+      </div>
+      <p class="section-sub" data-i18n="trk.sub">Whether you want to chat like a local, pass TOPIK, or speak up at work — pick your track and we build the lessons around you.</p>
+    </div>
 
-<details style="max-width:680px;margin:24px auto;text-align:left">
-  <summary id="home-guide-title"></summary>
-  <ol><li id="home-guide-android"></li><li id="home-guide-ios"></li></ol>
-  <a id="home-guide-pdf" hidden></a>
-</details>
+    <div class="tracks">
+      <article class="track reveal" style="--d:0ms">
+        <div class="track-top">
+          <span class="track-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg></span>
+          <span class="track-tag" data-i18n="trk.t1tag">All levels</span>
+        </div>
+        <h3 class="track-name" data-i18n="trk.t1name">Conversation</h3>
+        <p class="track-desc" data-i18n="trk.t1desc">Speak naturally, from your first sentence. Pronunciation, rhythm and the everyday expressions Koreans actually use.</p>
+        <ul class="track-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t1b1">Pronunciation &amp; intonation</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t1b2">Real-life dialogue practice</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t1b3">Feedback notes after each lesson</span></li>
+        </ul>
+        <a class="link-arrow track-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+          <span data-i18n="trk.t1cta">Start with a free trial</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="track reveal" style="--d:90ms">
+        <div class="track-top">
+          <span class="track-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <span class="track-tag" data-i18n="trk.t2tag">TOPIK I · II</span>
+        </div>
+        <h3 class="track-name" data-i18n="trk.t2name">TOPIK</h3>
+        <p class="track-desc" data-i18n="trk.t2desc">Reach the score you need with a plan built around your target level — reading, listening and writing, step by step.</p>
+        <ul class="track-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t2b1">Goal-level study plan</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t2b2">Timed past-paper practice</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t2b3">Writing correction (쓰기)</span></li>
+        </ul>
+        <a class="link-arrow track-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+          <span data-i18n="trk.t2cta">Ask about TOPIK</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="track reveal" style="--d:180ms">
+        <div class="track-top">
+          <span class="track-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+          <span class="track-tag" data-i18n="trk.t3tag">For work in Korea</span>
+        </div>
+        <h3 class="track-name" data-i18n="trk.t3name">Business Korean</h3>
+        <p class="track-desc" data-i18n="trk.t3desc">Communicate with confidence at work — meetings, emails, phone calls and the office etiquette textbooks leave out.</p>
+        <ul class="track-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t3b1">Meeting &amp; email Korean</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t3b2">Workplace phrases &amp; etiquette</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t3b3">Role-play for real situations</span></li>
+        </ul>
+        <a class="link-arrow track-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+          <span data-i18n="trk.t3cta">Ask about business Korean</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <p class="mini-label" data-i18n="flow.label">How it works</p>
+    <div class="flow reveal">
+      <div class="flow-item">
+        <span class="flow-num">01</span>
+        <div>
+          <p class="flow-t" data-i18n="flow.f1t">Free consultation</p>
+          <p class="flow-d" data-i18n="flow.f1d">Your level, goal and pronunciation — where you are and where you want to be.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num">02</span>
+        <div>
+          <p class="flow-t" data-i18n="flow.f2t">Tailored roadmap</p>
+          <p class="flow-d" data-i18n="flow.f2d">Materials and a plan chosen for your level and the time you have.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num">03</span>
+        <div>
+          <p class="flow-t" data-i18n="flow.f3t">1:1 live coaching</p>
+          <p class="flow-d" data-i18n="flow.f3d">50 minutes on Zoom or VooV, with feedback notes after every lesson.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON PRICING ============ -->
+<section class="section band-white" id="pricing">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="sec-no">02</span><span data-i18n="pkg.eyebrow">Lesson Pricing</span></p>
+        <h2 class="section-title" data-i18n="pkg.title">Simple pricing. Private every time.</h2>
+      </div>
+      <p class="section-sub" data-i18n="pkg.sub">Every lesson is 1:1 and 50 minutes online. Package savings are measured against the single-lesson price — no inflated list prices.</p>
+    </div>
+
+    <div class="pkgs">
+      <article class="pkg reveal" style="--d:0ms" data-lessons="1" data-usd="18">
+        <p class="pkg-name" data-i18n="pkg.p1">Single Lesson</p>
+        <div class="pkg-price-row">
+          <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>18</span></p>
+          <s class="pkg-was" data-was hidden></s>
+        </div>
+        <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$18</span></p>
+        <p class="pkg-discount" data-discount hidden></p>
+        <span class="pkg-spacer"></span>
+        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+          <span data-i18n="pkg.cta">Book this package</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="pkg reveal" style="--d:70ms" data-lessons="5" data-usd="85">
+        <p class="pkg-name" data-i18n="pkg.p5">5 Lessons</p>
+        <div class="pkg-price-row">
+          <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>85</span></p>
+          <s class="pkg-was" data-was>$90</s>
+        </div>
+        <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$17</span></p>
+        <p class="pkg-discount" data-discount>Save $5 · 6% OFF</p>
+        <span class="pkg-spacer"></span>
+        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+          <span data-i18n="pkg.cta">Book this package</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="pkg featured reveal" style="--d:140ms" data-lessons="10" data-usd="165">
+        <span class="pkg-badge" data-i18n="pkg.popular">Most Popular</span>
+        <p class="pkg-name" data-i18n="pkg.p10">10 Lessons</p>
+        <div class="pkg-price-row">
+          <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>165</span></p>
+          <s class="pkg-was" data-was>$180</s>
+        </div>
+        <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$16.50</span></p>
+        <p class="pkg-discount" data-discount>Save $15 · 8% OFF</p>
+        <span class="pkg-spacer"></span>
+        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+          <span data-i18n="pkg.cta">Book this package</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="pkg reveal" style="--d:210ms" data-lessons="20" data-usd="320">
+        <p class="pkg-name" data-i18n="pkg.p20">20 Lessons</p>
+        <div class="pkg-price-row">
+          <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>320</span></p>
+          <s class="pkg-was" data-was>$360</s>
+        </div>
+        <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$16</span></p>
+        <p class="pkg-discount" data-discount>Save $40 · 11% OFF</p>
+        <span class="pkg-spacer"></span>
+        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+          <span data-i18n="pkg.cta">Book this package</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <div class="pkg-notes reveal">
+      <p class="pkg-trial" data-i18n-html="pkg.trial">New students get one free 25-minute trial lesson — <a href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">message us on Instagram</a>.</p>
+      <p class="fx">
+        <span data-i18n="fx.label">Indicative rate</span> · <span id="fxRate">1 USD = ₩1,338 · NT$33.10</span> · <span data-i18n="fx.updated">updated</span> <span id="fxDate">2026-12-24</span>
+      </p>
+    </div>
+    <p class="pkg-fine" data-i18n="pkg.fine">Rates in KRW and TWD are converted for reference only; payment is charged in USD when you book. Group lessons (3 or more) receive a discount — ask us for details.</p>
+  </div>
+</section>
+
+<!-- ============ CAREER CENTER ============ -->
+<section class="section" id="career">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="sec-no">03</span><span data-i18n="car.eyebrow">Career Center</span></p>
+        <h2 class="section-title" data-i18n="car.title">Your career in Korea, prepared properly.</h2>
+      </div>
+      <p class="section-sub" data-i18n="car.sub">From choosing a direction to the final mock interview — pick the level of support you need. Every option is run by Jun, with explanations in Korean and in plain language.</p>
+    </div>
+
+    <div class="career-grid">
+      <article class="career-card reveal" style="--d:0ms" data-krw="99000">
+        <p class="career-tier">BASIC</p>
+        <h3 class="career-name" data-i18n="car.t1sub">Career Direction</h3>
+        <p class="career-dur"><span class="dot"></span><span data-i18n="car.t1dur">1:1 consultation</span></p>
+        <p class="career-price"><span data-c-amt>₩99,000</span></p>
+        <p class="career-note" data-c-note hidden>₩99,000</p>
+        <ul class="career-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.b1">Career direction consultation</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.b2">Resume editing</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.b3">Cover letter editing</span></li>
+        </ul>
+        <span class="career-spacer"></span>
+        <a class="career-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+          <span data-i18n="car.cta">Book a consultation</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="career-card featured-gold reveal" style="--d:90ms" data-krw="299000">
+        <span class="career-badge" data-i18n="car.popular">Most Chosen</span>
+        <p class="career-tier">STANDARD</p>
+        <h3 class="career-name" data-i18n="car.t2sub">Group Career Course</h3>
+        <p class="career-dur"><span class="dot"></span><span data-i18n="car.t2dur">4-week group course</span></p>
+        <p class="career-price"><span data-c-amt>₩299,000</span></p>
+        <p class="career-note" data-c-note hidden>₩299,000</p>
+        <ul class="career-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.s1">Resume &amp; cover letter editing</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.s2">Interview prep for Korean companies</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.s3">Workplace Korean</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.s4">Group career coaching</span></li>
+        </ul>
+        <span class="career-spacer"></span>
+        <a class="career-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+          <span data-i18n="car.cta">Book a consultation</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="career-card vip reveal" style="--d:180ms" data-krw="590000">
+        <p class="career-tier">PREMIUM</p>
+        <h3 class="career-name" data-i18n="car.t3sub">VIP 1:1 Career Track</h3>
+        <p class="career-dur"><span class="dot"></span><span data-i18n="car.t3dur">8-week tailored program</span></p>
+        <p class="career-price"><span data-c-amt>₩590,000</span></p>
+        <p class="career-note" data-c-note hidden>₩590,000</p>
+        <ul class="career-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.p1">1:1 private career coaching</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.p2">Tailored application documents</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.p3">Live mock interviews</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.p4">Individual Korean for your job</span></li>
+        </ul>
+        <span class="career-spacer"></span>
+        <a class="career-cta" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+          <span data-i18n="car.cta">Book a consultation</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <p class="pkg-fine reveal" style="margin-top:26px" data-i18n="car.fine">Prices are set in KRW; USD and TWD are converted for reference only. Consultations are arranged through Instagram DM.</p>
+  </div>
+</section>
+<!-- ============ FREE GUIDES ============ -->
+<section class="section band-white" id="guides">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="sec-no">04</span><span data-i18n="gd.eyebrow">Free Guides &amp; Resources</span></p>
+        <h2 class="section-title" data-i18n="gd.title">Study material, on the house.</h2>
+      </div>
+      <p class="section-sub" data-i18n="gd.sub">The same study PDFs our 1:1 students use. Open them directly on Google Drive — no sign-up, no email.</p>
+    </div>
+
+    <div class="guides-grid">
+      <a class="guide reveal" style="--d:0ms" href="https://drive.google.com/file/d/1KHRK_p_nRbiZ8vWAoM3JUc9sQenimhKM/view" target="_blank" rel="noopener">
+        <div class="guide-top">
+          <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
+          <span class="guide-badge" data-i18n="gd.g1badge">PDF · English</span>
+        </div>
+        <h3 class="guide-title">Korean Grammar 30</h3>
+        <p class="guide-desc" data-i18n="gd.g1desc">30 must-know grammar points, explained simply in English.</p>
+        <span class="guide-foot"><span data-i18n="gd.open">Open PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      </a>
+
+      <a class="guide reveal" style="--d:90ms" href="https://drive.google.com/file/d/1xMWeZrhXonKQhE2nZFoT4tB3p7AL7NCS/view" target="_blank" rel="noopener">
+        <div class="guide-top">
+          <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
+          <span class="guide-badge" data-i18n="gd.g2badge">PDF · 繁體中文</span>
+        </div>
+        <h3 class="guide-title">Korean Grammar 30</h3>
+        <p class="guide-desc" data-i18n="gd.g2desc">30 must-know grammar points, explained in Traditional Chinese.</p>
+        <span class="guide-foot"><span data-i18n="gd.open">Open PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      </a>
+
+      <a class="guide reveal" style="--d:180ms" href="https://drive.google.com/file/d/10JS-jKzCTUJCMfc6xFzp0ije3W0Sy6BN/view" target="_blank" rel="noopener">
+        <div class="guide-top">
+          <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
+          <span class="guide-badge" data-i18n="gd.g3badge">PDF · 繁體中文 · 122 pages</span>
+        </div>
+        <h3 class="guide-title">1,000 Core Korean Words</h3>
+        <p class="guide-desc" data-i18n="gd.g3desc">From beginner to everyday conversation — the words you will actually use.</p>
+        <span class="guide-foot"><span data-i18n="gd.open">Open PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      </a>
+    </div>
+
+    <div class="guide-strip reveal">
+      <div>
+        <p class="guide-strip-title" data-i18n="gd.stripTitle">Want TOPIK &amp; News Korean PDFs?</p>
+        <p class="guide-strip-sub" data-i18n="gd.stripSub">Follow @withmate__korean and DM “SAMPLE” for a free preview — full packs are included with 1:1 classes.</p>
+      </div>
+      <a class="btn btn-outline" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+        <span data-i18n="gd.stripCta">DM “SAMPLE” on Instagram</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ ABOUT US ============ -->
+<section class="section about-band" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow"><span class="sec-no">05</span><span data-i18n="ab.eyebrow">About Us</span></p>
+        <h2 class="section-title" data-i18n="ab.title">1:1 coaching that helps you speak naturally from the very first lesson.</h2>
+        <p class="about-lead" data-i18n="ab.lead">Jun has taught Korean for 8 years — more than 5,000 one-to-one lessons with learners from Taiwan, mainland China, Vietnam and beyond.</p>
+        <p class="about-p" data-i18n="ab.p1">He studied in Beijing, so when a grammar point feels impossible, he can explain it in Chinese or in English — and keep you moving forward in Korean.</p>
+        <p class="about-p" data-i18n="ab.p2">Every class is live and one-to-one, on Zoom (VooV for mainland China). Materials are matched to your level and goal, with notes after each session so progress carries over.</p>
+        <p class="about-p" data-i18n="ab.p3">From your first Hangul syllable to a job interview in Korea, the lesson follows your pace.</p>
+        <p class="about-sign"><span class="sig">Jun</span><span data-i18n="ab.sign">Head of Education, Withmate Edu</span></p>
+        <div class="about-actions">
+          <a class="btn btn-outline" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
+            <span data-i18n="ab.cta">Book a free trial</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="about-side reveal" style="--d:120ms">
+        <div class="facts">
+          <div class="fact">
+            <span class="fact-num" data-i18n="ab.f1v">8 years</span>
+            <span class="fact-label" data-i18n="ab.f1l">Teaching Korean</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num" data-i18n="ab.f2v">5,000+</span>
+            <span class="fact-label" data-i18n="ab.f2l">1:1 lessons taught</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num is-text" data-i18n="ab.f3v">Chinese · English · Korean</span>
+            <span class="fact-label" data-i18n="ab.f3l">Coaching languages</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num is-mid" data-i18n="ab.f4v">Zoom · VooV</span>
+            <span class="fact-label" data-i18n="ab.f4l">Live online, 1:1</span>
+          </div>
+        </div>
+        <p class="about-side-note" data-i18n="ab.note">Online 1:1 is the core. Small-group and in-person lessons in Seoul and Gyeonggi are available on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ REVIEWS ============ -->
+<section class="section" id="reviews">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="sec-no">06</span><span data-i18n="rv.eyebrow">Student Reviews</span></p>
+        <h2 class="section-title" data-i18n="rv.title">Real students. Real progress.</h2>
+        <p class="section-sub" style="margin-top:16px;max-width:520px;flex:none" data-i18n="rv.sub">Real reviews from actual students, anonymized for privacy.</p>
+      </div>
+      <span class="rating-badge">
+        <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span data-i18n="rv.badge">1,623 verified reviews · 5.0★ (99.9%)</span>
+      </span>
+    </div>
+
+    <div class="reviews-grid">
+      <figure class="review reveal" style="--d:0ms">
+        <div class="stars" aria-hidden="true">
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="review-title" data-i18n="rv.t1">Real Interview Practice in Korean</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q1">“Practicing just like a real interview helped me a lot. I highly recommend this class.”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m1">Anonymous · 2025-11-24 · Korean interview</figcaption>
+      </figure>
+
+      <figure class="review reveal" style="--d:90ms">
+        <div class="stars" aria-hidden="true">
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="review-title" data-i18n="rv.t2">Kind Guidance and a Tailored Curriculum</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q2">“The teacher is very kind and never makes you feel awkward even when you stumble. Lessons and goals are tailored to my level!”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m2">Anonymous · Intermediate · original in Traditional Chinese</figcaption>
+      </figure>
+
+      <figure class="review reveal" style="--d:180ms">
+        <div class="stars" aria-hidden="true">
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="review-title" data-i18n="rv.t3">A Recommendation Without Hesitation</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q3">“Don't hesitate over which teacher to choose — just book Jun's class and you'll learn so much!”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m3">Anonymous · Upper-intermediate · original in Traditional Chinese</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KOREA CONCIERGE ============ -->
+<section class="korea" id="korea">
+  <div class="section-inner korea-inner">
+    <div class="korea-copy reveal">
+      <p class="eyebrow eyebrow-gold" data-i18n="kr.eyebrow">WITHMATE KOREA · Local Concierge</p>
+      <h2 class="section-title korea-title" data-i18n="kr.title">In Korea, we handle what’s hard to do alone.</h2>
+      <p class="korea-sub" data-i18n="kr.sub">A local partner for travellers and residents who don’t speak Korean — from a booking that needs a Korean phone number to a lost item you thought was gone.</p>
+      <div class="korea-actions">
+        <a class="btn btn-light" href="https://ig.me/m/withmate__korea" target="_blank" rel="noopener">
+          <span data-i18n="kr.cta">Message @withmate__korea on Instagram</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <p class="korea-note" data-i18n="kr.note">Chinese · English · 한국어 · DM for a personalised plan</p>
+    </div>
+
+    <div class="korea-grid reveal" style="--d:120ms">
+      <article class="kitem">
+        <span class="kicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/><path d="m9 15.5 2 2 4-4"/></svg></span>
+        <h3 data-i18n="kr.i1t">Bookings &amp; reservations</h3>
+        <p data-i18n="kr.i1d">Beauty clinics, salons, restaurants and experiences that need a Korean number or local verification — we book them in Korean, in your name.</p>
+      </article>
+      <article class="kitem">
+        <span class="kicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+        <h3 data-i18n="kr.i2t">Lost items &amp; shipping</h3>
+        <p data-i18n="kr.i2d">Left something behind in Korea? We visit, recover it and arrange international shipping — yes, we have actually done this.</p>
+      </article>
+      <article class="kitem">
+        <span class="kicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span>
+        <h3 data-i18n="kr.i3t">On-the-ground support</h3>
+        <p data-i18n="kr.i3d">Airport pick-ups, private transport and interpretation with a Korean speaker — before, during or after your trip.</p>
+      </article>
+      <article class="kitem">
+        <span class="kicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.3 1.6.54 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.11a2 2 0 0 1 2.11-.45c.76.24 1.55.42 2.36.54a2 2 0 0 1 1.72 2z"/></svg></span>
+        <h3 data-i18n="kr.i4t">Everyday problem solving</h3>
+        <p data-i18n="kr.i4d">A call to a hotel, a delivery office or a shop — handled by someone local who knows how to get it done.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
 </main>
 
-<footer id="footerText">
-  © 2026 Withmate Edu · Personalized Korean Learning
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-footer" href="#top" aria-label="WITHMATE KOREAN — top">
+        <span class="brand-tile"><img src="./logo-mark.png" alt="" width="817" height="390"></span>
+        <span class="brand-word">
+          <span class="brand-name">WITHMATE</span>
+          <span class="brand-sub">KOREAN</span>
+        </span>
+      </a>
+      <p class="footer-tagline" data-i18n="ft.tagline">Private Korean coaching and local help in Korea.</p>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-label" data-i18n="ft.explore">Explore</p>
+      <a href="#classes" data-i18n="nav.classes">Classes</a>
+      <a href="#pricing" data-i18n="ft.pricing">Lesson Pricing</a>
+      <a href="#career" data-i18n="ft.career">Career Center</a>
+      <a href="#guides" data-i18n="nav.resources">Resources</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+      <a href="#korea" data-i18n="nav.korea">Korea Concierge</a>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-label" data-i18n="ft.follow">Follow</p>
+      <a href="https://www.instagram.com/withmate__korean/" target="_blank" rel="noopener"><span class="fl-name">Instagram</span><span class="fl-handle">@withmate__korean</span></a>
+      <a href="https://www.tiktok.com/@withmate_korean" target="_blank" rel="noopener"><span class="fl-name">TikTok</span><span class="fl-handle">@withmate_korean</span></a>
+      <a href="https://www.instagram.com/withmate__korea/" target="_blank" rel="noopener"><span class="fl-name">WITHMATE KOREA</span><span class="fl-handle">@withmate__korea</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Withmate Edu · Business Reg. 585-66-00773</p>
+    <p class="domain">withmatekorean.com</p>
+  </div>
 </footer>
 
 <script>
-  const content = {"ko": {"headline": "처음 배우는 한국어부터, 유학·취업 준비까지", "intro": "기초부터 고급까지, 목표에 맞춘 한국어 수업. 온라인·오프라인으로 혼자 또는 함께 배우세요.", "button": "1:1 온라인 수업 예약", "services": [["기초부터 고급 한국어", "한글·발음·문법부터 일상 회화와 깊이 있는 대화까지"], ["TOPIK 대비", "목표 급수에 맞춘 학습·문제 풀이·쓰기 첨삭"], ["어학당·유학 준비", "입학 전 한국어부터 학업과 한국 생활에 필요한 표현까지"], ["한국 취업 준비", "이력서·자기소개서 집중 첨삭 · 면접 답변 구성 · 모의 면접"]], "note": "온라인 Zoom · 오프라인 서울·경기\n온라인·오프라인 모두 1:1 및 소그룹·단체 수업 가능 · 장소와 일정 협의", "inquiry": "그룹·오프라인 수업 문의", "teacherTitle": "당신의 목표를 함께 준비하는 강사", "stats": ["1,623개 후기", "재구매율 72% · 만족도 100%", "약 5,000+회", "8년", "중국어"], "labels": ["5★ 99.9% · 실제 수강생 후기", "다시 찾아온 수강생 비율 · 수업 만족도", "누적 수업 경험", "교육 경력", "설명 및 소통 가능"], "teacherBio": "중국 유학 경험을 바탕으로, 이해하기 어려운 문법과 표현도 중국어로 차근차근 설명합니다. 현재 실력과 목표에 맞춰 회화부터 유학·취업 준비까지 함께합니다.", "consultTitle": "그룹·오프라인 수업 문의", "consultIntro": "희망 수업 정보를 정리해 복사할 수 있습니다. 현재 자동 전송 기능은 없으며, 복사한 내용을 강사와 사용 중인 연락 채널로 보내주세요.", "fields": ["희망 수업", "수업 방식", "참여 인원", "희망 지역·장소", "희망 일정", "추가 요청"], "courses": ["기초 한국어", "중급·고급 한국어", "TOPIK 대비", "어학당·유학 준비", "한국 취업 준비"], "formats": ["온라인 1:1", "온라인 그룹·단체", "오프라인 1:1", "오프라인 그룹·단체"], "copy": "문의 내용 복사", "copied": "복사되었습니다. 강사와 사용 중인 연락 채널에 붙여 넣어 보내주세요.", "fallback": "아래 내용을 선택해 복사한 뒤 강사에게 보내주세요.", "teacherRole": "| Withmate Edu 교육 총괄", "teacherSpecialty": "한국어 교육 · 유학 및 취업 준비 코칭", "teachingMaterials": "수준별 교재와 자체 제작 자료를 활용한 맞춤 수업", "reviewHeading": "학생들이 전하는 실제 수업 경험", "reviewBadge": "1,623개 후기 · 5★ 99.9%", "reviewSource": "실제 수강생 후기 · 개인정보 보호를 위해 익명 처리", "reviews": [["한국어 면접 실전 연습", "\"선생님께서 실제 면접처럼 연습할 수 있어서 많은 도움을 받았습니다. 수업을 추천하겠습니다.\"", "익명 · 2025-11-24 · 한국어 면접"], ["친절한 설명과 맞춤 커리큘럼", "\"선생님이 정말 친절하시고 말하기가 서툴러도 민망하지 않게 해 주세요. 제 수준에 맞는 내용과 목표를 세워 주셔서 추천해요!\"", "익명 · 중급 · 번체 원문"], ["주저 없이 추천하는 수업", "\"어느 선생님을 고를지 절대 망설이지 마세요. 바로 준쌤 수업을 고르면 분명히 많이 배울 수 있어요!\"", "익명 · 중고급 · 번체 원문"]]}, "zh": {"headline": "從第一句韓語，到留學與求職準備", "intro": "從零基礎到高級，依照你的程度與目標安排課程。線上或實體，一對一或團體，找到適合你的學習方式。", "button": "預約線上一對一課程", "services": [["初級至高級韓語", "從韓文字母、發音與文法，到生活會話與深入討論"], ["TOPIK 準備", "依目標級數安排學習、試題練習與寫作修改"], ["語學堂・留學準備", "入學前韓語，以及學習和韓國生活所需的實用表達"], ["韓國求職準備", "韓文履歷與自傳修改・面試回答練習・模擬面試"]], "note": "線上 Zoom · 實體課程：首爾／京畿地區\n線上與實體皆提供一對一、小班及團體課程 · 地點與時間另行協調", "inquiry": "洽詢團體・實體課程", "teacherTitle": "陪你朝目標前進的韓語老師", "stats": ["1,623 則評價", "回購率 72% · 滿意度 100%", "約 5,000+ 堂", "8+ 年", "中文"], "labels": ["5★ 99.9% · 實際學員評價", "再次報名比例 · 課程滿意度", "累積授課經驗", "教學經驗", "可用中文說明與溝通"], "teacherBio": "具中國留學經驗，能用中文逐步說明不易理解的韓語文法與表達。依照你目前的程度與目標，陪你準備日常會話、留學與韓國求職。", "consultTitle": "洽詢團體・實體課程", "consultIntro": "填寫後可複製洽詢內容。本表單不會自動傳送，請將內容貼至你與老師使用的聯絡管道。", "fields": ["想上的課程", "上課方式", "參加人數", "希望的地區・地點", "希望的時間", "其他需求"], "courses": ["初級韓語", "中高級韓語", "TOPIK 準備", "語學堂・留學準備", "韓國求職準備"], "formats": ["線上一對一", "線上團體", "實體一對一", "實體團體"], "copy": "複製洽詢內容", "copied": "已複製，請貼至你與老師使用的聯絡管道並送出。", "fallback": "請選取下方內容，複製後傳給老師。", "teacherRole": "| Withmate Edu 教學總監", "teacherSpecialty": "韓語教學・留學與韓國求職準備輔導", "teachingMaterials": "結合適合程度的教材與自編講義，打造專屬課程", "reviewHeading": "學員的真實上課心得", "reviewBadge": "1,623 則評價 · 5★ 99.9%", "reviewSource": "實際學員評價 · 為保護隱私已匿名處理", "reviews": [["韓語面試實戰練習", "\"老師帶我像真實面試一樣練習，幫了非常大的忙，非常推薦這堂課！\"", "匿名 · 2025-11-24 · 韓語面試"], ["溫柔引導・量身訂做的課程", "\"老師很溫柔，上課時候就算說得不好也不會讓人覺得尷尬，而且會根據我的程度制訂適合我的內容和目標，推薦喔！\"", "匿名 · 中級 · 繁體原文"], ["毫不猶豫的直接推薦", "\"千萬不要猶豫到底要選哪個老師，直接選준쌤的課，你一定可以學到很多！\"", "匿名 · 中高級 · 繁體原文"]]}, "en": {"headline": "From Your First Korean Words to Your Next Goal", "intro": "Korean lessons from beginner to advanced, tailored to your goals. Learn online or in person, individually or with a group.", "button": "Book a Private Online Lesson", "services": [["Beginner to Advanced Korean", "Hangul, pronunciation and grammar through everyday conversation and discussion"], ["TOPIK Preparation", "Study, practice questions and writing feedback for your target level"], ["Language School & Study Abroad", "Korean for your studies and everyday life before you arrive"], ["Careers in Korea", "Korean resume and personal statement editing, answer preparation and mock interviews"]], "note": "Online via Zoom · In person in Seoul and Gyeonggi\nPrivate and group lessons available in both formats · Location and schedule by arrangement", "inquiry": "Group & In-Person Enquiries", "teacherTitle": "A Korean Teacher Who Supports Your Goals", "stats": ["1,623 reviews", "72% rebooking rate · 100% satisfaction", "Approx. 5,000+", "8 years", "Chinese · English"], "labels": ["5★ 99.9% · from real students", "Students who came back · satisfaction", "Lessons taught", "Teaching experience", "Explanations and communication available"], "teacherBio": "Drawing on experience studying in China, I explain challenging Korean grammar and expressions in Chinese when helpful. Lessons follow your level and goals, from conversation to study abroad and job interview preparation.", "consultTitle": "Group & In-Person Enquiries", "consultIntro": "Prepare and copy your enquiry below. This form does not send messages automatically. Paste the text into the contact channel you use with your teacher.", "fields": ["Course", "Lesson format", "Number of students", "Preferred area / venue", "Preferred schedule", "Additional requests"], "courses": ["Beginner Korean", "Intermediate / Advanced Korean", "TOPIK", "Language School / Study Abroad", "Careers in Korea"], "formats": ["Online private", "Online group", "In-person private", "In-person group"], "copy": "Copy Enquiry", "copied": "Copied. Paste and send it using your contact channel with the teacher.", "fallback": "Select and copy the text below, then send it to your teacher.", "teacherRole": "| Withmate Edu Head of Education", "teacherSpecialty": "Korean Language Teaching · Study Abroad & Career Preparation", "teachingMaterials": "Personalized lessons using level-appropriate textbooks and original teaching materials", "reviewHeading": "Real Experiences from Students", "reviewBadge": "1,623 reviews · 5★ 99.9%", "reviewSource": "Real student reviews · Anonymized for privacy", "reviews": [["Real Interview Practice in Korean", "\"Practicing just like a real interview helped me a lot. I highly recommend this class.\"", "Anonymous · 2025-11-24 · Korean interview"], ["Kind Guidance and a Tailored Curriculum", "\"The teacher is very kind and never makes you feel awkward even when you stumble. Lessons and goals are tailored to my level!\"", "Anonymous · Intermediate · original in Traditional Chinese"], ["A Recommendation Without Hesitation", "\"Don't hesitate over which teacher to choose — just book Jun's class and you'll learn so much!\"", "Anonymous · Upper-intermediate · original in Traditional Chinese"]]}};
-  content['zh-Hans'] = {
-    headline: "从第一句韩语，到留学与求职准备",
-    intro: "从零基础到高级，根据你的水平与目标安排课程。线上或线下，一对一或小班，选择适合自己的学习方式。",
-    button: "预约线上一对一课程",
-    services: [
-      ["初级至高级韩语", "从韩文字母、发音与语法，到日常会话与深入讨论"],
-      ["TOPIK 备考", "根据目标等级安排学习、真题练习与写作反馈"],
-      ["韩国语学院与留学准备", "入学前韩语，以及学习和韩国生活中常用的表达"],
-      ["韩国求职准备", "韩语简历与自我介绍书修改、面试回答练习与模拟面试"]
-    ],
-    note: "线上使用 Zoom · 线下课程在首尔及京畿地区\n线上与线下均可安排一对一、小班及团体课程 · 时间与地点另行协商",
-    inquiry: "咨询团体与线下课程",
-    teacherTitle: "陪你实现学习目标的韩语老师",
-        stats: ["1,623 条评价", "复购率 72% · 满意度 100%", "5,000 节+", "8 年+", "中文"],
-    labels: ["5★ 99.9% · 真实学员评价", "再次报名比例 · 课程满意度", "累计授课", "教学经验", "可用中文讲解"],
-    teacherBio: "有在中国留学的经历，可以用中文逐步讲解难懂的韩语语法和表达。根据你的水平与目标，一起练习日常会话、准备留学或韩国求职。",
-    consultTitle: "咨询团体与线下课程",
-    consultIntro: "填写后可复制咨询内容。请将内容粘贴到你与老师使用的联系渠道并发送。",
-    fields: ["想学的课程", "上课方式", "人数", "希望的地区或地点", "希望的时间", "其他需求"],
-    courses: ["初级韩语", "中高级韩语", "TOPIK 备考", "韩国语学院与留学准备", "韩国求职准备"],
-    formats: ["线上一对一", "线上团体", "线下一对一", "线下团体"],
-    copy: "复制咨询内容",
-    copied: "已复制，请通过你与老师使用的联系渠道发送。",
-    fallback: "请选择并复制下方内容，再发送给老师。",
-    teacherRole: "| Withmate Edu 教学总监",
-    teacherSpecialty: "韩语教学 · 留学与韩国求职辅导",
-    teachingMaterials: "结合适合你水平的教材和自编讲义，安排个性化课程",
-    reviewHeading: "学员的真实上课体验",
-    reviewBadge: "1,623 条评价 · 5★ 99.9%",
-    reviewSource: "真实学员评价 · 为保护隐私已匿名处理",
-    reviews: [
-      ["韩语面试实战练习", "\"老师带我像真实面试一样练习，帮了非常大的忙，非常推荐这堂课！\"", "匿名 · 2025-11-24 · 韩语面试"],
-      ["温柔引导·量身定制的课程", "\"老师很温柔，上课时候就算说得不好也不会让人觉得尴尬，而且会根据我的程度制订适合我的内容和目标，推荐喔！\"", "匿名 · 中级 · 繁体原文"],
-      ["毫不犹豫的直接推荐", "\"千万不要犹豫到底要选哪个老师，直接选준쌤的课，你一定可以学到很多！\"", "匿名 · 中高级 · 繁体原文"]
-    ]
-  };
+(function(){
+  "use strict";
 
-  content['vi'] = {
-    headline: "Từ những câu tiếng Hàn đầu tiên, đến chuẩn bị du học và xin việc",
-    intro: "Các lớp tiếng Hàn từ cơ bản đến nâng cao, được thiết kế theo mục tiêu của bạn. Học trực tuyến hoặc trực tiếp, một kèm một hoặc học theo nhóm.",
-    button: "Đặt lịch lớp trực tuyến 1:1",
-    services: [
-      ["Tiếng Hàn từ cơ bản đến nâng cao", "Từ bảng chữ cái Hangul, phát âm và ngữ pháp đến giao tiếp hằng ngày và những cuộc trò chuyện sâu sắc"],
-      ["Luyện thi TOPIK", "Học tập, làm đề và chữa bài viết theo cấp độ mục tiêu"],
-      ["Trường ngôn ngữ · Du học", "Tiếng Hàn trước khi nhập học, cùng những mẫu câu cần thiết cho việc học và đời sống tại Hàn Quốc"],
-      ["Chuẩn bị làm việc tại Hàn Quốc", "Chữa kỹ sơ yếu lý lịch và thư giới thiệu bản thân · Xây dựng câu trả lời phỏng vấn · Phỏng vấn thử"]
-    ],
-    note: "Trực tuyến qua Zoom · Trực tiếp tại Seoul và Gyeonggi\nCả trực tuyến và trực tiếp đều có lớp 1:1, nhóm nhỏ và nhóm lớn · Thời gian và địa điểm sẽ được thỏa thuận",
-    inquiry: "Liên hệ lớp nhóm · lớp trực tiếp",
-    teacherTitle: "Giáo viên đồng hành cùng mục tiêu của bạn",
-    stats: ["1,623 đánh giá", "Tỷ lệ học lại 72% · Mức độ hài lòng 100%", "Khoảng 5,000+ buổi", "8 năm", "Tiếng Trung"],
-    labels: ["5★ 99.9% · Đánh giá thật từ học viên", "Tỷ lệ học viên quay lại · Mức độ hài lòng", "Kinh nghiệm giảng dạy tích lũy", "Kinh nghiệm giảng dạy", "Có thể giải thích và trao đổi bằng tiếng Trung"],
-    teacherBio: "Với kinh nghiệm du học tại Trung Quốc, thầy giải thích từng bước những ngữ pháp và cách diễn đạt khó hiểu bằng tiếng Trung. Thầy đồng hành cùng bạn từ giao tiếp hằng ngày đến chuẩn bị du học và xin việc, dựa trên trình độ hiện tại và mục tiêu của bạn.",
-    consultTitle: "Liên hệ lớp nhóm · lớp trực tiếp",
-    consultIntro: "Bạn có thể điền và sao chép thông tin khóa học mong muốn tại đây. Biểu mẫu này chưa tự động gửi đi, vui lòng dán nội dung đã sao chép vào kênh liên lạc bạn đang dùng với giáo viên.",
-    fields: ["Khóa học mong muốn", "Hình thức học", "Số lượng học viên", "Khu vực · địa điểm mong muốn", "Thời gian mong muốn", "Yêu cầu thêm"],
-    courses: ["Tiếng Hàn cơ bản", "Tiếng Hàn trung cấp · nâng cao", "Luyện thi TOPIK", "Trường ngôn ngữ · Du học", "Chuẩn bị làm việc tại Hàn Quốc"],
-    formats: ["Trực tuyến 1:1", "Trực tuyến nhóm · tập thể", "Trực tiếp 1:1", "Trực tiếp nhóm · tập thể"],
-    copy: "Sao chép nội dung liên hệ",
-    copied: "Đã sao chép. Vui lòng dán và gửi qua kênh liên lạc bạn đang dùng với giáo viên.",
-    fallback: "Vui lòng chọn và sao chép nội dung bên dưới rồi gửi cho giáo viên.",
-    teacherRole: "| Withmate Edu Giám đốc giáo dục",
-    teacherSpecialty: "Giảng dạy tiếng Hàn · Tư vấn chuẩn bị du học và xin việc",
-    teachingMaterials: "Lớp học cá nhân hóa với giáo trình theo trình độ và tài liệu tự biên soạn",
-    reviewHeading: "Trải nghiệm học thật từ các học viên",
-    reviewBadge: "1,623 đánh giá · 5★ 99.9%",
-    reviewSource: "Đánh giá thật từ học viên · Đã ẩn danh để bảo vệ quyền riêng tư",
-    reviews: [
-      ["Luyện phỏng vấn tiếng Hàn thực tế", "\"Thầy cho mình luyện tập giống hệt buổi phỏng vấn thật nên mình đã được giúp rất nhiều. Mình xin giới thiệu lớp học này!\"", "Ẩn danh · 2025-11-24 · Phỏng vấn tiếng Hàn"],
-      ["Giải thích tận tình và lộ trình riêng", "\"Thầy rất tận tình, nói chưa trôi chảy cũng không làm mình thấy ngại. Thầy còn đặt nội dung và mục tiêu phù hợp với trình độ của mình nên mình rất khuyên các bạn học!\"", "Ẩn danh · Trung cấp · Nguyên văn tiếng Trung phồn thể"],
-      ["Lời khuyên chọn ngay không do dự", "\"Đừng bao giờ do dự chọn giáo viên nào nữa — chọn ngay lớp của thầy Jun là bạn chắc chắn học được rất nhiều!\"", "Ẩn danh · Trung cao cấp · Nguyên văn tiếng Trung phồn thể"]
-    ]
-  };
+  /* ====== Constants (verified from existing assets) ====== */
+  var FX_FALLBACK = { KRW: 1338.19, TWD: 33.0986, date: "2026-12-24" };
+  var RATE_STEP = { USD: 1, KRW: 1000, TWD: 10 };
+  var PER_STEP  = { USD: 0.01, KRW: 100,  TWD: 10 };
+  var SINGLE_USD = 18; // single-lesson USD price — the only basis for "was" prices
 
-  const pricingContent = {
-    ko: {
-      pricingTitle: "온라인 1:1 한국어 수업",
-      pricingDetails: "Zoom · 1회 50분 · USD",
-      pricingBadge: "오픈 할인",
-      pricingSaving: "단건 10회 대비 $15 절약",
-      pricingTrial: "신규 학생 1인 1회 · 25분 무료 체험 수업은 별도로 문의해 주세요.",
-      plans: ["1회권", "5회권", "10회권", "20회권"],
-      rate: "회당",
-      careerTitle: "이력서 첨삭 · 면접 코칭",
-      careerDescription: "지원하는 회사와 직무에 맞춰 한국어 이력서·자기소개서를 다듬고, 면접 답변과 모의면접을 함께 준비합니다.",
-      careerInquiry: "진행 방식과 비용은 별도로 문의해 주세요."
-    },
-    zh: {
-      pricingTitle: "線上一對一韓語課程",
-      pricingDetails: "Zoom · 每堂 50 分鐘 · 美元",
-      pricingBadge: "開幕優惠",
-      pricingSaving: "比單買 10 堂省 15 美元",
-      pricingTrial: "新學員可免費體驗 25 分鐘課程，每人限一次，請另外洽詢。",
-      plans: ["1 堂", "5 堂", "10 堂", "20 堂"],
-      rate: "每堂",
-      careerTitle: "履歷修改與面試輔導",
-      careerDescription: "依照你應徵的公司和職缺，修改韓文履歷與自傳，並練習面試回答及模擬面試。",
-      careerInquiry: "服務方式與費用請另外洽詢。"
-    },
-    'zh-Hans': {
-      pricingTitle: "线上一对一韩语课程",
-      pricingDetails: "Zoom · 每节 50 分钟 · 美元",
-      pricingBadge: "开业优惠",
-      pricingSaving: "比单买 10 节省 15 美元",
-      pricingTrial: "新学员可免费体验 25 分钟课程，每人限一次，请另行咨询。",
-      plans: ["1 节", "5 节", "10 节", "20 节"],
-      rate: "每节",
-      careerTitle: "简历修改与面试辅导",
-      careerDescription: "根据你申请的公司和岗位，修改韩语简历与自我介绍书，并练习面试回答及模拟面试。",
-      careerInquiry: "服务方式与费用请另行咨询。"
-    },
+  /* ====== i18n dictionary: EN / 繁體中文 / 简体中文 / Tiếng Việt / 日本語 / 한국어 ====== */
+  var I18N = {
     en: {
-      pricingTitle: "Online 1:1 Korean Lessons",
-      pricingDetails: "Zoom · 50 minutes per lesson · USD",
-      pricingBadge: "Launch offer",
-      pricingSaving: "Save $15 vs. 10 single lessons",
-      pricingTrial: "New students can request one free 25-minute trial lesson.",
-      plans: ["1 lesson", "5 lessons", "10 lessons", "20 lessons"],
-      rate: "Per lesson",
-      careerTitle: "Resume Editing & Interview Coaching",
-      careerDescription: "Polish your Korean resume and personal statement for the role you want, then practice interview answers in a mock interview.",
-      careerInquiry: "Please enquire about coaching options and pricing."
+      htmlLang: "en",
+      title: "WITHMATE KOREAN — Private 1:1 Korean Lessons & Career Coaching",
+      desc: "Private 1:1 Korean coaching built around your level and goals — conversation, TOPIK, business Korean and career preparation in Korea. Free 25-minute trial lesson.",
+      a11y: { lang: "Language", currency: "Currency", menu: "Menu" },
+      nav: { classes: "Classes", career: "Career", resources: "Resources", about: "About", reviews: "Reviews", korea: "Korea Concierge" },
+      cta: { bookTrial: "Book Trial" },
+      hero: {
+        eyebrow: "1:1 Private Korean Coaching",
+        headline: "Speak Korean that <em>actually</em> sounds natural.",
+        sub: "Private one-to-one lessons shaped around your level and goals — from your first Hangul syllable to confident conversation, TOPIK, study abroad and job interviews in Korea.",
+        cta1: "Book 25-Min Free Trial",
+        cta2: "Explore Free Guides",
+        note: "50-min lessons · Zoom · VooV for mainland China"
+      },
+      mock: {
+        tag: "1:1 Private Lesson", label: "Next available lesson", date: "Tue, 29 Dec",
+        dur: "50 minutes", platform: "1:1 · Zoom / VooV", focusTitle: "Today's focus",
+        focus1: "Natural pronunciation & rhythm", focus2: "Everyday conversation", focus3: "Feedback notes after class",
+        btn: "Save this slot", rating: "5.0 ★ · 1,623 reviews", trial: "Free 25-min trial · New students"
+      },
+      trust: { l1: "Verified reviews", l2: "Five-star rating", l3: "Returning students", l4: "Lessons taught" },
+      trk: {
+        eyebrow: "Korean Classes",
+        title: "Three tracks. Private, every time.",
+        sub: "Whether you want to chat like a local, pass TOPIK, or speak up at work — pick your track and we build the lessons around you.",
+        t1tag: "All levels", t1name: "Conversation",
+        t1desc: "Speak naturally, from your first sentence. Pronunciation, rhythm and the everyday expressions Koreans actually use.",
+        t1b1: "Pronunciation & intonation", t1b2: "Real-life dialogue practice", t1b3: "Feedback notes after each lesson", t1cta: "Start with a free trial",
+        t2tag: "TOPIK I · II", t2name: "TOPIK",
+        t2desc: "Reach the score you need with a plan built around your target level — reading, listening and writing, step by step.",
+        t2b1: "Goal-level study plan", t2b2: "Timed past-paper practice", t2b3: "Writing correction (쓰기)", t2cta: "Ask about TOPIK",
+        t3tag: "For work in Korea", t3name: "Business Korean",
+        t3desc: "Communicate with confidence at work — meetings, emails, phone calls and the office etiquette textbooks leave out.",
+        t3b1: "Meeting & email Korean", t3b2: "Workplace phrases & etiquette", t3b3: "Role-play for real situations", t3cta: "Ask about business Korean"
+      },
+      flow: {
+        label: "How it works",
+        f1t: "Free consultation", f1d: "Your level, goal and pronunciation — where you are and where you want to be.",
+        f2t: "Tailored roadmap", f2d: "Materials and a plan chosen for your level and the time you have.",
+        f3t: "1:1 live coaching", f3d: "50 minutes on Zoom or VooV, with feedback notes after every lesson."
+      },
+      pkg: {
+        eyebrow: "Lesson Pricing",
+        title: "Simple pricing. Private every time.",
+        sub: "Every lesson is 1:1 and 50 minutes online. Package savings are measured against the single-lesson price — no inflated list prices.",
+        popular: "Most Popular",
+        p1: "Single Lesson", p5: "5 Lessons", p10: "10 Lessons", p20: "20 Lessons",
+        perLesson: "per lesson",
+        discountTpl: "Save {amount} · {pct}% OFF",
+        cta: "Book this package",
+        trial: "New students get one free 25-minute trial lesson — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">message us on Instagram</a>.",
+        fine: "Rates in KRW and TWD are converted for reference only; payment is charged in USD when you book. Group lessons (3 or more) receive a discount — ask us for details."
+      },
+      fx: { label: "Indicative rate", updated: "updated" },
+      car: {
+        eyebrow: "Career Center",
+        title: "Your career in Korea, prepared properly.",
+        sub: "From choosing a direction to the final mock interview — pick the level of support you need. Every option is run by Jun, with explanations in Korean and in plain language.",
+        popular: "Most Chosen",
+        t1sub: "Career Direction", t1dur: "1:1 consultation",
+        t2sub: "Group Career Course", t2dur: "4-week group course",
+        t3sub: "VIP 1:1 Career Track", t3dur: "8-week tailored program",
+        b1: "Career direction consultation", b2: "Resume editing", b3: "Cover letter editing",
+        s1: "Resume & cover letter editing", s2: "Interview prep for Korean companies", s3: "Workplace Korean", s4: "Group career coaching",
+        p1: "1:1 private career coaching", p2: "Tailored application documents", p3: "Live mock interviews", p4: "Individual Korean for your job",
+        cta: "Book a consultation",
+        fine: "Prices are set in KRW; USD and TWD are converted for reference only. Consultations are arranged through Instagram DM."
+      },
+      ab: {
+        eyebrow: "About Us",
+        title: "1:1 coaching that helps you speak naturally from the very first lesson.",
+        lead: "Jun has taught Korean for 8 years — more than 5,000 one-to-one lessons with learners from Taiwan, mainland China, Vietnam and beyond.",
+        p1: "He studied in Beijing, so when a grammar point feels impossible, he can explain it in Chinese or in English — and keep you moving forward in Korean.",
+        p2: "Every class is live and one-to-one, on Zoom (VooV for mainland China). Materials are matched to your level and goal, with notes after each session so progress carries over.",
+        p3: "From your first Hangul syllable to a job interview in Korea, the lesson follows your pace.",
+        sign: "Head of Education, Withmate Edu",
+        cta: "Book a free trial",
+        f1v: "8 years", f1l: "Teaching Korean",
+        f2v: "5,000+", f2l: "1:1 lessons taught",
+        f3v: "Chinese · English · Korean", f3l: "Coaching languages",
+        f4v: "Zoom · VooV", f4l: "Live online, 1:1",
+        note: "Online 1:1 is the core. Small-group and in-person lessons in Seoul and Gyeonggi are available on request."
+      },
+      rv: {
+        eyebrow: "Student Reviews", title: "Real students. Real progress.",
+        sub: "Real reviews from actual students, anonymized for privacy.",
+        badge: "1,623 verified reviews · 5.0★ (99.9%)",
+        t1: "Real Interview Practice in Korean",
+        q1: "“Practicing just like a real interview helped me a lot. I highly recommend this class.”",
+        m1: "Anonymous · 2025-11-24 · Korean interview",
+        t2: "Kind Guidance and a Tailored Curriculum",
+        q2: "“The teacher is very kind and never makes you feel awkward even when you stumble. Lessons and goals are tailored to my level!”",
+        m2: "Anonymous · Intermediate · original in Traditional Chinese",
+        t3: "A Recommendation Without Hesitation",
+        q3: "“Don't hesitate over which teacher to choose — just book Jun's class and you'll learn so much!”",
+        m3: "Anonymous · Upper-intermediate · original in Traditional Chinese"
+      },
+      gd: {
+        eyebrow: "Free Guides & Resources", title: "Study material, on the house.",
+        sub: "The same study PDFs our 1:1 students use. Open them directly on Google Drive — no sign-up, no email.",
+        g1badge: "PDF · English", g1desc: "30 must-know grammar points, explained simply in English.",
+        g2badge: "PDF · 繁體中文", g2desc: "30 must-know grammar points, explained in Traditional Chinese.",
+        g3badge: "PDF · 繁體中文 · 122 pages", g3desc: "From beginner to everyday conversation — the words you will actually use.",
+        open: "Open PDF",
+        stripTitle: "Want TOPIK & News Korean PDFs?",
+        stripSub: "Follow @withmate__korean and DM “SAMPLE” for a free preview — full packs are included with 1:1 classes.",
+        stripCta: "DM “SAMPLE” on Instagram"
+      },
+      kr: {
+        eyebrow: "WITHMATE KOREA · Local Concierge",
+        title: "In Korea, we handle what’s hard to do alone.",
+        sub: "A local partner for travellers and residents who don’t speak Korean — from a booking that needs a Korean phone number to a lost item you thought was gone.",
+        i1t: "Bookings & reservations",
+        i1d: "Beauty clinics, salons, restaurants and experiences that need a Korean number or local verification — we book them in Korean, in your name.",
+        i2t: "Lost items & shipping",
+        i2d: "Left something behind in Korea? We visit, recover it and arrange international shipping — yes, we have actually done this.",
+        i3t: "On-the-ground support",
+        i3d: "Airport pick-ups, private transport and interpretation with a Korean speaker — before, during or after your trip.",
+        i4t: "Everyday problem solving",
+        i4d: "A call to a hotel, a delivery office or a shop — handled by someone local who knows how to get it done.",
+        cta: "Message @withmate__korea on Instagram",
+        note: "Chinese · English · 한국어 · DM for a personalised plan"
+      },
+      ft: { tagline: "Private Korean coaching and local help in Korea.", explore: "Explore", pricing: "Lesson Pricing", career: "Career Center", follow: "Follow" }
     },
+    "zh-Hant": {
+      htmlLang: "zh-Hant",
+      title: "WITHMATE KOREAN — 一對一韓語家教與韓國求職輔導",
+      desc: "依你的程度與目標量身安排的一對一韓語課程：會話、TOPIK、商務韓語與韓國求職準備。新學員可預約 25 分鐘免費體驗。",
+      a11y: { lang: "語言", currency: "幣別", menu: "選單" },
+      nav: { classes: "課程", career: "求職", resources: "免費教材", about: "關於", reviews: "學員評價", korea: "韓國在地服務" },
+      cta: { bookTrial: "預約體驗" },
+      hero: {
+        eyebrow: "1:1 韓語私人家教",
+        headline: "開口說出<em>真正自然</em>的韓語。",
+        sub: "依你的程度與目標量身安排的一對一課程——從第一個韓文字母，到自信對話、TOPIK、留學與韓國求職面試。",
+        cta1: "預約 25 分鐘免費體驗",
+        cta2: "查看免費教材",
+        note: "每堂 50 分鐘 · Zoom 上課 · 中國大陸可用 VooV"
+      },
+      mock: {
+        tag: "1:1 私人課程", label: "最近可預約時段", date: "12月29日（二）",
+        dur: "50 分鐘", platform: "1:1 · Zoom / VooV", focusTitle: "今日重點",
+        focus1: "自然發音與語調", focus2: "日常會話", focus3: "課後回饋筆記",
+        btn: "預約這個時段", rating: "5.0 ★ · 1,623 則評價", trial: "25 分鐘免費體驗 · 新學員"
+      },
+      trust: { l1: "實際學員評價", l2: "五星評價比例", l3: "回購率", l4: "累積授課" },
+      trk: {
+        eyebrow: "韓語課程",
+        title: "三條學習路線，全程一對一。",
+        sub: "想說得像在地人、想考過 TOPIK，還是想在工作上用韓語表達？選一條路線，我們依你量身安排課程。",
+        t1tag: "所有程度", t1name: "會話",
+        t1desc: "從第一句話開始，說得自然。發音、語調，以及韓國人真正在用的日常表達。",
+        t1b1: "發音與語調", t1b2: "真實情境對話練習", t1b3: "每堂課後回饋筆記", t1cta: "預約免費體驗",
+        t2tag: "TOPIK I · II", t2name: "TOPIK",
+        t2desc: "依目標級數規劃，讀、聽、寫一步步準備，拿到你需要的那個分數。",
+        t2b1: "依目標級數的讀書計畫", t2b2: "真題與計時練習", t2b3: "寫作（쓰기）批改", t2cta: "洽詢 TOPIK 課程",
+        t3tag: "在韓國工作", t3name: "商務韓語",
+        t3desc: "在職場上自信表達——會議、Email、電話，以及教科書沒教的辦公室禮儀。",
+        t3b1: "會議與 Email 韓語", t3b2: "職場常用表達與禮儀", t3b3: "真實情境角色演練", t3cta: "洽詢商務韓語"
+      },
+      flow: {
+        label: "上課流程",
+        f1t: "免費諮詢", f1d: "先了解你的程度、目標與發音，確認你現在在哪裡、想去哪裡。",
+        f2t: "專屬學習規劃", f2d: "依程度與可投入的時間，挑選教材並排好學習順序。",
+        f3t: "1:1 直播教學", f3d: "每堂 50 分鐘 Zoom 或 VooV，課後附回饋筆記。"
+      },
+      pkg: {
+        eyebrow: "課程費用",
+        title: "價格單純，每一堂都是一對一。",
+        sub: "所有課程皆為線上 1:1、每堂 50 分鐘。套餐優惠一律以單堂原價計算，沒有刻意拉高的假原價。",
+        popular: "最受歡迎",
+        p1: "單堂", p5: "5 堂", p10: "10 堂", p20: "20 堂",
+        perLesson: "每堂",
+        discountTpl: "省 {amount} · {pct}% OFF",
+        cta: "購買此方案",
+        trial: "新學員可免費體驗一次 25 分鐘課程 — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">透過 Instagram 私訊預約</a>。",
+        fine: "韓元與新台幣價格僅供參考，實際付款於預約時以美元（USD）結算。3 人以上團體課程另有優惠，歡迎私訊洽詢。"
+      },
+      fx: { label: "參考匯率", updated: "更新於" },
+      car: {
+        eyebrow: "求職中心",
+        title: "在韓國求職，準備得剛剛好。",
+        sub: "從確認求職方向到最後的模擬面試，依你需要的程度選擇。所有方案都由 Jun 老師親自帶領，用韓語授課、以你聽得懂的方式說明。",
+        popular: "最多人選擇",
+        t1sub: "基本方案", t1dur: "1:1 個別諮詢",
+        t2sub: "一般求職班", t2dur: "4 週團體課程",
+        t3sub: "VIP 求職班", t3dur: "8 週個人客製課程",
+        b1: "韓國求職方向諮詢", b2: "履歷修改", b3: "自我介紹書修改",
+        s1: "履歷與自我介紹書修改", s2: "韓國企業面試準備", s3: "職場實務韓語", s4: "團體求職輔導",
+        p1: "1:1 個人求職輔導", p2: "客製化應徵文件修改", p3: "實戰模擬面試", p4: "個人化求職韓語課程",
+        cta: "私訊預約諮詢",
+        fine: "費用以韓元（KRW）定價，美元與新台幣僅供參考換算。諮詢請透過 Instagram 私訊預約。"
+      },
+      ab: {
+        eyebrow: "關於我們",
+        title: "從第一堂課開始，讓你自然開口的 1:1 輔導。",
+        lead: "Jun 老師教韓語 8 年，累積超過 5,000 堂一對一課程，學生來自台灣、中國大陸、越南等地。",
+        p1: "他曾在中國北京留學，遇到難懂文法時，能用中文或英文慢慢拆解，再帶你回到韓語繼續往前。",
+        p2: "每堂課都是線上一對一，使用 Zoom（中國大陸可用 VooV）。教材依你的程度與目標挑選，課後附筆記，讓進度延續到下一堂。",
+        p3: "從第一個韓文字母，到韓國公司的面試，課程都跟著你的腳步走。",
+        sign: "Withmate Edu 教學總監",
+        cta: "預約免費體驗",
+        f1v: "8 年", f1l: "韓語教學經驗",
+        f2v: "5,000+", f2l: "一對一授課堂數",
+        f3v: "中文 · 英文 · 韓文", f3l: "授課語言",
+        f4v: "Zoom · VooV", f4l: "線上直播 1:1",
+        note: "以線上 1:1 為主；首爾、京畿地區的小班與實體課程可另行洽詢。"
+      },
+      rv: {
+        eyebrow: "學員評價", title: "真實的學生，真實的進步。",
+        sub: "實際學員的真實評價，為保護隱私已匿名處理。",
+        badge: "1,623 則實際學員評價 · 5.0★ (99.9%)",
+        t1: "韓語面試實戰練習",
+        q1: "「老師帶我像真實面試一樣練習，幫了非常大的忙，非常推薦這堂課！」",
+        m1: "匿名 · 2025-11-24 · 韓語面試",
+        t2: "溫柔引導・量身訂做的課程",
+        q2: "「老師很溫柔，上課時候就算說得不好也不會讓人覺得尷尬，而且會根據我的程度制訂適合我的內容和目標，推薦喔！」",
+        m2: "匿名 · 中級 · 繁體原文",
+        t3: "毫不猶豫的直接推薦",
+        q3: "「千萬不要猶豫到底要選哪個老師，直接選준쌤的課，你一定可以學到很多！」",
+        m3: "匿名 · 中高級 · 繁體原文"
+      },
+      gd: {
+        eyebrow: "免費教材與資源", title: "免費下載的學習講義。",
+        sub: "與 1:1 學員使用的同一套學習 PDF，直接開啟 Google Drive 即可閱讀，不需註冊或留 Email。",
+        g1badge: "PDF · English", g1desc: "30 個必學文法，用英文簡單說清楚。",
+        g2badge: "PDF · 繁體中文", g2desc: "30 個必學文法，繁體中文詳解。",
+        g3badge: "PDF · 繁體中文 · 122 頁", g3desc: "從初學到日常會話，真的用得到的 1,000 個核心單字。",
+        open: "開啟 PDF",
+        stripTitle: "想要 TOPIK 與新聞韓語 PDF？",
+        stripSub: "追蹤 @withmate__korean 並私訊「SAMPLE」即可免費索取試讀版；完整講義隨 1:1 課程附贈。",
+        stripCta: "到 Instagram 私訊「SAMPLE」"
+      },
+      kr: {
+        eyebrow: "WITHMATE KOREA · 韓國在地服務",
+        title: "在韓國，難以自己搞定的事，交給我們。",
+        sub: "給不會韓語的旅人與在韓居民的在地夥伴——從需要韓國手機號碼的預約，到以為再也找不回來的失物。",
+        i1t: "預約代辦",
+        i1d: "需要韓國手機號碼或在地身分認證的醫美、美髮、餐廳與體驗行程，我們用韓文、以你的名義替你預約。",
+        i2t: "遺失物協尋與寄送",
+        i2d: "在韓國掉了東西？我們可以親自前往、取回，並安排國際寄送——這件事我們真的做過。",
+        i3t: "在地陪同與溝通支援",
+        i3d: "機場接送、包車移動與隨行或線上口譯，旅行前、中、後都有人替你開口。",
+        i4t: "日常疑難處理",
+        i4d: "打電話給飯店、快遞公司或店家——交由懂韓語的在地人，把事情辦到好。",
+        cta: "到 Instagram 私訊 @withmate__korea",
+        note: "中文 · English · 한국어 · 私訊聊聊你的需求"
+      },
+      ft: { tagline: "一對一韓語家教，以及韓國在地生活支援。", explore: "探索", pricing: "課程費用", career: "求職中心", follow: "追蹤" }
+    },
+
+    "zh-Hans": {
+      htmlLang: "zh-Hans",
+      title: "WITHMATE KOREAN — 一对一韩语私教与韩国求职辅导",
+      desc: "根据你的水平和目标定制的一对一韩语课程：会话、TOPIK、商务韩语与韩国求职准备。新学员可预约 25 分钟免费体验课。",
+      a11y: { lang: "语言", currency: "货币", menu: "菜单" },
+      nav: { classes: "课程", career: "求职", resources: "免费资料", about: "关于", reviews: "学员评价", korea: "韩国在地服务" },
+      cta: { bookTrial: "预约体验" },
+      hero: {
+        eyebrow: "1:1 韩语私教",
+        headline: "开口说出<em>真正自然</em>的韩语。",
+        sub: "根据你的水平和目标量身安排的一对一课程——从第一个韩文字母，到自信对话、TOPIK、留学与韩国求职面试。",
+        cta1: "预约 25 分钟免费体验",
+        cta2: "查看免费资料",
+        note: "每节 50 分钟 · Zoom 上课 · 中国大陆可用 VooV"
+      },
+      mock: {
+        tag: "1:1 私人课程", label: "最近可预约时段", date: "12月29日（周二）",
+        dur: "50 分钟", platform: "1:1 · Zoom / VooV", focusTitle: "今日重点",
+        focus1: "自然发音与语调", focus2: "日常会话", focus3: "课后反馈笔记",
+        btn: "预约这个时段", rating: "5.0 ★ · 1,623 条评价", trial: "25 分钟免费体验 · 新学员"
+      },
+      trust: { l1: "真实学员评价", l2: "五星评价比例", l3: "复购率", l4: "累计授课" },
+      trk: {
+        eyebrow: "韩语课程",
+        title: "三条学习路线，全程一对一。",
+        sub: "想说得像当地人、想通过 TOPIK，还是想在工作上用韩语表达？选一条路线，我们按你的情况量身安排课程。",
+        t1tag: "所有水平", t1name: "会话",
+        t1desc: "从第一句话开始，说得自然。发音、语调，以及韩国人真正在用的日常表达。",
+        t1b1: "发音与语调", t1b2: "真实场景对话练习", t1b3: "每节课后的反馈笔记", t1cta: "预约免费体验",
+        t2tag: "TOPIK I · II", t2name: "TOPIK",
+        t2desc: "按目标等级制定计划，读、听、写一步步准备，拿下你需要的分数。",
+        t2b1: "按目标等级的学习计划", t2b2: "真题与计时练习", t2b3: "写作（쓰기）批改", t2cta: "咨询 TOPIK 课程",
+        t3tag: "在韩国工作", t3name: "商务韩语",
+        t3desc: "在职场自信表达——会议、邮件、电话，以及教科书里没教的办公室礼仪。",
+        t3b1: "会议与邮件韩语", t3b2: "职场常用表达与礼仪", t3b3: "真实场景角色演练", t3cta: "咨询商务韩语"
+      },
+      flow: {
+        label: "上课流程",
+        f1t: "免费咨询", f1d: "先了解你的水平、目标和发音，看看你现在在哪里、想去哪里。",
+        f2t: "专属学习规划", f2d: "根据你的水平和可投入的时间挑选教材，排好学习顺序。",
+        f3t: "1:1 直播教学", f3d: "每节 50 分钟，Zoom 或 VooV 上课，课后附反馈笔记。"
+      },
+      pkg: {
+        eyebrow: "课程价格",
+        title: "价格简单，每节都是一对一。",
+        sub: "所有课程均为线上 1:1、每节 50 分钟。套餐优惠一律按单节原价计算，没有虚高的原价。",
+        popular: "最受欢迎",
+        p1: "单节", p5: "5 节", p10: "10 节", p20: "20 节",
+        perLesson: "每节",
+        discountTpl: "省 {amount} · {pct}% OFF",
+        cta: "购买此套餐",
+        trial: "新学员可免费体验一次 25 分钟课程 — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">通过 Instagram 私信预约</a>。",
+        fine: "韩元与新台币价格仅供参考，实际付款于预约时以美元（USD）结算。3 人以上团体课程另有优惠，欢迎私信咨询。"
+      },
+      fx: { label: "参考汇率", updated: "更新于" },
+      car: {
+        eyebrow: "求职中心",
+        title: "在韩国求职，准备得刚刚好。",
+        sub: "从确定求职方向到最后一次模拟面试，按你的需要选择。每个方案都由 Jun 老师亲自带领，用韩语授课，并用你听得懂的方式讲解。",
+        popular: "最多人选择",
+        t1sub: "基础方案", t1dur: "1:1 个别咨询",
+        t2sub: "一般求职班", t2dur: "4 周团体课程",
+        t3sub: "VIP 求职班", t3dur: "8 周个人定制课程",
+        b1: "韩国求职方向咨询", b2: "简历修改", b3: "自我介绍书修改",
+        s1: "简历与自我介绍书修改", s2: "韩国企业面试准备", s3: "职场实务韩语", s4: "团体求职辅导",
+        p1: "1:1 个人求职辅导", p2: "个性化应聘材料修改", p3: "实战模拟面试", p4: "个人化求职韩语课程",
+        cta: "私信预约咨询",
+        fine: "价格以韩元（KRW）为准，美元与新台币仅供换算参考。咨询请通过 Instagram 私信预约。"
+      },
+      ab: {
+        eyebrow: "关于我们",
+        title: "从第一节课开始，让你自然开口的 1:1 辅导。",
+        lead: "Jun 老师教韩语 8 年，累计超过 5,000 节一对一课程，学员来自台湾、中国大陆、越南等地。",
+        p1: "他曾在北京留学，遇到难懂的语法时，能用中文或英文慢慢拆解，再带你回到韩语继续前进。",
+        p2: "每节课都是线上一对一，使用 Zoom（中国大陆可用 VooV）。教材按你的水平和目标挑选，课后附笔记，让进度延续到下一节。",
+        p3: "从第一个韩文字母，到韩国公司的面试，课程都跟着你的脚步。",
+        sign: "Withmate Edu 教学总监",
+        cta: "预约免费体验",
+        f1v: "8 年", f1l: "韩语教学经验",
+        f2v: "5,000+", f2l: "一对一授课节数",
+        f3v: "中文 · 英文 · 韩文", f3l: "授课语言",
+        f4v: "Zoom · VooV", f4l: "线上直播 1:1",
+        note: "以线上 1:1 为主；首尔、京畿地区的小班与线下课程可另行咨询。"
+      },
+      rv: {
+        eyebrow: "学员评价", title: "真实的学生，真实的进步。",
+        sub: "实际学员的真实评价，为保护隐私已匿名处理。",
+        badge: "1,623 条真实学员评价 · 5.0★ (99.9%)",
+        t1: "韩语面试实战练习",
+        q1: "“老师带我像真实面试一样练习，帮了非常大的忙，非常推荐这节课！”",
+        m1: "匿名 · 2025-11-24 · 韩语面试",
+        t2: "温柔引导・量身定制的课程",
+        q2: "“老师很温柔，上课时就算说得不好也不会让人觉得尴尬，而且会根据我的水平制定适合我的内容和目标，推荐哦！”",
+        m2: "匿名 · 中级 · 繁体原文",
+        t3: "毫不犹豫的直接推荐",
+        q3: "“千万不要犹豫到底要选哪个老师，直接选준쌤的课，你一定能学到很多！”",
+        m3: "匿名 · 中高级 · 繁体原文"
+      },
+      gd: {
+        eyebrow: "免费资料与资源", title: "免费下载的学习讲义。",
+        sub: "与 1:1 学员使用的同一套学习 PDF，直接在 Google Drive 打开即可阅读，无需注册或留邮箱。",
+        g1badge: "PDF · English", g1desc: "30 个必学语法，用英文简单讲清楚。",
+        g2badge: "PDF · 繁體中文", g2desc: "30 个必学语法，繁体中文详解。",
+        g3badge: "PDF · 繁體中文 · 122 页", g3desc: "从初学到日常会话，真正用得到的 1,000 个核心单词。",
+        open: "打开 PDF",
+        stripTitle: "想要 TOPIK 与新闻韩语 PDF？",
+        stripSub: "关注 @withmate__korean 并私信“SAMPLE”即可免费领取试读版；完整讲义随 1:1 课程赠送。",
+        stripCta: "到 Instagram 私信“SAMPLE”"
+      },
+      kr: {
+        eyebrow: "WITHMATE KOREA · 韩国在地服务",
+        title: "在韩国，自己搞不定的事，交给我们。",
+        sub: "给不会韩语的旅人和在韩居民的在地伙伴——从需要韩国手机号的预约，到以为再也找不回来的失物。",
+        i1t: "预约代办",
+        i1d: "需要韩国手机号或本地身份认证的医美、美发、餐厅与体验行程，我们用韩语、以你的名义替你预约。",
+        i2t: "失物寻找与寄送",
+        i2d: "在韩国丢了东西？我们可以亲自前往、取回，并安排国际寄送——这件事我们真的做过。",
+        i3t: "在地陪同与沟通支持",
+        i3d: "机场接送、包车出行与随行或线上口译，旅行前、中、后都有人替你开口。",
+        i4t: "日常疑难处理",
+        i4d: "给酒店、快递公司或店家打电话——交给懂韩语的本地人，把事情办妥。",
+        cta: "到 Instagram 私信 @withmate__korea",
+        note: "中文 · English · 한국어 · 私信聊聊你的需求"
+      },
+      ft: { tagline: "一对一韩语私教，以及韩国在地生活支持。", explore: "探索", pricing: "课程价格", career: "求职中心", follow: "关注" }
+    },
+
     vi: {
-      pricingTitle: "Lớp tiếng Hàn 1:1 trực tuyến",
-      pricingDetails: "Zoom · 50 phút mỗi buổi · USD",
-      pricingBadge: "Ưu đãi ra mắt",
-      pricingSaving: "Tiết kiệm $15 so với mua lẻ 10 buổi",
-      pricingTrial: "Học viên mới được học thử miễn phí 25 phút 1 lần (mỗi người 1 lần), vui lòng liên hệ riêng.",
-      plans: ["1 buổi", "5 buổi", "10 buổi", "20 buổi"],
-      rate: "Mỗi buổi",
-      careerTitle: "Chỉnh sửa sơ yếu lý lịch · Tư vấn phỏng vấn",
-      careerDescription: "Chỉnh sửa sơ yếu lý lịch và thư giới thiệu bản thân bằng tiếng Hàn theo đúng công ty và vị trí bạn ứng tuyển, đồng thời cùng chuẩn bị câu trả lời phỏng vấn và phỏng vấn thử.",
-      careerInquiry: "Vui lòng liên hệ riêng để biết cách thức và chi phí."
+      htmlLang: "vi",
+      title: "WITHMATE KOREAN — Lớp tiếng Hàn 1:1 riêng tư & chuẩn bị nghề nghiệp",
+      desc: "Lớp tiếng Hàn 1:1 theo trình độ và mục tiêu của bạn — giao tiếp, TOPIK, tiếng Hàn công việc và chuẩn bị nghề nghiệp tại Hàn Quốc. Học thử 25 phút miễn phí.",
+      a11y: { lang: "Ngôn ngữ", currency: "Tiền tệ", menu: "Menu" },
+      nav: { classes: "Khóa học", career: "Nghề nghiệp", resources: "Tài liệu", about: "Giới thiệu", reviews: "Đánh giá", korea: "Hỗ trợ tại Hàn" },
+      cta: { bookTrial: "Đặt học thử" },
+      hero: {
+        eyebrow: "Gia sư tiếng Hàn 1:1",
+        headline: "Nói tiếng Hàn <em>thật sự</em> tự nhiên.",
+        sub: "Các lớp 1:1 riêng tư được thiết kế theo trình độ và mục tiêu của bạn — từ chữ Hangul đầu tiên đến giao tiếp tự tin, TOPIK, du học và phỏng vấn xin việc tại Hàn Quốc.",
+        cta1: "Đặt lịch học thử 25 phút",
+        cta2: "Xem tài liệu miễn phí",
+        note: "Mỗi buổi 50 phút · Zoom · VooV cho Trung Quốc đại lục"
+      },
+      mock: {
+        tag: "Lớp riêng 1:1", label: "Buổi học trống gần nhất", date: "Thứ Ba, 29/12",
+        dur: "50 phút", platform: "1:1 · Zoom / VooV", focusTitle: "Trọng tâm hôm nay",
+        focus1: "Phát âm & nhịp điệu tự nhiên", focus2: "Giao tiếp hằng ngày", focus3: "Ghi chú phản hồi sau buổi học",
+        btn: "Đặt buổi này", rating: "5.0 ★ · 1,623 đánh giá", trial: "Học thử 25 phút · Học viên mới"
+      },
+      trust: { l1: "Đánh giá đã xác minh", l2: "Tỷ lệ đánh giá 5 sao", l3: "Tỷ lệ học lại", l4: "Buổi đã dạy" },
+      trk: {
+        eyebrow: "Khóa học tiếng Hàn",
+        title: "Ba lộ trình. Lúc nào cũng 1:1.",
+        sub: "Muốn nói tự nhiên như người bản xứ, đạt TOPIK hay tự tin nói ở nơi làm việc — chọn lộ trình và chúng tôi thiết kế bài học theo riêng bạn.",
+        t1tag: "Mọi trình độ", t1name: "Giao tiếp",
+        t1desc: "Nói tự nhiên ngay từ câu đầu tiên. Phát âm, nhịp điệu và những cách nói thường ngày người Hàn thật sự dùng.",
+        t1b1: "Phát âm & ngữ điệu", t1b2: "Luyện hội thoại thực tế", t1b3: "Ghi chú phản hồi sau mỗi buổi", t1cta: "Bắt đầu với buổi học thử",
+        t2tag: "TOPIK I · II", t2name: "TOPIK",
+        t2desc: "Đạt điểm bạn cần với kế hoạch theo cấp độ mục tiêu — đọc, nghe và viết, từng bước một.",
+        t2b1: "Lộ trình theo cấp độ mục tiêu", t2b2: "Luyện đề có bấm giờ", t2b3: "Sửa bài viết (쓰기)", t2cta: "Hỏi về lớp TOPIK",
+        t3tag: "Làm việc tại Hàn Quốc", t3name: "Tiếng Hàn công việc",
+        t3desc: "Tự tin giao tiếp nơi công sở — cuộc họp, email, điện thoại và cả phép lịch sự mà giáo trình không dạy.",
+        t3b1: "Tiếng Hàn họp & email", t3b2: "Câu nói & phép lịch sự công sở", t3b3: "Đóng vai tình huống thực tế", t3cta: "Hỏi về tiếng Hàn công việc"
+      },
+      flow: {
+        label: "Quy trình học",
+        f1t: "Tư vấn miễn phí", f1d: "Trình độ, mục tiêu và phát âm của bạn — bạn đang ở đâu và muốn đi đến đâu.",
+        f2t: "Lộ trình riêng", f2d: "Giáo trình và kế hoạch được chọn theo trình độ và thời gian bạn có.",
+        f3t: "Lớp trực tuyến 1:1", f3d: "50 phút trên Zoom hoặc VooV, kèm ghi chú phản hồi sau mỗi buổi học."
+      },
+      pkg: {
+        eyebrow: "Học phí",
+        title: "Giá đơn giản. Lúc nào cũng 1:1.",
+        sub: "Mọi buổi học đều 1:1, 50 phút, trực tuyến. Ưu đãi gói được tính từ giá một buổi lẻ — không có giá gốc bị thổi lên.",
+        popular: "Phổ biến nhất",
+        p1: "1 buổi", p5: "5 buổi", p10: "10 buổi", p20: "20 buổi",
+        perLesson: "mỗi buổi",
+        discountTpl: "Tiết kiệm {amount} · giảm {pct}%",
+        cta: "Chọn gói này",
+        trial: "Học viên mới được một buổi học thử 25 phút miễn phí — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">nhắn tin cho chúng tôi trên Instagram</a>.",
+        fine: "Giá KRW và TWD chỉ để tham khảo; thanh toán bằng USD khi đặt lịch. Lớp nhóm từ 3 người được giảm giá — hãy nhắn tin để biết chi tiết."
+      },
+      fx: { label: "Tỷ giá tham khảo", updated: "cập nhật" },
+      car: {
+        eyebrow: "Trung tâm nghề nghiệp",
+        title: "Sự nghiệp tại Hàn Quốc, chuẩn bị chu đáo.",
+        sub: "Từ xác định hướng nghề đến buổi phỏng vấn thử cuối cùng — chọn mức hỗ trợ bạn cần. Mọi gói đều do thầy Jun trực tiếp phụ trách, bằng tiếng Hàn kèm giải thích dễ hiểu.",
+        popular: "Được chọn nhiều nhất",
+        t1sub: "Cơ bản", t1dur: "Tư vấn 1:1",
+        t2sub: "Khóa nhóm", t2dur: "Khóa nhóm 4 tuần",
+        t3sub: "Khóa VIP 1:1", t3dur: "Chương trình 1:1 8 tuần",
+        b1: "Tư vấn định hướng nghề tại Hàn Quốc", b2: "Chỉnh sửa CV", b3: "Chỉnh sửa thư giới thiệu bản thân",
+        s1: "Chỉnh sửa CV & thư giới thiệu", s2: "Chuẩn bị phỏng vấn công ty Hàn Quốc", s3: "Tiếng Hàn thực hành nơi làm việc", s4: "Coaching nhóm",
+        p1: "Coaching nghề nghiệp 1:1", p2: "Chỉnh sửa hồ sơ ứng tuyển theo riêng bạn", p3: "Phỏng vấn thử thực tế", p4: "Tiếng Hàn nghề nghiệp cá nhân hóa",
+        cta: "Nhắn tin tư vấn",
+        fine: "Giá niêm yết bằng KRW; USD và TWD chỉ để tham khảo. Vui lòng nhắn tin Instagram để sắp xếp tư vấn."
+      },
+      ab: {
+        eyebrow: "Giới thiệu",
+        title: "Lộ trình 1:1 giúp bạn nói tự nhiên ngay từ buổi học đầu tiên.",
+        lead: "Thầy Jun đã dạy tiếng Hàn 8 năm — hơn 5.000 buổi học 1:1 với học viên từ Đài Loan, Trung Quốc đại lục, Việt Nam và nhiều nơi khác.",
+        p1: "Thầy từng du học ở Bắc Kinh, nên khi gặp điểm ngữ pháp khó, thầy có thể giải thích bằng tiếng Trung hoặc tiếng Anh — rồi đưa bạn quay lại tiếng Hàn mà không bị mất đà.",
+        p2: "Mỗi buổi học đều trực tiếp và 1:1 trên Zoom (VooV cho Trung Quốc đại lục). Giáo trình chọn theo trình độ và mục tiêu, kèm ghi chú sau mỗi buổi để tiến bộ nối tiếp buổi sau.",
+        p3: "Từ chữ Hangul đầu tiên đến buổi phỏng vấn ở công ty Hàn Quốc, bài học luôn đi theo bạn.",
+        sign: "Giám đốc đào tạo, Withmate Edu",
+        cta: "Đặt học thử miễn phí",
+        f1v: "8 năm", f1l: "Kinh nghiệm dạy tiếng Hàn",
+        f2v: "5.000+", f2l: "Buổi học 1:1 đã dạy",
+        f3v: "Trung · Anh · Hàn", f3l: "Ngôn ngữ giảng dạy",
+        f4v: "Zoom · VooV", f4l: "Trực tuyến 1:1",
+        note: "Trọng tâm là lớp 1:1 trực tuyến. Lớp nhóm nhỏ và lớp trực tiếp tại Seoul, Gyeonggi có thể sắp xếp khi cần."
+      },
+      rv: {
+        eyebrow: "Đánh giá học viên", title: "Học viên thật, tiến bộ thật.",
+        sub: "Đánh giá thật từ học viên, đã ẩn danh để bảo vệ quyền riêng tư.",
+        badge: "1,623 đánh giá đã xác minh · 5.0★ (99.9%)",
+        t1: "Luyện phỏng vấn tiếng Hàn thực tế",
+        q1: "“Thầy cho mình luyện tập giống hệt buổi phỏng vấn thật nên mình đã được giúp rất nhiều. Mình xin giới thiệu lớp học này!”",
+        m1: "Ẩn danh · 2025-11-24 · Phỏng vấn tiếng Hàn",
+        t2: "Giải thích tận tình và lộ trình riêng",
+        q2: "“Thầy rất tận tình, nói chưa trôi chảy cũng không làm mình thấy ngại. Thầy còn đặt nội dung và mục tiêu phù hợp với trình độ của mình nên mình rất khuyên các bạn học!”",
+        m2: "Ẩn danh · Trung cấp · nguyên văn tiếng Trung phồn thể",
+        t3: "Lời khuyên chọn ngay không do dự",
+        q3: "“Đừng bao giờ do dự chọn giáo viên nào nữa — chọn ngay lớp của thầy Jun là bạn chắc chắn học được rất nhiều!”",
+        m3: "Ẩn danh · Trung cao cấp · nguyên văn tiếng Trung phồn thể"
+      },
+      gd: {
+        eyebrow: "Tài liệu & nguồn học miễn phí", title: "Tài liệu học, miễn phí.",
+        sub: "Những file PDF học viên 1:1 đang dùng. Mở trực tiếp trên Google Drive — không cần đăng ký hay email.",
+        g1badge: "PDF · English", g1desc: "30 điểm ngữ pháp cần biết, giải thích đơn giản bằng tiếng Anh.",
+        g2badge: "PDF · 繁體中文", g2desc: "30 điểm ngữ pháp cần biết, giải thích bằng tiếng Trung phồn thể.",
+        g3badge: "PDF · 繁體中文 · 122 trang", g3desc: "Từ vỡ lòng đến giao tiếp hằng ngày — 1.000 từ cốt lõi bạn thực sự dùng.",
+        open: "Mở PDF",
+        stripTitle: "Cần PDF TOPIK & tin tức tiếng Hàn?",
+        stripSub: "Theo dõi @withmate__korean và nhắn “SAMPLE” để nhận bản xem trước miễn phí — bộ đầy đủ được tặng kèm lớp 1:1.",
+        stripCta: "Nhắn “SAMPLE” trên Instagram"
+      },
+      kr: {
+        eyebrow: "WITHMATE KOREA · Hỗ trợ địa phương",
+        title: "Ở Hàn Quốc, những việc khó tự làm — cứ để chúng tôi.",
+        sub: "Người bạn địa phương cho du khách và người nước ngoài sống tại Hàn — từ việc cần số điện thoại Hàn Quốc đến món đồ tưởng đã mất tích.",
+        i1t: "Đặt chỗ hộ",
+        i1d: "Phòng khám da liễu, salon, nhà hàng, trải nghiệm cần số điện thoại hoặc xác minh địa phương — chúng tôi đặt bằng tiếng Hàn, dưới tên bạn.",
+        i2t: "Tìm đồ thất lạc & gửi quốc tế",
+        i2d: "Làm mất thứ gì ở Hàn Quốc? Chúng tôi đến tận nơi lấy lại và sắp xếp gửi quốc tế — điều này chúng tôi đã làm thật.",
+        i3t: "Hỗ trợ tại chỗ & phiên dịch",
+        i3d: "Đón sân bay, xe riêng, phiên dịch đồng hành hoặc trực tuyến — trước, trong và sau chuyến đi.",
+        i4t: "Giải quyết việc thường ngày",
+        i4d: "Gọi khách sạn, công ty giao hàng hay cửa hàng — để người địa phương nói tiếng Hàn xử lý đến cùng.",
+        cta: "Nhắn tin @withmate__korea trên Instagram",
+        note: "中文 · English · 한국어 · Nhắn tin để nhận kế hoạch cá nhân"
+      },
+      ft: { tagline: "Gia sư tiếng Hàn 1:1 và hỗ trợ đời sống tại Hàn Quốc.", explore: "Khám phá", pricing: "Học phí", career: "Trung tâm nghề nghiệp", follow: "Theo dõi" }
+    },
+
+    ja: {
+      htmlLang: "ja",
+      title: "WITHMATE KOREAN — 1対1の韓国語レッスンとキャリア支援",
+      desc: "レベルと目標に合わせた1対1の韓国語コーチング — 会話、TOPIK、ビジネス韓国語、韓国での就職準備まで。新規の方は25分の無料体験レッスン。",
+      a11y: { lang: "言語", currency: "通貨", menu: "メニュー" },
+      nav: { classes: "レッスン", career: "キャリア", resources: "無料教材", about: "講師紹介", reviews: "受講生の声", korea: "韓国生活サポート" },
+      cta: { bookTrial: "体験を予約" },
+      hero: {
+        eyebrow: "1対1のプライベート韓国語コーチング",
+        headline: "自然な韓国語を、<em>話せるように</em>。",
+        sub: "レベルと目標に合わせて組む1対1のレッスン — 最初のハングルから、自信を持った会話、TOPIK、留学、韓国での就職面接まで。",
+        cta1: "25分の無料体験を予約",
+        cta2: "無料教材を見る",
+        note: "1回50分 · Zoom · 中国大陸からはVooV"
+      },
+      mock: {
+        tag: "1対1レッスン", label: "次に空いている枠", date: "12月29日（火）",
+        dur: "50分", platform: "1:1 · Zoom / VooV", focusTitle: "今日のポイント",
+        focus1: "自然な発音とリズム", focus2: "日常会話", focus3: "レッスン後のフィードバックノート",
+        btn: "この枠を予約", rating: "5.0 ★ · 1,623件のレビュー", trial: "25分の無料体験 · 新規の方"
+      },
+      trust: { l1: "受講生のレビュー", l2: "5つ星の割合", l3: "リピート率", l4: "累計レッスン数" },
+      trk: {
+        eyebrow: "韓国語レッスン",
+        title: "3つのコース。いつでもマンツーマン。",
+        sub: "ネイティブのように話したい、TOPIKに合格したい、職場で堂々と話したい。コースを選んだら、あとはあなたに合わせてレッスンを組み立てます。",
+        t1tag: "初級〜上級", t1name: "会話",
+        t1desc: "最初の一文から、自然に話せるように。発音とリズム、そして韓国人が本当に使う日常表現を身につけます。",
+        t1b1: "発音とイントネーション", t1b2: "リアルな会話練習", t1b3: "毎回のフィードバックノート", t1cta: "無料体験から始める",
+        t2tag: "TOPIK I · II", t2name: "TOPIK",
+        t2desc: "目標級に合わせたプランで、必要なスコアまで。読解・リスニング・作文を一歩ずつ。",
+        t2b1: "目標級別の学習プラン", t2b2: "過去問と時間制限のある演習", t2b3: "作文（쓰기）の添削", t2cta: "TOPIKについて相談",
+        t3tag: "韓国で働くために", t3name: "ビジネス韓国語",
+        t3desc: "職場で自信を持って伝える — 会議、メール、電話、そして教科書には載らない職場のマナー。",
+        t3b1: "会議・メールの韓国語", t3b2: "職場での表現とマナー", t3b3: "実践的なロールプレイ", t3cta: "ビジネス韓国語について相談"
+      },
+      flow: {
+        label: "レッスンの流れ",
+        f1t: "無料相談", f1d: "レベル・目標・発音を確認し、今の位置と目指すゴールをすり合わせます。",
+        f2t: "あなた専用のロードマップ", f2d: "レベルと使える時間に合わせて、教材と学習の順番を組みます。",
+        f3t: "1対1ライブレッスン", f3d: "ZoomまたはVooVで50分。毎回のレッスン後にフィードバックノートをお渡しします。"
+      },
+      pkg: {
+        eyebrow: "レッスン料金",
+        title: "シンプルな料金。いつでもマンツーマン。",
+        sub: "すべてのレッスンはオンライン1対1・50分。パック割引は1回あたりの料金が基準です。水増しした定価は使いません。",
+        popular: "一番人気",
+        p1: "1回", p5: "5回", p10: "10回", p20: "20回",
+        perLesson: "1回あたり",
+        discountTpl: "{amount}お得 · {pct}% OFF",
+        cta: "このパックを予約",
+        trial: "新規の方は25分の無料体験レッスンを1回受けられます — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">InstagramのDMでお申し込みください</a>。",
+        fine: "KRW・TWD表示は参考換算で、お支払いは予約時にUSDで行われます。3名以上のグループレッスンは割引があります — お気軽にご相談ください。"
+      },
+      fx: { label: "参考レート", updated: "更新日" },
+      car: {
+        eyebrow: "キャリアセンター",
+        title: "韓国でのキャリアを、きちんと準備。",
+        sub: "就職の方向性の相談から最後の模擬面接まで。必要なサポートを選んでください。すべてのコースはJunが直接担当し、韓国語と分かりやすい言葉で進めます。",
+        popular: "最も選ばれています",
+        t1sub: "ベーシック", t1dur: "1対1カウンセリング",
+        t2sub: "一般就職コース", t2dur: "4週間グループ講座",
+        t3sub: "VIP就職コース", t3dur: "8週間の個別プログラム",
+        b1: "韓国就職の方向性カウンセリング", b2: "履歴書の添削", b3: "自己紹介書の添削",
+        s1: "履歴書・自己紹介書の添削", s2: "韓国企業の面接対策", s3: "就労実務の韓国語", s4: "グループ就職コーチング",
+        p1: "1対1の個別就職コーチング", p2: "応募書類のオーダーメイド添削", p3: "実践的な模擬面接", p4: "個人別の就職韓国語レッスン",
+        cta: "相談を申し込む",
+        fine: "料金は韓国ウォン（KRW）基準で、米ドル・台湾ドルは参考換算です。ご相談はInstagramのDMで承ります。"
+      },
+      ab: {
+        eyebrow: "講師紹介",
+        title: "最初のレッスンから、自然に話せるように。1対1の韓国語コーチング。",
+        lead: "Junは韓国語を教えて8年、台湾・中国大陸・ベトナムなどから集まった受講生と5,000回以上のマンツーマンレッスンを行ってきました。",
+        p1: "北京に留学した経験があり、文法がどうしても分かりにくいときは中国語や英語で丁寧に解説し、そのまま韓国語の学習を前に進めます。",
+        p2: "レッスンはすべてオンラインの1対1。Zoom（中国大陸からはVooV）で行い、教材はレベルと目標に合わせて選びます。毎回のフィードバックノートで、進歩が次のレッスンにつながります。",
+        p3: "最初のハングル一文字から、韓国企業の面接まで。レッスンはあなたの歩みに寄り添います。",
+        sign: "Withmate Edu 教育責任者",
+        cta: "無料体験を予約する",
+        f1v: "8年", f1l: "韓国語の指導歴",
+        f2v: "5,000+", f2l: "マンツーマンレッスン",
+        f3v: "中国語・英語・韓国語", f3l: "指導・説明の言語",
+        f4v: "Zoom · VooV", f4l: "オンライン1対1",
+        note: "中心はオンライン1対1。ソウル・京畿圏での少人数・対面レッスンもご相談ください。"
+      },
+      rv: {
+        eyebrow: "受講生の声", title: "本当の受講生、本当の成長。",
+        sub: "実際の受講生によるレビューです。プライバシー保護のため匿名にしています。",
+        badge: "1,623件のレビュー · 5.0★ (99.9%)",
+        t1: "韓国語の面接を実践練習",
+        q1: "「先生が本番の面接と同じように練習させてくれたので、とても助かりました。このレッスンをおすすめします！」",
+        m1: "匿名 · 2025-11-24 · 韓国語面接",
+        t2: "やさしい導きとオーダーメイドのカリキュラム",
+        q2: "「先生がとても親切で、うまく話せなくても恥ずかしくならないようにしてくれます。私のレベルに合った内容と目標を立ててくれておすすめです！」",
+        m2: "匿名 · 中級 · 繁体中文の原文",
+        t3: "迷わずおすすめできるレッスン",
+        q3: "「どの先生を選ぶか絶対に迷わないで。Jun先生のレッスンを選べば、きっとたくさん学べます！」",
+        m3: "匿名 · 中上級 · 繁体中文の原文"
+      },
+      gd: {
+        eyebrow: "無料教材・リソース", title: "学習教材を無料で。",
+        sub: "1対1の受講生が使っているものと同じ学習PDF。Google Driveでそのまま閲覧でき、登録もメールアドレスも不要です。",
+        g1badge: "PDF · English", g1desc: "押さえておきたい文法30個を、やさしい英語で解説。",
+        g2badge: "PDF · 繁體中文", g2desc: "押さえておきたい文法30個を、繁体中文で詳しく解説。",
+        g3badge: "PDF · 繁體中文 · 122ページ", g3desc: "初級から日常会話まで、実際に使える核心単語1,000語。",
+        open: "PDFを開く",
+        stripTitle: "TOPIKやニュース韓国語のPDFも欲しい方へ",
+        stripSub: "@withmate__korean をフォローして「SAMPLE」とDMすると、無料の試読版をお送りします。完全版は1対1レッスンに付属します。",
+        stripCta: "Instagramで「SAMPLE」とDMする"
+      },
+      kr: {
+        eyebrow: "WITHMATE KOREA · 現地サポート",
+        title: "韓国で、ひとりでは難しいことを代わりに。",
+        sub: "韓国語が話せない旅行者・在住者のための現地パートナー — 韓国の電話番号が必要な予約から、もう戻らないと思っていた忘れ物まで。",
+        i1t: "予約の代行",
+        i1d: "韓国の電話番号や本人認証が必要な美容クリニック・ヘアサロン・レストラン・体験 — 韓国語で、あなたの名前で予約します。",
+        i2t: "忘れ物の回収・国際発送",
+        i2d: "韓国で忘れ物をしましたか？こちらで伺って回収し、国際発送まで手配します — 実際に対応した実績があります。",
+        i3t: "現地での同行・通訳",
+        i3d: "空港送迎、専用車、同行またはオンライン通訳 — 旅行の前・中・後まで、韓国語を話せる人が対応します。",
+        i4t: "日常の困りごと解決",
+        i4d: "ホテル・配送会社・お店への電話 — 韓国語の分かる現地の人が、最後までやり切ります。",
+        cta: "Instagramで @withmate__korea にDM",
+        note: "中文 · English · 한국어 · あなたに合わせたプランをDMで相談"
+      },
+      ft: { tagline: "1対1の韓国語コーチングと、韓国での現地サポート。", explore: "見る", pricing: "レッスン料金", career: "キャリアセンター", follow: "フォロー" }
+    },
+
+    ko: {
+      htmlLang: "ko",
+      title: "WITHMATE KOREAN — 1:1 프라이빗 한국어 수업 & 취업 코칭",
+      desc: "수준과 목표에 맞춘 1:1 한국어 코칭 — 회화, TOPIK, 비즈니스 한국어, 한국 취업 준비까지. 신규 학생 25분 무료 체험 수업.",
+      a11y: { lang: "언어", currency: "통화", menu: "메뉴" },
+      nav: { classes: "수업", career: "취업", resources: "무료 자료", about: "소개", reviews: "후기", korea: "코리아 컨시어지" },
+      cta: { bookTrial: "체험 예약" },
+      hero: {
+        eyebrow: "1:1 프라이빗 한국어 코칭",
+        headline: "당신의 한국어를, <em>정말</em> 자연스럽게.",
+        sub: "수준과 목표에 맞춘 1:1 프라이빗 수업 — 첫 한글부터 자신감 있는 대화, TOPIK, 유학·취업 면접 준비까지.",
+        cta1: "25분 무료 체험 예약",
+        cta2: "무료 자료 보기",
+        note: "회당 50분 · 온라인 Zoom · 중국 본토는 VooV"
+      },
+      mock: {
+        tag: "1:1 프라이빗 수업", label: "다음 예약 가능 시간", date: "12월 29일 (화)",
+        dur: "50분", platform: "1:1 · Zoom / VooV", focusTitle: "오늘의 수업 포인트",
+        focus1: "자연스러운 발음과 리듬", focus2: "일상 대화", focus3: "수업 후 피드백 노트",
+        btn: "이 시간 예약하기", rating: "5.0 ★ · 후기 1,623개", trial: "25분 무료 체험 · 신규 학생"
+      },
+      trust: { l1: "실제 수강생 후기", l2: "5점 평가 비율", l3: "재등록률", l4: "누적 수업" },
+      trk: {
+        eyebrow: "한국어 수업",
+        title: "세 갈래 트랙, 언제나 1:1.",
+        sub: "현지인처럼 말하고 싶거나, TOPIK을 통과하거나, 직장에서 한국어로 말하고 싶다면 — 트랙을 고르면 나머지는 나에게 맞춰 짭니다.",
+        t1tag: "모든 수준", t1name: "회화",
+        t1desc: "첫 문장부터 자연스럽게. 발음과 리듬, 한국인이 실제로 쓰는 일상 표현을 익힙니다.",
+        t1b1: "발음·억양과 리듬", t1b2: "실제 상황 대화 연습", t1b3: "매 수업 후 피드백 노트", t1cta: "무료 체험으로 시작하기",
+        t2tag: "TOPIK I · II", t2name: "TOPIK",
+        t2desc: "목표 급수에 맞춘 계획으로 필요한 점수까지 — 읽기, 듣기, 쓰기를 한 단계씩.",
+        t2b1: "목표 급수별 학습 계획", t2b2: "기출·시간 측정 연습", t2b3: "쓰기 첨삭", t2cta: "TOPIK 상담하기",
+        t3tag: "한국에서 일하기", t3name: "비즈니스 한국어",
+        t3desc: "직장에서 자신 있게 — 회의, 이메일, 전화, 그리고 교과서에는 없는 사내 예절까지.",
+        t3b1: "회의·이메일 한국어", t3b2: "직장 표현과 예절", t3b3: "실전 롤플레이", t3cta: "비즈니스 한국어 상담하기"
+      },
+      flow: {
+        label: "수업 진행 방식",
+        f1t: "무료 상담", f1d: "수준·목표·발음부터 확인해 지금 위치와 가고 싶은 곳을 맞춥니다.",
+        f2t: "맞춤 로드맵", f2d: "수준과 쓸 수 있는 시간에 맞춰 교재와 학습 순서를 짭니다.",
+        f3t: "1:1 라이브 코칭", f3d: "Zoom 또는 VooV로 50분, 매 수업 후 피드백 노트를 드립니다."
+      },
+      pkg: {
+        eyebrow: "수업 단가표",
+        title: "가격은 단순하게, 매번 1:1로.",
+        sub: "모든 수업은 온라인 1:1, 50분입니다. 패키지 할인은 1회 단가를 기준으로 계산합니다 — 부풀린 정가는 없습니다.",
+        popular: "가장 인기",
+        p1: "1회권", p5: "5회권", p10: "10회권", p20: "20회권",
+        perLesson: "1회당",
+        discountTpl: "{amount} 절약 · {pct}% 할인",
+        cta: "이 패키지로 예약하기",
+        trial: "신규 학생 1인 1회, 25분 무료 체험 수업 — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">Instagram으로 문의하기</a>.",
+        fine: "KRW·TWD 표시는 참고용 환산이며, 실제 결제는 예약 시 USD로 진행됩니다. 3명 이상 그룹 수업은 할인 혜택이 있습니다 — 문의해 주세요."
+      },
+      fx: { label: "참고 환율", updated: "업데이트" },
+      car: {
+        eyebrow: "취업 센터",
+        title: "한국 취업, 제대로 준비합니다.",
+        sub: "취업 방향 상담부터 마지막 모의 면접까지. 필요한 만큼만 고르세요 — 모든 과정은 준쌤이 직접 이끌며, 한국어로 이해하기 쉽게 설명합니다.",
+        popular: "가장 많이 선택",
+        t1sub: "기본형", t1dur: "1:1 개별 상담",
+        t2sub: "일반 취업반", t2dur: "4주 그룹 교육",
+        t3sub: "VIP 취업반", t3dur: "8주 개인 맞춤 교육",
+        b1: "한국 취업 방향 상담", b2: "이력서 첨삭", b3: "자기소개서 첨삭",
+        s1: "이력서 및 자기소개서 첨삭", s2: "한국 기업 면접 준비", s3: "취업 실무 한국어", s4: "그룹 취업 코칭",
+        p1: "1:1 개인 취업 코칭", p2: "맞춤형 지원 서류 첨삭", p3: "실전 모의 면접", p4: "개인별 취업 한국어 교육",
+        cta: "상담 문의하기",
+        fine: "가격은 KRW 기준이며 USD·TWD는 참고용 환산입니다. 상담은 Instagram DM으로 진행합니다."
+      },
+      ab: {
+        eyebrow: "소개",
+        title: "첫 수업부터 자연스럽게 말하게 돕는 1:1 코칭.",
+        lead: "준쌤은 한국어를 8년 가르쳐 왔습니다 — 대만·중국 본토·베트남 등에서 온 학생들과 5,000회 넘는 1:1 수업을 함께했습니다.",
+        p1: "베이징에서 공부한 경험이 있어, 문법이 도무지 이해되지 않을 때는 중국어나 영어로 차근차근 설명한 뒤 다시 한국어로 앞으로 나아갑니다.",
+        p2: "수업은 언제나 실시간 1:1, Zoom(중국 본토는 VooV)으로 진행합니다. 교재는 수준과 목표에 맞춰 고르고, 매 수업 후 노트를 남겨 진도가 다음 수업으로 이어집니다.",
+        p3: "첫 한글부터 한국 기업 면접까지, 수업은 당신의 속도를 따라갑니다.",
+        sign: "Withmate Edu 교육 총괄",
+        cta: "무료 체험 예약하기",
+        f1v: "8년", f1l: "한국어 교육 경력",
+        f2v: "5,000+", f2l: "1:1 누적 수업",
+        f3v: "중국어 · 영어 · 한국어", f3l: "코칭 언어",
+        f4v: "Zoom · VooV", f4l: "온라인 실시간 1:1",
+        note: "온라인 1:1이 기본입니다. 서울·경기권 소그룹·오프라인 수업은 문의 시 협의 가능합니다."
+      },
+      rv: {
+        eyebrow: "수강생 후기", title: "실제 학생, 실제 변화.",
+        sub: "실제 수강생의 후기입니다. 개인정보 보호를 위해 익명 처리했습니다.",
+        badge: "실제 후기 1,623개 · 5.0★ (99.9%)",
+        t1: "한국어 면접 실전 연습",
+        q1: "선생님께서 실제 면접처럼 연습할 수 있어서 많은 도움을 받았습니다. 수업을 추천하겠습니다.",
+        m1: "익명 · 2025-11-24 · 한국어 면접",
+        t2: "친절한 설명과 맞춤 커리큘럼",
+        q2: "선생님이 정말 친절하시고 말하기가 서툴러도 민망하지 않게 해 주세요. 제 수준에 맞는 내용과 목표를 세워 주셔서 추천해요!",
+        m2: "익명 · 중급 · 번체 원문",
+        t3: "주저 없이 추천하는 수업",
+        q3: "어느 선생님을 고를지 절대 망설이지 마세요. 바로 준쌤 수업을 고르면 분명히 많이 배울 수 있어요!",
+        m3: "익명 · 중고급 · 번체 원문"
+      },
+      gd: {
+        eyebrow: "무료 자료 · 리소스", title: "학습 자료는 무료로.",
+        sub: "1:1 수강생이 쓰는 것과 같은 학습 PDF입니다. Google Drive에서 바로 열람 — 가입도, 이메일도 필요 없습니다.",
+        g1badge: "PDF · English", g1desc: "꼭 알아야 할 문법 30개, 영어로 쉽게 정리.",
+        g2badge: "PDF · 繁體中文", g2desc: "꼭 알아야 할 문법 30개, 번체 중국어로 자세히.",
+        g3badge: "PDF · 繁體中文 · 122쪽", g3desc: "초급부터 일상 회화까지, 실제로 쓰게 되는 핵심 단어 1,000개.",
+        open: "PDF 열기",
+        stripTitle: "TOPIK·뉴스 한국어 PDF도 필요하세요?",
+        stripSub: "@withmate__korean을 팔로우하고 \"SAMPLE\"을 DM하면 무료 미리보기를 보내드립니다. 전체 자료집은 1:1 수업에 포함됩니다.",
+        stripCta: "Instagram에서 \"SAMPLE\" DM 보내기"
+      },
+      kr: {
+        eyebrow: "WITHMATE KOREA · 로컬 컨시어지",
+        title: "한국에서 혼자서는 어려운 일, 저희가 처리합니다.",
+        sub: "한국어가 낯선 여행자와 거주자를 위한 현지 파트너 — 한국 번호가 필요한 예약부터, 포기했던 분실물까지.",
+        i1t: "예약 대행",
+        i1d: "한국 휴대폰 번호나 현지 인증이 필요한 피부과·미용실·맛집·체험 — 한국어로, 고객님 이름으로 예약해 드립니다.",
+        i2t: "분실물 찾기 · 해외 배송",
+        i2d: "한국에서 잃어버린 물건이 있나요? 직접 방문해 회수하고 국제 배송까지 — 실제로 해 본 일입니다.",
+        i3t: "동행 · 통역 지원",
+        i3d: "공항 픽업, 프라이빗 차량, 통역 동행 또는 유선 지원 — 여행 전부터 귀국 후까지.",
+        i4t: "생활 문제 해결",
+        i4d: "호텔·택배·매장에 전화해야 할 일, 한국어를 아는 현지인이 끝까지 해결합니다.",
+        cta: "Instagram에서 @withmate__korea에게 DM",
+        note: "中文 · English · 한국어 · DM으로 맞춤 플랜 상담"
+      },
+      ft: { tagline: "1:1 한국어 코칭, 그리고 한국 현지 라이프 지원.", explore: "둘러보기", pricing: "수업 단가표", career: "취업 센터", follow: "팔로우" }
     }
   };
 
-  function renderPricing(lang) {
-    const { plans, rate, ...labels } = pricingContent[lang];
-    Object.entries(labels).forEach(([id, text]) => {
-      document.getElementById(id).textContent = text;
-    });
-    [1, 5, 10, 20].forEach((count, index) => {
-      document.getElementById('plan' + count).textContent = plans[index];
-    });
-    document.querySelectorAll('.pricing-rate').forEach(label => {
-      label.textContent = rate;
-    });
-  }
+  var LANG_LABEL = { en: "EN", "zh-Hant": "繁體", "zh-Hans": "简体", vi: "VI", ja: "日本語", ko: "한국어" };
+  var state = { lang: "en", currency: "USD", rates: { KRW: FX_FALLBACK.KRW, TWD: FX_FALLBACK.TWD }, fxDate: FX_FALLBACK.date };
 
-  const homeGuide = {"ko":["휴대폰 홈 화면에 추가","갤럭시 · Android — Chrome에서 에듀 메인 열기 → ⋮ → 홈 화면에 추가","아이폰 · iPhone — Safari에서 에듀 메인 열기 → 공유 → 홈 화면에 추가"],"en":["Add Withmate Edu to your home screen","Android — Open Withmate Edu in Chrome → ⋮ → Add to home screen","iPhone — Open Withmate Edu in Safari → Share → Add to Home Screen","Download the illustrated guide (PDF)","home-guide-en.pdf"],"zh":["把 Withmate Edu 加到手機主畫面","Android — 用 Chrome 開啟首頁 → ⋮ → 新增至主畫面","iPhone — 用 Safari 開啟首頁 → 分享 → 加入主畫面","下載圖解指南（PDF）","home-guide-zh.pdf"],"zh-Hans":["将 Withmate Edu 添加到手机主屏幕","Android — 用 Chrome 打开首页 → ⋮ → 添加到主屏幕","iPhone — 用 Safari 打开首页 → 分享 → 添加到主屏幕"],"vi":["Thêm Withmate Edu vào màn hình chính","Android — Mở Withmate Edu bằng Chrome → ⋮ → Thêm vào màn hình chính","iPhone — Mở Withmate Edu bằng Safari → Chia sẻ → Thêm vào màn hình chính"]};
-  const uiText = {
-    ko: { eyebrow: "WITHMATE EDU · 한국어 수업", footer: "© 2026 Withmate Edu · 맞춤 한국어 학습", inquiryAria: "문의 내용", groupDiscount: "3명 이상 단체수업 시 대폭 할인! 친구·동료와 함께 문의해 주세요." },
-    zh: { eyebrow: "WITHMATE EDU · 韓語課程", footer: "© 2026 Withmate Edu · 個人化韓語學習", inquiryAria: "洽詢內容", groupDiscount: "3 人以上團體課程享大幅優惠！歡迎揪朋友、同事一起報名洽詢。" },
-    'zh-Hans': { eyebrow: "WITHMATE EDU · 韩语课程", footer: "© 2026 Withmate Edu · 个性化韩语学习", inquiryAria: "咨询内容", groupDiscount: "3 人以上团体课程享大幅优惠！欢迎约朋友、同事一起咨询报名。" },
-    en: { eyebrow: "WITHMATE EDU · KOREAN LESSONS", footer: "© 2026 Withmate Edu · Personalized Korean Learning", inquiryAria: "Inquiry text", groupDiscount: "Big discount for group lessons of 3 or more! Message us to learn with friends or colleagues." },
-    vi: { eyebrow: "WITHMATE EDU · LỚP HỌC TIẾNG HÀN", footer: "© 2026 Withmate Edu · Học tiếng Hàn cá nhân hóa", inquiryAria: "Nội dung liên hệ", groupDiscount: "Giảm giá đặc biệt khi đăng ký lớp nhóm từ 3 học viên trở lên! Liên hệ để nhận ưu đãi cùng bạn bè nhé." }
-  };
-  function setLang(lang) {
-    const [guideTitle, android, ios, pdfLabel, pdfPath] = homeGuide[lang] || homeGuide.en;
-    document.getElementById('home-guide-title').textContent = guideTitle;
-    document.getElementById('home-guide-android').textContent = android;
-    document.getElementById('home-guide-ios').textContent = ios;
-    const guidePdf = document.getElementById('home-guide-pdf');
-    guidePdf.hidden = !pdfPath;
-    guidePdf.textContent = pdfLabel || '';
-    if (pdfPath) guidePdf.href = './' + pdfPath;
-    renderPricing(lang);
-    const t = content[lang];
-    activeLang = lang;
-    document.getElementById('reviewHeading').textContent=t.reviewHeading;
-    document.getElementById('reviewBadge').textContent=t.reviewBadge;
-    document.getElementById('reviewSource').textContent=t.reviewSource;
-    t.reviews.forEach((review,i)=>['Title','Text','Meta'].forEach((part,j)=>document.getElementById('review'+part+i).textContent=review[j]));
-    document.getElementById('copyStatus').textContent='';
-    document.getElementById('copyFallback').hidden=true;
-    ['inquiryButton','bottomInquiry'].forEach(id=>document.getElementById(id).textContent=t.inquiry);
-    ['teacherTitle','teacherRole','teacherSpecialty','teacherBio','teachingMaterials','consultTitle','consultIntro'].forEach(id=>document.getElementById(id).textContent=t[id]);
-    t.stats.forEach((v,i)=>{document.getElementById('stat'+(i+1)).textContent=v;document.getElementById('statLabel'+(i+1)).textContent=t.labels[i];});
-    ['course','format','people','location','schedule','details'].forEach((id,i)=>document.getElementById(id+'Label').textContent=t.fields[i]);
-    ['course','format'].forEach((id,i)=>{const select=document.getElementById(id);const prior=select.selectedIndex;select.replaceChildren(...(i?t.formats:t.courses).map(v=>{const o=document.createElement('option');o.textContent=v;return o;}));if(prior>=0)select.selectedIndex=prior;});
-    document.getElementById('copyButton').textContent=t.copy;
-    const externalBooking = document.getElementById('externalBooking');
-    if (/Android/i.test(navigator.userAgent)) {
-      const booking = new URL(document.getElementById('bookingButton').href);
-      const browser = /SamsungBrowser/i.test(navigator.userAgent)
-        ? 'com.sec.android.app.sbrowser'
-        : 'com.android.chrome';
-      externalBooking.href = 'intent://' + booking.host + booking.pathname + booking.search +
-        '#Intent;scheme=https;action=android.intent.action.VIEW;package=' + browser +
-        ';S.browser_fallback_url=' + encodeURIComponent(booking.href) + ';end';
-      externalBooking.textContent = ({
-        ko: '브라우저 앱에서 예약 열기',
-        zh: '在瀏覽器開啟預約',
-        'zh-Hans': '在浏览器打开预约',
-        en: 'Open booking in browser',
-        vi: 'Mở đặt lịch trong trình duyệt'
-      })[lang];
-      externalBooking.hidden = false;
+  function t(key){
+    var cur = I18N[state.lang] || I18N.en;
+    var parts = key.split(".");
+    var v = cur;
+    for (var i = 0; i < parts.length; i++) v = v ? v[parts[i]] : undefined;
+    if (typeof v !== "string") {
+      v = I18N.en;
+      for (var j = 0; j < parts.length; j++) v = v ? v[parts[j]] : undefined;
     }
-
-    const bottom=document.getElementById('bottomBooking');bottom.href=document.getElementById('bookingButton').href;bottom.textContent=t.button;
-
-
-
-    document.documentElement.lang =
-      lang === 'zh' ? 'zh-Hant' : lang;
-
-    const ui = uiText[lang];
-    document.getElementById('eyebrow').textContent = ui.eyebrow;
-    document.getElementById('footerText').textContent = ui.footer;
-    document.getElementById('copyFallback').setAttribute('aria-label', ui.inquiryAria);
-    document.getElementById('groupDiscountText').textContent = ui.groupDiscount;
-
-    document.getElementById('headline').textContent =
-      t.headline;
-
-    document.getElementById('intro').textContent =
-      t.intro;
-
-    document.getElementById('bookingButton').textContent =
-      t.button;
-
-    document.getElementById('note').textContent =
-      t.note;
-
-    t.services.forEach((item, i) => {
-      document.getElementById('s' + (i + 1)).textContent =
-        item[0];
-
-      document.getElementById('d' + (i + 1)).textContent =
-        item[1];
-    });
-
-    Object.keys(content).forEach(code => {
-      document.getElementById(code).classList.toggle(
-        'active',
-        code === lang
-      );
-    });
+    return typeof v === "string" ? v : "";
   }
 
-  const isHomeScreenApp = window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
-  if (isHomeScreenApp) {
-    for (const id of ['bookingButton', 'bottomBooking']) {
-      const link = document.getElementById(id);
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+  /* ====== Language ====== */
+  function applyLang(lang){
+    if (!I18N[lang]) lang = "en";
+    state.lang = lang;
+    var dict = I18N[lang];
+    document.documentElement.setAttribute("lang", dict.htmlLang);
+    document.title = dict.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", dict.desc);
+
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var v = t(el.getAttribute("data-i18n"));
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      var v = t(el.getAttribute("data-i18n-html"));
+      if (v) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var v = t(el.getAttribute("data-i18n-aria"));
+      if (v) el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("[data-lang]").forEach(function(btn){
+      var on = btn.getAttribute("data-lang") === lang;
+      btn.setAttribute("aria-pressed", String(on));
+      if (btn.closest && btn.closest(".lang-menu")) btn.setAttribute("aria-current", on ? "true" : "false");
+    });
+    var lbl = document.getElementById("langBtnLabel");
+    if (lbl) lbl.textContent = LANG_LABEL[lang] || "EN";
+    renderPrices();
+    try { localStorage.setItem("wm_lang", lang); } catch (e) {}
+  }
+
+  /* ====== Money ====== */
+  function rateOf(cur){ return cur === "USD" ? 1 : state.rates[cur]; }
+  function roundTo(v, step){ return Math.round(v / step) * step; }
+  function parts(v, cur){
+    var frac = (cur === "USD") ? (Number.isInteger(v) ? 0 : 2) : 0;
+    var num = v.toLocaleString("en-US", { minimumFractionDigits: frac, maximumFractionDigits: frac });
+    var sym = cur === "USD" ? "$" : (cur === "KRW" ? "₩" : "NT$");
+    return { sym: sym, num: num };
+  }
+  function fmt(v, cur){ var p = parts(v, cur); return p.sym + p.num; }
+
+  function renderPrices(){
+    var cur = state.currency;
+
+    /* Lesson packages: current price, struck "was" price (18 x lessons) and savings badge */
+    document.querySelectorAll(".pkg").forEach(function(card){
+      var lessons = parseInt(card.getAttribute("data-lessons"), 10);
+      var usd = parseFloat(card.getAttribute("data-usd"));
+      var total = roundTo(usd * rateOf(cur), RATE_STEP[cur]);
+      var per = roundTo(total / lessons, PER_STEP[cur]);
+      var fullUsd = SINGLE_USD * lessons;
+      var was = roundTo(fullUsd * rateOf(cur), RATE_STEP[cur]);
+      var p = parts(total, cur);
+      card.querySelector("[data-cur-sym]").textContent = p.sym;
+      card.querySelector("[data-amt]").textContent = p.num;
+      card.querySelector("[data-per]").textContent = fmt(per, cur);
+
+      var wasEl = card.querySelector("[data-was]");
+      var discEl = card.querySelector("[data-discount]");
+      if (usd < fullUsd) {
+        wasEl.hidden = false;
+        wasEl.textContent = fmt(was, cur);
+        var saveAmt = was - total;
+        var pct = Math.round((1 - usd / fullUsd) * 100);
+        discEl.hidden = false;
+        discEl.textContent = t("pkg.discountTpl").replace("{amount}", fmt(saveAmt, cur)).replace("{pct}", String(pct));
+      } else {
+        wasEl.hidden = true;
+        wasEl.textContent = "";
+        discEl.hidden = true;
+        discEl.textContent = "";
+      }
+    });
+
+    /* Career Center: KRW is the source price; USD / TWD are converted for reference */
+    document.querySelectorAll(".career-card").forEach(function(card){
+      var krw = parseInt(card.getAttribute("data-krw"), 10);
+      var amt = card.querySelector("[data-c-amt]");
+      var note = card.querySelector("[data-c-note]");
+      if (cur === "KRW") {
+        amt.textContent = "₩" + krw.toLocaleString("en-US");
+        note.hidden = true;
+        note.textContent = "";
+      } else {
+        var usd = krw / state.rates.KRW;
+        if (cur === "USD") {
+          var uv = Math.round(usd / 5) * 5;
+          amt.textContent = "$" + uv.toLocaleString("en-US");
+        } else {
+          var tv = Math.round(usd * state.rates.TWD / 10) * 10;
+          amt.textContent = "NT$" + tv.toLocaleString("en-US");
+        }
+        note.hidden = false;
+        note.textContent = "₩" + krw.toLocaleString("en-US");
+      }
+    });
+
+    document.querySelectorAll("[data-cur]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-cur") === cur));
+    });
+
+    var fxRate = document.getElementById("fxRate");
+    var fxDate = document.getElementById("fxDate");
+    if (fxRate) {
+      var krwRate = Math.round(state.rates.KRW);
+      fxRate.textContent = "1 USD = ₩" + krwRate.toLocaleString("en-US") + " · NT$" + state.rates.TWD.toFixed(2);
     }
+    if (fxDate) fxDate.textContent = state.fxDate;
   }
 
-  let activeLang = 'zh';
-  document.getElementById('inquiryForm').addEventListener('submit',async e=>{
-    e.preventDefault();const t=content[activeLang];
-    const message='Withmate Edu — '+t.inquiry+'\n'+['course','format','people','location','schedule','details'].map((id,i)=>t.fields[i]+': '+document.getElementById(id).value).join('\n');
-    try{await navigator.clipboard.writeText(message);document.getElementById('copyStatus').textContent=t.copied;}
-    catch{const field=document.getElementById('copyFallback');field.value=message;field.hidden=false;field.focus();field.select();document.getElementById('copyStatus').textContent=t.fallback;}
+  function setCurrency(cur){
+    if (cur !== "KRW" && cur !== "TWD" && cur !== "USD") return;
+    state.currency = cur;
+    renderPrices();
+    try { localStorage.setItem("wm_cur", cur); } catch (e) {}
+  }
+
+  /* ====== Live FX (fallback to the baked-in rate) ====== */
+  function fetchFx(){
+    if (!window.fetch) return;
+    fetch("https://open.er-api.com/v6/latest/USD")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.result === "success" && d.rates && d.rates.KRW && d.rates.TWD) {
+          state.rates.KRW = d.rates.KRW;
+          state.rates.TWD = d.rates.TWD;
+          if (d.time_last_update_unix) {
+            var dt = new Date(d.time_last_update_unix * 1000);
+            var m = String(dt.getMonth() + 1).padStart(2, "0");
+            var day = String(dt.getDate()).padStart(2, "0");
+            state.fxDate = dt.getFullYear() + "-" + m + "-" + day;
+          }
+          renderPrices();
+        }
+      })
+      .catch(function(){ /* keep fallback rate */ });
+  }
+
+  /* ====== Header: language dropdown ====== */
+  var langDD = document.getElementById("langDD");
+  var langBtn = document.getElementById("langBtn");
+  var langMenu = document.getElementById("langMenu");
+  function setLangMenu(open){
+    if (!langMenu || !langBtn) return;
+    langMenu.hidden = !open;
+    langBtn.setAttribute("aria-expanded", String(open));
+  }
+  if (langBtn) langBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    setLangMenu(langMenu.hidden);
   });
-  const requestedLang = new URLSearchParams(location.search).get('lang');
-  const langAlias = { 'zh-hant': 'zh', 'zh-tw': 'zh', 'zh-cn': 'zh-Hans', 'vi-vn': 'vi' };
-  const normalizedLang = requestedLang ? (langAlias[requestedLang.toLowerCase()] || requestedLang) : '';
-  const initialLang = Object.keys(content).find(
-    code => code.toLowerCase() === normalizedLang.toLowerCase()
-  ) || 'zh';
-  setLang(initialLang);
-</script>
 
+  /* ====== Events ====== */
+  document.addEventListener("click", function(e){
+    var langPick = e.target.closest ? e.target.closest("[data-lang]") : null;
+    if (langPick) { applyLang(langPick.getAttribute("data-lang")); setLangMenu(false); return; }
+    var curBtn = e.target.closest ? e.target.closest("[data-cur]") : null;
+    if (curBtn) { setCurrency(curBtn.getAttribute("data-cur")); return; }
+    if (langMenu && !langMenu.hidden && langDD && !langDD.contains(e.target)) setLangMenu(false);
+  });
+
+  var header = document.getElementById("siteHeader");
+  function onScroll(){
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var menuBtn = document.getElementById("menuBtn");
+  var panel = document.getElementById("mobilePanel");
+  function setMenu(open){
+    if (!panel || !menuBtn) return;
+    panel.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.innerHTML = open
+      ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+      : '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg>';
+  }
+  if (menuBtn) menuBtn.addEventListener("click", function(){ setLangMenu(false); setMenu(panel.hidden); });
+  if (panel) {
+    panel.addEventListener("click", function(e){
+      if (e.target.closest && e.target.closest(".mobile-nav a, .mobile-cta")) setMenu(false);
+    });
+  }
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      if (langMenu && !langMenu.hidden) setLangMenu(false);
+      if (panel && !panel.hidden) setMenu(false);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if (window.innerWidth > 1180 && panel && !panel.hidden) setMenu(false);
+  });
+
+  /* ====== Scroll reveal (prefers-reduced-motion is honoured in CSS) ====== */
+  function initReveal(){
+    var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function(el){ el.classList.remove("reveal"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add("is-in");
+        window.setTimeout(function(){ el.classList.remove("reveal", "is-in"); }, 1150);
+      });
+    }, { rootMargin: "0px 0px -5% 0px", threshold: 0.06 });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ====== Init: ?lang= & ?currency= overrides, then saved prefs, default EN / USD ====== */
+  function init(){
+    document.documentElement.classList.add("js-reveal");
+    var params = new URLSearchParams(window.location.search);
+    var langAlias = {
+      "en": "en", "english": "en",
+      "zh": "zh-Hant", "zh-hant": "zh-Hant", "zh-tw": "zh-Hant", "zh_tw": "zh-Hant", "tw": "zh-Hant",
+      "zh-hans": "zh-Hans", "zh-cn": "zh-Hans", "zh_cn": "zh-Hans", "cn": "zh-Hans",
+      "vi": "vi", "vi-vn": "vi", "vietnamese": "vi",
+      "ja": "ja", "jp": "ja", "japanese": "ja",
+      "ko": "ko", "kr": "ko", "korean": "ko"
+    };
+    var qLang = params.get("lang");
+    var qCur = (params.get("currency") || params.get("cur") || "").toUpperCase();
+    var lang = "en", cur = "USD";
+    try {
+      if (qLang) lang = langAlias[qLang.toLowerCase()] || "en";
+      else lang = localStorage.getItem("wm_lang") || "en";
+      if (!I18N[lang]) lang = "en";
+      if (qCur === "KRW" || qCur === "TWD" || qCur === "USD") cur = qCur;
+      else {
+        var savedCur = localStorage.getItem("wm_cur");
+        if (savedCur === "KRW" || savedCur === "TWD" || savedCur === "USD") cur = savedCur;
+      }
+    } catch (e) {
+      if (qLang) lang = langAlias[qLang.toLowerCase()] || "en";
+      if (qCur === "KRW" || qCur === "TWD" || qCur === "USD") cur = qCur;
+    }
+    state.currency = cur;
+    applyLang(lang);
+    fetchFx();
+    initReveal();
+  }
+  init();
+})();
+</script>
 </body>
 </html>
