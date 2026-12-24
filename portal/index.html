@@ -1212,6 +1212,10 @@ function safeGet(k) { try { return localStorage.getItem(k); } catch { return nul
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
 
 async function boot() {
+  // supabase-js is loaded with defer, which runs after this inline script — wait for it
+  if (WM_CONFIG.SUPABASE_URL && WM_CONFIG.SUPABASE_ANON_KEY) {
+    for (let i = 0; i < 100 && !(window.supabase && window.supabase.createClient); i++) await new Promise(r => setTimeout(r, 100));
+  }
   const q = new URLSearchParams(location.search).get('lang');
   const saved = safeGet('wm_lang');
   state.lang = (q && I18N[q]) ? q : ((saved && I18N[saved]) ? saved : 'en');
