@@ -977,6 +977,10 @@ function showGate() {
 /* ── boot ─────────────────────────────────────────────────────────────────── */
 async function boot() {
   $('#noteDate').value = todayISO();
+  // supabase-js is loaded with defer, which runs after this inline script — wait for it
+  if (WM_CONFIG.SUPABASE_URL && WM_CONFIG.SUPABASE_ANON_KEY) {
+    for (let i = 0; i < 100 && !(window.supabase && window.supabase.createClient); i++) await new Promise(r => setTimeout(r, 100));
+  }
   if (liveConfigured()) {
     sb = window.supabase.createClient(WM_CONFIG.SUPABASE_URL, WM_CONFIG.SUPABASE_ANON_KEY);
     try {
