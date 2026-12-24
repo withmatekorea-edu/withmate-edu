@@ -275,6 +275,42 @@
   .gate-card button{width:100%;padding:14px;border:0;border-radius:2px;background:var(--forest);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
   .gate-card button:hover{background:var(--forest-hover)}
   .gate-msg{margin:14px 0 0 !important;padding:10px 12px;background:var(--sage);border-left:2px solid var(--forest);color:var(--forest) !important;font-size:12.5px !important}
+  .gate-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 14px;border:1px solid var(--line-strong);border-radius:2px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:background .15s,border-color .15s}
+  .gate-google:hover{background:#FBF9F5;border-color:var(--forest)}
+  .gate-google:disabled{opacity:.55;cursor:default}
+  .gate-google svg{width:17px;height:17px;flex:none}
+  .gate-stay{margin:8px 0 0 !important;font-size:11px !important;line-height:1.5 !important;color:var(--muted) !important;text-align:center}
+  .gate-or{display:flex;align-items:center;gap:12px;margin:18px 0 14px;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .gate-or::before,.gate-or::after{content:"";height:1px;background:var(--line);flex:1}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .gate-or{letter-spacing:.06em}
+
+  /* ── Lesson evaluation / homework check / review link ─────── */
+  .tab .tab-end{margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+  .tab .tab-end .count,.tab .tab-end .badge{margin-left:0}
+  .eval-card{margin-top:2px;border:1px solid rgba(184,151,88,.45);border-radius:6px;background:linear-gradient(180deg,#FBF8F0 0%,#fff 70%);padding:14px 16px 13px}
+  .eval-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  .eval-row{display:flex;align-items:center;gap:9px;min-width:0}
+  .eval-name{font-size:11.5px;font-weight:600;color:var(--forest);white-space:nowrap;min-width:72px}
+  .eval-dots{display:inline-flex;gap:3px;flex:none}
+  .eval-dots i{width:15px;height:5px;border-radius:1px;background:rgba(22,63,51,.13)}
+  .eval-dots i.on{background:var(--gold)}
+  .eval-score{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--gold-ink);white-space:nowrap}
+  .eval-comment{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(184,151,88,.5);font-family:var(--serif);font-size:16.5px;line-height:1.45;font-style:italic;color:var(--forest);overflow-wrap:anywhere}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .eval-comment{font-family:var(--sans);font-size:13px;line-height:1.65;font-style:normal}
+  .hw-check{display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:8px 13px 8px 9px;border:1px solid var(--line-strong);border-radius:2px;background:#fff;color:var(--forest);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .hw-check:hover{background:var(--sage)}
+  .hw-check:disabled{opacity:.55;cursor:default}
+  .hw-check .box{width:17px;height:17px;border:1.5px solid var(--forest);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff;transition:background .15s,border-color .15s}
+  .hw-check .box svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .hw-check.on{background:var(--forest);border-color:var(--forest);color:#F7F5F0}
+  .hw-check.on .box{background:var(--gold-soft);border-color:var(--gold-soft)}
+  .hw-check.on .box svg{stroke:var(--forest-deep);opacity:1}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .hw-check{letter-spacing:.02em;text-transform:none;font-size:11.5px}
+  .hw.done{background:var(--sage)}
+  .hw.done li::before{border-color:var(--forest);background:var(--forest);opacity:.85}
+  .note-review{display:flex;align-items:center;gap:7px;margin-top:15px;padding-top:11px;border-top:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--gold-ink);text-decoration:none}
+  .note-review:hover{color:var(--forest);text-decoration:underline}
+  .note-review .star{color:var(--gold);font-size:13px;line-height:1}
 
   /* ── Responsive ──────────────────────────────────────────── */
   @media (max-width:1120px){
@@ -306,6 +342,7 @@
     .chat-next{display:none}
     .msg-col{max-width:86%}
     .vocab{grid-template-columns:1fr}
+    .eval-rows{grid-template-columns:1fr}
     .attach{min-width:0}
     .composer-hint span:last-child{display:none}
     .foot{padding:4px 14px 18px}
@@ -400,7 +437,10 @@
       <button type="button" class="tab" data-tab="notes">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span data-i18n="tab.notes">Lesson Notes</span>
-        <span class="count" id="notesCount">4</span>
+        <span class="tab-end">
+          <span class="count" id="notesCount">4</span>
+          <span class="badge" id="hwBadge" hidden></span>
+        </span>
       </button>
       <button type="button" class="tab" data-tab="files">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
@@ -500,7 +540,13 @@
   <div class="gate-card">
     <img src="../logo-mark.png" alt="WITHMATE KOREAN" width="817" height="390">
     <h1 data-i18n="auth.title">Sign in to your portal</h1>
-    <p data-i18n="auth.sub">Enter the email you booked with and we’ll send you a one-time sign-in link.</p>
+    <p data-i18n="auth.sub">Sign in with Google, or enter the email you booked with and we’ll send you a one-time sign-in link.</p>
+    <button type="button" class="gate-google" id="googleBtn" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.7 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.7-6c-2.1 1.4-4.8 2.3-7.5 2.3-6.3 0-11.6-3.7-13.5-9.1l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      <span data-i18n="auth.google">Continue with Google</span>
+    </button>
+    <p class="gate-stay" id="gateStay" data-i18n="auth.stay" hidden>Stay signed in automatically after you sign in once.</p>
+    <div class="gate-or" id="gateOr"><span data-i18n="auth.or">or use your email</span></div>
     <form id="gateForm" novalidate>
       <label for="gateEmail" data-i18n="auth.email">Email address</label>
       <input id="gateEmail" type="email" autocomplete="email" required>
@@ -522,7 +568,8 @@
    ========================================================================== */
 const WM_CONFIG = {
   SUPABASE_URL: 'https://fzgidwqczzsookivmjef.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_Y1pXg4hAzWoVJrpBR-5JaA_YyDlDgV0'  // publishable (anon) key — safe in browser; RLS protects the data
+  SUPABASE_ANON_KEY: 'sb_publishable_Y1pXg4hAzWoVJrpBR-5JaA_YyDlDgV0',  // publishable (anon) key — safe in browser; RLS protects the data
+  GOOGLE_AUTH: true   // Google sign-in enabled in Supabase (Authentication → Providers → Google)
 };
 
 const TZ = 'Asia/Seoul';
@@ -556,8 +603,12 @@ const I18N = {
     'toast.demoFile':'Demo preview — real downloads work once Supabase is connected.', 'toast.uploaded':'File added (demo).',
     'toast.sent':'Message sent (demo).', 'toast.tooBig':'That file is over 20 MB.',
     'foot.demo':'Prototype v1 · Demo data stays in this browser', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
-    'auth.title':'Sign in to your portal', 'auth.sub':'Enter the email you booked with and we’ll send you a one-time sign-in link.',
-    'auth.email':'Email address', 'auth.send':'Send sign-in link', 'auth.sent':'Check your inbox — the link is valid for a few minutes.', 'auth.signout':'Sign out'
+    'auth.title':'Sign in to your portal', 'auth.sub':'Sign in with Google, or enter the email you booked with and we’ll send you a one-time sign-in link.',
+    'auth.email':'Email address', 'auth.send':'Send sign-in link', 'auth.sent':'Check your inbox — the link is valid for a few minutes.', 'auth.signout':'Sign out',
+    'auth.google':'Continue with Google', 'auth.stay':'Stay signed in automatically after you sign in once.', 'auth.or':'or use your email',
+    'auth.notLinked':'No student record is linked to this Google account. Please sign in with the email you booked with.',
+    'notes.eval':'Lesson evaluation', 'eval.speaking':'Speaking', 'eval.vocab':'Vocabulary', 'eval.pronunciation':'Pronunciation', 'eval.grammar':'Grammar',
+    'hw.mark':'Mark homework as done', 'hw.done':'Homework done', 'notes.review':'Leave a lesson review'
   },
   'zh-Hant': {
     'doc.title':'我的專區 — WITHMATE KOREAN',
@@ -583,8 +634,12 @@ const I18N = {
     'toast.demoFile':'示範模式 — 連接 Supabase 後即可下載。', 'toast.uploaded':'檔案已加入（示範）。',
     'toast.sent':'訊息已傳送（示範）。', 'toast.tooBig':'檔案超過 20 MB。',
     'foot.demo':'Prototype v1 · 示範資料僅保存在此瀏覽器', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
-    'auth.title':'登入你的學習專區', 'auth.sub':'輸入預約時使用的電子郵件，我們會寄送一次性登入連結給你。',
-    'auth.email':'電子郵件', 'auth.send':'寄送登入連結', 'auth.sent':'請查看信箱 — 連結在幾分鐘內有效。', 'auth.signout':'登出'
+    'auth.title':'登入你的學習專區', 'auth.sub':'用 Google 帳號登入，或輸入預約時使用的電子郵件，我們會寄送一次性登入連結給你。',
+    'auth.email':'電子郵件', 'auth.send':'寄送登入連結', 'auth.sent':'請查看信箱 — 連結在幾分鐘內有效。', 'auth.signout':'登出',
+    'auth.google':'使用 Google 繼續', 'auth.stay':'登入一次後會自動保持登入。', 'auth.or':'或使用電子郵件',
+    'auth.notLinked':'這個 Google 帳號尚未連結學生資料。請用預約時使用的電子郵件登入。',
+    'notes.eval':'課程評量', 'eval.speaking':'口說', 'eval.vocab':'單字', 'eval.pronunciation':'發音', 'eval.grammar':'文法',
+    'hw.mark':'標記為已完成', 'hw.done':'已完成', 'notes.review':'留下課程評價'
   },
   'zh-Hans': {
     'doc.title':'我的专区 — WITHMATE KOREAN',
@@ -610,8 +665,12 @@ const I18N = {
     'toast.demoFile':'演示模式 — 连接 Supabase 后即可下载。', 'toast.uploaded':'文件已添加（演示）。',
     'toast.sent':'消息已发送（演示）。', 'toast.tooBig':'文件超过 20 MB。',
     'foot.demo':'Prototype v1 · 演示数据仅保存在此浏览器', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
-    'auth.title':'登录你的学习专区', 'auth.sub':'输入预约时使用的邮箱，我们会发送一次性登录链接。',
-    'auth.email':'电子邮箱', 'auth.send':'发送登录链接', 'auth.sent':'请查看邮箱 — 链接几分钟内有效。', 'auth.signout':'退出登录'
+    'auth.title':'登录你的学习专区', 'auth.sub':'用 Google 账号登录，或输入预约时使用的邮箱，我们会发送一次性登录链接。',
+    'auth.email':'电子邮箱', 'auth.send':'发送登录链接', 'auth.sent':'请查看邮箱 — 链接几分钟内有效。', 'auth.signout':'退出登录',
+    'auth.google':'使用 Google 继续', 'auth.stay':'登录一次后会自动保持登录。', 'auth.or':'或使用邮箱',
+    'auth.notLinked':'此 Google 账号尚未关联学生资料。请用预约时使用的邮箱登录。',
+    'notes.eval':'课程评估', 'eval.speaking':'口语', 'eval.vocab':'词汇', 'eval.pronunciation':'发音', 'eval.grammar':'语法',
+    'hw.mark':'标记为已完成', 'hw.done':'已完成', 'notes.review':'留下课程评价'
   },
   vi: {
     'doc.title':'Trang học viên — WITHMATE KOREAN',
@@ -637,8 +696,12 @@ const I18N = {
     'toast.demoFile':'Chế độ demo — tải xuống thật hoạt động sau khi kết nối Supabase.', 'toast.uploaded':'Đã thêm tệp (demo).',
     'toast.sent':'Đã gửi tin nhắn (demo).', 'toast.tooBig':'Tệp vượt quá 20 MB.',
     'foot.demo':'Prototype v1 · Dữ liệu demo chỉ lưu trong trình duyệt này', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
-    'auth.title':'Đăng nhập vào khu học viên', 'auth.sub':'Nhập email bạn đã dùng khi đặt lịch — chúng tôi sẽ gửi liên kết đăng nhập một lần.',
-    'auth.email':'Địa chỉ email', 'auth.send':'Gửi liên kết đăng nhập', 'auth.sent':'Hãy kiểm tra hộp thư — liên kết có hiệu lực trong vài phút.', 'auth.signout':'Đăng xuất'
+    'auth.title':'Đăng nhập vào khu học viên', 'auth.sub':'Đăng nhập bằng Google, hoặc nhập email bạn đã dùng khi đặt lịch để nhận liên kết đăng nhập một lần.',
+    'auth.email':'Địa chỉ email', 'auth.send':'Gửi liên kết đăng nhập', 'auth.sent':'Hãy kiểm tra hộp thư — liên kết có hiệu lực trong vài phút.', 'auth.signout':'Đăng xuất',
+    'auth.google':'Tiếp tục với Google', 'auth.stay':'Tự động duy trì đăng nhập sau khi đăng nhập một lần.', 'auth.or':'hoặc dùng email',
+    'auth.notLinked':'Tài khoản Google này chưa liên kết với hồ sơ học viên. Hãy đăng nhập bằng email bạn đã dùng khi đặt lịch.',
+    'notes.eval':'Đánh giá buổi học', 'eval.speaking':'Nói', 'eval.vocab':'Từ vựng', 'eval.pronunciation':'Phát âm', 'eval.grammar':'Ngữ pháp',
+    'hw.mark':'Đánh dấu đã hoàn thành', 'hw.done':'Đã hoàn thành', 'notes.review':'Viết đánh giá buổi học'
   },
   ja: {
     'doc.title':'マイページ — WITHMATE KOREAN',
@@ -664,8 +727,12 @@ const I18N = {
     'toast.demoFile':'デモ表示 — Supabase接続後にダウンロードできます。', 'toast.uploaded':'ファイルを追加しました（デモ）。',
     'toast.sent':'メッセージを送信しました（デモ）。', 'toast.tooBig':'20MBを超えています。',
     'foot.demo':'Prototype v1 · デモデータはこのブラウザのみに保存', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
-    'auth.title':'受講生ページにログイン', 'auth.sub':'予約に使ったメールアドレスを入力してください。一度だけ使えるログインリンクをお送りします。',
-    'auth.email':'メールアドレス', 'auth.send':'ログインリンクを送信', 'auth.sent':'受信箱をご確認ください — リンクの有効期限は数分です。', 'auth.signout':'ログアウト'
+    'auth.title':'受講生ページにログイン', 'auth.sub':'Google アカウントでログインするか、予約に使ったメールアドレスを入力してください。一度だけ使えるログインリンクをお送りします。',
+    'auth.email':'メールアドレス', 'auth.send':'ログインリンクを送信', 'auth.sent':'受信箱をご確認ください — リンクの有効期限は数分です。', 'auth.signout':'ログアウト',
+    'auth.google':'Google で続ける', 'auth.stay':'一度ログインすると自動でログインが維持されます。', 'auth.or':'またはメールアドレスで',
+    'auth.notLinked':'この Google アカウントには受講生情報が登録されていません。予約に使ったメールアドレスでログインしてください。',
+    'notes.eval':'レッスン評価', 'eval.speaking':'話す', 'eval.vocab':'語彙', 'eval.pronunciation':'発音', 'eval.grammar':'文法',
+    'hw.mark':'完了にする', 'hw.done':'完了済み', 'notes.review':'レッスンの感想を書く'
   },
   ko: {
     'doc.title':'내 수업 공간 — WITHMATE KOREAN',
@@ -691,8 +758,12 @@ const I18N = {
     'toast.demoFile':'데모 미리보기 — Supabase 연결 후 실제 다운로드가 돼요.', 'toast.uploaded':'파일이 추가됐어요 (데모).',
     'toast.sent':'메시지가 전송됐어요 (데모).', 'toast.tooBig':'20MB를 넘는 파일이에요.',
     'foot.demo':'Prototype v1 · 데모 데이터는 이 브라우저에만 저장돼요', 'foot.rights':'© 2026 Withmate Edu · withmatekorean.com',
-    'auth.title':'학생 포털 로그인', 'auth.sub':'예약할 때 쓴 이메일을 입력하면 일회용 로그인 링크를 보내드려요.',
-    'auth.email':'이메일 주소', 'auth.send':'로그인 링크 보내기', 'auth.sent':'메일함을 확인하세요 — 링크는 몇 분간 유효해요.', 'auth.signout':'로그아웃'
+    'auth.title':'학생 포털 로그인', 'auth.sub':'Google 계정으로 로그인하거나, 예약할 때 쓴 이메일을 입력하면 일회용 로그인 링크를 보내드려요.',
+    'auth.email':'이메일 주소', 'auth.send':'로그인 링크 보내기', 'auth.sent':'메일함을 확인하세요 — 링크는 몇 분간 유효해요.', 'auth.signout':'로그아웃',
+    'auth.google':'Google로 계속하기', 'auth.stay':'한 번 로그인하면 자동으로 유지돼요.', 'auth.or':'또는 이메일로',
+    'auth.notLinked':'이 Google 계정에는 등록된 학생 정보가 없어요. 예약할 때 쓴 이메일로 로그인해 주세요.',
+    'notes.eval':'수업 평가', 'eval.speaking':'말하기', 'eval.vocab':'어휘', 'eval.pronunciation':'발음', 'eval.grammar':'문법',
+    'hw.mark':'완료 / 확인했어요', 'hw.done':'완료됨', 'notes.review':'수업 후기 남기기'
   }
 };
 
@@ -773,15 +844,18 @@ function buildDemoData() {
     { id: 'n3', date: kstDate(-2, 22, 0), upcoming: false, title: 'Lesson 3 · Daily routine & -아요/어요',
       summary: 'Today we practiced the polite present-tense ending -아요/어요 with daily-routine verbs. You did really well with 시간이 있어요 / 시간이 없어요. Next time we’ll connect sentences with -고 and move on to ordering food.',
       homework: 'Workbook p. 42–43\nRecord a 60-second voice note: your morning routine\nWrite 5 sentences using -고 (…and…) and send a photo',
-      vocab: '일어나다 — to get up\n씻다 — to wash up\n출근하다 — to go to work\n점심을 먹다 — to eat lunch\n퇴근하다 — to leave work\n자다 — to sleep' },
+      vocab: '일어나다 — to get up\n씻다 — to wash up\n출근하다 — to go to work\n점심을 먹다 — to eat lunch\n퇴근하다 — to leave work\n자다 — to sleep',
+      eval: { speaking: 4, vocab: 3, pronunciation: 4, grammar: 3, comment: 'Great progress on -아요/어요! Let’s connect sentences with -고 next time.' }, checked: false },
     { id: 'n2', date: kstDate(-6, 22, 0), upcoming: false, title: 'Lesson 2 · Shopping & numbers',
       summary: 'We practiced Sino-Korean numbers for prices and the phrases you need in any shop: 얼마예요? / 이거 주세요 / 너무 비싸요. Great questions about how to ask for a discount politely.',
       homework: 'Read numbers 1–10,000 aloud twice\nWrite 5 short shopping dialogues\nWatch the pronunciation clip on the Files tab',
-      vocab: '얼마예요? — How much is it?\n비싸다 — to be expensive\n싸다 — to be cheap\n깎다 — to give a discount\n이거 주세요 — I’ll take this one' },
+      vocab: '얼마예요? — How much is it?\n비싸다 — to be expensive\n싸다 — to be cheap\n깎다 — to give a discount\n이거 주세요 — I’ll take this one',
+      eval: { speaking: 4, vocab: 4, pronunciation: 3, grammar: 3, comment: 'Nice work with numbers — let’s polish the pronunciation of 싸다 a little more.' }, checked: false },
     { id: 'n1', date: kstDate(-9, 22, 0), upcoming: false, title: 'Lesson 1 · Hangul review & first conversation',
       summary: 'A quick check of Hangul reading, then we introduced ourselves and talked about your plan to spend spring in Seoul on a working holiday. You already read 받침 well — we’ll keep building speed.',
       homework: 'Re-read the “Hangul in 10 Minutes” PDF twice\nIntroduce yourself in three written sentences',
-      vocab: '안녕하세요 — Hello\n저는 ~예요 — I am ~\n반갑습니다 — Nice to meet you\n취미 — hobby\n여행 — travel' }
+      vocab: '안녕하세요 — Hello\n저는 ~예요 — I am ~\n반갑습니다 — Nice to meet you\n취미 — hobby\n여행 — travel',
+      eval: { speaking: 3, vocab: 3, pronunciation: 3, grammar: 2, comment: 'You already read 받침 well — keep building speed.' }, checked: true }
   ];
 
   const files = [
@@ -847,11 +921,21 @@ function renderPass() {
   }
 }
 
+function pendingHomeworkCount() {
+  if (!state.data || !state.data.notes) return 0;
+  return state.data.notes.filter(n => n.homework && String(n.homework).trim() && !n.checked).length;
+}
+function reviewUrl() { return BOOK_URL + '?lang=' + encodeURIComponent(state.lang) + '#reviews'; }
+
 function renderTabs() {
   const unread = unreadForStudent();
   const b = $('#chatBadge');
   b.innerHTML = unread > 0 ? '<span class="badge">' + unread + '</span>' : '';
   $('#notesCount').textContent = state.data.notes.length;
+  const pending = pendingHomeworkCount();
+  const hb = $('#hwBadge');
+  hb.textContent = pending > 0 ? pending : '';
+  hb.hidden = pending <= 0;
   $('#filesCount').textContent = state.data.files.length;
 }
 
@@ -923,6 +1007,61 @@ function vocabPairs(s) {
   });
 }
 
+function evalCardHtml(n) {
+  const ev = n.eval || {};
+  const rows = [['speaking', ev.speaking], ['vocab', ev.vocab], ['pronunciation', ev.pronunciation], ['grammar', ev.grammar]]
+    .filter(([, v]) => typeof v === 'number' && v >= 1 && v <= 5);
+  const comment = (ev.comment || '').trim();
+  if (!rows.length && !comment) return '';
+  let html = '<div class="note-sec"><div class="note-label">' + esc(t('notes.eval')) + '</div><div class="eval-card">';
+  if (rows.length) {
+    html += '<div class="eval-rows">' + rows.map(([k, v]) =>
+      '<div class="eval-row"><span class="eval-name">' + esc(t('eval.' + k)) + '</span>' +
+      '<span class="eval-dots" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => '<i class="' + (i <= v ? 'on' : '') + '"></i>').join('') + '</span>' +
+      '<span class="eval-score">' + v + '/5</span></div>'
+    ).join('') + '</div>';
+  }
+  if (comment) html += '<div class="eval-comment">“' + esc(comment) + '”</div>';
+  html += '</div></div>';
+  return html;
+}
+
+function homeworkCheckHtml(n) {
+  if (!n.homework) return '';
+  return '<div class="note-sec"><div class="note-label">' + esc(t('notes.homework')) + '</div>' +
+    '<div class="hw' + (n.checked ? ' done' : '') + '"><ul>' + lines(n.homework).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+    '<button type="button" class="hw-check' + (n.checked ? ' on' : '') + '" data-hw="' + esc(n.id) + '" aria-pressed="' + (n.checked ? 'true' : 'false') + '">' +
+    '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>' +
+    '<span>' + esc(t(n.checked ? 'hw.done' : 'hw.mark')) + '</span></button></div>';
+}
+
+async function toggleHomework(noteId, btn) {
+  const note = state.data && state.data.notes ? state.data.notes.find(n => n.id === noteId) : null;
+  if (!note) return;
+  const next = !note.checked;
+  if (btn) btn.disabled = true;
+  try {
+    if (state.live) {
+      if (next) {
+        const { error } = await sb.from('homework_checks').upsert(
+          { student_id: state.data.student.id, note_id: noteId },
+          { onConflict: 'student_id,note_id', ignoreDuplicates: true }
+        );
+        if (error) throw error;
+      } else {
+        const { error } = await sb.from('homework_checks')
+          .delete().eq('student_id', state.data.student.id).eq('note_id', noteId);
+        if (error) throw error;
+      }
+    }
+    note.checked = next;
+    renderNotes(); renderTabs();
+  } catch (e) {
+    console.warn(e); showToast(String(e.message || e));
+    if (btn) btn.disabled = false;
+  }
+}
+
 function renderNotes() {
   const d = state.data;
   const body = $('#notesBody');
@@ -939,10 +1078,12 @@ function renderNotes() {
     html += '</div>';
     html += '<h3 class="note-title">' + esc(n.title) + '</h3>';
     if (n.summary) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.summary')) + '</div><div class="note-text">' + esc(n.summary) + '</div></div>';
+    html += evalCardHtml(n);
     if (n.agenda) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.agenda')) + '</div><div class="hw agenda"><ul>' + lines(n.agenda).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>';
     if (n.bring) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.bring')) + '</div><div class="note-text">' + lines(n.bring).map(esc).join('<br>') + '</div></div>';
-    if (n.homework) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.homework')) + '</div><div class="hw"><ul>' + lines(n.homework).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>';
+    html += homeworkCheckHtml(n);
     if (n.vocab) html += '<div class="note-sec"><div class="note-label">' + esc(t('notes.vocab')) + '</div><div class="vocab">' + vocabPairs(n.vocab).map(p => '<div><b>' + esc(p.k) + '</b><span>' + esc(p.v) + '</span></div>').join('') + '</div></div>';
+    html += '<a class="note-review" href="' + esc(reviewUrl()) + '" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span><span>' + esc(t('notes.review')) + '</span></a>';
     html += '</article>';
   });
   body.innerHTML = html;
@@ -1108,7 +1249,9 @@ function mapLiveMessage(m) {
 }
 function mapLiveNote(n) {
   const [y, mo, d] = String(n.lesson_date).split('-').map(Number);
-  return { id: n.id, date: new Date(Date.UTC(y, mo - 1, d, 3, 0, 0)), title: n.title, summary: n.summary || '', homework: n.homework || '', vocab: n.vocab_notes || '', upcoming: false };
+  return { id: n.id, date: new Date(Date.UTC(y, mo - 1, d, 3, 0, 0)), title: n.title, summary: n.summary || '', homework: n.homework || '', vocab: n.vocab_notes || '', upcoming: false,
+    eval: { speaking: n.eval_speaking || null, vocab: n.eval_vocab || null, pronunciation: n.eval_pronunciation || null, grammar: n.eval_grammar || null, comment: n.eval_comment || '' },
+    checked: false };
 }
 
 async function loadLiveData() {
@@ -1120,6 +1263,8 @@ async function loadLiveData() {
   if (te) throw te;
   const { data: msgs } = await sb.from('messages').select('*').eq('thread_id', thread.id).order('created_at', { ascending: true });
   const { data: notes } = await sb.from('lesson_notes').select('*').eq('student_id', st.id).order('lesson_date', { ascending: false });
+  const { data: checks } = await sb.from('homework_checks').select('note_id').eq('student_id', st.id);
+  const checkedIds = new Set((checks || []).map(c => c.note_id));
   const { data: files } = await sb.from('shared_files').select('*').eq('student_id', st.id).order('created_at', { ascending: false });
 
   state.data = {
@@ -1127,7 +1272,7 @@ async function loadLiveData() {
     thread: { id: thread.id },
     nextLesson: null,
     messages: (msgs || []).map(mapLiveMessage),
-    notes: (notes || []).map(mapLiveNote),
+    notes: (notes || []).map(n => Object.assign(mapLiveNote(n), { checked: checkedIds.has(n.id) })),
     files: (files || []).map(f => ({ id: f.id, name: f.file_name, size: f.file_size, by: f.uploaded_by, at: new Date(f.created_at), path: f.storage_path }))
   };
   if (st.language && !new URLSearchParams(location.search).get('lang')) {
@@ -1192,8 +1337,10 @@ function subscribeLive() {
     .subscribe();
 }
 
-function showGate() {
-  $('#gate').hidden = false;
+let gateBound = false;
+function bindGate() {
+  if (gateBound) return;
+  gateBound = true;
   $('#gateForm').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const email = $('#gateEmail').value.trim();
@@ -1205,6 +1352,29 @@ function showGate() {
       $('#gateMsg').textContent = t('auth.sent');
     } catch (e) { $('#gateMsg').hidden = false; $('#gateMsg').textContent = String(e.message || e); }
   });
+  $('#googleBtn').addEventListener('click', async () => {
+    if (!sb) return;
+    const btn = $('#googleBtn'); btn.disabled = true;
+    try {
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: location.origin + location.pathname }
+      });
+      if (error) throw error;
+    } catch (e) {
+      btn.disabled = false;
+      $('#gateMsg').hidden = false; $('#gateMsg').textContent = String(e.message || e);
+    }
+  });
+}
+
+function showGate() {
+  bindGate();
+  const googleOn = WM_CONFIG.GOOGLE_AUTH === true && !!sb;
+  $('#googleBtn').hidden = !googleOn;
+  $('#gateStay').hidden = !googleOn;
+  $('#gateOr').hidden = !googleOn;
+  $('#gate').hidden = false;
 }
 
 /* ── boot ─────────────────────────────────────────────────────────────────── */
@@ -1221,7 +1391,9 @@ async function boot() {
   state.lang = (q && I18N[q]) ? q : ((saved && I18N[saved]) ? saved : 'en');
 
   if (liveConfigured()) {
-    sb = window.supabase.createClient(WM_CONFIG.SUPABASE_URL, WM_CONFIG.SUPABASE_ANON_KEY);
+    sb = window.supabase.createClient(WM_CONFIG.SUPABASE_URL, WM_CONFIG.SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
     try {
       const { data: { session } } = await sb.auth.getSession();
       if (!session) { applyLang(); showGate(); return; }
@@ -1234,8 +1406,14 @@ async function boot() {
       await markReadLive();
       return;
     } catch (e) {
-      console.warn('[portal] live mode failed — falling back to demo:', e);
+      console.warn('[portal] live mode failed:', e);
       state.live = false;
+      const notLinked = /No student record/i.test(String(e && e.message || e));
+      if (notLinked) { try { await sb.auth.signOut(); } catch {} }
+      applyLang(); showGate();
+      $('#gateMsg').hidden = false;
+      $('#gateMsg').textContent = notLinked ? t('auth.notLinked') : String(e && e.message || e);
+      return;
     }
   }
   state.data = buildDemoData();
@@ -1260,6 +1438,8 @@ $('#attachBtn').addEventListener('click', () => pickFile(setPending));
 $('#attachRemove').addEventListener('click', clearPending);
 
 document.addEventListener('click', (e) => {
+  const hwBtn = e.target.closest('[data-hw]');
+  if (hwBtn) { toggleHomework(hwBtn.dataset.hw, hwBtn); return; }
   const dl = e.target.closest('[data-dl]');
   if (dl) { e.preventDefault(); downloadFile(dl.dataset.dl, dl.dataset.name); return; }
   const dz = e.target.closest('#dropZone, #dropZone2');
