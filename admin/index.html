@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Desk — WITHMATE KOREAN</title>
+<meta name="description" content="WITHMATE KOREAN teacher desk — reply to students, publish lesson notes and share study files.">
+<meta name="theme-color" content="#0E2B23">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1EEE7;
+    --surface:#FFFFFF;
+    --forest:#163F33;
+    --forest-deep:#0E2B23;
+    --forest-hover:#0F3026;
+    --ink:#141816;
+    --muted:#5C6560;
+    --gold:#B89758;
+    --gold-soft:#D9C08D;
+    --gold-ink:#8A6B31;
+    --line:rgba(20,24,22,.08);
+    --line-strong:rgba(22,63,51,.28);
+    --stone:#EFECE4;
+    --sage:#E9F0EC;
+    --alert:#B4452F;
+    --serif:'Cormorant Garamond','Noto Serif KR',Georgia,'Times New Roman',serif;
+    --sans:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 460px at 100% -10%, rgba(22,63,51,.07), transparent 60%),radial-gradient(700px 420px at -10% 110%, rgba(184,151,88,.09), transparent 62%)}
+  button,input,textarea{font-family:inherit}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  [hidden]{display:none !important}
+
+  /* ── Top bar (forest) ─────────────────────────────────────── */
+  .topbar{position:relative;z-index:5;height:64px;background:linear-gradient(118deg,#184537 0%,#123A2F 48%,#0E2B23 100%);color:#F7F5F0;border-bottom:1px solid rgba(184,151,88,.35)}
+  .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(184,151,88,.55),transparent);pointer-events:none}
+  .topbar-in{max-width:1760px;height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:13px}
+  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#F7F5F0;flex:none}
+  .brand-tile{width:46px;height:34px;border-radius:4px;background:#F7F5F0;display:flex;align-items:center;justify-content:center;padding:4px 5px;flex:none}
+  .brand-tile img{max-width:100%;max-height:100%;display:block}
+  .brand-word{display:flex;flex-direction:column;line-height:1}
+  .brand-name{font-size:13px;font-weight:600;letter-spacing:.24em;color:#F7F5F0}
+  .brand-sub{font-size:8.5px;font-weight:500;letter-spacing:.36em;color:var(--gold-soft);margin-top:4px}
+  .brand-div{width:1px;height:24px;background:rgba(247,245,240,.18);margin:0 4px}
+  .desk-tag{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+  .desk-tag::before{content:"";width:5px;height:5px;border-radius:99px;background:var(--gold)}
+  .topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .mode-pill{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid rgba(217,192,141,.55);border-radius:999px;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.12em;color:var(--gold-soft);text-transform:uppercase}
+  .top-link{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid rgba(247,245,240,.24);border-radius:999px;font-size:11px;font-weight:600;color:#F7F5F0;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+  .top-link:hover{background:rgba(247,245,240,.1);border-color:rgba(217,192,141,.6)}
+  .top-link svg{width:12px;height:12px;fill:none;stroke:var(--gold-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .user-chip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid rgba(247,245,240,.2);border-radius:999px;background:rgba(247,245,240,.06)}
+  .avatar{width:28px;height:28px;border-radius:999px;background:#F7F5F0;color:var(--forest);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:600;flex:none}
+  .user-chip .u-name{font-size:12px;font-weight:600;color:#F7F5F0;white-space:nowrap}
+
+  /* ── Desk grid ────────────────────────────────────────────── */
+  .desk{position:relative;z-index:1;max-width:1760px;margin:0 auto;padding:14px 18px 16px;display:grid;grid-template-columns:304px minmax(0,1fr) 412px;gap:14px;height:calc(100vh - 64px)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:0 20px 46px -40px rgba(14,43,35,.5)}
+
+  /* ── Left: students ───────────────────────────────────────── */
+  .list-head{padding:15px 14px 11px;border-bottom:1px solid var(--line);flex:none}
+  .list-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .list-title{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1;margin:0;letter-spacing:-.01em}
+  .list-count{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .search{margin-top:11px;position:relative}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+  .search input{width:100%;padding:9px 10px 9px 30px;border:1px solid var(--line);border-radius:2px;background:#FBF9F5;font-size:12.5px;color:var(--ink);outline:none}
+  .search input:focus{border-color:var(--forest);background:#fff}
+  .filters{display:flex;gap:6px;margin-top:9px}
+  .chip-btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+  .chip-btn:hover{color:var(--ink)}
+  .chip-btn.on{background:var(--forest);border-color:var(--forest);color:#F7F5F0}
+  .stu-list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(20,24,22,.18) transparent}
+  .stu-list::-webkit-scrollbar{width:7px}
+  .stu-list::-webkit-scrollbar-thumb{background:rgba(20,24,22,.15);border-radius:99px}
+  .stu{display:flex;gap:10px;padding:12px 13px 12px 14px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;align-items:flex-start;transition:background .12s}
+  .stu:hover{background:#FAF8F3}
+  .stu.on{background:#F6F3EB}
+  .stu.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--forest)}
+  .stu .avatar{width:38px;height:38px;font-size:13.5px;background:var(--stone);color:var(--forest);border:1px solid var(--line);font-family:var(--serif)}
+  .stu.on .avatar{background:var(--forest);color:#F7F5F0;border-color:var(--forest)}
+  .stu-main{min-width:0;flex:1}
+  .stu-row{display:flex;align-items:center;gap:6px}
+  .stu-name{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lang-tag{font-family:var(--mono);font-size:8px;font-weight:600;letter-spacing:.05em;padding:1.5px 5px;border:1px solid rgba(184,151,88,.6);border-radius:3px;color:var(--gold-ink);flex:none;white-space:nowrap}
+  .stu-snip{margin-top:3px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stu.on .stu-snip{color:#4A534E}
+  .stu-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;padding-top:1px}
+  .stu-time{font-family:var(--mono);font-size:9px;color:var(--muted);white-space:nowrap}
+  .unread{min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--alert);color:#fff;font-family:var(--mono);font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(180,69,47,.15)}
+  .stu-credit{font-family:var(--mono);font-size:9px;color:var(--muted);white-space:nowrap}
+  .stu-credit b{color:var(--forest);font-weight:600}
+  .list-empty{padding:30px 16px;text-align:center;font-size:12px;color:var(--muted)}
+  .list-foot{padding:9px 14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex:none}
+  .list-foot b{color:var(--forest);font-weight:600}
+
+  /* ── Center: chat ─────────────────────────────────────────── */
+  .chat-head{display:flex;align-items:center;gap:13px;padding:13px 20px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+  .chat-ava{width:44px;height:44px;border-radius:999px;background:var(--forest);color:#F7F5F0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:600;flex:none;box-shadow:inset 0 0 0 1px rgba(184,151,88,.5)}
+  .chat-id{min-width:0}
+  .chat-name-row{display:flex;align-items:center;gap:8px;min-width:0}
+  .chat-name{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-meta{margin-top:5px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .chat-meta b{color:var(--forest);font-weight:600}
+  .chat-meta i{font-style:normal;color:var(--line-strong)}
+  .chat-head-right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;flex:none}
+  .next-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid rgba(184,151,88,.55);border-radius:999px;font-size:10px;font-weight:600;color:var(--gold-ink);white-space:nowrap}
+  .next-pill svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .head-code{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.03em}
+
+  .chat-body{flex:1;min-height:0;overflow-y:auto;padding:10px 22px 8px;background:linear-gradient(180deg,#FBF9F5 0%,#FAF8F4 100%);scrollbar-width:thin;scrollbar-color:rgba(20,24,22,.18) transparent}
+  .chat-body::-webkit-scrollbar{width:8px}
+  .chat-body::-webkit-scrollbar-thumb{background:rgba(20,24,22,.15);border-radius:99px}
+  .day{display:flex;align-items:center;gap:12px;margin:3px 0 9px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+  .day:first-child{margin-top:0}
+  .day::before,.day::after{content:"";height:1px;background:var(--line);flex:1}
+  .msg{display:flex;gap:9px;margin-bottom:8px;align-items:flex-end}
+  .msg.me{flex-direction:row-reverse}
+  .msg-ava{width:27px;height:27px;border-radius:99px;background:var(--stone);color:var(--forest);font-family:var(--serif);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)}
+  .msg-ava.ghost{visibility:hidden}
+  .msg-col{max-width:76%;display:flex;flex-direction:column;align-items:flex-start}
+  .msg.me .msg-col{align-items:flex-end}
+  .bubble{padding:9px 13px;font-size:13.2px;line-height:1.52;border-radius:14px 2px 14px 14px;background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 0 rgba(20,24,22,.03);white-space:pre-wrap;word-break:break-word}
+  .msg.me .bubble{background:var(--forest);color:#F7F5F0;border-color:var(--forest);border-radius:2px 14px 14px 14px}
+  .msg.is-unread .bubble{border-color:rgba(180,69,47,.6);background:#FFFBF6;box-shadow:0 0 0 3px rgba(180,69,47,.08)}
+  .msg-meta{display:flex;align-items:center;gap:6px;margin-top:3px;padding:0 2px;font-size:10.5px;color:var(--muted)}
+  .msg-meta .newtag{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--alert)}
+  .msg-meta .newtag::before{content:"";width:5px;height:5px;border-radius:99px;background:var(--alert)}
+  .attach{display:flex;align-items:center;gap:10px;margin-top:9px;padding:8px 9px 8px 8px;border:1px solid var(--line);border-radius:4px;background:#FBF9F5;min-width:250px;max-width:100%;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+  .attach:hover{border-color:var(--line-strong);background:#fff}
+  .pdf-tile{width:34px;height:40px;border-radius:3px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.06em;color:var(--alert);flex:none}
+  .attach-info{min-width:0;flex:1}
+  .attach-name{display:block;font-size:12.3px;font-weight:600;line-height:1.3;word-break:break-all}
+  .attach-size{display:block;margin-top:1px;font-size:10px;color:var(--muted)}
+  .attach-dl{width:28px;height:28px;border-radius:99px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--forest);flex:none;background:#fff}
+  .attach-dl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .composer{border-top:1px solid var(--line);background:#fff;flex:none}
+  .quick-row{display:flex;gap:6px;padding:9px 14px 0;flex-wrap:wrap}
+  .quick{appearance:none;border:1px solid var(--line);background:#FBF9F5;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;white-space:nowrap}
+  .quick:hover{border-color:var(--line-strong);color:var(--forest);background:#fff}
+  .attach-preview{display:none;align-items:center;gap:8px;margin:9px 14px 0;padding:6px 8px 6px 10px;border:1px solid var(--line);border-radius:4px;background:#FBF9F5;font-size:12px;color:var(--ink)}
+  .attach-preview.on{display:flex}
+  .attach-preview .pdf-tile{width:24px;height:28px;font-size:6.5px}
+  .attach-preview .file-ready{margin-left:auto;font-size:10px;color:var(--gold-ink);white-space:nowrap}
+  .attach-preview button{appearance:none;border:0;background:transparent;width:22px;height:22px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;flex:none}
+  .attach-preview button:hover{background:var(--stone)}
+  .attach-preview button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .composer-row{display:flex;align-items:center;gap:8px;padding:9px 14px 8px}
+  .icon-btn{width:38px;height:38px;border-radius:99px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--forest);cursor:pointer;flex:none;transition:background .15s,border-color .15s}
+  .icon-btn:hover{background:var(--stone);border-color:var(--line-strong)}
+  .icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #msgInput{flex:1;min-width:0;border:1px solid var(--line);border-radius:2px;background:#FBF9F5;font-size:13.5px;color:var(--ink);padding:10px 12px;outline:none}
+  #msgInput:focus{border-color:var(--forest);background:#fff}
+  #msgInput::placeholder{color:#8A918C}
+  .send-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 13px;border:0;border-radius:2px;background:var(--forest);color:#F7F5F0;font-size:11px;font-weight:700;letter-spacing:.08em;cursor:pointer;flex:none;transition:background .15s,opacity .15s}
+  .send-btn:hover{background:var(--forest-hover)}
+  .send-btn:disabled{opacity:.4;cursor:default}
+  .send-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .composer-hint{display:flex;justify-content:space-between;gap:10px;padding:0 16px 8px;font-size:10px;color:var(--muted)}
+
+  /* ── Right column: note form + files ──────────────────────── */
+  .side-col{display:flex;flex-direction:column;gap:14px;min-height:0}
+  .card-head{padding:13px 16px 11px;border-bottom:1px solid var(--line);flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card-eyebrow{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+  .card-eyebrow::before{content:"";width:14px;height:1px;background:var(--gold);flex:none}
+  .card-title{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.1;margin:5px 0 0;color:var(--ink);letter-spacing:-.01em}
+  .card-sub{margin-top:4px;font-size:11px;color:var(--muted)}
+  .card-badge{font-family:var(--mono);font-size:9.5px;color:var(--muted);padding:3px 8px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;flex:none}
+  .note-form{padding:13px 16px 15px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+  .f-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px}
+  .field label{display:block;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .field label em{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;color:#8A918C}
+  .field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:2px;background:#FBF9F5;padding:8px 10px;font-size:12.5px;line-height:1.5;color:var(--ink);outline:none;resize:vertical;display:block}
+  .field input:focus,.field textarea:focus{border-color:var(--forest);background:#fff;box-shadow:0 0 0 3px rgba(22,63,51,.1)}
+  .field textarea{min-height:54px}
+  .field textarea.rows3{min-height:70px}
+  .btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border:0;border-radius:2px;background:var(--forest);color:#F7F5F0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .15s}
+  .btn-primary:hover{background:var(--forest-hover)}
+  .btn-primary svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .files-card{flex:1;min-height:150px}
+  .files-scroll{flex:1;min-height:0;overflow-y:auto;padding:11px 14px 13px;scrollbar-width:thin}
+  .dropzone{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px dashed rgba(22,63,51,.35);border-radius:5px;background:#FBF9F5;cursor:pointer;text-align:left;width:100%;transition:all .15s;margin-bottom:10px}
+  .dropzone:hover,.dropzone.drag{border-color:var(--forest);background:#fff}
+  .dropzone .ic{width:34px;height:34px;border-radius:99px;background:var(--stone);display:flex;align-items:center;justify-content:center;color:var(--forest);flex:none}
+  .dropzone .ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dropzone b{display:block;font-size:12px;font-weight:600;color:var(--ink)}
+  .dropzone span{display:block;margin-top:1px;font-size:10.5px;color:var(--muted)}
+  .mini-file{display:flex;align-items:center;gap:9px;padding:7px 8px 7px 9px;border:1px solid var(--line);border-radius:4px;margin-bottom:6px;background:#fff}
+  .mini-file .pdf-tile{width:26px;height:31px;font-size:7px}
+  .mini-info{min-width:0;flex:1}
+  .mini-name{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini-meta{margin-top:1px;font-size:10px;color:var(--muted)}
+  .mini-dl{width:26px;height:26px;border-radius:99px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--forest);background:#fff;text-decoration:none;flex:none}
+  .mini-dl:hover{background:var(--stone)}
+  .mini-dl svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .empty-mini{padding:12px 4px;font-size:11.5px;color:var(--muted)}
+
+  /* ── Toast / gate ─────────────────────────────────────────── */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:var(--forest-deep);color:#F7F5F0;padding:11px 18px;border-radius:3px;font-size:12.5px;box-shadow:0 18px 44px -18px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:min(92vw,560px);text-align:center;border:1px solid rgba(184,151,88,.42)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+  .gate-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px 30px 26px;box-shadow:0 30px 70px -40px rgba(14,43,35,.45)}
+  .gate-card img{height:34px;width:auto;display:block;margin-bottom:18px}
+  .gate-card h1{font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
+  .gate-card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 16px}
+  .gate-card label{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .gate-card input{width:100%;padding:12px;border:1px solid var(--line-strong);border-radius:2px;font-size:14px;color:var(--ink);background:#fff;outline:none;margin-bottom:12px}
+  .gate-card input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(22,63,51,.12)}
+  .gate-card button{width:100%;padding:14px;border:0;border-radius:2px;background:var(--forest);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .gate-msg{margin:14px 0 0 !important;padding:10px 12px;background:var(--sage);border-left:2px solid var(--forest);color:var(--forest) !important;font-size:12.5px !important}
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width:1280px){
+    .desk{grid-template-columns:270px minmax(0,1fr) 360px;padding:12px 12px 14px;gap:12px}
+    .topbar-in{padding:0 14px}
+  }
+  @media (max-width:1080px){
+    .desk{grid-template-columns:260px minmax(0,1fr);height:auto;min-height:0}
+    .side-col{grid-column:1 / -1;flex-direction:row;align-items:flex-start}
+    .side-col .card{flex:1;max-height:none}
+    .card.chat-card{height:72vh}
+  }
+  @media (max-width:760px){
+    .topbar{height:auto}
+    .topbar-in{padding:10px 12px;flex-wrap:wrap;height:auto}
+    .brand-div,.desk-tag,.head-code{display:none}
+    .desk{grid-template-columns:1fr;height:auto}
+    .list-card{max-height:46vh}
+    .card.chat-card{height:74vh}
+    .side-col{flex-direction:column}
+    .chat-head{padding:11px 14px;flex-wrap:wrap;gap:10px}
+    .chat-id{flex:1;min-width:0}
+    .chat-name{font-size:20px}
+    .chat-head-right{margin-left:0;width:100%;flex-direction:row;justify-content:flex-start}
+    .chat-body{padding:12px 14px 8px}
+    .quicks{display:none}
+    .send-btn span{display:none}
+    .send-btn{padding:0 12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ TOP BAR ══════════ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://withmatekorean.com/" aria-label="WITHMATE KOREAN">
+      <span class="brand-tile"><img src="../logo-mark.png" alt="" width="817" height="390"></span>
+      <span class="brand-word">
+        <span class="brand-name">WITHMATE</span>
+        <span class="brand-sub">KOREAN</span>
+      </span>
+    </a>
+    <span class="brand-div" aria-hidden="true"></span>
+    <span class="desk-tag">Teacher Desk</span>
+    <div class="topbar-right">
+      <span class="mode-pill" id="modePill">DEMO</span>
+      <a class="top-link" href="../portal/index.html" target="_blank" rel="noopener">
+        <span>학생 화면 보기</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <div class="user-chip">
+        <span class="avatar" aria-hidden="true">준</span>
+        <span class="u-name">Jun · 인준</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ DESK ══════════ -->
+<main class="desk">
+
+  <!-- ── LEFT: students ── -->
+  <section class="card list-card" aria-label="학생 목록">
+    <div class="list-head">
+      <div class="list-top">
+        <h1 class="list-title">Students</h1>
+        <span class="list-count" id="stuCount">5</span>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="이름 · 이메일 검색" autocomplete="off" aria-label="학생 검색">
+      </div>
+      <div class="filters" role="group" aria-label="필터">
+        <button type="button" class="chip-btn on" id="filterAll" data-filter="all">전체</button>
+        <button type="button" class="chip-btn" id="filterUnread" data-filter="unread">미읽음만</button>
+      </div>
+    </div>
+    <div class="stu-list" id="stuList" role="listbox" aria-label="학생"></div>
+    <div class="list-foot">
+      <span id="footLeft">학생 5명 · 미읽음 6</span>
+      <span>답장하면 읽음 처리</span>
+    </div>
+  </section>
+
+  <!-- ── CENTER: chat ── -->
+  <section class="card chat-card" aria-label="대화">
+    <div class="chat-head">
+      <span class="chat-ava" id="chAva">CL</span>
+      <div class="chat-id">
+        <div class="chat-name-row">
+          <span class="chat-name" id="chName">Chloe Lin</span>
+          <span class="lang-tag" id="chLang">繁中</span>
+        </div>
+        <div class="chat-meta" id="chMeta"></div>
+      </div>
+      <div class="chat-head-right">
+        <span class="next-pill" id="chNext"></span>
+      </div>
+    </div>
+
+    <div class="chat-body" id="chatBody" role="log" aria-live="polite"></div>
+
+    <div class="composer">
+      <div class="quick-row quicks" id="quickRow">
+        <button type="button" class="quick" data-q="확인했습니다! 😊">확인했습니다! 😊</button>
+        <button type="button" class="quick" data-q="수고했어요, 정말 잘했어요! 👏">수고했어요! 👏</button>
+        <button type="button" class="quick" data-q="과제 사진 보내주면 제가 바로 봐드릴게요 📚">과제 확인 📚</button>
+        <button type="button" class="quick" data-q="네, 그 시간으로 바꿔드릴게요. Book 페이지에서도 변경할 수 있어요!">일정 변경 OK</button>
+      </div>
+      <div class="attach-preview" id="attachPreview">
+        <span class="pdf-tile">PDF</span>
+        <span id="attachName"></span>
+        <span class="file-ready">첨부됨 — 보내기를 누르세요</span>
+        <button type="button" id="attachRemove" aria-label="첨부 취소">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="composer-row">
+        <button type="button" class="icon-btn" id="attachBtn" aria-label="파일 첨부" title="파일 첨부">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <input type="file" id="chatFile" hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.txt">
+        <input type="text" id="msgInput" placeholder="학생에게 답장을 입력하세요…" autocomplete="off">
+        <button type="button" class="send-btn" id="sendBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          <span>보내기</span>
+        </button>
+      </div>
+      <div class="composer-hint">
+        <span>PDF·이미지·DOCX · 최대 20MB</span>
+        <span>Enter 전송 · Shift + Enter 줄바꿈</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RIGHT: note composer + files ── -->
+  <div class="side-col">
+    <section class="card" aria-label="수업 노트 작성">
+      <div class="card-head">
+        <div>
+          <div class="card-eyebrow">Lesson Note</div>
+          <h2 class="card-title">수업 노트 · 숙제</h2>
+          <p class="card-sub">게시하면 학생의 노트 탭에 바로 보여요.</p>
+        </div>
+        <span class="card-badge" id="noteCount">게시 4</span>
+      </div>
+      <form class="note-form" id="noteForm" novalidate>
+        <div class="f-row">
+          <div class="field">
+            <label for="noteDate">수업 날짜</label>
+            <input type="date" id="noteDate">
+          </div>
+          <div class="field">
+            <label for="noteTitle">제목</label>
+            <input type="text" id="noteTitle" placeholder="Lesson 5 · Ordering food" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="noteSummary">수업 요약</label>
+          <textarea id="noteSummary" class="rows3" placeholder="오늘 수업에서 다룬 내용과 학생의 강점·다음 목표를 적어 주세요."></textarea>
+        </div>
+        <div class="field">
+          <label for="noteHomework">숙제 <em>· 한 줄에 하나</em></label>
+          <textarea id="noteHomework" placeholder="Workbook p. 42–43&#10;Record a 60-second voice note"></textarea>
+        </div>
+        <div class="field">
+          <label for="noteVocab">단어 &amp; 메모 <em>· ‘단어 — 뜻’ 한 줄에 하나</em></label>
+          <textarea id="noteVocab" placeholder="일어나다 — to get up&#10;출근하다 — to go to work"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="publishBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+          <span>노트 게시하기</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="card files-card" aria-label="PDF 자료 공유">
+      <div class="card-head">
+        <div>
+          <div class="card-eyebrow">Study Files</div>
+          <h2 class="card-title">PDF · 자료 공유</h2>
+          <p class="card-sub">올리면 학생의 자료함에 바로 표시돼요.</p>
+        </div>
+        <span class="card-badge" id="fileCount">자료 5</span>
+      </div>
+      <div class="files-scroll">
+        <button type="button" class="dropzone" id="dropZone">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+          <span><b>PDF를 끌어다 놓거나 클릭해서 선택</b><span>PDF·이미지·DOCX · 최대 20MB</span></span>
+        </button>
+        <input type="file" id="filesInput" hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.txt">
+        <div id="fileList"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Teacher sign-in gate (only when Supabase is configured and there is no session) -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <img src="../logo-mark.png" alt="WITHMATE KOREAN" width="817" height="390">
+    <h1>Teacher Desk 로그인</h1>
+    <p>선생님 이메일로 일회용 로그인 링크를 보내드려요. <code>admin_users</code>에 등록된 이메일만 들어올 수 있어요.</p>
+    <form id="gateForm" novalidate>
+      <label for="gateEmail">이메일 주소</label>
+      <input id="gateEmail" type="email" autocomplete="email" required placeholder="withmate.korea@gmail.com">
+      <button type="submit">로그인 링크 받기</button>
+    </form>
+    <p class="gate-msg" id="gateMsg" hidden>메일함을 확인하세요 — 링크는 몇 분간 유효해요.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script>
+/* ============================================================================
+   WITHMATE KOREAN — Teacher Desk (/admin/) prototype v1 · 2026-12-24
+   DEMO MODE : built-in sample students (no network).
+   LIVE MODE : paste the same Supabase URL + anon key as /portal/ (see ../SETUP.md).
+   ========================================================================== */
+const WM_CONFIG = {
+  SUPABASE_URL: 'https://fzgidwqczzsookivmjef.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_Y1pXg4hAzWoVJrpBR-5JaA_YyDlDgV0'  // publishable (anon) key — safe in browser; RLS protects the data
+};
+const TZ = 'Asia/Seoul';
+const MAX_FILE = 20 * 1024 * 1024;
+
+const LANG_TAG = { en:'EN', 'zh-Hant':'繁中', 'zh-Hans':'简中', vi:'VI', ja:'日本語', ko:'한국어' };
+const LANG_FULL = { en:'English', 'zh-Hant':'繁體中文', 'zh-Hans':'简体中文', vi:'Tiếng Việt', ja:'日本語', ko:'한국어' };
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const state = { currentId: null, filter: 'all', search: '', students: [], live: false, pending: null, channel: null };
+
+/* ── date / size helpers (KST) ────────────────────────────────────────────── */
+function kstKey(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); }
+function todayISO() { return kstKey(new Date()); }
+function fmtTime(d) { return new Intl.DateTimeFormat('ko-KR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d); }
+function fmtShort(d) { return new Intl.DateTimeFormat('ko-KR', { timeZone: TZ, month: '2-digit', day: '2-digit' }).format(d); }
+function fmtDayLabel(d) {
+  const k = kstKey(d); const t = kstKey(new Date()); const y = kstKey(new Date(Date.now() - 86400000));
+  if (k === t) return '오늘';
+  if (k === y) return '어제';
+  return new Intl.DateTimeFormat('ko-KR', { timeZone: TZ, month: 'long', day: 'numeric', weekday: 'short' }).format(d);
+}
+function fmtListTime(d) {
+  const k = kstKey(d); const t = kstKey(new Date());
+  return k === t ? fmtTime(d) : fmtShort(d);
+}
+function kstDate(daysFromToday, hh, mm) {
+  const p = todayISO().split('-').map(Number);
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2] + daysFromToday, hh, mm, 0) - 9 * 3600 * 1000);
+}
+function todayAt(hh, mm, fallbackAgoMin) {
+  const d = kstDate(0, hh, mm);
+  return (d.getTime() < Date.now() - 60000) ? d : new Date(Date.now() - fallbackAgoMin * 60000);
+}
+function fmtSize(b) {
+  if (b == null) return '';
+  if (b >= 1048576) return (b / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB';
+  if (b >= 1024) return Math.round(b / 1024) + ' KB';
+  return b + ' B';
+}
+function initials(name) {
+  const w = String(name || '').replace(/\(.*?\)/g, '').replace(/[()]/g, '').trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return '?'.slice(0, 2);
+  if (w.length === 1) return w[0].slice(0, 2).toUpperCase();
+  return (w[0][0] + w[w.length - 1][0]).toUpperCase();
+}
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+}
+function cleanName(n) { return String(n).replace(/[^\w.\-가-힣]+/g, '_').slice(-80); }
+
+/* ── demo data ────────────────────────────────────────────────────────────── */
+function buildDemo() {
+  const now = new Date();
+  let next = kstDate(0, 22, 0);
+  if (next.getTime() <= now.getTime()) next = kstDate(1, 22, 0);
+  const nextLabel = (d) => (fmtDayLabel(d) === '오늘' ? '오늘' : (fmtDayLabel(d) === '어제' ? '어제' : fmtDayLabel(d))) + ' · ' + fmtTime(d) + ' KST';
+
+  const chloeNotes = [
+    { id: 'n4', date: next, upcoming: true, title: 'Lesson 4 · Ordering food & polite requests',
+      summary: 'Tonight we’ll put everything together in real situations: ordering at a café and a restaurant, reading a Korean menu, and choosing between 주세요 and 주시겠어요? for polite requests.',
+      agenda: 'Ordering at a café and a restaurant\nPoliteness: 주세요 vs 주시겠어요?\nReading a Korean menu\nListening practice: a café order',
+      bring: 'The “Ordering Food” worksheet (Study Files)\nA notebook and a glass of water 😊', homework: '', vocab: '' },
+    { id: 'n3', date: kstDate(-2, 22, 0), title: 'Lesson 3 · Daily routine & -아요/어요',
+      summary: 'Today we practiced the polite present-tense ending -아요/어요 with daily-routine verbs. You did really well with 시간이 있어요 / 시간이 없어요. Next time we’ll connect sentences with -고 and move on to ordering food.',
+      homework: 'Workbook p. 42–43\nRecord a 60-second voice note: your morning routine\nWrite 5 sentences using -고 (…and…) and send a photo',
+      vocab: '일어나다 — to get up\n씻다 — to wash up\n출근하다 — to go to work\n점심을 먹다 — to eat lunch\n퇴근하다 — to leave work\n자다 — to sleep' },
+    { id: 'n2', date: kstDate(-6, 22, 0), title: 'Lesson 2 · Shopping & numbers',
+      summary: 'We practiced Sino-Korean numbers for prices and the phrases you need in any shop: 얼마예요? / 이거 주세요 / 너무 비싸요. Great questions about how to ask for a discount politely.',
+      homework: 'Read numbers 1–10,000 aloud twice\nWrite 5 short shopping dialogues\nWatch the pronunciation clip on the Files tab',
+      vocab: '얼마예요? — How much is it?\n비싸다 — to be expensive\n싸다 — to be cheap\n깎다 — to give a discount\n이거 주세요 — I’ll take this one' },
+    { id: 'n1', date: kstDate(-9, 22, 0), title: 'Lesson 1 · Hangul review & first conversation',
+      summary: 'A quick check of Hangul reading, then we introduced ourselves and talked about your plan to spend spring in Seoul on a working holiday.',
+      homework: 'Re-read the “Hangul in 10 Minutes” PDF twice\nIntroduce yourself in three written sentences',
+      vocab: '안녕하세요 — Hello\n저는 ~예요 — I am ~\n반갑습니다 — Nice to meet you\n취미 — hobby\n여행 — travel' }
+  ];
+  const chloeFiles = [
+    { id: 'f1', name: 'Lesson_04_Ordering_Food_Worksheet.pdf', size: 1468006, by: 'teacher', at: kstDate(-1, 10, 15), path: 'demo/Lesson_04_Ordering_Food_Worksheet.pdf' },
+    { id: 'f2', name: 'Polite_Requests_Cheatsheet.pdf', size: 696320, by: 'teacher', at: kstDate(-2, 22, 5), path: 'demo/Polite_Requests_Cheatsheet.pdf' },
+    { id: 'f3', name: 'Daily_Routine_Vocab_List.pdf', size: 430080, by: 'teacher', at: kstDate(-2, 21, 55), path: 'demo/Daily_Routine_Vocab_List.pdf' },
+    { id: 'f4', name: 'My_Homework_Lesson3.pdf', size: 317440, by: 'student', at: kstDate(-1, 20, 10), path: 'demo/My_Homework_Lesson3.pdf' },
+    { id: 'f5', name: 'Hangul_in_10_Minutes.pdf', size: 1258291, by: 'teacher', at: kstDate(-9, 12, 0), path: 'demo/Hangul_in_10_Minutes.pdf' }
+  ];
+
+  return [
+    {
+      id: 's-1', threadId: 't-1', name: 'Chloe Lin', email: 'chloe.lin@example.com', lang: 'zh-Hant',
+      remaining: 7, total: 10, code: 'WM-7K4Q-92XD', nextAt: next, nextLabel: nextLabel(next),
+      notes: chloeNotes, files: chloeFiles,
+      messages: [
+        { id: 'c1', role: 'teacher', at: kstDate(-2, 21, 40), read: true, body: 'Great lesson today, Chloe! Your -아요/어요 pronunciation is getting clearer. Homework is on the Notes tab — send me a photo before class 😊' },
+        { id: 'c2', role: 'teacher', at: kstDate(-1, 10, 15), read: true, body: 'I’ve uploaded our next worksheet under Study Files — “Ordering Food”. Try the first page before class 🍜', attachment: { name: 'Lesson_04_Ordering_Food_Worksheet.pdf', size: 1468006, path: 'demo/Lesson_04_Ordering_Food_Worksheet.pdf' } },
+        { id: 'c3', role: 'student', at: kstDate(-1, 10, 31), read: true, body: 'I downloaded it! The menu vocabulary is fun.' },
+        { id: 'c4', role: 'teacher', at: todayAt(9, 5, 175), read: true, body: 'Quick question for tonight — would you like to practice ordering at a café, a restaurant, or both?' },
+        { id: 'c5', role: 'student', at: todayAt(9, 12, 170), read: true, body: 'Both please! Especially café drinks 🥤' },
+        { id: 'c6', role: 'teacher', at: todayAt(19, 48, 16), read: true, body: 'Perfect — we’ll do both. See you tonight at 22:00 KST! If anything comes up, message me here anytime.' },
+        { id: 'c7', role: 'student', at: todayAt(19, 52, 12), read: false, body: 'Teacher, I think I need to reschedule tonight’s class to tomorrow… is that possible? 🙏' }
+      ]
+    },
+    {
+      id: 's-2', threadId: 't-2', name: 'Trần Thu Hà', email: 'thuha.tran@example.com', lang: 'vi',
+      remaining: 9, total: 10, code: 'WM-5T3H-81BN', nextAt: null, nextLabel: null,
+      notes: [],
+      files: [
+        { id: 'g1', name: 'Hangul_in_10_Minutes.pdf', size: 1258291, by: 'teacher', at: kstDate(-1, 12, 0), path: 'demo/Hangul_in_10_Minutes.pdf' }
+      ],
+      messages: [
+        { id: 'h1', role: 'teacher', at: kstDate(-1, 11, 30), read: true, body: 'Chào Hà! Welcome to WITHMATE KOREAN 🎉 Your 10-lesson pass is ready — you can book your first lesson on the Book page.' },
+        { id: 'h2', role: 'student', at: kstDate(-1, 22, 10), read: true, body: 'Cảm ơn thầy! Em vừa đặt lịch buổi đầu tiên ạ.' },
+        { id: 'h3', role: 'student', at: todayAt(18, 18, 120), read: false, body: 'Thầy ơi, em muốn đổi lịch buổi học sang tối mai được không ạ?' },
+        { id: 'h4', role: 'student', at: todayAt(18, 20, 118), read: false, body: 'Em xin lỗi vì thay đổi đột xuất 🙏' }
+      ]
+    },
+    {
+      id: 's-3', threadId: 't-3', name: 'Wang Lei', email: 'wanglei@example.com', lang: 'zh-Hans',
+      remaining: 2, total: 8, code: 'WM-9A2L-04KZ', nextAt: null, nextLabel: null,
+      notes: [
+        { id: 'w1', date: kstDate(-3, 22, 0), title: 'Lesson 3 · 自我介绍与日常问候',
+          summary: '练习了自我介绍（我叫…，我是…人）和日常问候。发音清楚，接下来练习 -고 连接句子。',
+          homework: '朗读课文第 1 课两遍\n写 5 句自我介绍',
+          vocab: '안녕하세요 — 你好\n저는 ~예요 — 我是 ~\n감사합니다 — 谢谢' }
+      ],
+      files: [
+        { id: 'wl1', name: 'Course_Guide_zh.pdf', size: 842000, by: 'teacher', at: kstDate(-5, 9, 0), path: 'demo/Course_Guide_zh.pdf' }
+      ],
+      messages: [
+        { id: 'wl-1', role: 'teacher', at: kstDate(-4, 9, 0), read: true, body: '王磊，欢迎加入 WITHMATE KOREAN！你的 8 节课课程券已经准备好了。' },
+        { id: 'wl-2', role: 'student', at: kstDate(-4, 9, 12), read: true, body: '谢谢老师！我会好好学习的 😄' },
+        { id: 'wl-3', role: 'student', at: kstDate(-1, 21, 2), read: false, body: '老师，下周可以上课吗？' },
+        { id: 'wl-4', role: 'student', at: kstDate(-1, 21, 3), read: false, body: '我想准备 TOPIK 4 级。' },
+        { id: 'wl-5', role: 'student', at: todayAt(12, 40, 300), read: false, body: '还有，可以帮我看看作文吗？' }
+      ]
+    },
+    {
+      id: 's-4', threadId: 't-4', name: '佐藤 美咲', email: 'misaki.sato@example.com', lang: 'ja',
+      remaining: 4, total: 6, code: 'WM-3S8M-67QP', nextAt: null, nextLabel: null,
+      notes: [
+        { id: 'm1', date: kstDate(-2, 20, 0), title: 'Lesson 2 · 自己紹介とてにをは',
+          summary: '自己紹介の練習と、助詞「てにをは」の使い分けを復習しました。',
+          homework: '自己紹介を音読して録音\n助詞の練習プリント p.8',
+          vocab: '저는 — 私は\n한국어 — 韓国語\n연습하다 — 練習する' }
+      ],
+      files: [],
+      messages: [
+        { id: 'm-1', role: 'teacher', at: kstDate(-2, 20, 50), read: true, body: '美咲さん、こんにちは！今日のレッスンお疲れさまでした。' },
+        { id: 'm-2', role: 'student', at: kstDate(-2, 21, 2), read: true, body: 'ありがとうございました！日本語でメモを取ってもいいですか？' },
+        { id: 'm-3', role: 'teacher', at: kstDate(-2, 21, 5), read: true, body: 'もちろんです 😊' },
+        { id: 'm-4', role: 'student', at: kstDate(-1, 17, 5), read: true, body: '次のレッスン、楽しみにしています！' }
+      ]
+    },
+    {
+      id: 's-5', threadId: 't-5', name: 'Emily Park', email: 'emily.park@example.com', lang: 'en',
+      remaining: 5, total: 10, code: 'WM-8E4P-25VD', nextAt: null, nextLabel: null,
+      notes: [
+        { id: 'e1', date: kstDate(-4, 23, 0), title: 'Lesson 4 · Past tense review',
+          summary: 'We reviewed the past tense -았/었어요 with yesterday’s story topics and practiced asking follow-up questions.',
+          homework: 'Write a 5-sentence diary entry about yesterday\nShadow the dialogue audio twice',
+          vocab: '어제 — yesterday\n먹었어요 — ate\n갔어요 — went' }
+      ],
+      files: [
+        { id: 'e-f1', name: 'Lesson_04_Past_Tense.pdf', size: 920000, by: 'teacher', at: kstDate(-4, 22, 50), path: 'demo/Lesson_04_Past_Tense.pdf' }
+      ],
+      messages: [
+        { id: 'e-1', role: 'teacher', at: kstDate(-5, 9, 0), read: true, body: 'Hi Emily! Great first class yesterday — your reading speed is already improving.' },
+        { id: 'e-2', role: 'student', at: kstDate(-5, 9, 20), read: true, body: 'Thank you! I’m practicing 10 minutes every morning.' },
+        { id: 'e-3', role: 'teacher', at: kstDate(-4, 9, 0), read: true, body: 'That’s exactly the right habit. See you Thursday!' }
+      ]
+    }
+  ];
+}
+
+/* ── selectors ────────────────────────────────────────────────────────────── */
+function current() { return state.students.find(s => s.id === state.currentId) || null; }
+function unreadOf(st) { return st.messages.filter(m => m.role === 'student' && !m.read).length; }
+function lastMsg(st) { const a = st.messages.slice().sort((x, y) => y.at - x.at); return a[0] || null; }
+
+/* ── render: student list ─────────────────────────────────────────────────── */
+function renderList() {
+  const list = $('#stuList');
+  const q = state.search.trim().toLowerCase();
+  let students = state.students.slice().sort((a, b) => {
+    const ua = unreadOf(a) > 0 ? 1 : 0, ub = unreadOf(b) > 0 ? 1 : 0;
+    if (ua !== ub) return ub - ua;
+    return (lastMsg(b)?.at || 0) - (lastMsg(a)?.at || 0);
+  });
+  if (state.filter === 'unread') students = students.filter(s => unreadOf(s) > 0);
+  if (q) students = students.filter(s => (s.name + ' ' + s.email).toLowerCase().includes(q));
+
+  $('#stuCount').textContent = state.students.length;
+  const totalUnread = state.students.reduce((n, s) => n + unreadOf(s), 0);
+  $('#footLeft').innerHTML = '학생 <b>' + state.students.length + '</b>명 · 미읽음 <b>' + totalUnread + '</b>';
+
+  if (!students.length) {
+    list.innerHTML = '<div class="list-empty">' + (state.filter === 'unread' ? '미읽음 메시지가 없어요.' : '검색 결과가 없어요.') + '</div>';
+    return;
+  }
+  list.innerHTML = students.map(st => {
+    const lm = lastMsg(st);
+    const un = unreadOf(st);
+    const snippet = lm ? ((lm.role === 'teacher' ? '나: ' : '') + (lm.body || (lm.attachment ? lm.attachment.name : ''))) : '아직 메시지가 없어요';
+    return '<div class="stu' + (st.id === state.currentId ? ' on' : '') + '" role="option" aria-selected="' + (st.id === state.currentId) + '" data-id="' + esc(st.id) + '">' +
+      '<span class="avatar" aria-hidden="true">' + esc(initials(st.name)) + '</span>' +
+      '<div class="stu-main">' +
+        '<div class="stu-row"><span class="stu-name">' + esc(st.name) + '</span><span class="lang-tag">' + esc(LANG_TAG[st.lang] || st.lang) + '</span></div>' +
+        '<div class="stu-snip">' + esc(snippet) + '</div>' +
+      '</div>' +
+      '<div class="stu-right">' +
+        '<span class="stu-time">' + esc(lm ? fmtListTime(lm.at) : '') + '</span>' +
+        (un > 0 ? '<span class="unread" title="미읽음 ' + un + '">' + un + '</span>' : '') +
+        '<span class="stu-credit">잔여 <b>' + st.remaining + '</b>/' + st.total + '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ── render: chat header + messages ───────────────────────────────────────── */
+function attachmentHtml(att) {
+  if (!att) return '';
+  const nm = att.name || 'file';
+  const sz = att.size != null ? '<span class="attach-size">' + esc(fmtSize(att.size)) + '</span>' : '';
+  return '<a class="attach" href="#" data-dl="' + esc(att.path || '') + '" data-name="' + esc(nm) + '">' +
+    '<span class="pdf-tile">' + (/\.pdf$/i.test(nm) ? 'PDF' : 'FILE') + '</span>' +
+    '<span class="attach-info"><span class="attach-name">' + esc(nm) + '</span>' + sz + '</span>' +
+    '<span class="attach-dl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span>' +
+    '</a>';
+}
+
+function renderHeader() {
+  const st = current(); if (!st) return;
+  $('#chAva').textContent = initials(st.name);
+  $('#chName').textContent = st.name;
+  $('#chLang').textContent = LANG_TAG[st.lang] || st.lang;
+  const used = Math.max(0, st.total - st.remaining);
+  $('#chMeta').innerHTML = '<span>' + esc(LANG_FULL[st.lang] || st.lang) + '</span><i>·</i><span>' + esc(st.email) + '</span><i>·</i><span>수업권 <b>잔여 ' + st.remaining + '/' + st.total + '</b> (' + used + '회 사용)</span>';
+  const nx = $('#chNext');
+  if (st.nextLabel) {
+    nx.hidden = false;
+    nx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg><span>다음 수업 · ' + esc(st.nextLabel) + '</span>';
+  } else {
+    nx.hidden = true; nx.innerHTML = '';
+  }
+}
+
+function renderChat(scroll) {
+  const st = current();
+  const body = $('#chatBody');
+  if (!st) { body.innerHTML = '<div class="list-empty">학생을 선택해 주세요.</div>'; return; }
+  const msgs = st.messages.slice().sort((a, b) => a.at - b.at);
+  const todayKey = kstKey(new Date());
+  let html = ''; let lastDay = null; let prevRole = null;
+
+  msgs.forEach(m => {
+    const key = kstKey(m.at);
+    if (key !== lastDay) {
+      html += '<div class="day">' + esc(key === todayKey ? '오늘' : fmtDayLabel(m.at)) + '</div>';
+      lastDay = key; prevRole = null;
+    }
+    const me = m.role === 'teacher';
+    const unread = !me && !m.read;
+    const showAva = !me && prevRole !== 'student';
+    html += '<div class="msg' + (me ? ' me' : '') + (unread ? ' is-unread' : '') + '" data-id="' + esc(m.id) + '">';
+    if (!me) html += '<span class="msg-ava' + (showAva ? '' : ' ghost') + '" aria-hidden="true">' + esc(initials(st.name)) + '</span>';
+    html += '<div class="msg-col">';
+    if (m.body || !m.attachment) html += '<div class="bubble">' + esc(m.body) + attachmentHtml(m.attachment) + '</div>';
+    else html += '<div class="bubble" style="padding:9px">' + attachmentHtml(m.attachment) + '</div>';
+    html += '<div class="msg-meta">';
+    if (unread) html += '<span class="newtag">읽지 않음</span><span>·</span>';
+    html += '<span>' + esc(fmtTime(m.at)) + '</span>';
+    html += '</div></div></div>';
+    prevRole = m.role;
+  });
+  body.innerHTML = html;
+  if (scroll !== false) body.scrollTop = body.scrollHeight;
+}
+
+function renderSide() {
+  const st = current();
+  if (!st) return;
+  $('#noteCount').textContent = '게시 ' + st.notes.length;
+  $('#fileCount').textContent = '자료 ' + st.files.length;
+  const list = $('#fileList');
+  if (!st.files.length) { list.innerHTML = '<div class="empty-mini">아직 공유한 자료가 없어요.</div>'; return; }
+  list.innerHTML = st.files.slice().sort((a, b) => b.at - a.at).map(f =>
+    '<div class="mini-file">' +
+      '<span class="pdf-tile">' + (/\.pdf$/i.test(f.name) ? 'PDF' : 'FILE') + '</span>' +
+      '<div class="mini-info"><div class="mini-name" title="' + esc(f.name) + '">' + esc(f.name) + '</div>' +
+      '<div class="mini-meta">' + esc(fmtSize(f.size)) + ' · ' + esc(fmtShort(f.at)) + ' · ' + (f.by === 'teacher' ? '내가 공유' : '학생 업로드') + '</div></div>' +
+      '<a class="mini-dl" href="#" data-dl="' + esc(f.path || '') + '" data-name="' + esc(f.name) + '" aria-label="열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a>' +
+    '</div>'
+  ).join('');
+}
+
+function renderAll(scroll) {
+  renderList(); renderHeader(); renderChat(scroll); renderSide();
+}
+
+function selectStudent(id, opts) {
+  state.currentId = id;
+  clearPending();
+  renderAll(true);
+  if (!opts || opts.keepForm !== true) $('#noteForm').reset();
+  $('#noteDate').value = todayISO();
+  const st = current();
+  if (st) $('#noteTitle').placeholder = 'Lesson ' + (st.notes.length + 1) + ' · ' + '제목';
+}
+
+/* ── send ─────────────────────────────────────────────────────────────────── */
+async function sendReply() {
+  const st = current(); if (!st) return;
+  const input = $('#msgInput');
+  const body = input.value.trim();
+  const att = state.pending;
+  if (!body && !att) return;
+  $('#sendBtn').disabled = true;
+  try {
+    if (state.live) {
+      await liveSend(st, body, att);
+    } else {
+      st.messages.push({ id: 'm' + Date.now(), role: 'teacher', at: new Date(), read: true, body,
+        attachment: att ? { name: att.name, size: att.size, path: att.path || ('demo/' + att.name) } : null });
+      st.messages.forEach(m => { if (m.role === 'student') m.read = true; });
+      input.value = ''; clearPending();
+      renderList(); renderChat(true);
+      showToast(st.name + '님에게 답장을 보냈어요 (데모)');
+    }
+    input.value = ''; clearPending(); input.focus();
+  } catch (e) {
+    console.warn(e); showToast(String(e.message || e));
+  } finally {
+    $('#sendBtn').disabled = false;
+  }
+}
+
+function setPending(file) {
+  if (file.size > MAX_FILE) { showToast('20MB를 넘는 파일은 첨부할 수 없어요.'); return; }
+  state.pending = { name: file.name, size: file.size, file };
+  $('#attachName').textContent = file.name + ' · ' + fmtSize(file.size);
+  $('#attachPreview').classList.add('on');
+}
+function clearPending() {
+  state.pending = null;
+  $('#attachPreview').classList.remove('on');
+  $('#attachName').textContent = '';
+  const f = $('#chatFile'); if (f) f.value = '';
+}
+
+let fileInput = null;
+function pickFile(onPick) {
+  if (!fileInput) { fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.hidden = true; fileInput.accept = '.pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.txt'; document.body.appendChild(fileInput); }
+  fileInput.value = '';
+  fileInput.onchange = () => { const f = fileInput.files && fileInput.files[0]; if (f) onPick(f); };
+  fileInput.click();
+}
+
+/* ── publish note ─────────────────────────────────────────────────────────── */
+async function publishNote(ev) {
+  if (ev) ev.preventDefault();
+  const st = current(); if (!st) return;
+  const title = $('#noteTitle').value.trim();
+  if (!title) { showToast('노트 제목을 입력해 주세요.'); $('#noteTitle').focus(); return; }
+  const dateStr = $('#noteDate').value || todayISO();
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const note = {
+    id: 'n' + Date.now(),
+    date: new Date(Date.UTC(y, m - 1, d, 3, 0, 0)),
+    title,
+    summary: $('#noteSummary').value.trim(),
+    homework: $('#noteHomework').value.trim(),
+    vocab: $('#noteVocab').value.trim()
+  };
+  $('#publishBtn').disabled = true;
+  try {
+    if (state.live) await livePublishNote(st, note, dateStr);
+    else st.notes.push(note);
+    st.notes.sort((a, b) => b.date - a.date);
+    $('#noteForm').reset(); $('#noteDate').value = todayISO();
+    renderSide(); renderList();
+    showToast('수업 노트를 게시했어요 — ' + st.name + '님의 노트 탭에 바로 표시됩니다' + (state.live ? '' : ' (데모)'));
+  } catch (e) {
+    console.warn(e); showToast(String(e.message || e));
+  } finally {
+    $('#publishBtn').disabled = false;
+  }
+}
+
+/* ── share file ───────────────────────────────────────────────────────────── */
+async function shareFile(file) {
+  const st = current(); if (!st) return;
+  if (file.size > MAX_FILE) { showToast('20MB를 넘는 파일은 올릴 수 없어요.'); return; }
+  try {
+    if (state.live) {
+      await liveShareFile(st, file);
+    } else {
+      st.files.unshift({ id: 'f' + Date.now(), name: file.name, size: file.size, by: 'teacher', at: new Date(), path: 'demo/' + file.name });
+      renderSide(); renderList();
+      showToast(st.name + '님의 자료함에 공유했어요 (데모)');
+    }
+  } catch (e) { console.warn(e); showToast(String(e.message || e)); }
+}
+
+/* ── download ─────────────────────────────────────────────────────────────── */
+async function downloadFile(path) {
+  if (!path) return;
+  if (state.live) {
+    try {
+      const { data, error } = await sb.storage.from('shared-files').createSignedUrl(path, 300);
+      if (error) throw error;
+      window.open(data.signedUrl, '_blank', 'noopener');
+    } catch (e) { console.warn(e); showToast(String(e.message || e)); }
+  } else showToast('데모 미리보기 — Supabase 연결 후 실제 파일이 열려요.');
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   SUPABASE LIVE ADAPTER (same WM_CONFIG as /portal/)
+   ════════════════════════════════════════════════════════════════════════════ */
+let sb = null;
+function liveConfigured() { return !!(WM_CONFIG.SUPABASE_URL && WM_CONFIG.SUPABASE_ANON_KEY && window.supabase && window.supabase.createClient); }
+function mapLiveMsg(m) {
+  return { id: m.id, role: m.sender_role, body: m.body || '', at: new Date(m.created_at),
+    read: m.sender_role === 'student' ? !!m.read_at : true,
+    attachment: m.attachment_url ? { name: m.attachment_name || 'file', size: null, path: m.attachment_url } : null };
+}
+function mapLiveNote(n) {
+  const [y, mo, d] = String(n.lesson_date).split('-').map(Number);
+  return { id: n.id, date: new Date(Date.UTC(y, mo - 1, d, 3, 0, 0)), title: n.title, summary: n.summary || '', homework: n.homework || '', vocab: n.vocab_notes || '' };
+}
+
+async function loadLiveAdmin() {
+  const { data: students, error } = await sb.from('students').select('*').order('created_at', { ascending: true });
+  if (error) throw error;
+  const { data: threads } = await sb.from('threads').select('*');
+  const { data: msgs } = await sb.from('messages').select('*').order('created_at', { ascending: true }).limit(600);
+  const { data: notes } = await sb.from('lesson_notes').select('*').order('lesson_date', { ascending: false });
+  const { data: files } = await sb.from('shared_files').select('*').order('created_at', { ascending: false });
+
+  const tByStudent = {}; (threads || []).forEach(t => { tByStudent[t.student_id] = t; });
+  state.students = (students || []).map(s => {
+    const th = tByStudent[s.id];
+    return {
+      id: s.id, threadId: th ? th.id : null, name: s.name, email: s.email, lang: s.language,
+      remaining: s.remaining_credits, total: s.total_credits, code: s.booking_code || '',
+      nextAt: null, nextLabel: null,
+      notes: (notes || []).filter(n => n.student_id === s.id).map(mapLiveNote),
+      files: (files || []).filter(f => f.student_id === s.id).map(f => ({ id: f.id, name: f.file_name, size: f.file_size, by: f.uploaded_by, at: new Date(f.created_at), path: f.storage_path })),
+      messages: (msgs || []).filter(m => th && m.thread_id === th.id).map(mapLiveMsg)
+    };
+  });
+  if (!state.currentId && state.students.length) state.currentId = state.students[0].id;
+}
+
+async function liveSend(st, body, att) {
+  let path = null, name = null;
+  if (att && att.file) {
+    path = st.id + '/' + Date.now() + '_' + cleanName(att.name);
+    const up = await sb.storage.from('shared-files').upload(path, att.file, { upsert: false });
+    if (up.error) throw up.error;
+    name = att.name;
+  }
+  if (!st.threadId) throw new Error('이 학생에게 아직 대화방이 없어요.');
+  const { data: row, error } = await sb.from('messages').insert({
+    thread_id: st.threadId, sender_role: 'teacher', body, attachment_url: path, attachment_name: name
+  }).select().single();
+  if (error) throw error;
+  const m = mapLiveMsg(row);
+  if (!st.messages.some(x => x.id === m.id)) st.messages.push(m);
+  st.messages.forEach(x => { if (x.role === 'student') x.read = true; });
+  renderList(); renderChat(true);
+  sb.rpc('mark_thread_read', { p_thread: st.threadId }).catch(() => {});
+  showToast(st.name + '님에게 답장을 보냈어요');
+}
+
+async function livePublishNote(st, note, dateStr) {
+  const { data: row, error } = await sb.from('lesson_notes').insert({
+    student_id: st.id, lesson_date: dateStr, title: note.title, summary: note.summary, homework: note.homework, vocab_notes: note.vocab
+  }).select().single();
+  if (error) throw error;
+  st.notes.push(mapLiveNote(row));
+}
+
+async function liveShareFile(st, file) {
+  const path = st.id + '/' + Date.now() + '_' + cleanName(file.name);
+  const up = await sb.storage.from('shared-files').upload(path, file, { upsert: false });
+  if (up.error) throw up.error;
+  const { data: row, error } = await sb.from('shared_files').insert({
+    student_id: st.id, uploaded_by: 'teacher', file_name: file.name, storage_path: path, file_size: file.size
+  }).select().single();
+  if (error) throw error;
+  st.files.unshift({ id: row.id, name: row.file_name, size: row.file_size, by: row.uploaded_by, at: new Date(row.created_at), path: row.storage_path });
+  renderSide(); renderList();
+  showToast(st.name + '님의 자료함에 공유했어요');
+}
+
+function subscribeLive() {
+  if (state.channel) sb.removeChannel(state.channel);
+  state.channel = sb.channel('desk-messages')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+      const m = mapLiveMsg(payload.new);
+      const st = state.students.find(s => s.threadId === payload.new.thread_id);
+      if (!st) return;
+      if (st.messages.some(x => x.id === m.id)) return;
+      st.messages.push(m);
+      renderList();
+      if (st.id === state.currentId) renderChat(true);
+    })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages' }, payload => {
+      const st = state.students.find(s => s.threadId === payload.new.thread_id);
+      if (!st) return;
+      const i = st.messages.findIndex(x => x.id === payload.new.id);
+      if (i >= 0) { st.messages[i] = mapLiveMsg(payload.new); renderList(); if (st.id === state.currentId) renderChat(false); }
+    })
+    .subscribe();
+}
+
+function showGate() {
+  $('#gate').hidden = false;
+  $('#gateForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const email = $('#gateEmail').value.trim(); if (!email) return;
+    try {
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0] } });
+      if (error) throw error;
+      $('#gateMsg').hidden = false; $('#gateMsg').textContent = '메일함을 확인하세요 — 링크는 몇 분간 유효해요.';
+    } catch (e) { $('#gateMsg').hidden = false; $('#gateMsg').textContent = String(e.message || e); }
+  });
+}
+
+/* ── boot ─────────────────────────────────────────────────────────────────── */
+async function boot() {
+  $('#noteDate').value = todayISO();
+  if (liveConfigured()) {
+    sb = window.supabase.createClient(WM_CONFIG.SUPABASE_URL, WM_CONFIG.SUPABASE_ANON_KEY);
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { showGate(); return; }
+      state.live = true; $('#modePill').textContent = 'LIVE';
+      await loadLiveAdmin();
+      selectStudent(state.currentId, { keepForm: false });
+      subscribeLive();
+      return;
+    } catch (e) {
+      console.warn('[admin] live mode failed — falling back to demo:', e);
+      state.live = false;
+    }
+  }
+  state.students = buildDemo();
+  selectStudent(state.students[0].id, { keepForm: false });
+}
+
+/* ── events ───────────────────────────────────────────────────────────────── */
+$('#stuList').addEventListener('click', (e) => {
+  const el = e.target.closest('.stu'); if (!el) return;
+  selectStudent(el.dataset.id);
+});
+$('#searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderList(); });
+$$('.chip-btn').forEach(b => b.addEventListener('click', () => {
+  state.filter = b.dataset.filter;
+  $$('.chip-btn').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+}));
+$('#sendBtn').addEventListener('click', sendReply);
+$('#msgInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendReply(); } });
+$('#attachBtn').addEventListener('click', () => pickFile(setPending));
+$('#attachRemove').addEventListener('click', clearPending);
+$('#quickRow').addEventListener('click', (e) => {
+  const b = e.target.closest('.quick'); if (!b) return;
+  const input = $('#msgInput'); input.value = b.dataset.q; input.focus();
+});
+$('#noteForm').addEventListener('submit', publishNote);
+$('#dropZone').addEventListener('click', () => pickFile(shareFile));
+['dragenter', 'dragover'].forEach(ev => $('#dropZone').addEventListener(ev, (e) => { e.preventDefault(); $('#dropZone').classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => $('#dropZone').addEventListener(ev, (e) => { e.preventDefault(); $('#dropZone').classList.remove('drag'); }));
+$('#dropZone').addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) shareFile(f); });
+document.addEventListener('click', (e) => {
+  const dl = e.target.closest('[data-dl]');
+  if (dl) { e.preventDefault(); downloadFile(dl.dataset.dl); }
+});
+
+boot();
+</script>
+</body>
+</html>
