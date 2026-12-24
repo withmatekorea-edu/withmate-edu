@@ -1029,7 +1029,7 @@
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$18</span></p>
         <p class="pkg-discount" data-discount hidden></p>
         <span class="pkg-spacer"></span>
-        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+        <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
@@ -1044,7 +1044,7 @@
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$17</span></p>
         <p class="pkg-discount" data-discount>Save $5 · 6% OFF</p>
         <span class="pkg-spacer"></span>
-        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+        <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
@@ -1060,7 +1060,7 @@
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$16.50</span></p>
         <p class="pkg-discount" data-discount>Save $15 · 8% OFF</p>
         <span class="pkg-spacer"></span>
-        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+        <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
@@ -1075,7 +1075,7 @@
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$16</span></p>
         <p class="pkg-discount" data-discount>Save $40 · 11% OFF</p>
         <span class="pkg-spacer"></span>
-        <a class="pkg-cta" href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener">
+        <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
@@ -2248,6 +2248,9 @@
     });
     var lbl = document.getElementById("langBtnLabel");
     if (lbl) lbl.textContent = LANG_LABEL[lang] || "EN";
+    document.querySelectorAll("a.pkg-cta").forEach(function(a){
+      a.setAttribute("href", "https://withmatekorean.com/book/?lang=" + encodeURIComponent(lang));
+    });
     renderPrices();
     try { localStorage.setItem("wm_lang", lang); } catch (e) {}
   }
