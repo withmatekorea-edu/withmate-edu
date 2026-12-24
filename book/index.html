@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Lesson — WITHMATE KOREAN</title>
+<meta name="description" content="Book a 1:1 Korean lesson online — free 25-minute trial lesson, live 30-day calendar and instant confirmation with a Zoom link.">
+<meta name="theme-color" content="#163F33">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WITHMATE KOREAN">
+<meta property="og:title" content="Book a Lesson — WITHMATE KOREAN">
+<meta property="og:description" content="1:1 private Korean coaching · Free 25-minute trial · Live 30-day booking calendar.">
+<meta property="og:url" content="https://withmatekorean.com/book/">
+<meta property="og:image" content="https://withmatekorean.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Noto+Serif+KR:wght@500;600&family=Noto+Serif+SC:wght@500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F7F5F0;
+    --surface:#FFFFFF;
+    --forest:#163F33;
+    --forest-deep:#0E2B23;
+    --forest-hover:#0F3026;
+    --ink:#141816;
+    --muted:#5C6560;
+    --gold:#B89758;
+    --gold-soft:#D9C08D;
+    --gold-deep:#8E7238;
+    --line:rgba(20,24,22,.08);
+    --line-strong:rgba(22,63,51,.28);
+    --serif:'Cormorant Garamond','Noto Serif KR','Noto Serif TC','Noto Serif SC','Noto Serif JP',Georgia,'Times New Roman',serif;
+    --sans:'Inter','Noto Sans KR','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --container:1200px;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --stone:#EFECE4;
+    --danger:#8A3B2A;
+    --ok:#1F6B4E;
+  }
+  html[lang="zh-Hant"]{
+    --sans:'Inter','Noto Sans TC','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif TC','Noto Serif KR',Georgia,serif;
+  }
+  html[lang="zh-Hans"]{
+    --sans:'Inter','Noto Sans SC','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif SC','Noto Serif KR',Georgia,serif;
+  }
+  html[lang="ja"]{
+    --sans:'Inter','Noto Sans JP','Noto Sans KR',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif JP','Noto Serif KR',Georgia,serif;
+  }
+  html[lang="ko"]{
+    --sans:'Inter','Noto Sans KR','Noto Sans TC',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --serif:'Cormorant Garamond','Noto Serif KR','Noto Serif TC',Georgia,serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit}
+  h1,h2,h3,p,figure,blockquote{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  [hidden]{display:none!important}
+  ::selection{background:rgba(184,151,88,.28)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  .icon{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .icon-fill{fill:currentColor;stroke:none}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:1px solid transparent;border-radius:2px;cursor:pointer;text-decoration:none;
+    font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,opacity .2s ease;
+  }
+  .btn svg{width:15px;height:15px}
+  .btn-primary{background:var(--forest);color:#fff;padding:16px 28px}
+  .btn-primary:hover{background:var(--forest-hover)}
+  .btn-primary:disabled{opacity:.55;cursor:default}
+  .btn-outline{border-color:var(--line-strong);color:var(--forest);background:transparent;padding:13px 22px}
+  .btn-outline:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .btn{letter-spacing:.05em}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--forest);
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);flex:0 0 auto}
+  .sec-no{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;line-height:1;color:var(--gold)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .eyebrow{letter-spacing:.14em}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,245,240,.9);
+    -webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{max-width:var(--container);margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;gap:18px}
+  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+  .brand-mark{height:28px;width:auto}
+  .brand-word{display:flex;flex-direction:column;line-height:1}
+  .brand-name{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--ink)}
+  .brand-sub{font-size:8.5px;font-weight:500;letter-spacing:.36em;color:var(--muted);margin-top:4px}
+  .header-spacer{flex:1 1 auto}
+  .back-link{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap;
+    font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--forest);
+    padding:8px 14px 8px 11px;border:1px solid rgba(184,151,88,.55);border-radius:999px;
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .back-link svg{width:13px;height:13px;stroke-width:1.8}
+  .back-link:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+
+  .lang-dd{position:relative}
+  .lang-btn{
+    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 11px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);
+    color:var(--ink);cursor:pointer;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1;
+    white-space:nowrap;transition:border-color .2s ease,background-color .2s ease;
+  }
+  .lang-btn:hover{border-color:var(--line-strong)}
+  .lang-btn .globe{width:15px;height:15px;color:var(--forest)}
+  .lang-btn .chev{width:12px;height:12px;color:var(--muted);transition:transform .2s ease}
+  .lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .lang-menu{
+    position:absolute;right:0;top:calc(100% + 10px);z-index:70;min-width:176px;padding:6px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 26px 54px -26px rgba(22,63,51,.4),0 2px 6px rgba(20,24,22,.05);
+  }
+  .lang-menu[hidden]{display:none}
+  .lang-menu button{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
+    appearance:none;border:0;background:transparent;cursor:pointer;text-align:left;
+    padding:10px 12px;border-radius:9px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink);line-height:1.3;
+  }
+  .lang-menu button:hover{background:var(--bg)}
+  .lang-menu button[aria-current="true"]{background:var(--bg);color:var(--forest);font-weight:600}
+  .lang-menu button svg{width:14px;height:14px;color:var(--forest);opacity:0;flex:0 0 auto}
+  .lang-menu button[aria-current="true"] svg{opacity:1}
+
+  /* ---------- Page head ---------- */
+  .book-head{padding:54px 0 10px}
+  .book-head-inner{max-width:var(--container);margin:0 auto;padding:0 32px}
+  .book-title{
+    font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.8vw,64px);line-height:1.02;letter-spacing:-.015em;
+    color:var(--ink);margin-top:18px;max-width:820px;
+  }
+  .book-title em{font-style:italic;color:var(--forest)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .book-title{line-height:1.18;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .book-sub{margin-top:16px;max-width:600px;font-size:15.5px;line-height:1.75;color:var(--muted)}
+  .book-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);max-width:820px}
+  .book-meta span{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+  .book-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+
+  /* ---------- Main booking area ---------- */
+  .book-main{padding:30px 0 86px}
+  .book-wrap{max-width:var(--container);margin:0 auto;padding:0 32px}
+
+  .mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+  .mode-tab{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;
+    padding:20px 24px 19px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.55);color:var(--ink);
+    transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease;
+  }
+  .mode-tab:hover{border-color:rgba(184,151,88,.6)}
+  .mode-tab[aria-selected="true"]{
+    background:var(--forest);border-color:var(--forest);color:#F7F5F0;
+    box-shadow:0 24px 44px -32px rgba(22,63,51,.65);
+  }
+  .mode-tab[aria-selected="true"]::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:2px;background:var(--gold)}
+  .mode-kicker{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+  .mode-tab[aria-selected="true"] .mode-kicker{color:var(--gold-soft)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .mode-kicker{letter-spacing:.08em}
+  .mode-name{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.15;letter-spacing:-.005em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .mode-name{line-height:1.3}
+  .mode-detail{font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .mode-tab[aria-selected="true"] .mode-detail{color:rgba(247,245,240,.72)}
+
+  .book-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:22px;align-items:start}
+  #pickCard{scroll-margin-top:88px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:28px 28px 26px;
+    box-shadow:0 30px 60px -46px rgba(22,63,51,.32);
+  }
+  .card-kicker{display:flex;align-items:center;gap:9px;margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .card-kicker .step-no{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border:1px solid rgba(184,151,88,.6);border-radius:999px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-deep)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .card-kicker{letter-spacing:.08em}
+
+  /* ---------- Calendar ---------- */
+  .cal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .cal-month{font-family:var(--serif);font-size:31px;font-weight:600;line-height:1.1;letter-spacing:-.005em;color:var(--ink)}
+  .cal-nav{display:flex;gap:6px;flex:0 0 auto}
+  .cal-nav-btn{
+    appearance:none;width:38px;height:38px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--forest);
+    transition:border-color .2s ease,background-color .2s ease,color .2s ease;
+  }
+  .cal-nav-btn svg{width:15px;height:15px}
+  .cal-nav-btn:hover:not(:disabled){border-color:var(--forest);background:var(--forest);color:#fff}
+  .cal-nav-btn:disabled{opacity:.32;cursor:default}
+  .cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:6px}
+  .cal-weekdays span{padding:4px 0 8px;text-align:center;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .day{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    height:54px;border:0;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;
+    font-family:var(--sans);font-size:15px;font-weight:600;line-height:1;padding:0;
+    transition:background-color .16s ease,color .16s ease,box-shadow .16s ease;
+  }
+  .day .day-num{font-variant-numeric:tabular-nums}
+  .day .day-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .day.has-slots:hover{background:rgba(184,151,88,.16)}
+  .day.is-none{color:rgba(20,24,22,.3);cursor:default}
+  .day.is-out{color:rgba(20,24,22,.22);cursor:default}
+  .day.is-empty{pointer-events:none;visibility:hidden}
+  .day.is-today{box-shadow:inset 0 0 0 1px var(--gold)}
+  .day.is-selected{background:var(--forest);color:#fff;box-shadow:0 0 0 1px var(--forest),0 14px 26px -16px rgba(22,63,51,.7)}
+  .day.is-selected .day-dot{background:var(--gold-soft)}
+  .day.is-selected.is-today{box-shadow:0 0 0 1px var(--forest),inset 0 0 0 2px var(--gold-soft)}
+  .day:disabled{cursor:default}
+  .day.is-loading .day-num{opacity:.35}
+
+  .cal-state{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+  .cal-state.is-error{color:var(--danger);font-weight:600}
+  .link-btn{
+    appearance:none;border:0;background:transparent;padding:0;cursor:pointer;
+    font-size:12.5px;font-weight:600;color:var(--forest);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(184,151,88,.6);
+  }
+  .link-btn:hover{text-decoration-color:var(--forest)}
+
+  .cal-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .cal-legend{display:flex;flex-wrap:wrap;gap:8px 18px}
+  .cal-legend span{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .dot-avail{background:var(--gold)}
+  .dot-none{background:rgba(20,24,22,.16)}
+  .dot-today{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .cal-note{margin-top:10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+
+  /* ---------- Slots + form card ---------- */
+  .pick-date{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.005em;color:var(--ink)}
+  .pick-date.is-prompt{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);line-height:1.5}
+  .slot-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:20px;margin-top:6px}
+  .slot-count{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--gold-deep)}
+  .slot-state{margin-top:12px;font-size:13px;color:var(--muted)}
+  .slot-state:empty{display:none}
+  .slot-state.is-error{color:var(--danger);font-weight:600}
+  .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .slots:empty{display:none}
+  .slot{
+    appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    padding:10px 6px 9px;border:1px solid var(--line);border-radius:4px;background:#FBFAF6;cursor:pointer;color:var(--ink);
+    transition:border-color .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease;
+  }
+  .slot:hover{border-color:var(--forest);background:#fff}
+  .slot-main{display:inline-flex;align-items:baseline;gap:5px}
+  .slot-time{font-family:var(--mono);font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+  .slot-kst{font-size:9px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+  .slot-local{font-size:10.5px;line-height:1.3;color:var(--gold-deep);font-variant-numeric:tabular-nums}
+  .slot[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 12px 22px -16px rgba(22,63,51,.8)}
+  .slot[aria-pressed="true"] .slot-kst{color:rgba(247,245,240,.65)}
+  .slot[aria-pressed="true"] .slot-local{color:var(--gold-soft)}
+  .slot-empty{margin-top:14px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(184,151,88,.08);border-radius:0 6px 6px 0;font-size:13px;line-height:1.6;color:var(--ink)}
+
+  .pick-divider{height:1px;background:var(--line);margin:24px 0 22px}
+
+  .pick-summary{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:11px 14px;
+    background:rgba(22,63,51,.05);border-left:2px solid var(--forest);border-radius:0 4px 4px 0;
+    font-size:13px;font-weight:600;color:var(--forest);
+  }
+  .pick-summary .ps-local{font-weight:500;color:var(--muted)}
+
+  .field-row{margin-bottom:15px}
+  .field-label{display:block;margin-bottom:6px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+  .field{
+    width:100%;appearance:none;border:1px solid var(--line);border-radius:3px;background:#FBFAF6;
+    padding:13px 14px;font-family:var(--sans);font-size:15px;line-height:1.4;color:var(--ink);
+    transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease;
+  }
+  .field::placeholder{color:rgba(20,24,22,.36)}
+  .field:focus{outline:none;border-color:var(--forest);background:#fff;box-shadow:0 0 0 3px rgba(184,151,88,.22)}
+  .field.is-invalid{border-color:var(--danger);box-shadow:0 0 0 3px rgba(138,59,42,.12)}
+  .textarea{resize:vertical;min-height:84px}
+  .code-wrap{display:flex;gap:8px}
+  .code-field{font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;flex:1 1 auto;min-width:0}
+  .btn-check{
+    appearance:none;flex:0 0 auto;padding:0 18px;border:1px solid var(--line-strong);border-radius:3px;background:#fff;cursor:pointer;
+    font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);white-space:nowrap;
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn-check:hover:not(:disabled){background:var(--forest);border-color:var(--forest);color:#fff}
+  .btn-check:disabled{opacity:.55;cursor:default}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .btn-check{letter-spacing:.03em;text-transform:none}
+  .pass-badge{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);min-height:0}
+  .pass-badge:empty{display:none}
+  .pass-badge.is-found{color:var(--ok);font-weight:600}
+  .pass-badge.is-bad{color:var(--danger);font-weight:600}
+  .pass-badge.is-zero{color:var(--gold-deep);font-weight:600}
+
+  .form-error{margin:2px 0 12px;font-size:13px;font-weight:600;line-height:1.5;color:var(--danger)}
+  .form-error:empty{display:none}
+  .btn-submit{width:100%;padding:18px 20px;font-size:12.5px}
+  .form-note{margin-top:12px;font-size:12px;line-height:1.55;color:var(--muted);text-align:center}
+
+  /* ---------- Success ---------- */
+  .success{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 6px}
+  .success-seal{
+    display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;
+    border:1px solid var(--gold);background:rgba(184,151,88,.12);color:var(--forest);
+  }
+  .success-seal svg{width:26px;height:26px;stroke-width:1.8}
+  .success-kicker{margin-top:16px;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+  .success-title{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.1;letter-spacing:-.005em;color:var(--ink);margin-top:6px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .success-title{line-height:1.25}
+  .success-sub{margin-top:10px;max-width:420px;font-size:14px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+  .success-list{width:100%;margin:22px 0 0;border-top:1px solid var(--line);text-align:left}
+  .success-row{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:12px 2px;border-bottom:1px solid var(--line)}
+  .success-row dt{flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .success-row dd{margin:0;text-align:right;font-size:14.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+  .success-row dd small{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
+  .zoom-box{display:flex;align-items:center;gap:8px;width:100%;margin-top:16px;padding:11px 12px;border:1px dashed var(--line-strong);border-radius:4px;background:#FBFAF6}
+  .zoom-box code{flex:1 1 auto;min-width:0;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--forest);overflow-wrap:anywhere;text-align:left}
+  .zoom-copy{
+    appearance:none;flex:0 0 auto;border:1px solid var(--line-strong);border-radius:3px;background:#fff;cursor:pointer;padding:8px 12px;
+    font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--forest);white-space:nowrap;
+  }
+  .zoom-copy:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+  .success-warn{margin-top:14px;padding:12px 14px;border-left:2px solid var(--danger);background:rgba(138,59,42,.07);font-size:12.5px;line-height:1.6;color:var(--danger);text-align:left;border-radius:0 4px 4px 0}
+  .success-remaining{margin-top:14px;font-size:13px;font-weight:600;color:var(--ok)}
+  .success-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;width:100%}
+  .success-actions .btn{flex:1 1 200px}
+  .success-note{margin-top:14px;font-size:12px;line-height:1.55;color:var(--muted)}
+
+  .alt-help{margin:26px auto 0;text-align:center;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:720px}
+  .alt-help a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(184,151,88,.55)}
+  .alt-help a:hover{text-decoration-color:var(--forest)}
+  .alt-help .sep{margin:0 8px;color:rgba(20,24,22,.25)}
+
+  /* ---------- Reviews ---------- */
+  .reviews{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:86px 0 90px}
+  .section-inner{max-width:var(--container);margin:0 auto;padding:0 32px}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;margin-bottom:40px;flex-wrap:wrap}
+  .section-title{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,48px);line-height:1.06;letter-spacing:-.012em;color:var(--ink);margin-top:14px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .section-title{line-height:1.2;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .reviews-side{flex:0 1 440px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .section-sub{margin:0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+  .review-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .review{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px;transition:transform .3s cubic-bezier(.22,.61,.36,1),border-color .3s ease}
+  .review:hover{transform:translateY(-4px);border-color:rgba(184,151,88,.55)}
+  .stars{display:flex;gap:3px;color:var(--gold);margin-bottom:16px}
+  .stars svg{width:14px;height:14px}
+  .stars .off{color:rgba(20,24,22,.15)}
+  .review-quote{flex:1 1 auto;margin-bottom:18px}
+  .review-quote p{font-family:var(--serif);font-size:20px;line-height:1.45;font-style:italic;letter-spacing:.002em;color:var(--ink);overflow-wrap:anywhere}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .review-quote p{font-family:var(--sans);font-size:14.5px;line-height:1.8;font-style:normal}
+  .review-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .review-meta b{font-weight:600;color:var(--forest);overflow-wrap:anywhere}
+  .review-empty{padding:26px 0 4px;font-size:14px;color:var(--muted)}
+
+  /* ---------- Review modal ---------- */
+  body.modal-open{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(14,43,35,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .modal-card{
+    position:relative;width:min(100%,480px);max-height:calc(100vh - 40px);overflow-y:auto;
+    background:var(--surface);border-radius:8px;padding:30px 28px 26px;
+    box-shadow:0 40px 80px -30px rgba(14,43,35,.6);
+  }
+  .modal-close{
+    position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:999px;border:0;background:var(--bg);
+    cursor:pointer;font-size:16px;line-height:1;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;
+  }
+  .modal-close:hover{background:var(--stone)}
+  .modal-title{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.005em;color:var(--ink);padding-right:36px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .modal-title{line-height:1.3}
+  .modal-hint{margin:8px 0 20px;font-size:13px;line-height:1.6;color:var(--muted)}
+  .review-stars{display:flex;gap:4px}
+  .star-btn{
+    appearance:none;border:0;background:transparent;cursor:pointer;padding:2px;color:rgba(20,24,22,.16);line-height:0;
+    transition:color .15s ease,transform .15s ease;
+  }
+  .star-btn svg{width:28px;height:28px}
+  .star-btn.is-on{color:var(--gold)}
+  .star-btn:hover{transform:translateY(-1px)}
+  .review-counter{text-align:right;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .review-check{display:flex;align-items:flex-start;gap:10px;margin:4px 0 14px;font-size:13px;line-height:1.55;color:var(--ink);cursor:pointer}
+  .review-check input{margin-top:3px;width:16px;height:16px;accent-color:var(--forest);flex:0 0 auto}
+  .modal-feedback{margin:0 0 10px;font-size:13px;font-weight:600;line-height:1.5;color:var(--danger)}
+  .modal-feedback:empty{display:none}
+  .modal-thanks{margin:0 0 12px;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ok)}
+  .modal-thanks:empty{display:none}
+
+  /* ---------- Footer ---------- */
+  .footer{background:var(--forest-deep);color:rgba(247,245,239,.72);border-top:1px solid rgba(184,151,88,.32)}
+  .footer-inner{max-width:var(--container);margin:0 auto;padding:50px 32px 40px;display:grid;grid-template-columns:1.3fr 1fr 1.25fr;gap:44px}
+  .brand-footer{gap:12px}
+  .brand-tile{display:inline-flex;align-items:center;justify-content:center;width:58px;height:44px;border-radius:10px;background:#F7F5EE;padding:6px 8px;flex:0 0 auto}
+  .brand-tile img{height:100%;width:auto}
+  .brand-footer .brand-name{color:#fff}
+  .brand-footer .brand-sub{color:rgba(247,245,239,.6)}
+  .footer-tagline{margin-top:16px;max-width:300px;font-size:14px;line-height:1.7;color:rgba(247,245,239,.66)}
+  .footer-label{margin-bottom:14px;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,245,239,.48)}
+  .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+  .footer-col a{display:inline-flex;align-items:baseline;gap:8px;font-size:13.5px;color:rgba(247,245,239,.82);text-decoration:none;transition:color .2s ease}
+  .footer-col a:hover{color:#fff}
+  .fl-name{font-weight:600;color:#F7F5EF}
+  .fl-handle{font-size:12.5px;color:rgba(247,245,239,.56)}
+  .footer-bottom{
+    max-width:var(--container);margin:0 auto;padding:20px 32px 28px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.02em;color:rgba(247,245,239,.55);
+  }
+  .footer-bottom .domain{font-weight:600;letter-spacing:.06em;color:rgba(247,245,239,.8)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .book-grid{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start;gap:18px}
+    .reviews-side{flex:none}
+    .review-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .footer-inner{grid-template-columns:1fr;gap:32px;padding:42px 24px 30px}
+  }
+  @media (max-width:720px){
+    .header-inner{padding:0 18px;height:62px;gap:10px}
+    .brand-mark{height:23px}
+    .brand-name{font-size:11.5px;letter-spacing:.2em}
+    .brand-sub{font-size:8px;letter-spacing:.3em}
+    .back-link{padding:8px 11px}
+    .back-link .back-text{display:none}
+    .book-head{padding:26px 0 2px}
+    .book-head-inner,.book-wrap,.section-inner{padding:0 20px}
+    .book-title{margin-top:14px}
+    .book-sub{margin-top:12px;font-size:14.5px}
+    .book-meta{margin-top:14px;padding-top:12px}
+    .book-main{padding:18px 0 62px}
+    .mode-tabs{grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+    #pickCard{scroll-margin-top:74px}
+    .mode-tab{padding:14px 18px 13px}
+    .mode-tab[aria-selected="true"]::before{left:18px;right:18px}
+    .mode-name{font-size:22px}
+    .card{padding:22px 18px 20px}
+    .cal-month{font-size:26px}
+    .day{height:46px;font-size:14px}
+    .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pick-date{font-size:24px}
+    .success-title{font-size:31px}
+    .reviews{padding:60px 0 66px}
+    .review-list{grid-template-columns:1fr}
+    .modal{padding:12px}
+    .modal-card{padding:26px 20px 22px}
+    .footer-bottom{padding:18px 20px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="https://withmatekorean.com/" aria-label="WITHMATE KOREAN — withmatekorean.com">
+      <img class="brand-mark" src="../logo-mark.png" alt="" width="817" height="390">
+      <span class="brand-word">
+        <span class="brand-name">WITHMATE</span>
+        <span class="brand-sub">KOREAN</span>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+    <a class="back-link" href="https://withmatekorean.com/" data-i18n-aria="a11y.back" aria-label="Back to withmatekorean.com">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+      <span class="back-text">withmatekorean.com</span>
+    </a>
+    <div class="lang-dd" id="langDD">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language" data-i18n-aria="a11y.lang">
+        <svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+        <span id="langBtnLabel">EN</span>
+        <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en" lang="en" aria-current="true"><span>English</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        <li><button type="button" data-lang="zh-Hant" lang="zh-Hant" aria-current="false"><span>繁體中文</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        <li><button type="button" data-lang="zh-Hans" lang="zh-Hans" aria-current="false"><span>简体中文</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        <li><button type="button" data-lang="vi" lang="vi" aria-current="false"><span>Tiếng Việt</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        <li><button type="button" data-lang="ja" lang="ja" aria-current="false"><span>日本語</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        <li><button type="button" data-lang="ko" lang="ko" aria-current="false"><span>한국어</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ PAGE HEAD ============ -->
+  <section class="book-head" id="top">
+    <div class="book-head-inner">
+      <p class="eyebrow"><span class="sec-no">01</span><span data-i18n="head.eyebrow">Reservations</span></p>
+      <h1 class="book-title" data-i18n-html="head.title">Book your <em>1:1</em> Korean lesson.</h1>
+      <p class="book-sub" data-i18n="head.sub">Choose a date and a time that works for you. Every slot shows Seoul time and your own local time.</p>
+      <div class="book-meta">
+        <span id="metaWindow"></span>
+        <span id="metaTz"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section class="book-main" aria-label="Booking">
+    <div class="book-wrap">
+
+      <div class="mode-tabs" role="tablist" aria-label="Lesson type">
+        <button type="button" class="mode-tab" id="tabTrial" role="tab" aria-selected="true" aria-controls="bookPanel" data-mode="trial">
+          <span class="mode-kicker" data-i18n="tab.trialKicker">New students · Free</span>
+          <span class="mode-name" data-i18n="tab.trialName">Free Trial Lesson</span>
+          <span class="mode-detail" data-i18n="tab.trialDetail">25 minutes · 1:1 online · No pass needed</span>
+        </button>
+        <button type="button" class="mode-tab" id="tabPass" role="tab" aria-selected="false" aria-controls="bookPanel" data-mode="pass" tabindex="-1">
+          <span class="mode-kicker" data-i18n="tab.passKicker">Enrolled students</span>
+          <span class="mode-name" data-i18n="tab.passName">Lesson Pass Booking</span>
+          <span class="mode-detail" data-i18n="tab.passDetail">50 minutes · Enter your email &amp; pass code</span>
+        </button>
+      </div>
+
+      <div class="book-grid" id="bookPanel" role="tabpanel" aria-labelledby="tabTrial">
+
+        <!-- LEFT: calendar -->
+        <article class="card cal-card">
+          <div class="cal-head">
+            <div>
+              <p class="card-kicker"><span class="step-no">01</span><span data-i18n="cal.kicker">Choose a date</span></p>
+              <h2 class="cal-month" id="calMonth" aria-live="polite">&nbsp;</h2>
+            </div>
+            <div class="cal-nav">
+              <button type="button" class="cal-nav-btn" id="calPrev" data-i18n-aria="cal.prev" aria-label="Previous month">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+              <button type="button" class="cal-nav-btn" id="calNext" data-i18n-aria="cal.next" aria-label="Next month">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cal-weekdays" id="calWeekdays" aria-hidden="true"></div>
+          <div class="cal-state" id="calState" role="status"><span id="calStateText"></span><button type="button" class="link-btn" id="calRetry" hidden data-i18n="cal.retry">Try again</button></div>
+          <div class="cal-grid" id="calGrid" role="group" aria-label="Calendar"></div>
+          <div class="cal-foot">
+            <div class="cal-legend">
+              <span><i class="dot dot-avail" aria-hidden="true"></i><span data-i18n="cal.legendAvail">Open times</span></span>
+              <span><i class="dot dot-none" aria-hidden="true"></i><span data-i18n="cal.legendNone">Fully booked</span></span>
+              <span><i class="dot dot-today" aria-hidden="true"></i><span data-i18n="cal.legendToday">Today</span></span>
+            </div>
+            <p class="cal-note" data-i18n="cal.tzNote">All times are Korea Standard Time (Seoul, UTC+9).</p>
+          </div>
+        </article>
+
+        <!-- RIGHT: slots + form / success -->
+        <article class="card pick-card" id="pickCard">
+
+          <div id="pickBody">
+            <div class="pick-block">
+              <p class="card-kicker"><span class="step-no">02</span><span data-i18n="slots.kicker">Choose a time</span></p>
+              <h2 class="pick-date is-prompt" id="pickDate" data-i18n="slots.pickPrompt">Select a date on the calendar</h2>
+              <div class="slot-meta">
+                <span class="slot-count" id="slotCount"></span>
+                <button type="button" class="link-btn" id="slotRefresh" hidden data-i18n="slots.refresh">Refresh</button>
+              </div>
+              <p class="slot-state" id="slotState" role="status"></p>
+              <div class="slots" id="slots" role="group" aria-label="Available times"></div>
+              <div class="slot-empty" id="slotEmpty" hidden></div>
+            </div>
+
+            <div class="pick-divider"></div>
+
+            <form class="book-form" id="bookForm" novalidate>
+              <p class="card-kicker"><span class="step-no">03</span><span data-i18n="form.kicker">Your details</span></p>
+              <div class="pick-summary" id="pickSummary" hidden></div>
+
+              <div class="field-row">
+                <label class="field-label" for="fName" data-i18n="form.name">Name</label>
+                <input id="fName" class="field" name="name" autocomplete="name" maxlength="100" data-i18n-ph="form.namePh" placeholder="e.g. Mei-Ling Wang">
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="fEmail" data-i18n="form.email">Email</label>
+                <input id="fEmail" class="field" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" data-i18n-ph="form.emailPh" placeholder="you@example.com">
+              </div>
+              <div class="field-row" id="rowCode" hidden>
+                <label class="field-label" for="fCode" data-i18n="form.code">Lesson pass code</label>
+                <div class="code-wrap">
+                  <input id="fCode" class="field code-field" name="lookupCode" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" data-i18n-ph="form.codePh" placeholder="32-character code from your pass email">
+                  <button type="button" class="btn-check" id="btnCheck"><span data-i18n="form.check">Check</span></button>
+                </div>
+                <p class="pass-badge" id="passBadge" role="status" aria-live="polite"></p>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="fMemo" data-i18n="form.memo">Memo (optional)</label>
+                <textarea id="fMemo" class="field textarea" name="memo" maxlength="500" rows="3" data-i18n-ph="form.memoPh" placeholder="Your level, goals, or anything we should prepare."></textarea>
+              </div>
+
+              <p class="form-error" id="formError" role="alert"></p>
+              <button type="submit" class="btn btn-primary btn-submit" id="btnSubmit"><span id="btnSubmitText">Book my free trial</span></button>
+              <p class="form-note" data-i18n="form.note">You'll receive a confirmation email with the Zoom link.</p>
+            </form>
+          </div>
+
+          <!-- success screen -->
+          <div class="success" id="successBox" hidden>
+            <span class="success-seal" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <p class="success-kicker" data-i18n="success.kicker">Confirmed</p>
+            <h2 class="success-title" data-i18n="success.title">You're booked!</h2>
+            <p class="success-sub" id="successSub"></p>
+            <dl class="success-list" id="successList"></dl>
+            <div class="zoom-box">
+              <code id="zoomLink">https://us05web.zoom.us/j/4409363587?pwd=Q2c1L2dLSW81aDVubXVtME8xNTh2dz09</code>
+              <button type="button" class="zoom-copy" id="zoomCopy" data-i18n="success.copy">Copy link</button>
+            </div>
+            <p class="success-remaining" id="successRemaining" hidden></p>
+            <p class="success-warn" id="successWarn" hidden></p>
+            <div class="success-actions">
+              <button type="button" class="btn btn-outline" id="btnAnother" data-i18n="success.another">Book another lesson</button>
+            </div>
+            <p class="success-note" data-i18n="success.icsNote">Add it to your calendar — the Zoom link is in your email.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="alt-help">
+        <span data-i18n="fallback.help">Having trouble booking? Message us on Instagram</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">@withmate__korean</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec" target="_blank" rel="noopener" data-i18n="fallback.classic">Open the classic booking page</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="reviews" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="sec-no">02</span><span data-i18n="reviews.eyebrow">Student Reviews</span></p>
+          <h2 class="section-title" id="reviewsTitle" data-i18n="reviews.title">What students say.</h2>
+        </div>
+        <div class="reviews-side">
+          <p class="section-sub" data-i18n="reviews.sub">Real notes from students after their lessons. Recently booked a lesson? Tell us how it went.</p>
+          <button type="button" class="btn btn-outline" id="btnOpenReview"><span data-i18n="reviews.cta">⭐ Leave a Review</span></button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+      <p class="review-empty" id="reviewEmpty" hidden></p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a class="brand brand-footer" href="https://withmatekorean.com/" aria-label="WITHMATE KOREAN — withmatekorean.com">
+        <span class="brand-tile"><img src="../logo-mark.png" alt="" width="817" height="390"></span>
+        <span class="brand-word">
+          <span class="brand-name">WITHMATE</span>
+          <span class="brand-sub">KOREAN</span>
+        </span>
+      </a>
+      <p class="footer-tagline" data-i18n="ft.tagline">Private Korean coaching and local help in Korea.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label" data-i18n="ft.explore">WITHMATE KOREAN</p>
+      <a href="https://withmatekorean.com/"><span class="fl-name">withmatekorean.com</span><span class="fl-handle">Classes &amp; pricing</span></a>
+      <a href="https://withmatekorea.com/" target="_blank" rel="noopener"><span class="fl-name">WITHMATE KOREA</span><span class="fl-handle">withmatekorea.com</span></a>
+      <a href="https://withmatekorean.com/#reviews"><span class="fl-name">Reviews</span><span class="fl-handle">@withmate__korean</span></a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label" data-i18n="ft.help">Instagram DM</p>
+      <a href="https://www.instagram.com/withmate__korean/" target="_blank" rel="noopener"><span class="fl-name">Instagram</span><span class="fl-handle">@withmate__korean</span></a>
+      <a href="https://www.tiktok.com/@withmate_korean" target="_blank" rel="noopener"><span class="fl-name">TikTok</span><span class="fl-handle">@withmate_korean</span></a>
+      <a href="https://www.threads.com/@withmate__korean" target="_blank" rel="noopener"><span class="fl-name">Threads</span><span class="fl-handle">@withmate__korean</span></a>
+      <p class="footer-tagline" style="margin-top:4px;max-width:320px" data-i18n="ft.note">Questions? Message us on Instagram — @withmate__korean</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-i18n="ft.legal">© 2026 Withmate Edu · Business Reg. 585-66-00773</p>
+    <p class="domain">withmatekorean.com/book</p>
+  </div>
+</footer>
+
+<!-- ============ REVIEW MODAL ============ -->
+<div class="modal" id="reviewModal" hidden>
+  <div class="modal-backdrop" id="reviewBackdrop"></div>
+  <form class="modal-card" id="reviewForm" role="dialog" aria-modal="true" aria-labelledby="reviewFormTitle" novalidate>
+    <button type="button" class="modal-close" id="reviewClose" data-i18n-aria="reviews.close" aria-label="Close">✕</button>
+    <h2 class="modal-title" id="reviewFormTitle" data-i18n="reviews.formTitle">Leave a quick review</h2>
+    <p class="modal-hint" data-i18n="reviews.formHint">Takes less than a minute — and helps other students.</p>
+
+    <div class="field-row">
+      <span class="field-label" id="reviewRatingLabel" data-i18n="reviews.rating">Rating</span>
+      <div class="review-stars" id="reviewStars" role="group" aria-labelledby="reviewRatingLabel">
+        <button type="button" class="star-btn" data-rating="1" aria-label="1 ★"><svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button type="button" class="star-btn" data-rating="2" aria-label="2 ★"><svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button type="button" class="star-btn" data-rating="3" aria-label="3 ★"><svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button type="button" class="star-btn" data-rating="4" aria-label="4 ★"><svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button type="button" class="star-btn" data-rating="5" aria-label="5 ★"><svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label class="field-label" for="reviewComment" data-i18n="reviews.comment">One-line review</label>
+      <textarea id="reviewComment" class="field textarea" maxlength="500" rows="3" data-i18n-ph="reviews.commentPh" placeholder="What did you like most about the lesson?"></textarea>
+      <div class="review-counter"><span id="reviewCounter">0</span> / 500</div>
+    </div>
+
+    <div class="field-row">
+      <label class="field-label" for="reviewNickname" data-i18n="reviews.nickname">Display name (optional)</label>
+      <input id="reviewNickname" class="field" maxlength="30" autocomplete="off" data-i18n-ph="reviews.nicknamePh" placeholder="e.g. Mina">
+      <p class="modal-hint" style="margin:6px 0 0" data-i18n="reviews.nicknameHint">Leave blank to appear as a masked name (e.g. j***).</p>
+    </div>
+
+    <label class="review-check">
+      <input type="checkbox" id="reviewAllowSns">
+      <span data-i18n="reviews.allow">It's okay to share my review anonymously on social media.</span>
+    </label>
+
+    <p class="modal-feedback" id="reviewError" role="alert"></p>
+    <p class="modal-thanks" id="reviewThanks" role="status"></p>
+
+    <button type="submit" class="btn btn-primary btn-submit" id="reviewSubmit"><span data-i18n="reviews.submit">Post review</span></button>
+  </form>
+</div>
+
+<noscript><p style="padding:20px;text-align:center">Please enable JavaScript to book a lesson, or message us on Instagram @withmate__korean.</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ════════════════ CONFIG ════════════════ */
+  var API_BASE = "https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec";
+  var ZOOM_URL = "https://us05web.zoom.us/j/4409363587?pwd=Q2c1L2dLSW81aDVubXVtME8xNTh2dz09";
+  var ZOOM_ID = "440 936 3587";
+  var REVIEW_LIMIT = 6;
+  var TRIAL_MINUTES = 25;
+  var LESSON_MINUTES = 50;
+  var DAY_WINDOW = 30;
+
+  /* ════════════════ I18N ════════════════ */
+  var I18N = {
+    en: {
+      htmlLang: "en",
+      title: "Book a Lesson — WITHMATE KOREAN",
+      desc: "Book a 1:1 Korean lesson online — free 25-minute trial lesson, live 30-day calendar and instant confirmation with a Zoom link.",
+      "head.eyebrow": "Reservations",
+      "head.title": "Book your <em>1:1</em> Korean lesson.",
+      "head.sub": "Choose a date and a time that works for you. Every slot shows Seoul time and your own local time.",
+      "head.window": "Booking window · {range}",
+      "head.tz": "Your time zone · {tz}",
+      "a11y.back": "Back to withmatekorean.com",
+      "a11y.lang": "Language",
+      "tab.trialKicker": "New students · Free",
+      "tab.trialName": "Free Trial Lesson",
+      "tab.trialDetail": "25 minutes · 1:1 online · No pass needed",
+      "tab.passKicker": "Enrolled students",
+      "tab.passName": "Lesson Pass Booking",
+      "tab.passDetail": "50 minutes · Enter your email & pass code",
+      "cal.kicker": "Choose a date",
+      "cal.prev": "Previous month",
+      "cal.next": "Next month",
+      "cal.legendAvail": "Open times",
+      "cal.legendNone": "Fully booked",
+      "cal.legendToday": "Today",
+      "cal.tzNote": "All times are Korea Standard Time (Seoul, UTC+9).",
+      "cal.loading": "Loading the calendar…",
+      "cal.error": "Couldn't load the calendar.",
+      "cal.retry": "Try again",
+      "cal.dayLabel": "{date} · {n} open times",
+      "cal.dayLabelNone": "{date} · no open times",
+      "cal.dayLabelOut": "Not available",
+      "slots.kicker": "Choose a time",
+      "slots.pickPrompt": "Select a date on the calendar",
+      "slots.loading": "Checking open times…",
+      "slots.empty": "No open times left on this day. Please choose another date.",
+      "slots.refresh": "Refresh",
+      "slots.count": "{n} open",
+      "slots.kst": "KST",
+      "slots.yourTime": "your time",
+      "form.kicker": "Your details",
+      "form.name": "Name",
+      "form.namePh": "e.g. Mei-Ling Wang",
+      "form.email": "Email",
+      "form.emailPh": "you@example.com",
+      "form.code": "Lesson pass code",
+      "form.codePh": "32-character code from your pass email",
+      "form.check": "Check",
+      "form.passFound": "Remaining {remaining} of {total} lessons · used {used}",
+      "form.passNone": "No pass found for this email and code.",
+      "form.passZero": "This pass has 0 lessons remaining.",
+      "form.passInvalid": "A pass code is 32 letters and numbers (0–9, a–f).",
+      "form.passChecking": "Checking your pass…",
+      "form.passError": "Couldn't check the pass. Please try again.",
+      "form.memo": "Memo (optional)",
+      "form.memoPh": "Your level, goals, or anything we should prepare.",
+      "form.submitTrial": "Book my free trial",
+      "form.submitPass": "Confirm booking",
+      "form.submitting": "Booking…",
+      "form.note": "You'll receive a confirmation email with the Zoom link.",
+      "form.needDate": "Please choose a date first.",
+      "form.needTime": "Please choose a time.",
+      "form.needName": "Please enter your name.",
+      "form.needEmail": "Please enter a valid email address.",
+      "form.needCode": "Please enter your 32-character pass code.",
+      "form.selected": "{date} · {time} KST",
+      "err.taken": "That time was just booked by someone else. Please choose another time.",
+      "err.pass": "Email and pass code don't match. Please check them and try again.",
+      "err.zero": "This pass has no lessons remaining.",
+      "err.slot": "That time is no longer available. Please pick another.",
+      "err.busy": "Booking is busy right now. Please try again in a moment.",
+      "err.trialDup": "A free trial is already booked with this email.",
+      "err.trialFull": "Free trial times for this date are full. Please choose another date.",
+      "err.generic": "Something went wrong. Please try again, or message us on Instagram.",
+      "success.kicker": "Confirmed",
+      "success.title": "You're booked!",
+      "success.sub": "A confirmation email with your Zoom link is on its way to {email}.",
+      "success.date": "Date",
+      "success.time": "Time",
+      "success.duration": "Duration",
+      "success.minutes": "{n} minutes",
+      "success.typeTrial": "Free trial lesson · 25 min · 1:1 online",
+      "success.typePass": "Lesson · 50 min · 1:1 online",
+      "success.zoomId": "Meeting ID",
+      "success.copy": "Copy link",
+      "success.copied": "Copied!",
+      "success.remaining": "Lessons remaining on your pass: {n}",
+      "success.emailWarn": "Your booking is saved, but the confirmation email couldn't be sent. Please message us on Instagram so we can send your Zoom link.",
+      "success.another": "Book another lesson",
+      "success.icsNote": "Add it to your calendar — the Zoom link is in your email.",
+      "success.localLabel": "your time",
+      "reviews.eyebrow": "Student Reviews",
+      "reviews.title": "What students say.",
+      "reviews.sub": "Real notes from students after their lessons. Recently booked a lesson? Tell us how it went.",
+      "reviews.cta": "⭐ Leave a Review",
+      "reviews.empty": "No reviews yet — be the first to leave one. ⭐",
+      "reviews.rating": "Rating",
+      "reviews.comment": "One-line review",
+      "reviews.commentPh": "What did you like most about the lesson?",
+      "reviews.nickname": "Display name (optional)",
+      "reviews.nicknamePh": "e.g. Mina",
+      "reviews.nicknameHint": "Leave blank to appear as a masked name (e.g. j***).",
+      "reviews.allow": "It's okay to share my review anonymously on social media.",
+      "reviews.submit": "Post review",
+      "reviews.submitting": "Posting…",
+      "reviews.thanks": "Thank you so much for your review! ⭐",
+      "reviews.errorInvalid": "Please choose a star rating and write a short review.",
+      "reviews.errorFailed": "Couldn't post your review. Please try again shortly.",
+      "reviews.close": "Close",
+      "reviews.formTitle": "Leave a quick review",
+      "reviews.formHint": "Takes less than a minute — and helps other students.",
+      "ft.tagline": "Private Korean coaching and local help in Korea.",
+      "ft.explore": "WITHMATE KOREAN",
+      "ft.help": "Instagram DM",
+      "ft.note": "Questions? Message us on Instagram — @withmate__korean",
+      "ft.legal": "© 2026 Withmate Edu · Business Reg. 585-66-00773",
+      "fallback.help": "Having trouble booking? Message us on Instagram",
+      "fallback.classic": "Open the classic booking page"
+    },
+
+    "zh-Hant": {
+      htmlLang: "zh-Hant",
+      title: "預約課程 — WITHMATE KOREAN",
+      desc: "一對一韓語課程線上預約 — 免費 25 分鐘體驗課、30 天即時時段表、確認信與 Zoom 連結即刻寄出。",
+      "head.eyebrow": "課程預約",
+      "head.title": "預約你的<em>一對一</em>韓語課。",
+      "head.sub": "選擇適合你的日期與時間。每個時段同時顯示首爾時間與你的當地時間。",
+      "head.window": "可預約範圍：今天起 30 天 · {range}",
+      "head.tz": "你的時區：{tz}",
+      "a11y.back": "返回 withmatekorean.com",
+      "a11y.lang": "語言",
+      "tab.trialKicker": "新生限定 · 免費",
+      "tab.trialName": "免費體驗課",
+      "tab.trialDetail": "25 分鐘 · 一對一線上 · 免課程代碼",
+      "tab.passKicker": "在籍學生",
+      "tab.passName": "課程代碼預約",
+      "tab.passDetail": "50 分鐘 · 輸入電郵與課程代碼",
+      "cal.kicker": "選擇日期",
+      "cal.prev": "上個月",
+      "cal.next": "下個月",
+      "cal.legendAvail": "可預約",
+      "cal.legendNone": "已約滿",
+      "cal.legendToday": "今天",
+      "cal.tzNote": "所有時間均為韓國標準時間（首爾，UTC+9）。",
+      "cal.loading": "正在載入月曆…",
+      "cal.error": "月曆載入失敗。",
+      "cal.retry": "重試",
+      "cal.dayLabel": "{date} · 可預約 {n} 個時段",
+      "cal.dayLabelNone": "{date} · 沒有空檔",
+      "cal.dayLabelOut": "不可預約",
+      "slots.kicker": "選擇時間",
+      "slots.pickPrompt": "請先在月曆上選擇日期",
+      "slots.loading": "正在查看空檔…",
+      "slots.empty": "這一天已沒有可預約的時段，請選擇其他日期。",
+      "slots.refresh": "重新整理",
+      "slots.count": "{n} 個時段",
+      "slots.kst": "KST",
+      "slots.yourTime": "當地時間",
+      "form.kicker": "你的資料",
+      "form.name": "姓名",
+      "form.namePh": "例：王美玲",
+      "form.email": "電子郵件",
+      "form.emailPh": "you@example.com",
+      "form.code": "課程代碼",
+      "form.codePh": "課程代碼信中 32 位英數字代碼",
+      "form.check": "查詢",
+      "form.passFound": "剩餘 {remaining} 堂（共 {total} 堂 · 已上 {used} 堂）",
+      "form.passNone": "查無此電子郵件與課程代碼。",
+      "form.passZero": "此課程代碼剩餘 0 堂。",
+      "form.passInvalid": "課程代碼為 32 位英數字（0–9、a–f）。",
+      "form.passChecking": "正在查詢課程代碼…",
+      "form.passError": "查詢失敗，請再試一次。",
+      "form.memo": "備註（選填）",
+      "form.memoPh": "你的程度、目標，或希望事先準備的內容。",
+      "form.submitTrial": "預約免費體驗課",
+      "form.submitPass": "確認預約",
+      "form.submitting": "預約中…",
+      "form.note": "預約完成後，確認信與 Zoom 連結會寄到你的電子郵件。",
+      "form.needDate": "請先選擇日期。",
+      "form.needTime": "請選擇時間。",
+      "form.needName": "請輸入姓名。",
+      "form.needEmail": "請輸入有效的電子郵件。",
+      "form.needCode": "請輸入 32 位課程代碼。",
+      "form.selected": "{date} · {time}（韓國時間）",
+      "err.taken": "這個時段剛剛被預約走了，請改選其他時間。",
+      "err.pass": "電子郵件與課程代碼不相符，請再確認一次。",
+      "err.zero": "此課程代碼已無剩餘堂數。",
+      "err.slot": "這個時段已無法預約，請重新選擇。",
+      "err.busy": "目前預約較多，請稍後再試一次。",
+      "err.trialDup": "此電子郵件已預約過免費體驗課。",
+      "err.trialFull": "這一天的體驗課名額已滿，請改選其他日期。",
+      "err.generic": "發生錯誤，請再試一次，或透過 Instagram 私訊我們。",
+      "success.kicker": "預約完成",
+      "success.title": "預約成功了！",
+      "success.sub": "確認信與 Zoom 連結正寄往 {email}。",
+      "success.date": "日期",
+      "success.time": "時間",
+      "success.duration": "長度",
+      "success.minutes": "{n} 分鐘",
+      "success.typeTrial": "免費體驗課 · 25 分鐘 · 一對一線上",
+      "success.typePass": "正式課程 · 50 分鐘 · 一對一線上",
+      "success.zoomId": "會議 ID",
+      "success.copy": "複製連結",
+      "success.copied": "已複製！",
+      "success.remaining": "課程代碼剩餘堂數：{n}",
+      "success.emailWarn": "預約已成立，但確認信寄送失敗。請透過 Instagram 私訊我們，我們會把 Zoom 連結寄給你。",
+      "success.another": "再預約一堂課",
+      "success.icsNote": "請把時間加入行事曆 — Zoom 連結就在確認信裡。",
+      "success.localLabel": "你的時間",
+      "reviews.eyebrow": "學生評價",
+      "reviews.title": "學生怎麼說。",
+      "reviews.sub": "上完課的學生留下的真心話。剛預約過？跟我們分享你的心得。",
+      "reviews.cta": "⭐ 留下評價",
+      "reviews.empty": "還沒有評價 — 歡迎成為第一位。⭐",
+      "reviews.rating": "評分",
+      "reviews.comment": "一句話評價",
+      "reviews.commentPh": "這堂課你最喜歡的是什麼？",
+      "reviews.nickname": "顯示名稱（選填）",
+      "reviews.nicknamePh": "例：Mina",
+      "reviews.nicknameHint": "留空會以匿名方式顯示（例如 j***）。",
+      "reviews.allow": "同意以匿名方式在社群媒體分享我的評價。",
+      "reviews.submit": "送出評價",
+      "reviews.submitting": "送出中…",
+      "reviews.thanks": "謝謝你的評價！⭐",
+      "reviews.errorInvalid": "請選擇星等並寫下一句評價。",
+      "reviews.errorFailed": "評價送出失敗，請稍後再試。",
+      "reviews.close": "關閉",
+      "reviews.formTitle": "快速留下評價",
+      "reviews.formHint": "不到一分鐘，也能幫助其他學生。",
+      "ft.tagline": "一對一韓語教學，以及韓國在地生活協助。",
+      "ft.explore": "WITHMATE KOREAN",
+      "ft.help": "Instagram 私訊",
+      "ft.note": "有問題嗎？用 Instagram 私訊我們 — @withmate__korean",
+      "ft.legal": "© 2026 Withmate Edu · 商業登記 585-66-00773",
+      "fallback.help": "預約遇到問題？請用 Instagram 私訊我們",
+      "fallback.classic": "開啟舊版預約頁面"
+    },
+
+    "zh-Hans": {
+      htmlLang: "zh-Hans",
+      title: "预约课程 — WITHMATE KOREAN",
+      desc: "一对一韩语课程在线预约 — 免费 25 分钟体验课、30 天实时时段表、确认邮件与 Zoom 链接即刻发出。",
+      "head.eyebrow": "课程预约",
+      "head.title": "预约你的<em>一对一</em>韩语课。",
+      "head.sub": "选择适合你的日期和时间。每个时段同时显示首尔时间与你的当地时间。",
+      "head.window": "可预约范围：今天起 30 天 · {range}",
+      "head.tz": "你的时区：{tz}",
+      "a11y.back": "返回 withmatekorean.com",
+      "a11y.lang": "语言",
+      "tab.trialKicker": "新生专享 · 免费",
+      "tab.trialName": "免费体验课",
+      "tab.trialDetail": "25 分钟 · 一对一线上 · 无需课程代码",
+      "tab.passKicker": "在读学员",
+      "tab.passName": "课程代码预约",
+      "tab.passDetail": "50 分钟 · 输入邮箱与课程代码",
+      "cal.kicker": "选择日期",
+      "cal.prev": "上个月",
+      "cal.next": "下个月",
+      "cal.legendAvail": "可预约",
+      "cal.legendNone": "已约满",
+      "cal.legendToday": "今天",
+      "cal.tzNote": "所有时间均为韩国标准时间（首尔，UTC+9）。",
+      "cal.loading": "正在加载日历…",
+      "cal.error": "日历加载失败。",
+      "cal.retry": "重试",
+      "cal.dayLabel": "{date} · 可预约 {n} 个时段",
+      "cal.dayLabelNone": "{date} · 没有空闲时段",
+      "cal.dayLabelOut": "不可预约",
+      "slots.kicker": "选择时间",
+      "slots.pickPrompt": "请先在日历上选择日期",
+      "slots.loading": "正在查看空闲时段…",
+      "slots.empty": "这一天已没有可预约的时段，请选择其他日期。",
+      "slots.refresh": "刷新",
+      "slots.count": "{n} 个时段",
+      "slots.kst": "KST",
+      "slots.yourTime": "当地时间",
+      "form.kicker": "你的信息",
+      "form.name": "姓名",
+      "form.namePh": "例：王美玲",
+      "form.email": "电子邮箱",
+      "form.emailPh": "you@example.com",
+      "form.code": "课程代码",
+      "form.codePh": "课程邮件中 32 位字母数字代码",
+      "form.check": "查询",
+      "form.passFound": "剩余 {remaining} 课（共 {total} 课 · 已上 {used} 课）",
+      "form.passNone": "未找到对应的邮箱与课程代码。",
+      "form.passZero": "此课程代码剩余 0 课。",
+      "form.passInvalid": "课程代码为 32 位字母数字（0–9、a–f）。",
+      "form.passChecking": "正在查询课程代码…",
+      "form.passError": "查询失败，请再试一次。",
+      "form.memo": "备注（选填）",
+      "form.memoPh": "你的水平、目标，或希望提前准备的内容。",
+      "form.submitTrial": "预约免费体验课",
+      "form.submitPass": "确认预约",
+      "form.submitting": "预约中…",
+      "form.note": "预约完成后，确认邮件与 Zoom 链接会发送到你的邮箱。",
+      "form.needDate": "请先选择日期。",
+      "form.needTime": "请选择时间。",
+      "form.needName": "请输入姓名。",
+      "form.needEmail": "请输入有效的电子邮箱。",
+      "form.needCode": "请输入 32 位课程代码。",
+      "form.selected": "{date} · {time}（韩国时间）",
+      "err.taken": "这个时段刚刚被预约了，请改选其他时间。",
+      "err.pass": "邮箱与课程代码不匹配，请再次确认。",
+      "err.zero": "此课程代码已无剩余课时。",
+      "err.slot": "这个时段已无法预约，请重新选择。",
+      "err.busy": "当前预约较多，请稍后再试。",
+      "err.trialDup": "此邮箱已预约过免费体验课。",
+      "err.trialFull": "这一天的体验课名额已满，请改选其他日期。",
+      "err.generic": "发生错误，请再试一次，或通过 Instagram 私信我们。",
+      "success.kicker": "预约完成",
+      "success.title": "预约成功！",
+      "success.sub": "确认邮件与 Zoom 链接正发送至 {email}。",
+      "success.date": "日期",
+      "success.time": "时间",
+      "success.duration": "时长",
+      "success.minutes": "{n} 分钟",
+      "success.typeTrial": "免费体验课 · 25 分钟 · 一对一线上",
+      "success.typePass": "正式课程 · 50 分钟 · 一对一线上",
+      "success.zoomId": "会议 ID",
+      "success.copy": "复制链接",
+      "success.copied": "已复制！",
+      "success.remaining": "课程代码剩余课时：{n}",
+      "success.emailWarn": "预约已成立，但确认邮件发送失败。请通过 Instagram 私信我们，我们会把 Zoom 链接发给你。",
+      "success.another": "再预约一节课",
+      "success.icsNote": "请把时间加入日历 — Zoom 链接就在确认邮件里。",
+      "success.localLabel": "你的时间",
+      "reviews.eyebrow": "学员评价",
+      "reviews.title": "学员怎么说。",
+      "reviews.sub": "上完课的学员留下的真实感受。刚预约过？欢迎分享你的心得。",
+      "reviews.cta": "⭐ 留下评价",
+      "reviews.empty": "还没有评价 — 欢迎成为第一位。⭐",
+      "reviews.rating": "评分",
+      "reviews.comment": "一句话评价",
+      "reviews.commentPh": "这节课你最喜欢什么？",
+      "reviews.nickname": "显示名称（选填）",
+      "reviews.nicknamePh": "例：Mina",
+      "reviews.nicknameHint": "留空会以匿名方式显示（例如 j***）。",
+      "reviews.allow": "同意以匿名方式在社交媒体分享我的评价。",
+      "reviews.submit": "提交评价",
+      "reviews.submitting": "提交中…",
+      "reviews.thanks": "谢谢你的评价！⭐",
+      "reviews.errorInvalid": "请选择星级并写下一句评价。",
+      "reviews.errorFailed": "评价提交失败，请稍后再试。",
+      "reviews.close": "关闭",
+      "reviews.formTitle": "快速留下评价",
+      "reviews.formHint": "不到一分钟，也能帮助其他学员。",
+      "ft.tagline": "一对一韩语教学，以及韩国本地生活协助。",
+      "ft.explore": "WITHMATE KOREAN",
+      "ft.help": "Instagram 私信",
+      "ft.note": "有问题吗？用 Instagram 私信我们 — @withmate__korean",
+      "ft.legal": "© 2026 Withmate Edu · 商业登记 585-66-00773",
+      "fallback.help": "预约遇到问题？请用 Instagram 私信我们",
+      "fallback.classic": "打开旧版预约页面"
+    },
+
+    vi: {
+      htmlLang: "vi",
+      title: "Đặt lịch học — WITHMATE KOREAN",
+      desc: "Đặt lịch học tiếng Hàn 1:1 trực tuyến — buổi học thử miễn phí 25 phút, lịch trống 30 ngày cập nhật liên tục và xác nhận kèm link Zoom ngay lập tức.",
+      "head.eyebrow": "Đặt lịch",
+      "head.title": "Đặt buổi học tiếng Hàn <em>1:1</em> của bạn.",
+      "head.sub": "Chọn ngày và giờ phù hợp với bạn. Mỗi khung giờ đều hiển thị giờ Seoul và giờ địa phương của bạn.",
+      "head.window": "Cửa sổ đặt lịch 30 ngày · {range}",
+      "head.tz": "Múi giờ của bạn · {tz}",
+      "a11y.back": "Quay lại withmatekorean.com",
+      "a11y.lang": "Ngôn ngữ",
+      "tab.trialKicker": "Học viên mới · Miễn phí",
+      "tab.trialName": "Buổi học thử miễn phí",
+      "tab.trialDetail": "25 phút · 1:1 trực tuyến · Không cần mã",
+      "tab.passKicker": "Học viên đang theo học",
+      "tab.passName": "Đặt lịch bằng mã gói học",
+      "tab.passDetail": "50 phút · Nhập email và mã gói học",
+      "cal.kicker": "Chọn ngày",
+      "cal.prev": "Tháng trước",
+      "cal.next": "Tháng sau",
+      "cal.legendAvail": "Còn chỗ",
+      "cal.legendNone": "Đã kín",
+      "cal.legendToday": "Hôm nay",
+      "cal.tzNote": "Tất cả giờ tính theo Giờ chuẩn Hàn Quốc (Seoul, UTC+9).",
+      "cal.loading": "Đang tải lịch…",
+      "cal.error": "Không tải được lịch.",
+      "cal.retry": "Thử lại",
+      "cal.dayLabel": "{date} · {n} khung giờ trống",
+      "cal.dayLabelNone": "{date} · không còn giờ trống",
+      "cal.dayLabelOut": "Không khả dụng",
+      "slots.kicker": "Chọn giờ",
+      "slots.pickPrompt": "Chọn một ngày trên lịch",
+      "slots.loading": "Đang kiểm tra giờ trống…",
+      "slots.empty": "Ngày này không còn khung giờ trống. Vui lòng chọn ngày khác.",
+      "slots.refresh": "Làm mới",
+      "slots.count": "{n} khung giờ",
+      "slots.kst": "KST",
+      "slots.yourTime": "giờ của bạn",
+      "form.kicker": "Thông tin của bạn",
+      "form.name": "Họ và tên",
+      "form.namePh": "VD: Nguyễn Minh Anh",
+      "form.email": "Email",
+      "form.emailPh": "ban@example.com",
+      "form.code": "Mã gói học",
+      "form.codePh": "Mã 32 ký tự trong email gói học",
+      "form.check": "Kiểm tra",
+      "form.passFound": "Còn {remaining}/{total} buổi · đã dùng {used}",
+      "form.passNone": "Không tìm thấy gói học khớp email và mã này.",
+      "form.passZero": "Gói học này đã hết buổi.",
+      "form.passInvalid": "Mã gói học gồm 32 chữ/số (0–9, a–f).",
+      "form.passChecking": "Đang kiểm tra mã…",
+      "form.passError": "Không kiểm tra được. Vui lòng thử lại.",
+      "form.memo": "Ghi chú (không bắt buộc)",
+      "form.memoPh": "Trình độ, mục tiêu, hoặc điều bạn muốn chuẩn bị trước.",
+      "form.submitTrial": "Đặt buổi học thử miễn phí",
+      "form.submitPass": "Xác nhận đặt lịch",
+      "form.submitting": "Đang đặt lịch…",
+      "form.note": "Email xác nhận kèm link Zoom sẽ được gửi đến bạn.",
+      "form.needDate": "Vui lòng chọn ngày trước.",
+      "form.needTime": "Vui lòng chọn giờ.",
+      "form.needName": "Vui lòng nhập họ tên.",
+      "form.needEmail": "Vui lòng nhập email hợp lệ.",
+      "form.needCode": "Vui lòng nhập mã gói học 32 ký tự.",
+      "form.selected": "{date} · {time} (giờ Hàn Quốc)",
+      "err.taken": "Khung giờ này vừa được đặt. Vui lòng chọn giờ khác.",
+      "err.pass": "Email và mã gói học không khớp. Vui lòng kiểm tra lại.",
+      "err.zero": "Gói học này đã hết buổi.",
+      "err.slot": "Khung giờ này không còn trống. Vui lòng chọn lại.",
+      "err.busy": "Hệ thống đang bận. Vui lòng thử lại sau giây lát.",
+      "err.trialDup": "Email này đã đặt buổi học thử miễn phí.",
+      "err.trialFull": "Ngày này đã đủ suất học thử. Vui lòng chọn ngày khác.",
+      "err.generic": "Có lỗi xảy ra. Vui lòng thử lại hoặc nhắn Instagram cho chúng tôi.",
+      "success.kicker": "Đã xác nhận",
+      "success.title": "Đặt lịch thành công!",
+      "success.sub": "Email xác nhận kèm link Zoom đang được gửi tới {email}.",
+      "success.date": "Ngày",
+      "success.time": "Giờ",
+      "success.duration": "Thời lượng",
+      "success.minutes": "{n} phút",
+      "success.typeTrial": "Học thử miễn phí · 25 phút · 1:1 trực tuyến",
+      "success.typePass": "Buổi học · 50 phút · 1:1 trực tuyến",
+      "success.zoomId": "Meeting ID",
+      "success.copy": "Sao chép link",
+      "success.copied": "Đã sao chép!",
+      "success.remaining": "Số buổi còn lại: {n}",
+      "success.emailWarn": "Đặt lịch đã được lưu nhưng không gửi được email xác nhận. Hãy nhắn Instagram để chúng tôi gửi link Zoom.",
+      "success.another": "Đặt lịch buổi khác",
+      "success.icsNote": "Hãy thêm vào lịch của bạn — link Zoom có trong email.",
+      "success.localLabel": "giờ của bạn",
+      "reviews.eyebrow": "Đánh giá học viên",
+      "reviews.title": "Học viên nói gì.",
+      "reviews.sub": "Cảm nhận thật từ học viên sau buổi học. Vừa đặt lịch? Hãy chia sẻ với chúng tôi.",
+      "reviews.cta": "⭐ Viết đánh giá",
+      "reviews.empty": "Chưa có đánh giá — hãy là người đầu tiên nhé. ⭐",
+      "reviews.rating": "Chấm điểm",
+      "reviews.comment": "Đánh giá ngắn",
+      "reviews.commentPh": "Bạn thích điều gì nhất ở buổi học?",
+      "reviews.nickname": "Tên hiển thị (không bắt buộc)",
+      "reviews.nicknamePh": "VD: Mina",
+      "reviews.nicknameHint": "Để trống sẽ hiển thị ẩn danh (VD: j***).",
+      "reviews.allow": "Tôi đồng ý để đánh giá được chia sẻ ẩn danh trên mạng xã hội.",
+      "reviews.submit": "Gửi đánh giá",
+      "reviews.submitting": "Đang gửi…",
+      "reviews.thanks": "Cảm ơn bạn rất nhiều! ⭐",
+      "reviews.errorInvalid": "Vui lòng chọn số sao và viết vài dòng đánh giá.",
+      "reviews.errorFailed": "Không gửi được đánh giá. Vui lòng thử lại sau.",
+      "reviews.close": "Đóng",
+      "reviews.formTitle": "Đánh giá nhanh",
+      "reviews.formHint": "Chưa đến một phút — và giúp ích cho các học viên khác.",
+      "ft.tagline": "Học tiếng Hàn 1:1 và hỗ trợ đời sống tại Hàn Quốc.",
+      "ft.explore": "WITHMATE KOREAN",
+      "ft.help": "Nhắn Instagram",
+      "ft.note": "Có câu hỏi? Nhắn Instagram cho chúng tôi — @withmate__korean",
+      "ft.legal": "© 2026 Withmate Edu · ĐKKD 585-66-00773",
+      "fallback.help": "Gặp lỗi khi đặt lịch? Nhắn Instagram cho chúng tôi",
+      "fallback.classic": "Mở trang đặt lịch cũ"
+    },
+
+    ja: {
+      htmlLang: "ja",
+      title: "レッスン予約 — WITHMATE KOREAN",
+      desc: "1対1の韓国語レッスンをオンライン予約 — 無料25分体験レッスン、30日先までの空き時間、Zoomリンク付きの確認メールをすぐにお届けします。",
+      "head.eyebrow": "レッスン予約",
+      "head.title": "<em>1対1</em>の韓国語レッスンを予約。",
+      "head.sub": "ご都合のよい日付と時間を選んでください。各時間はソウル時間とあなたの現地時間をあわせて表示します。",
+      "head.window": "予約可能期間：今日から30日間 · {range}",
+      "head.tz": "あなたのタイムゾーン · {tz}",
+      "a11y.back": "withmatekorean.com に戻る",
+      "a11y.lang": "言語",
+      "tab.trialKicker": "新規の方 · 無料",
+      "tab.trialName": "無料体験レッスン",
+      "tab.trialDetail": "25分 · 1対1オンライン · コード不要",
+      "tab.passKicker": "受講中の生徒様",
+      "tab.passName": "回数券の予約",
+      "tab.passDetail": "50分 · メールと回数券コードを入力",
+      "cal.kicker": "日付を選ぶ",
+      "cal.prev": "前の月",
+      "cal.next": "次の月",
+      "cal.legendAvail": "空きあり",
+      "cal.legendNone": "満席",
+      "cal.legendToday": "今日",
+      "cal.tzNote": "時間はすべて韓国標準時（ソウル、UTC+9）です。",
+      "cal.loading": "カレンダーを読み込んでいます…",
+      "cal.error": "カレンダーを読み込めませんでした。",
+      "cal.retry": "再試行",
+      "cal.dayLabel": "{date} · 空き {n} 枠",
+      "cal.dayLabelNone": "{date} · 空きなし",
+      "cal.dayLabelOut": "予約不可",
+      "slots.kicker": "時間を選ぶ",
+      "slots.pickPrompt": "カレンダーから日付を選んでください",
+      "slots.loading": "空き時間を確認しています…",
+      "slots.empty": "この日の空き時間はありません。別の日付を選んでください。",
+      "slots.refresh": "更新",
+      "slots.count": "空き {n} 枠",
+      "slots.kst": "KST",
+      "slots.yourTime": "現地時間",
+      "form.kicker": "お客様情報",
+      "form.name": "お名前",
+      "form.namePh": "例：佐藤 美咲",
+      "form.email": "メールアドレス",
+      "form.emailPh": "you@example.com",
+      "form.code": "回数券コード",
+      "form.codePh": "回数券メールに記載の32桁コード",
+      "form.check": "確認",
+      "form.passFound": "残り {remaining} / {total} 回 · 受講済み {used} 回",
+      "form.passNone": "このメールとコードの回数券は見つかりませんでした。",
+      "form.passZero": "この回数券は残り0回です。",
+      "form.passInvalid": "回数券コードは32桁の英数字（0–9、a–f）です。",
+      "form.passChecking": "回数券を確認しています…",
+      "form.passError": "確認できませんでした。もう一度お試しください。",
+      "form.memo": "メモ（任意）",
+      "form.memoPh": "レベル、目標、事前に準備してほしいことなど。",
+      "form.submitTrial": "無料体験を予約する",
+      "form.submitPass": "予約を確定する",
+      "form.submitting": "予約中…",
+      "form.note": "予約完了後、Zoomリンク付きの確認メールが届きます。",
+      "form.needDate": "先に日付を選んでください。",
+      "form.needTime": "時間を選んでください。",
+      "form.needName": "お名前を入力してください。",
+      "form.needEmail": "正しいメールアドレスを入力してください。",
+      "form.needCode": "32桁の回数券コードを入力してください。",
+      "form.selected": "{date} · {time}（韓国時間）",
+      "err.taken": "その時間はちょうど埋まりました。別の時間を選んでください。",
+      "err.pass": "メールアドレスと回数券コードが一致しません。ご確認ください。",
+      "err.zero": "この回数券は残り0回です。",
+      "err.slot": "その時間は予約できなくなりました。選び直してください。",
+      "err.busy": "現在予約が混み合っています。少し時間をおいてお試しください。",
+      "err.trialDup": "このメールアドレスでは、すでに無料体験を予約済みです。",
+      "err.trialFull": "この日の体験レッスンは満席です。別の日付を選んでください。",
+      "err.generic": "エラーが発生しました。再試行するか、InstagramのDMでご連絡ください。",
+      "success.kicker": "予約完了",
+      "success.title": "予約が完了しました！",
+      "success.sub": "Zoomリンク付きの確認メールを {email} にお送りしています。",
+      "success.date": "日付",
+      "success.time": "時間",
+      "success.duration": "所要時間",
+      "success.minutes": "{n}分",
+      "success.typeTrial": "無料体験レッスン · 25分 · 1対1オンライン",
+      "success.typePass": "レッスン · 50分 · 1対1オンライン",
+      "success.zoomId": "ミーティングID",
+      "success.copy": "リンクをコピー",
+      "success.copied": "コピーしました！",
+      "success.remaining": "回数券の残り：{n} 回",
+      "success.emailWarn": "予約は保存されましたが、確認メールを送信できませんでした。InstagramのDMでご連絡ください。Zoomリンクをお送りします。",
+      "success.another": "続けて予約する",
+      "success.icsNote": "カレンダーに登録しておきましょう — Zoomリンクはメールにあります。",
+      "success.localLabel": "現地時間",
+      "reviews.eyebrow": "生徒様の声",
+      "reviews.title": "生徒様の感想。",
+      "reviews.sub": "レッスン後の率直な感想です。受講された方はぜひ教えてください。",
+      "reviews.cta": "⭐ レビューを書く",
+      "reviews.empty": "レビューはまだありません — 最初の1人になりませんか。⭐",
+      "reviews.rating": "評価",
+      "reviews.comment": "ひとことレビュー",
+      "reviews.commentPh": "レッスンで一番よかったことは？",
+      "reviews.nickname": "表示名（任意）",
+      "reviews.nicknamePh": "例：Mina",
+      "reviews.nicknameHint": "空欄の場合は匿名（例：j***）で表示されます。",
+      "reviews.allow": "匿名でSNSに掲載されることに同意します。",
+      "reviews.submit": "レビューを投稿",
+      "reviews.submitting": "投稿中…",
+      "reviews.thanks": "レビューありがとうございます！⭐",
+      "reviews.errorInvalid": "星の数とレビュー内容を入力してください。",
+      "reviews.errorFailed": "投稿できませんでした。しばらくしてからお試しください。",
+      "reviews.close": "閉じる",
+      "reviews.formTitle": "かんたんレビュー",
+      "reviews.formHint": "1分もかかりません。他の生徒様の参考になります。",
+      "ft.tagline": "1対1の韓国語コーチングと、韓国での現地サポート。",
+      "ft.explore": "WITHMATE KOREAN",
+      "ft.help": "InstagramにDM",
+      "ft.note": "ご不明な点はInstagramのDMへ — @withmate__korean",
+      "ft.legal": "© 2026 Withmate Edu · 事業者登録 585-66-00773",
+      "fallback.help": "予約でお困りの方はInstagramのDMへ",
+      "fallback.classic": "旧予約ページを開く"
+    },
+
+    ko: {
+      htmlLang: "ko",
+      title: "수업 예약 — WITHMATE KOREAN",
+      desc: "1:1 한국어 수업 온라인 예약 — 25분 무료 체험, 오늘부터 30일 실시간 가능 시간, Zoom 링크가 담긴 확인 메일이 바로 발송됩니다.",
+      "head.eyebrow": "수업 예약",
+      "head.title": "<em>1:1</em> 한국어 수업을 예약하세요.",
+      "head.sub": "원하는 날짜와 시간을 선택하세요. 모든 시간은 서울 시간(KST)과 함께 내 현지 시간도 표시됩니다.",
+      "head.window": "예약 가능 기간: 오늘부터 30일 · {range}",
+      "head.tz": "내 시간대 · {tz}",
+      "a11y.back": "withmatekorean.com으로 돌아가기",
+      "a11y.lang": "언어",
+      "tab.trialKicker": "신규 학생 · 무료",
+      "tab.trialName": "무료 체험 수업",
+      "tab.trialDetail": "25분 · 1:1 온라인 · 코드 없이",
+      "tab.passKicker": "수강 중인 학생",
+      "tab.passName": "수강권 예약",
+      "tab.passDetail": "50분 · 이메일과 수강권 코드 입력",
+      "cal.kicker": "날짜 선택",
+      "cal.prev": "이전 달",
+      "cal.next": "다음 달",
+      "cal.legendAvail": "예약 가능",
+      "cal.legendNone": "마감",
+      "cal.legendToday": "오늘",
+      "cal.tzNote": "모든 시간은 한국 표준시(서울, UTC+9) 기준입니다.",
+      "cal.loading": "달력을 불러오는 중…",
+      "cal.error": "달력을 불러오지 못했습니다.",
+      "cal.retry": "다시 시도",
+      "cal.dayLabel": "{date} · 가능 {n}개",
+      "cal.dayLabelNone": "{date} · 가능한 시간 없음",
+      "cal.dayLabelOut": "예약 불가",
+      "slots.kicker": "시간 선택",
+      "slots.pickPrompt": "달력에서 날짜를 먼저 선택하세요",
+      "slots.loading": "가능한 시간을 확인하는 중…",
+      "slots.empty": "이 날은 남은 시간이 없습니다. 다른 날짜를 선택해 주세요.",
+      "slots.refresh": "새로고침",
+      "slots.count": "{n}개 가능",
+      "slots.kst": "KST",
+      "slots.yourTime": "내 시간",
+      "form.kicker": "예약자 정보",
+      "form.name": "이름",
+      "form.namePh": "예: 왕메이링",
+      "form.email": "이메일",
+      "form.emailPh": "you@example.com",
+      "form.code": "수강권 코드",
+      "form.codePh": "수강권 안내 메일의 32자리 코드",
+      "form.check": "확인",
+      "form.passFound": "잔여 {remaining} / {total}회 · 사용 {used}회",
+      "form.passNone": "이 이메일과 코드로는 수강권을 찾을 수 없습니다.",
+      "form.passZero": "이 수강권은 남은 수업이 0회입니다.",
+      "form.passInvalid": "수강권 코드는 32자리 영문·숫자(0–9, a–f)입니다.",
+      "form.passChecking": "수강권을 확인하는 중…",
+      "form.passError": "확인하지 못했습니다. 다시 시도해 주세요.",
+      "form.memo": "메모 (선택)",
+      "form.memoPh": "수준, 목표, 미리 준비할 내용 등.",
+      "form.submitTrial": "무료 체험 예약하기",
+      "form.submitPass": "예약 확정하기",
+      "form.submitting": "예약하는 중…",
+      "form.note": "예약이 끝나면 Zoom 링크가 담긴 확인 메일이 발송됩니다.",
+      "form.needDate": "먼저 날짜를 선택해 주세요.",
+      "form.needTime": "시간을 선택해 주세요.",
+      "form.needName": "이름을 입력해 주세요.",
+      "form.needEmail": "올바른 이메일을 입력해 주세요.",
+      "form.needCode": "32자리 수강권 코드를 입력해 주세요.",
+      "form.selected": "{date} · {time} (한국 시간)",
+      "err.taken": "방금 다른 분이 예약했습니다. 다른 시간을 선택해 주세요.",
+      "err.pass": "이메일과 수강권 코드가 맞지 않습니다. 다시 확인해 주세요.",
+      "err.zero": "이 수강권은 남은 수업이 0회입니다.",
+      "err.slot": "지금은 예약할 수 없는 시간입니다. 다시 선택해 주세요.",
+      "err.busy": "예약이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",
+      "err.trialDup": "이 이메일로는 이미 체험 수업이 예약되어 있습니다.",
+      "err.trialFull": "이 날짜의 체험 수업은 마감되었습니다. 다른 날짜를 선택해 주세요.",
+      "err.generic": "문제가 생겼습니다. 다시 시도하시거나 인스타그램 DM으로 문의해 주세요.",
+      "success.kicker": "예약 완료",
+      "success.title": "예약이 완료되었습니다!",
+      "success.sub": "Zoom 링크가 담긴 확인 메일을 {email}로 보내드리고 있습니다.",
+      "success.date": "날짜",
+      "success.time": "시간",
+      "success.duration": "진행 시간",
+      "success.minutes": "{n}분",
+      "success.typeTrial": "무료 체험 수업 · 25분 · 1:1 온라인",
+      "success.typePass": "정규 수업 · 50분 · 1:1 온라인",
+      "success.zoomId": "회의 ID",
+      "success.copy": "링크 복사",
+      "success.copied": "복사됨!",
+      "success.remaining": "수강권 잔여 횟수: {n}회",
+      "success.emailWarn": "예약은 저장되었지만 확인 메일을 보내지 못했습니다. 인스타그램 DM으로 알려 주시면 Zoom 링크를 보내드립니다.",
+      "success.another": "다른 수업 예약하기",
+      "success.icsNote": "캘린더에 추가해 두세요 — Zoom 링크는 메일 안에 있습니다.",
+      "success.localLabel": "내 시간",
+      "reviews.eyebrow": "수강생 후기",
+      "reviews.title": "수강생들은 이렇게 말합니다.",
+      "reviews.sub": "수업을 마친 학생들이 남긴 솔직한 후기입니다. 수업을 예약하셨나요? 후기를 들려주세요.",
+      "reviews.cta": "⭐ 후기 남기기",
+      "reviews.empty": "아직 후기가 없습니다 — 첫 번째 후기를 남겨 주세요. ⭐",
+      "reviews.rating": "별점",
+      "reviews.comment": "한 줄 후기",
+      "reviews.commentPh": "수업에서 가장 좋았던 점은?",
+      "reviews.nickname": "표시 이름 (선택)",
+      "reviews.nicknamePh": "예: Mina",
+      "reviews.nicknameHint": "비워 두면 익명(예: j***)으로 표시됩니다.",
+      "reviews.allow": "후기를 SNS에 익명으로 소개해도 괜찮아요.",
+      "reviews.submit": "후기 등록",
+      "reviews.submitting": "등록 중…",
+      "reviews.thanks": "후기 감사합니다! ⭐",
+      "reviews.errorInvalid": "별점과 후기 내용을 입력해 주세요.",
+      "reviews.errorFailed": "후기를 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      "reviews.close": "닫기",
+      "reviews.formTitle": "짧은 후기 남기기",
+      "reviews.formHint": "1분이면 충분하고, 다른 수강생에게 큰 도움이 됩니다.",
+      "ft.tagline": "1:1 한국어 코칭, 그리고 한국 현지 라이프 지원.",
+      "ft.explore": "WITHMATE KOREAN",
+      "ft.help": "인스타그램 DM",
+      "ft.note": "궁금한 점은 인스타그램 DM으로 — @withmate__korean",
+      "ft.legal": "© 2026 Withmate Edu · 사업자등록 585-66-00773",
+      "fallback.help": "예약에 문제가 있나요? 인스타그램 DM으로 알려 주세요",
+      "fallback.classic": "기존 예약 페이지 열기"
+    }
+  };
+
+  var LANG_LABEL = { "en": "EN", "zh-Hant": "繁體", "zh-Hans": "简体", "vi": "VI", "ja": "日本語", "ko": "한국어" };
+  var LOCALES = { "en": "en-US", "zh-Hant": "zh-TW", "zh-Hans": "zh-CN", "vi": "vi-VN", "ja": "ja-JP", "ko": "ko-KR" };
+  var LANG_ALIAS = {
+    "en": "en", "english": "en",
+    "zh": "zh-Hant", "zh-tw": "zh-Hant", "zh_tw": "zh-Hant", "zh-hant": "zh-Hant", "tw": "zh-Hant", "zh-hk": "zh-Hant",
+    "zh-hans": "zh-Hans", "zh-cn": "zh-Hans", "zh_cn": "zh-Hans", "cn": "zh-Hans",
+    "vi": "vi", "vi-vn": "vi", "vietnamese": "vi", "vn": "vi",
+    "ja": "ja", "jp": "ja", "japanese": "ja",
+    "ko": "ko", "kr": "ko", "korean": "ko"
+  };
+
+  /* ════════════════ STATE ════════════════ */
+  var state = {
+    lang: "en",
+    mode: "trial",
+    today: null,        // 'YYYY-MM-DD' KST from server
+    lastDate: null,     // today + 29
+    days: null,         // { 'YYYY-MM-DD': ['09:00', ...] }
+    calStatus: "loading", // loading | ready | error
+    viewY: 0,
+    viewM: 0,
+    selDate: null,
+    selTime: null,
+    pass: null,
+    passFor: "",
+    passStatus: "idle", // idle | checking | found | none | zero | invalid | error
+    busy: false,
+    lastBooking: null,
+    reviews: [],
+    reviewsLoaded: false,
+    reviewRating: 5,
+    reviewBusy: false
+  };
+
+  /* ════════════════ DOM HELPERS ════════════════ */
+  function $(id) { return document.getElementById(id); }
+  var el = {};
+
+  /* ════════════════ I18N HELPERS ════════════════ */
+  function t(key, vars) {
+    var cur = I18N[state.lang] || I18N.en;
+    var v = cur[key];
+    if (typeof v !== "string") v = I18N.en[key];
+    if (typeof v !== "string") return "";
+    if (vars) {
+      v = v.replace(/\{(\w+)\}/g, function (m, name) { return vars[name] !== undefined ? String(vars[name]) : m; });
+    }
+    return v;
+  }
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "en";
+    state.lang = lang;
+    var dict = I18N[lang];
+    document.documentElement.setAttribute("lang", dict.htmlLang);
+    document.title = dict.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", dict.desc);
+
+    document.querySelectorAll("[data-i18n]").forEach(function (node) {
+      var v = t(node.getAttribute("data-i18n"));
+      if (v) node.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (node) {
+      var v = t(node.getAttribute("data-i18n-html"));
+      if (v) node.innerHTML = v;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      var v = t(node.getAttribute("data-i18n-aria"));
+      if (v) node.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (node) {
+      var v = t(node.getAttribute("data-i18n-ph"));
+      if (v) node.setAttribute("placeholder", v);
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      var on = btn.getAttribute("data-lang") === lang;
+      btn.setAttribute("aria-current", on ? "true" : "false");
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    if (el.langBtnLabel) el.langBtnLabel.textContent = LANG_LABEL[lang] || "EN";
+    try { localStorage.setItem("wm_lang", lang); } catch (e) {}
+
+    renderMeta();
+    renderCalendar();
+    renderSlots();
+    renderSummary();
+    renderPassBadge();
+    updateSubmitLabel();
+    renderReviews();
+    if (state.lastBooking) renderSuccess();
+  }
+
+  /* ════════════════ DATE / TIME HELPERS ════════════════ */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function parseYMD(s) { var p = String(s).split("-"); return { y: +p[0], m: +p[1], d: +p[2] }; }
+  function ymdOfUTC(d) { return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()); }
+  function addDays(s, n) { var p = parseYMD(s); return ymdOfUTC(new Date(Date.UTC(p.y, p.m - 1, p.d + n))); }
+  function dateObjUTC(s) { var p = parseYMD(s); return new Date(Date.UTC(p.y, p.m - 1, p.d, 12)); }
+  function locale() { return LOCALES[state.lang] || "en-US"; }
+
+  function fmtMonth(y, m) {
+    try { return new Intl.DateTimeFormat(locale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, 15, 12))); }
+    catch (e) { return y + "." + m; }
+  }
+  function fmtDateLong(s) {
+    try { return new Intl.DateTimeFormat(locale(), { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }).format(dateObjUTC(s)); }
+    catch (e) { return s; }
+  }
+  function fmtShortDate(s) {
+    try { return new Intl.DateTimeFormat(locale(), { month: "short", day: "numeric", timeZone: "UTC" }).format(dateObjUTC(s)); }
+    catch (e) { return s; }
+  }
+  function fmtRange(a, b) {
+    try {
+      var f = new Intl.DateTimeFormat(locale(), { month: "short", day: "numeric", timeZone: "UTC" });
+      return f.format(dateObjUTC(a)) + " – " + f.format(dateObjUTC(b));
+    } catch (e) { return a + " – " + b; }
+  }
+  function weekdayLabels() {
+    var out = [];
+    for (var i = 0; i < 7; i++) {
+      try { out.push(new Intl.DateTimeFormat(locale(), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 4 + i, 12)))); }
+      catch (e) { out.push(""); }
+    }
+    return out;
+  }
+
+  var LOCAL_TZ = "Asia/Seoul";
+  try { LOCAL_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Seoul"; } catch (e) {}
+  var IS_KST = (LOCAL_TZ === "Asia/Seoul");
+  var LOCAL_TZ_SHORT = (function () {
+    if (IS_KST) return "KST";
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: LOCAL_TZ, timeZoneName: "short" }).formatToParts(new Date());
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === "timeZoneName") return parts[i].value;
+    } catch (e) {}
+    return LOCAL_TZ;
+  })();
+
+  function slotDate(date, time) { return new Date(date + "T" + time + ":00+09:00"); }
+  function localYMD(d) {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-CA", { timeZone: LOCAL_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      return p.year + "-" + p.month + "-" + p.day;
+    } catch (e) { return null; }
+  }
+  function localTimeOf(date, time) {
+    var d = slotDate(date, time);
+    if (isNaN(d.getTime())) return null;
+    var hm;
+    try { hm = new Intl.DateTimeFormat(locale(), { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: LOCAL_TZ }).format(d); }
+    catch (e) { hm = ""; }
+    var day = localYMD(d);
+    return { hm: hm, day: day, sameDay: day === date };
+  }
+  function localLine(date, time) {
+    if (IS_KST) return "";
+    var lt = localTimeOf(date, time);
+    if (!lt || !lt.hm) return "";
+    var s = lt.sameDay ? lt.hm : (fmtShortDate(lt.day) + " " + lt.hm);
+    return s;
+  }
+
+  /* ════════════════ API TRANSPORT ════════════════ */
+  var jsonpSeq = 0;
+
+  function apiGet(action, params, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var cbName = "__wmBookCb" + (++jsonpSeq) + "_" + Date.now();
+      var qs = "action=" + encodeURIComponent(action) + "&_=" + Date.now();
+      Object.keys(params || {}).forEach(function (k) {
+        if (params[k] !== undefined && params[k] !== null) qs += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+      });
+      qs += "&callback=" + cbName;
+
+      var script = document.createElement("script");
+      var settled = false;
+      var timer = window.setTimeout(function () { cleanup(); reject(new Error("timeout")); }, timeoutMs || 15000);
+
+      function cleanup() {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        script.onerror = null;
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cbName] = function (data) { cleanup(); resolve(data); };
+      script.onerror = function () { cleanup(); reject(new Error("network")); };
+      script.async = true;
+      script.src = API_BASE + "?" + qs;
+      document.head.appendChild(script);
+    });
+  }
+
+  function apiPost(payload) {
+    return fetch(API_BASE, {
+      method: "POST",
+      cache: "no-store",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.text();
+    }, function () {
+      throw new Error("network");
+    }).then(function (text) {
+      var data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error("bad_response"); }
+      if (!data || typeof data !== "object") throw new Error("bad_response");
+      return data;
+    });
+  }
+
+  var writeTransport = "post"; // POST(fetch, text/plain) 우선 · 막히면 JSONP(GET)로 자동 전환
+
+  function probeWriteTransport() {
+    return apiPost({ action: "ping" }).then(function (data) {
+      writeTransport = (data && data.ok) ? "post" : "jsonp";
+    }).catch(function () {
+      writeTransport = "jsonp";
+    });
+  }
+
+  function apiWrite(action, payload) {
+    var body = {};
+    Object.keys(payload || {}).forEach(function (k) { body[k] = payload[k]; });
+    body.action = action;
+    if (writeTransport === "jsonp") return apiGet(action, payload, 30000);
+
+    return apiPost(body).catch(function (err) {
+      if (err && err.message === "bad_response") {
+        writeTransport = "jsonp";
+        return apiGet(action, payload, 30000);
+      }
+      throw err;
+    });
+  }
+
+  /* ════════════════ META LINE ════════════════ */
+  function renderMeta() {
+    if (!el.metaWindow || !el.metaTz) return;
+    el.metaWindow.textContent = state.today && state.lastDate
+      ? t("head.window", { range: fmtRange(state.today, state.lastDate) })
+      : t("head.window", { range: "—" });
+    el.metaTz.textContent = t("head.tz", { tz: IS_KST ? "KST (Seoul)" : LOCAL_TZ_SHORT + " / " + LOCAL_TZ });
+  }
+
+  /* ════════════════ CALENDAR ════════════════ */
+  function daysWithSlots() {
+    if (!state.days) return [];
+    return Object.keys(state.days).filter(function (k) { return (state.days[k] || []).length > 0; }).sort();
+  }
+
+  function renderCalendar() {
+    if (!el.calGrid) return;
+
+    // weekday header
+    var wk = weekdayLabels();
+    el.calWeekdays.innerHTML = "";
+    wk.forEach(function (w) {
+      var s = document.createElement("span");
+      s.textContent = w;
+      el.calWeekdays.appendChild(s);
+    });
+
+    if (!state.today) {
+      // before first availability response
+      el.calMonth.textContent = fmtMonth(state.viewY || new Date().getFullYear(), state.viewM || (new Date().getMonth() + 1));
+      el.calStateText.textContent = state.calStatus === "error" ? t("cal.error") : t("cal.loading");
+      el.calState.classList.toggle("is-error", state.calStatus === "error");
+      el.calRetry.hidden = state.calStatus !== "error";
+      el.calPrev.disabled = true;
+      el.calNext.disabled = true;
+      el.calGrid.innerHTML = "";
+      renderCalendarDays();
+      return;
+    }
+
+    el.calMonth.textContent = fmtMonth(state.viewY, state.viewM);
+    el.calStateText.textContent = state.calStatus === "error" ? t("cal.error") : (state.calStatus === "loading" ? t("cal.loading") : "");
+    el.calState.classList.toggle("is-error", state.calStatus === "error");
+    el.calRetry.hidden = state.calStatus !== "error";
+
+    var cur = state.viewY * 12 + state.viewM;
+    var minYM = parseYMD(state.today); var min = minYM.y * 12 + minYM.m;
+    var maxYM = parseYMD(state.lastDate); var max = maxYM.y * 12 + maxYM.m;
+    el.calPrev.disabled = cur <= min;
+    el.calNext.disabled = cur >= max;
+
+    renderCalendarDays();
+  }
+
+  function renderCalendarDays() {
+    el.calGrid.innerHTML = "";
+    var y = state.viewY, m = state.viewM;
+    if (!y || !m) return;
+
+    var firstDow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    var total = Math.ceil((firstDow + dim) / 7) * 7;
+
+    for (var i = 0; i < total; i++) {
+      var dayNum = i - firstDow + 1;
+      if (dayNum < 1 || dayNum > dim) {
+        var blank = document.createElement("span");
+        blank.className = "day is-empty";
+        blank.setAttribute("aria-hidden", "true");
+        el.calGrid.appendChild(blank);
+        continue;
+      }
+      var date = y + "-" + pad2(m) + "-" + pad2(dayNum);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day";
+      btn.setAttribute("data-date", date);
+
+      var num = document.createElement("span");
+      num.className = "day-num";
+      num.textContent = String(dayNum);
+      btn.appendChild(num);
+
+      if (!state.today) {
+        btn.disabled = true;
+        btn.classList.add("is-loading");
+        el.calGrid.appendChild(btn);
+        continue;
+      }
+
+      var inRange = date >= state.today && date <= state.lastDate;
+      var slots = state.days ? (state.days[date] || []) : null;
+      var count = slots ? slots.length : 0;
+
+      if (date === state.today) btn.classList.add("is-today");
+      if (state.selDate === date) {
+        btn.classList.add("is-selected");
+        btn.setAttribute("aria-pressed", "true");
+      }
+
+      if (!state.days) {
+        btn.disabled = true;
+        btn.classList.add("is-loading");
+        btn.setAttribute("aria-label", t("cal.dayLabelOut"));
+      } else if (!inRange) {
+        btn.disabled = true;
+        btn.classList.add("is-out");
+        btn.setAttribute("aria-label", fmtDateLong(date) + " · " + t("cal.dayLabelOut"));
+      } else if (count === 0) {
+        btn.disabled = true;
+        btn.classList.add("is-none");
+        btn.setAttribute("aria-label", t("cal.dayLabelNone", { date: fmtDateLong(date) }));
+        var dot0 = document.createElement("span");
+        dot0.className = "day-dot";
+        dot0.style.background = "rgba(20,24,22,.14)";
+        dot0.setAttribute("aria-hidden", "true");
+        btn.appendChild(dot0);
+      } else {
+        btn.classList.add("has-slots");
+        btn.setAttribute("aria-label", t("cal.dayLabel", { date: fmtDateLong(date), n: count }));
+        var dot = document.createElement("span");
+        dot.className = "day-dot";
+        dot.setAttribute("aria-hidden", "true");
+        btn.appendChild(dot);
+      }
+
+      el.calGrid.appendChild(btn);
+    }
+  }
+
+  function selectDate(date) {
+    if (!date) return;
+    state.selDate = date;
+    var slots = state.days ? (state.days[date] || []) : [];
+    if (state.selTime && slots.indexOf(state.selTime) === -1) state.selTime = null;
+    clearFormError();
+    renderCalendar();
+    renderSlots();
+    renderSummary();
+    if (window.matchMedia && window.matchMedia("(max-width: 960px)").matches && el.pickCard) {
+      try { el.pickCard.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    }
+  }
+
+  function selectTime(time) {
+    state.selTime = time;
+    clearFormError();
+    renderSlots();
+    renderSummary();
+  }
+
+  /* ════════════════ SLOTS ════════════════ */
+  function renderSlots() {
+    if (!el.slots) return;
+
+    el.slots.innerHTML = "";
+    el.slotEmpty.hidden = true;
+    el.slotEmpty.textContent = "";
+    el.slotState.classList.remove("is-error");
+    el.slotState.textContent = "";
+    el.slotCount.textContent = "";
+    el.slotRefresh.hidden = true;
+
+    el.pickDate.classList.add("is-prompt");
+    el.pickDate.removeAttribute("data-i18n");
+
+    if (state.calStatus === "error") {
+      el.pickDate.textContent = t("slots.pickPrompt");
+      el.slotState.textContent = t("cal.error");
+      el.slotState.classList.add("is-error");
+      el.slotRefresh.hidden = false;
+      return;
+    }
+    if (!state.today || state.calStatus === "loading") {
+      el.pickDate.textContent = t("slots.pickPrompt");
+      el.slotState.textContent = t("slots.loading");
+      el.slotRefresh.hidden = false;
+      return;
+    }
+
+    if (!state.selDate) {
+      el.pickDate.textContent = t("slots.pickPrompt");
+      el.slotRefresh.hidden = false;
+      return;
+    }
+
+    el.pickDate.classList.remove("is-prompt");
+    el.pickDate.textContent = fmtDateLong(state.selDate);
+    el.slotRefresh.hidden = false;
+
+    var list = (state.days && state.days[state.selDate]) || [];
+    el.slotCount.textContent = t("slots.count", { n: list.length });
+
+    if (!list.length) {
+      el.slotEmpty.hidden = false;
+      el.slotEmpty.textContent = t("slots.empty");
+      return;
+    }
+
+    list.forEach(function (time) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "slot";
+      b.setAttribute("data-time", time);
+      b.setAttribute("aria-pressed", String(state.selTime === time));
+
+      var main = document.createElement("span");
+      main.className = "slot-main";
+      var tm = document.createElement("span");
+      tm.className = "slot-time";
+      tm.textContent = time;
+      var kst = document.createElement("span");
+      kst.className = "slot-kst";
+      kst.textContent = "KST";
+      main.appendChild(tm);
+      main.appendChild(kst);
+      b.appendChild(main);
+
+      var localStr = localLine(state.selDate, time);
+      var label = time + " KST";
+      if (localStr) {
+        var loc = document.createElement("span");
+        loc.className = "slot-local";
+        loc.textContent = localStr;
+        b.appendChild(loc);
+        label += ", " + localStr + " " + (IS_KST ? "" : t("slots.yourTime"));
+      }
+      b.setAttribute("aria-label", label);
+
+      b.addEventListener("click", function () { selectTime(time); });
+      el.slots.appendChild(b);
+    });
+  }
+
+  /* ════════════════ SUMMARY + FORM ════════════════ */
+  function renderSummary() {
+    if (!el.pickSummary) return;
+    if (!state.selDate || !state.selTime) {
+      el.pickSummary.hidden = true;
+      el.pickSummary.textContent = "";
+      return;
+    }
+    el.pickSummary.hidden = false;
+    el.pickSummary.innerHTML = "";
+
+    var text = t("form.selected", { date: fmtDateLong(state.selDate), time: state.selTime });
+    var main = document.createElement("span");
+    main.textContent = text;
+    el.pickSummary.appendChild(main);
+
+    if (!IS_KST) {
+      var localStr = localLine(state.selDate, state.selTime);
+      if (localStr) {
+        var loc = document.createElement("span");
+        loc.className = "ps-local";
+        loc.textContent = "· " + localStr + " " + t("slots.yourTime") + " (" + LOCAL_TZ_SHORT + ")";
+        el.pickSummary.appendChild(loc);
+      }
+    }
+  }
+
+  function updateSubmitLabel() {
+    if (!el.btnSubmitText) return;
+    if (state.busy) { el.btnSubmitText.textContent = t("form.submitting"); return; }
+    el.btnSubmitText.textContent = state.mode === "trial" ? t("form.submitTrial") : t("form.submitPass");
+  }
+
+  function setMode(mode) {
+    if (mode !== "trial" && mode !== "pass") mode = "trial";
+    state.mode = mode;
+    var isTrial = mode === "trial";
+    el.tabTrial.setAttribute("aria-selected", String(isTrial));
+    el.tabTrial.setAttribute("tabindex", isTrial ? "0" : "-1");
+    el.tabPass.setAttribute("aria-selected", String(!isTrial));
+    el.tabPass.setAttribute("tabindex", isTrial ? "-1" : "0");
+    el.bookPanel.setAttribute("aria-labelledby", isTrial ? "tabTrial" : "tabPass");
+    el.rowCode.hidden = isTrial;
+    clearFormError();
+    renderPassBadge();
+    updateSubmitLabel();
+  }
+
+  function showFormError(msg) {
+    if (!el.formError) return;
+    el.formError.textContent = msg || "";
+  }
+  function clearFormError() { if (el.formError) el.formError.textContent = ""; }
+
+  /* ════════════════ PASS CODE LOOKUP ════════════════ */
+  function currentPassKey() {
+    return (el.fEmail.value.trim().toLowerCase()) + "|" + (el.fCode.value.trim().toLowerCase());
+  }
+
+  function invalidatePass() {
+    if (state.passStatus === "idle") return;
+    state.pass = null;
+    state.passFor = "";
+    state.passStatus = "idle";
+    renderPassBadge();
+  }
+
+  function renderPassBadge() {
+    if (!el.passBadge) return;
+    el.passBadge.classList.remove("is-found", "is-bad", "is-zero");
+    switch (state.passStatus) {
+      case "checking":
+        el.passBadge.textContent = t("form.passChecking");
+        break;
+      case "found":
+        el.passBadge.classList.add(state.pass && state.pass.remainingLessons === 0 ? "is-zero" : "is-found");
+        el.passBadge.textContent = state.pass && state.pass.remainingLessons === 0
+          ? t("form.passZero")
+          : t("form.passFound", { remaining: state.pass.remainingLessons, total: state.pass.totalLessons, used: state.pass.usedLessons });
+        break;
+      case "none":
+        el.passBadge.classList.add("is-bad");
+        el.passBadge.textContent = t("form.passNone");
+        break;
+      case "invalid":
+        el.passBadge.classList.add("is-bad");
+        el.passBadge.textContent = t("form.passInvalid");
+        break;
+      case "error":
+        el.passBadge.classList.add("is-bad");
+        el.passBadge.textContent = t("form.passError");
+        break;
+      default:
+        el.passBadge.textContent = "";
+    }
+  }
+
+  function checkPass() {
+    var email = el.fEmail.value.trim();
+    var code = el.fCode.value.trim().toLowerCase();
+    if (!/^[a-f0-9]{32}$/.test(code)) {
+      state.pass = null; state.passFor = ""; state.passStatus = "invalid";
+      renderPassBadge();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      state.passStatus = "idle"; renderPassBadge();
+      el.fEmail.focus();
+      showFormError(t("form.needEmail"));
+      return;
+    }
+    var key = email.toLowerCase() + "|" + code;
+    state.passStatus = "checking";
+    state.passFor = key;
+    renderPassBadge();
+    el.btnCheck.disabled = true;
+
+    apiGet("checkCode", { email: email, code: code }, 15000).then(function (res) {
+      el.btnCheck.disabled = false;
+      if (currentPassKey() !== key) return; // 입력이 바뀌었으면 무시
+      if (res && res.ok && res.found && res.pass) {
+        state.pass = res.pass;
+        state.passStatus = res.pass.remainingLessons === 0 ? "zero" : "found";
+      } else {
+        state.pass = null;
+        state.passStatus = "none";
+      }
+      renderPassBadge();
+    }).catch(function () {
+      el.btnCheck.disabled = false;
+      if (currentPassKey() !== key) return;
+      state.pass = null;
+      state.passStatus = "error";
+      renderPassBadge();
+    });
+  }
+
+  /* ════════════════ AVAILABILITY ════════════════ */
+  function refreshAvailability(firstLoad) {
+    state.calStatus = "loading";
+    renderCalendar();
+    renderSlots();
+
+    return apiGet("availability", null, 20000).then(function (res) {
+      if (!res || !res.ok || !res.days) throw new Error((res && res.error) || "bad_response");
+      applyAvailability(res.today, res.days);
+      return res;
+    }).catch(function () {
+      state.calStatus = "error";
+      renderCalendar();
+      renderSlots();
+    });
+  }
+
+  function applyAvailability(today, days) {
+    state.today = today;
+    state.lastDate = addDays(today, DAY_WINDOW - 1);
+    state.days = days;
+    state.calStatus = "ready";
+
+    // viewing month: keep if still inside window, else jump to today's month
+    var tp = parseYMD(today);
+    var curYM = state.viewY * 12 + state.viewM;
+    var maxP = parseYMD(state.lastDate);
+    if (!state.viewY || curYM < tp.y * 12 + tp.m || curYM > maxP.y * 12 + maxP.m) {
+      state.viewY = tp.y; state.viewM = tp.m;
+    }
+
+    // selected date still valid?
+    if (!state.selDate || !state.days[state.selDate] || state.selDate < today || state.selDate > state.lastDate) {
+      state.selDate = null;
+      state.selTime = null;
+    }
+    if (state.selTime && state.days[state.selDate] && state.days[state.selDate].indexOf(state.selTime) === -1) {
+      state.selTime = null;
+    }
+
+    // first load: auto-pick the nearest date that has open times
+    if (!state.selDate) {
+      var open = daysWithSlots();
+      if (open.length) state.selDate = open[0];
+    }
+
+    renderMeta();
+    renderCalendar();
+    renderSlots();
+    renderSummary();
+  }
+
+  /* ════════════════ BOOKING SUBMIT ════════════════ */
+  function mapServerError(msg) {
+    var m = String(msg || "").toLowerCase();
+    if (/already taken|이미 예약된 시간/.test(m)) return "err.taken";
+    if (/free trial is already booked/.test(m)) return "err.trialDup";
+    if (/trial bookings for this date are full/.test(m)) return "err.trialFull";
+    if (/남은 수업이 0회|no lessons remaining/.test(m)) return "err.zero";
+    if (/수강권 코드|pass code/.test(m)) return "err.pass";
+    if (/지난 시간|예약 가능한 날짜|날짜 또는 시간|잘못된 날짜|날짜가 아닙니다/.test(m)) return "err.slot";
+    if (/혼잡|busy/.test(m)) return "err.busy";
+    if (/이메일|email/.test(m)) return "form.needEmail";
+    if (/이름|name/.test(m)) return "form.needName";
+    return "err.generic";
+  }
+
+  function markInvalid(input, on) {
+    if (!input) return;
+    input.classList.toggle("is-invalid", !!on);
+  }
+
+  function submitBooking(ev) {
+    if (ev) ev.preventDefault();
+    if (state.busy) return;
+
+    clearFormError();
+    markInvalid(el.fName, false);
+    markInvalid(el.fEmail, false);
+    markInvalid(el.fCode, false);
+
+    var mode = state.mode;
+    var name = el.fName.value.trim();
+    var email = el.fEmail.value.trim();
+    var code = el.fCode.value.trim().toLowerCase();
+    var memo = el.fMemo.value.trim();
+
+    if (!state.selDate) { showFormError(t("form.needDate")); return; }
+    if (!state.selTime) { showFormError(t("form.needTime")); return; }
+    if (!name) { showFormError(t("form.needName")); markInvalid(el.fName, true); el.fName.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFormError(t("form.needEmail")); markInvalid(el.fEmail, true); el.fEmail.focus(); return; }
+    if (mode === "pass" && !/^[a-f0-9]{32}$/.test(code)) { showFormError(t("form.needCode")); markInvalid(el.fCode, true); el.fCode.focus(); return; }
+
+    var passKey = email.toLowerCase() + "|" + code;
+    var verifiedPass = (mode === "pass" && state.pass && state.passFor === passKey) ? state.pass : null;
+
+    var payload = {
+      name: name,
+      email: email,
+      date: state.selDate,
+      time: state.selTime,
+      // v18 createBooking은 번체 중국어를 'zh'로 기대한다(대만 시간 안내 문구용)
+      language: state.lang === "zh-Hant" ? "zh" : state.lang,
+      memo: memo
+    };
+    if (mode === "pass") payload.lookupCode = code;
+
+    var action = mode === "trial" ? "trial" : "book";
+    var bookedDate = state.selDate, bookedTime = state.selTime;
+
+    state.busy = true;
+    el.btnSubmit.disabled = true;
+    updateSubmitLabel();
+
+    apiWrite(action, payload).then(function (res) {
+      state.busy = false;
+      el.btnSubmit.disabled = false;
+      updateSubmitLabel();
+
+      if (res && res.ok && res.success !== false) {
+        state.lastBooking = {
+          mode: action,
+          date: res.date || bookedDate,
+          time: res.time || bookedTime,
+          email: email,
+          emailSent: res.emailSent !== false,
+          durationMinutes: action === "trial" ? TRIAL_MINUTES : LESSON_MINUTES,
+          remaining: verifiedPass ? Math.max(0, verifiedPass.remainingLessons - 1) : null
+        };
+        state.selTime = null;
+        showSuccess();
+        refreshAvailability();
+        return;
+      }
+
+      var key = mapServerError(res && res.error);
+      showFormError(t(key));
+      if (key === "err.taken" || key === "err.slot") {
+        state.selTime = null;
+        renderSlots();
+        renderSummary();
+      }
+      refreshAvailability();
+    }).catch(function () {
+      state.busy = false;
+      el.btnSubmit.disabled = false;
+      updateSubmitLabel();
+      showFormError(t("err.generic"));
+      refreshAvailability();
+    });
+  }
+
+  /* ════════════════ SUCCESS SCREEN ════════════════ */
+  function renderSuccess() {
+    var b = state.lastBooking;
+    if (!b) return;
+
+    el.successSub.textContent = t("success.sub", { email: b.email });
+    el.zoomLink.textContent = ZOOM_URL;
+
+    var list = el.successList;
+    list.innerHTML = "";
+
+    function row(label, value, sub) {
+      var wrap = document.createElement("div");
+      wrap.className = "success-row";
+      var dt = document.createElement("dt");
+      dt.textContent = label;
+      var dd = document.createElement("dd");
+      dd.textContent = value;
+      if (sub) {
+        var sm = document.createElement("small");
+        sm.textContent = sub;
+        dd.appendChild(sm);
+      }
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      list.appendChild(wrap);
+    }
+
+    row(t("success.date"), fmtDateLong(b.date));
+    var timeSub = "";
+    if (!IS_KST) {
+      var localStr = localLine(b.date, b.time);
+      if (localStr) timeSub = localStr + " " + t("success.localLabel") + " (" + LOCAL_TZ_SHORT + ")";
+    }
+    row(t("success.time"), b.time + " KST", timeSub);
+    row(t("success.duration"), t("success.minutes", { n: b.durationMinutes }), b.mode === "trial" ? t("success.typeTrial") : t("success.typePass"));
+    row(t("success.zoomId"), ZOOM_ID, null);
+
+    if (b.remaining !== null && b.remaining !== undefined) {
+      el.successRemaining.hidden = false;
+      el.successRemaining.textContent = t("success.remaining", { n: b.remaining });
+    } else {
+      el.successRemaining.hidden = true;
+    }
+
+    el.successWarn.hidden = b.emailSent;
+    if (!b.emailSent) el.successWarn.textContent = t("success.emailWarn");
+  }
+
+  function showSuccess() {
+    renderSuccess();
+    el.pickBody.hidden = true;
+    el.successBox.hidden = false;
+    if (el.pickCard && el.pickCard.scrollIntoView) {
+      try { el.pickCard.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    }
+    if (el.btnAnother) el.btnAnother.focus();
+  }
+
+  function backToForm() {
+    state.lastBooking = null;
+    el.successBox.hidden = true;
+    el.pickBody.hidden = false;
+    clearFormError();
+    renderSlots();
+    renderSummary();
+    updateSubmitLabel();
+    if (el.fMemo) el.fMemo.value = "";
+    if (el.btnSubmit) el.btnSubmit.focus();
+  }
+
+  /* ════════════════ REVIEWS ════════════════ */
+  function starSvg(on) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("class", "icon icon-fill" + (on ? "" : " off"));
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z");
+    s.appendChild(p);
+    return s;
+  }
+
+  function renderReviews() {
+    if (!el.reviewList) return;
+    el.reviewList.innerHTML = "";
+    if (!state.reviewsLoaded) return;
+
+    if (!state.reviews.length) {
+      el.reviewEmpty.hidden = false;
+      el.reviewEmpty.textContent = t("reviews.empty");
+      return;
+    }
+    el.reviewEmpty.hidden = true;
+
+    state.reviews.forEach(function (r) {
+      var fig = document.createElement("figure");
+      fig.className = "review";
+
+      var stars = document.createElement("div");
+      stars.className = "stars";
+      stars.setAttribute("aria-label", r.rating + " / 5");
+      for (var i = 0; i < 5; i++) stars.appendChild(starSvg(i < r.rating));
+
+      var quote = document.createElement("blockquote");
+      quote.className = "review-quote";
+      var p = document.createElement("p");
+      p.textContent = "“" + r.comment + "”";
+      quote.appendChild(p);
+
+      var meta = document.createElement("figcaption");
+      meta.className = "review-meta";
+      var who = document.createElement("b");
+      who.textContent = r.nickname || "Student";
+      var when = document.createElement("span");
+      when.textContent = r.date || "";
+      meta.appendChild(who);
+      meta.appendChild(when);
+
+      fig.appendChild(stars);
+      fig.appendChild(quote);
+      fig.appendChild(meta);
+      el.reviewList.appendChild(fig);
+    });
+  }
+
+  function loadReviews() {
+    apiGet("reviews", { limit: REVIEW_LIMIT }, 15000).then(function (res) {
+      if (res && res.ok && Array.isArray(res.reviews)) {
+        state.reviews = res.reviews;
+      } else {
+        state.reviews = [];
+      }
+      state.reviewsLoaded = true;
+      renderReviews();
+    }).catch(function () {
+      state.reviews = state.reviews || [];
+      state.reviewsLoaded = true;
+      renderReviews();
+    });
+  }
+
+  function reviewLang() {
+    return state.lang === "zh-Hant" ? "zh" : state.lang;
+  }
+
+  function updateReviewStars() {
+    if (!el.reviewStars) return;
+    el.reviewStars.querySelectorAll(".star-btn").forEach(function (b) {
+      b.classList.toggle("is-on", Number(b.getAttribute("data-rating")) <= state.reviewRating);
+      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-rating")) === state.reviewRating));
+    });
+  }
+
+  function openReviewModal() {
+    el.reviewError.textContent = "";
+    el.reviewThanks.textContent = "";
+    el.reviewModal.hidden = false;
+    document.body.classList.add("modal-open");
+    updateReviewStars();
+    el.reviewCounter.textContent = String(el.reviewComment.value.length);
+    window.setTimeout(function () { try { el.reviewComment.focus(); } catch (e) {} }, 30);
+  }
+
+  function closeReviewModal() {
+    el.reviewModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (el.btnOpenReview) el.btnOpenReview.focus();
+  }
+
+  function submitReview(ev) {
+    if (ev) ev.preventDefault();
+    if (state.reviewBusy) return;
+
+    el.reviewError.textContent = "";
+    var comment = el.reviewComment.value.trim();
+    var nickname = el.reviewNickname.value.trim();
+    var rating = state.reviewRating;
+
+    if (!rating || rating < 1 || rating > 5 || !comment) {
+      el.reviewError.textContent = t("reviews.errorInvalid");
+      if (!comment) el.reviewComment.focus();
+      return;
+    }
+
+    state.reviewBusy = true;
+    var submitSpan = el.reviewSubmit.querySelector("span");
+    if (submitSpan) submitSpan.textContent = t("reviews.submitting");
+
+    apiWrite("review", {
+      nickname: nickname,
+      rating: rating,
+      comment: comment,
+      allow_sns: el.reviewAllowSns.checked,
+      lang: reviewLang()
+    }).then(function (res) {
+      state.reviewBusy = false;
+      if (submitSpan) submitSpan.textContent = t("reviews.submit");
+      if (res && res.ok) {
+        el.reviewThanks.textContent = t("reviews.thanks");
+        el.reviewComment.value = "";
+        el.reviewNickname.value = "";
+        el.reviewAllowSns.checked = false;
+        el.reviewCounter.textContent = "0";
+        state.reviewRating = 5;
+        updateReviewStars();
+        loadReviews();
+      } else {
+        el.reviewError.textContent = t("reviews.errorFailed");
+      }
+    }).catch(function () {
+      state.reviewBusy = false;
+      if (submitSpan) submitSpan.textContent = t("reviews.submit");
+      el.reviewError.textContent = t("reviews.errorFailed");
+    });
+  }
+
+  /* ════════════════ INIT ════════════════ */
+  function cacheEls() {
+    [
+      "langDD", "langBtn", "langBtnLabel", "langMenu",
+      "metaWindow", "metaTz",
+      "tabTrial", "tabPass", "bookPanel",
+      "calMonth", "calPrev", "calNext", "calWeekdays", "calState", "calStateText", "calRetry", "calGrid",
+      "pickCard", "pickBody", "pickDate", "slotCount", "slotRefresh", "slotState", "slots", "slotEmpty",
+      "pickSummary", "bookForm", "fName", "fEmail", "rowCode", "fCode", "btnCheck", "passBadge", "fMemo",
+      "formError", "btnSubmit", "btnSubmitText",
+      "successBox", "successSub", "successList", "zoomLink", "zoomCopy", "successRemaining", "successWarn", "btnAnother",
+      "btnOpenReview", "reviewList", "reviewEmpty",
+      "reviewModal", "reviewBackdrop", "reviewForm", "reviewClose", "reviewStars", "reviewComment",
+      "reviewCounter", "reviewNickname", "reviewAllowSns", "reviewError", "reviewThanks", "reviewSubmit"
+    ].forEach(function (id) { el[id] = $(id); });
+  }
+
+  function initLang() {
+    var params = new URLSearchParams(window.location.search);
+    var q = (params.get("lang") || "").trim().toLowerCase();
+    var lang = "en";
+    try {
+      if (q && LANG_ALIAS[q]) lang = LANG_ALIAS[q];
+      else {
+        var saved = localStorage.getItem("wm_lang");
+        if (saved && I18N[saved]) lang = saved;
+      }
+    } catch (e) {
+      if (q && LANG_ALIAS[q]) lang = LANG_ALIAS[q];
+    }
+    applyLang(lang);
+  }
+
+  function bindEvents() {
+    // language dropdown
+    el.langBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = el.langMenu.hidden;
+      el.langMenu.hidden = !open;
+      el.langBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) {
+      if (el.langMenu.hidden) return;
+      if (el.langDD && !el.langDD.contains(e.target)) {
+        el.langMenu.hidden = true;
+        el.langBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!el.langMenu.hidden) { el.langMenu.hidden = true; el.langBtn.setAttribute("aria-expanded", "false"); }
+        if (!el.reviewModal.hidden) closeReviewModal();
+      }
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        el.langMenu.hidden = true;
+        el.langBtn.setAttribute("aria-expanded", "false");
+        applyLang(btn.getAttribute("data-lang"));
+      });
+    });
+
+    // tabs
+    el.tabTrial.addEventListener("click", function () { setMode("trial"); });
+    el.tabPass.addEventListener("click", function () { setMode("pass"); });
+    [el.tabTrial, el.tabPass].forEach(function (tab) {
+      tab.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        var next = (e.target === el.tabTrial) ? el.tabPass : el.tabTrial;
+        next.focus();
+        setMode(next.getAttribute("data-mode"));
+      });
+    });
+
+    // calendar
+    el.calPrev.addEventListener("click", function () {
+      if (el.calPrev.disabled) return;
+      state.viewM -= 1;
+      if (state.viewM < 1) { state.viewM = 12; state.viewY -= 1; }
+      renderCalendar();
+    });
+    el.calNext.addEventListener("click", function () {
+      if (el.calNext.disabled) return;
+      state.viewM += 1;
+      if (state.viewM > 12) { state.viewM = 1; state.viewY += 1; }
+      renderCalendar();
+    });
+    el.calGrid.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("button.day") : null;
+      if (!btn || btn.disabled) return;
+      var d = btn.getAttribute("data-date");
+      if (!d) return;
+      selectDate(d);
+    });
+    el.calRetry.addEventListener("click", function () { refreshAvailability(); });
+    el.slotRefresh.addEventListener("click", function () { refreshAvailability(); });
+
+    // pass code
+    el.fCode.addEventListener("input", function () {
+      var v = el.fCode.value.trim().toLowerCase();
+      el.fCode.value = v;
+      invalidatePass();
+    });
+    el.fEmail.addEventListener("input", invalidatePass);
+    el.btnCheck.addEventListener("click", checkPass);
+    el.fCode.addEventListener("blur", function () {
+      if (state.passStatus === "idle" && /^[a-f0-9]{32}$/.test(el.fCode.value.trim()) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.fEmail.value.trim())) {
+        checkPass();
+      }
+    });
+    el.fEmail.addEventListener("blur", function () {
+      if (state.passStatus === "idle" && /^[a-f0-9]{32}$/.test(el.fCode.value.trim()) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.fEmail.value.trim())) {
+        checkPass();
+      }
+    });
+
+    // booking form
+    el.bookForm.addEventListener("submit", submitBooking);
+    [el.fName, el.fEmail, el.fCode].forEach(function (inp) {
+      inp.addEventListener("input", function () { markInvalid(inp, false); clearFormError(); });
+    });
+
+    // success
+    el.btnAnother.addEventListener("click", backToForm);
+    el.zoomCopy.addEventListener("click", function () {
+      var done = function () {
+        el.zoomCopy.textContent = t("success.copied");
+        window.setTimeout(function () { el.zoomCopy.textContent = t("success.copy"); }, 1800);
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ZOOM_URL).then(done, function () { fallbackCopy(); done(); });
+        } else { fallbackCopy(); done(); }
+      } catch (e) { done(); }
+    });
+    function fallbackCopy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = ZOOM_URL;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    // reviews
+    el.btnOpenReview.addEventListener("click", openReviewModal);
+    el.reviewClose.addEventListener("click", closeReviewModal);
+    el.reviewBackdrop.addEventListener("click", closeReviewModal);
+    el.reviewForm.addEventListener("submit", submitReview);
+    el.reviewStars.querySelectorAll(".star-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.reviewRating = Number(b.getAttribute("data-rating")) || 5;
+        updateReviewStars();
+      });
+    });
+    el.reviewComment.addEventListener("input", function () {
+      el.reviewCounter.textContent = String(el.reviewComment.value.length);
+      if (el.reviewError.textContent) el.reviewError.textContent = "";
+    });
+  }
+
+  function init() {
+    cacheEls();
+    bindEvents();
+
+    // initial month (today in KST, as a sensible placeholder before the API responds)
+    var nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+    state.viewY = nowKst.getUTCFullYear();
+    state.viewM = nowKst.getUTCMonth() + 1;
+
+    initLang();
+    setMode("trial");
+
+    probeWriteTransport();
+    refreshAvailability(true);
+    loadReviews();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
