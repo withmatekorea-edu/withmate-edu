@@ -234,6 +234,22 @@
     max-width:440px;font-size:12.5px;color:var(--muted);letter-spacing:.01em;
   }
   .hero-note svg{width:15px;height:15px;color:var(--forest)}
+  .hero-social{display:flex;align-items:center;gap:14px;margin-top:18px}
+  .hero-social-label{
+    font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;
+    color:var(--muted);white-space:nowrap;
+  }
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .hero-social-label{letter-spacing:.14em}
+  .hero-social-rule{width:26px;height:1px;background:rgba(184,151,88,.6);flex:0 0 auto}
+  .hero-social-links{display:flex;align-items:center;gap:8px}
+  .hero-social-links a{
+    display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border:1px solid rgba(20,24,22,.14);border-radius:999px;background:transparent;
+    color:var(--muted);text-decoration:none;
+    transition:color .2s ease,border-color .2s ease,background-color .2s ease;
+  }
+  .hero-social-links a svg{width:16px;height:16px;stroke-width:1.5}
+  .hero-social-links a:hover{color:var(--forest);border-color:rgba(184,151,88,.78);background:rgba(255,255,255,.65)}
 
   .hero-visual{position:relative;display:flex;justify-content:flex-end;padding:20px 10px 46px 28px}
   .mock-frame{
@@ -635,6 +651,9 @@
     .hero-actions{margin-top:28px;gap:16px}
     .btn-lg{padding:17px 22px;font-size:11.5px}
     .hero-note{margin-top:26px}
+    .hero-social{margin-top:16px;gap:12px}
+    .hero-social-links{gap:7px}
+    .hero-social-links a{width:36px;height:36px}
     .mock-brand{gap:6px}
     .mock-brand img{height:16px}
     .mock-brand span{font-size:8.5px;letter-spacing:.13em}
@@ -786,6 +805,21 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
         <span data-i18n="hero.note">50-min lessons · Zoom · VooV for mainland China</span>
       </p>
+      <div class="hero-social">
+        <span class="hero-social-label" data-i18n="ft.follow">Follow</span>
+        <span class="hero-social-rule" aria-hidden="true"></span>
+        <div class="hero-social-links">
+          <a href="https://www.instagram.com/withmate__korean/" target="_blank" rel="noopener" aria-label="Instagram · @withmate__korean" title="Instagram · @withmate__korean">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /><path d="M17 7v.01" /></svg>
+          </a>
+          <a href="https://www.tiktok.com/@withmate_korean" target="_blank" rel="noopener" aria-label="TikTok · @withmate_korean" title="TikTok · @withmate_korean">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" /></svg>
+          </a>
+          <a href="https://www.threads.com/@withmate__korean" target="_blank" rel="noopener" aria-label="Threads · @withmate__korean" title="Threads · @withmate__korean">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7.5c-1.333 -3 -3.667 -4.5 -7 -4.5c-5 0 -8 2.5 -8 9s3.5 9 8 9s7 -3 7 -5s-1 -5 -7 -5c-2.5 0 -3 1.25 -3 2.5c0 1.5 1 2.5 2.5 2.5c2.5 0 3.5 -1.5 3.5 -5s-2 -4 -3 -4s-1.833 .333 -2.5 1" /></svg>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="hero-visual" aria-hidden="true">
