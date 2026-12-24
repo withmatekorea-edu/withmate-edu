@@ -1133,6 +1133,7 @@ function pickFile(onPick) {
 /* ── render all ───────────────────────────────────────────────────────────── */
 function renderAll(scroll) {
   $('#modePill').textContent = t(state.live ? 'mode.live' : 'mode.demo');
+  const fd = $('[data-i18n="foot.demo"]'); if (fd) fd.hidden = state.live;
   renderPass(); renderTabs(); renderChat(scroll); renderNotes(); renderFiles();
 }
 
