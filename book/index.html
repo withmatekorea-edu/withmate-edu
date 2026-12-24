@@ -762,6 +762,14 @@
   var TRIAL_MINUTES = 25;
   var LESSON_MINUTES = 50;
   var DAY_WINDOW = 30;
+  /* Fast availability cache (Supabase REST, Tokyo) — publishable key, safe in browser (RLS read-only). */
+  var SUPABASE_URL = "https://fzgidwqczzsookivmjef.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_Y1pXg4hAzWoVJrpBR-5JaA_YyDlDgV0";
+  var AVAIL_CACHE_KEY = "wm_book_avail_v1";
+  var AVAIL_CACHE_TTL_MS = 15 * 60 * 1000;   // show a localStorage copy for up to 15 min while refreshing
+  var AVAIL_TIMEOUT_MS = 35000;              // Apps Script cold start (35s) + one automatic retry
+  var AVAIL_RETRY_DELAY_MS = 1200;
+  var SUPABASE_TIMEOUT_MS = 8000;
 
   /* ════════════════ I18N ════════════════ */
   var I18N = {
@@ -791,6 +799,7 @@
       "cal.tzNote": "All times are Korea Standard Time (Seoul, UTC+9).",
       "cal.loading": "Loading the calendar…",
       "cal.error": "Couldn't load the calendar.",
+      "cal.stale": "Couldn't refresh the latest times — showing the most recent calendar.",
       "cal.retry": "Try again",
       "cal.dayLabel": "{date} · {n} open times",
       "cal.dayLabelNone": "{date} · no open times",
@@ -909,6 +918,7 @@
       "cal.tzNote": "所有時間均為韓國標準時間（首爾，UTC+9）。",
       "cal.loading": "正在載入月曆…",
       "cal.error": "月曆載入失敗。",
+      "cal.stale": "無法取得最新時間，目前顯示最近一次的月曆。",
       "cal.retry": "重試",
       "cal.dayLabel": "{date} · 可預約 {n} 個時段",
       "cal.dayLabelNone": "{date} · 沒有空檔",
@@ -1027,6 +1037,7 @@
       "cal.tzNote": "所有时间均为韩国标准时间（首尔，UTC+9）。",
       "cal.loading": "正在加载日历…",
       "cal.error": "日历加载失败。",
+      "cal.stale": "无法获取最新时间，目前显示最近一次的日历。",
       "cal.retry": "重试",
       "cal.dayLabel": "{date} · 可预约 {n} 个时段",
       "cal.dayLabelNone": "{date} · 没有空闲时段",
@@ -1145,6 +1156,7 @@
       "cal.tzNote": "Tất cả giờ tính theo Giờ chuẩn Hàn Quốc (Seoul, UTC+9).",
       "cal.loading": "Đang tải lịch…",
       "cal.error": "Không tải được lịch.",
+      "cal.stale": "Không làm mới được giờ mới nhất — đang hiển thị lịch gần nhất.",
       "cal.retry": "Thử lại",
       "cal.dayLabel": "{date} · {n} khung giờ trống",
       "cal.dayLabelNone": "{date} · không còn giờ trống",
@@ -1263,6 +1275,7 @@
       "cal.tzNote": "時間はすべて韓国標準時（ソウル、UTC+9）です。",
       "cal.loading": "カレンダーを読み込んでいます…",
       "cal.error": "カレンダーを読み込めませんでした。",
+      "cal.stale": "最新の空き状況を更新できませんでした — 直近のカレンダーを表示しています。",
       "cal.retry": "再試行",
       "cal.dayLabel": "{date} · 空き {n} 枠",
       "cal.dayLabelNone": "{date} · 空きなし",
@@ -1381,6 +1394,7 @@
       "cal.tzNote": "모든 시간은 한국 표준시(서울, UTC+9) 기준입니다.",
       "cal.loading": "달력을 불러오는 중…",
       "cal.error": "달력을 불러오지 못했습니다.",
+      "cal.stale": "최신 시간을 불러오지 못해 최근 달력 정보를 보여 드리고 있습니다.",
       "cal.retry": "다시 시도",
       "cal.dayLabel": "{date} · 가능 {n}개",
       "cal.dayLabelNone": "{date} · 가능한 시간 없음",
@@ -1493,6 +1507,8 @@
     lastDate: null,     // today + 29
     days: null,         // { 'YYYY-MM-DD': ['09:00', ...] }
     calStatus: "loading", // loading | ready | error
+    availStale: false,   // true = showing the last good calendar (quiet note, no red error)
+    availUpdatedAt: null, // ISO timestamp of the source that produced the shown slots
     viewY: 0,
     viewM: 0,
     selDate: null,
@@ -1756,7 +1772,7 @@
     }
 
     el.calMonth.textContent = fmtMonth(state.viewY, state.viewM);
-    el.calStateText.textContent = state.calStatus === "error" ? t("cal.error") : (state.calStatus === "loading" ? t("cal.loading") : "");
+    el.calStateText.textContent = state.calStatus === "error" ? t("cal.error") : (state.calStatus === "loading" ? t("cal.loading") : (state.availStale ? t("cal.stale") : ""));
     el.calState.classList.toggle("is-error", state.calStatus === "error");
     el.calRetry.hidden = state.calStatus !== "error";
 
@@ -2087,19 +2103,189 @@
   }
 
   /* ════════════════ AVAILABILITY ════════════════ */
-  function refreshAvailability(firstLoad) {
-    state.calStatus = "loading";
-    renderCalendar();
-    renderSlots();
+  function tsMs(v) { var t = Date.parse(v); return isNaN(t) ? 0 : t; }
+  function kstTodayStr() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
 
-    return apiGet("availability", null, 20000).then(function (res) {
-      if (!res || !res.ok || !res.days) throw new Error((res && res.error) || "bad_response");
+  /* ── localStorage cache (wm_book_avail_v1): { today, days, savedAt, updatedAt } ── */
+  function readAvailCache(maxAgeMs) {
+    try {
+      var raw = localStorage.getItem(AVAIL_CACHE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj.today !== "string" || !obj.days || typeof obj.days !== "object" || typeof obj.savedAt !== "number") return null;
+      if (maxAgeMs !== undefined && (Date.now() - obj.savedAt) > maxAgeMs) return null;
+      if (obj.today < kstTodayStr()) return null;
+      return obj;
+    } catch (e) { return null; }
+  }
+  function saveAvailCache(today, days, updatedAt) {
+    try {
+      localStorage.setItem(AVAIL_CACHE_KEY, JSON.stringify({ today: today, days: days, savedAt: Date.now(), updatedAt: updatedAt || null }));
+    } catch (e) {}
+  }
+
+  /* ── Priority 1: Supabase REST (Tokyo, ~0.1s) — publishable key, RLS read-only ── */
+  function apiGetSupabaseAvailability() {
+    return new Promise(function (resolve, reject) {
+      if (!window.fetch) { reject(new Error("no_fetch")); return; }
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var done = false;
+      var timer = window.setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } finish(reject, new Error("timeout")); }, SUPABASE_TIMEOUT_MS);
+      function finish(fn, val) { if (done) return; done = true; window.clearTimeout(timer); fn(val); }
+      fetch(SUPABASE_URL + "/rest/v1/booking_availability?id=eq.1&select=today,days,updated_at", {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+          "Accept": "application/json"
+        },
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) throw new Error("http_" + res.status);
+        return res.json();
+      }).then(function (rows) {
+        var row = Array.isArray(rows) ? rows[0] : null;
+        if (!row || typeof row.today !== "string" || !row.days || typeof row.days !== "object") throw new Error("no_row");
+        finish(resolve, row);
+      }).catch(function (err) { finish(reject, err); });
+    });
+  }
+
+  /* ── Priority 2: Apps Script v19 availability (35s timeout + 1 automatic retry) ── */
+  function fetchAvailabilityOnce() {
+    return apiGet("availability", null, AVAIL_TIMEOUT_MS).then(function (res) {
+      if (!res || !res.ok || !res.days || !res.today) throw new Error((res && res.error) || "bad_response");
+      return res;
+    });
+  }
+  function fetchAvailabilityWithRetry() {
+    return fetchAvailabilityOnce().catch(function () {
+      return new Promise(function (resolve) {
+        window.setTimeout(resolve, AVAIL_RETRY_DELAY_MS);
+      }).then(fetchAvailabilityOnce);
+    });
+  }
+
+  var bootToken = 0;
+  var scriptSeq = 0;
+
+  /* Initial load: Supabase first (instant render) -> Apps Script quietly behind.
+     Nothing on screen and both fail (after the automatic retry) -> red cal.error. */
+  function startInitialAvailability() {
+    var token = ++bootToken;
+    var deferredDone = false;
+    function deferred() {
+      if (deferredDone) return;
+      deferredDone = true;
+      window.setTimeout(function () { probeWriteTransport(); loadReviews(); }, 0);
+    }
+
+    function quietScriptRefresh() {
+      var seq = ++scriptSeq;
+      fetchAvailabilityWithRetry().then(function (res) {
+        if (seq !== scriptSeq || token !== bootToken) return;
+        // replace the Supabase copy only when the live Apps Script answer is newer
+        var newer = !state.availUpdatedAt || !res.now || tsMs(res.now) >= tsMs(state.availUpdatedAt);
+        if (newer || !state.today) {
+          state.availStale = false;
+          state.availUpdatedAt = res.now || new Date().toISOString();
+          saveAvailCache(res.today, res.days, state.availUpdatedAt);
+          applyAvailability(res.today, res.days);
+        }
+      }).catch(function () {
+        if (seq !== scriptSeq || token !== bootToken) return;
+        if (state.today && state.days) {
+          // the calendar is already on screen — keep it, just a quiet note (never a red error)
+          state.availStale = true;
+          state.calStatus = "ready";
+          renderCalendar();
+          renderSlots();
+        } else {
+          state.calStatus = "error";
+          renderCalendar();
+          renderSlots();
+        }
+      });
+    }
+
+    apiGetSupabaseAvailability().then(function (row) {
+      if (token !== bootToken) return;
+      var shownMs = tsMs(state.availUpdatedAt);
+      if (!state.today || tsMs(row.updated_at) >= shownMs) {
+        state.availStale = false;
+        state.availUpdatedAt = row.updated_at || new Date().toISOString();
+        state.calStatus = "ready";
+        saveAvailCache(row.today, row.days, state.availUpdatedAt);
+        applyAvailability(row.today, row.days);
+      }
+      deferred();
+      quietScriptRefresh();
+    }).catch(function () {
+      if (token !== bootToken) return;
+      if (state.today && state.days) {
+        // localStorage cache is already on screen
+        state.calStatus = "ready";
+        renderCalendar();
+        renderSlots();
+        deferred();
+        quietScriptRefresh();
+        return;
+      }
+      // No fast source at all — fall back to Apps Script (loading -> success / red error after retry)
+      state.calStatus = "loading";
+      renderCalendar();
+      renderSlots();
+      var seq = ++scriptSeq;
+      fetchAvailabilityWithRetry().then(function (res) {
+        if (seq !== scriptSeq || token !== bootToken) return;
+        state.availStale = false;
+        state.availUpdatedAt = res.now || new Date().toISOString();
+        saveAvailCache(res.today, res.days, state.availUpdatedAt);
+        applyAvailability(res.today, res.days);
+        deferred();
+      }).catch(function () {
+        if (seq !== scriptSeq || token !== bootToken) return;
+        state.calStatus = "error";
+        renderCalendar();
+        renderSlots();
+        deferred();
+      });
+    });
+  }
+
+  /* Manual / post-booking refresh. Quiet mode never blanks the calendar. */
+  function refreshAvailability(opts) {
+    opts = opts || {};
+    var quiet = !!opts.quiet;
+    var seq = ++scriptSeq;
+    if (!quiet) {
+      state.calStatus = "loading";
+      renderCalendar();
+      renderSlots();
+    }
+    return fetchAvailabilityWithRetry().then(function (res) {
+      if (seq !== scriptSeq) return res;
+      state.availStale = false;
+      state.availUpdatedAt = res.now || new Date().toISOString();
+      saveAvailCache(res.today, res.days, state.availUpdatedAt);
       applyAvailability(res.today, res.days);
       return res;
     }).catch(function () {
-      state.calStatus = "error";
-      renderCalendar();
-      renderSlots();
+      if (seq !== scriptSeq) return;
+      if (state.today && state.days) {
+        state.availStale = true;
+        state.calStatus = "ready";
+        renderCalendar();
+        renderSlots();
+      } else {
+        state.calStatus = "error";
+        renderCalendar();
+        renderSlots();
+      }
     });
   }
 
@@ -2217,7 +2403,7 @@
         };
         state.selTime = null;
         showSuccess();
-        refreshAvailability();
+        refreshAvailability({ quiet: true });
         return;
       }
 
@@ -2228,13 +2414,13 @@
         renderSlots();
         renderSummary();
       }
-      refreshAvailability();
+      refreshAvailability({ quiet: true });
     }).catch(function () {
       state.busy = false;
       el.btnSubmit.disabled = false;
       updateSubmitLabel();
       showFormError(t("err.generic"));
-      refreshAvailability();
+      refreshAvailability({ quiet: true });
     });
   }
 
@@ -2633,9 +2819,13 @@
     initLang();
     setMode("trial");
 
-    probeWriteTransport();
-    refreshAvailability(true);
-    loadReviews();
+    // Stale-while-revalidate: a localStorage copy (<= 15 min) shows the calendar instantly.
+    var cached = readAvailCache(AVAIL_CACHE_TTL_MS);
+    if (cached) {
+      state.availUpdatedAt = cached.updatedAt || new Date(cached.savedAt).toISOString();
+      applyAvailability(cached.today, cached.days);
+    }
+    startInitialAvailability();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
