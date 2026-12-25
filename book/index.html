@@ -818,8 +818,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tab.trialKicker": "New students · Free",
       "tab.trialName": "Free Trial Lesson",
       "tab.trialDetail": "25 minutes · 1:1 online · No pass needed",
-      "tab.passKicker": "Enrolled students",
-      "tab.passName": "Lesson Pass Booking",
+      "tab.passKicker": "With a lesson pass",
+      "tab.passName": "Regular Class Booking",
       "tab.passDetail": "50 minutes · Enter your email & pass code",
       "cal.kicker": "Choose a date",
       "cal.prev": "Previous month",
@@ -939,8 +939,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tab.trialKicker": "新生限定 · 免費",
       "tab.trialName": "免費體驗課",
       "tab.trialDetail": "25 分鐘 · 一對一線上 · 免課程代碼",
-      "tab.passKicker": "在籍學生",
-      "tab.passName": "課程代碼預約",
+      "tab.passKicker": "持有課程代碼",
+      "tab.passName": "正規課程預約",
       "tab.passDetail": "50 分鐘 · 輸入電郵與課程代碼",
       "cal.kicker": "選擇日期",
       "cal.prev": "上個月",
@@ -1060,8 +1060,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tab.trialKicker": "新生专享 · 免费",
       "tab.trialName": "免费体验课",
       "tab.trialDetail": "25 分钟 · 一对一线上 · 无需课程代码",
-      "tab.passKicker": "在读学员",
-      "tab.passName": "课程代码预约",
+      "tab.passKicker": "持有课程代码",
+      "tab.passName": "正式课程预约",
       "tab.passDetail": "50 分钟 · 输入邮箱与课程代码",
       "cal.kicker": "选择日期",
       "cal.prev": "上个月",
@@ -1181,8 +1181,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tab.trialKicker": "Học viên mới · Miễn phí",
       "tab.trialName": "Buổi học thử miễn phí",
       "tab.trialDetail": "25 phút · 1:1 trực tuyến · Không cần mã",
-      "tab.passKicker": "Học viên đang theo học",
-      "tab.passName": "Đặt lịch bằng mã gói học",
+      "tab.passKicker": "Học viên có gói học",
+      "tab.passName": "Đặt lịch học chính thức",
       "tab.passDetail": "50 phút · Nhập email và mã gói học",
       "cal.kicker": "Chọn ngày",
       "cal.prev": "Tháng trước",
@@ -1302,8 +1302,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tab.trialKicker": "新規の方 · 無料",
       "tab.trialName": "無料体験レッスン",
       "tab.trialDetail": "25分 · 1対1オンライン · コード不要",
-      "tab.passKicker": "受講中の生徒様",
-      "tab.passName": "回数券の予約",
+      "tab.passKicker": "回数券をお持ちの方",
+      "tab.passName": "正規レッスンの予約",
       "tab.passDetail": "50分 · メールと回数券コードを入力",
       "cal.kicker": "日付を選ぶ",
       "cal.prev": "前の月",
@@ -1423,8 +1423,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tab.trialKicker": "신규 학생 · 무료",
       "tab.trialName": "무료 체험 수업",
       "tab.trialDetail": "25분 · 1:1 온라인 · 코드 없이",
-      "tab.passKicker": "수강 중인 학생",
-      "tab.passName": "수강권 예약",
+      "tab.passKicker": "수강권 보유 학생",
+      "tab.passName": "정규 수업 예약",
       "tab.passDetail": "50분 · 이메일과 수강권 코드 입력",
       "cal.kicker": "날짜 선택",
       "cal.prev": "이전 달",
@@ -1556,6 +1556,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     viewM: 0,
     selDate: null,
     selTime: null,
+    presetDate: null,   // ?date=YYYY-MM-DD from the home hero card (applied once when availability loads)
+    presetTime: null,   // ?time=HH:MM
     pass: null,
     passFor: "",
     passStatus: "idle", // idle | checking | found | none | zero | invalid | error
@@ -2442,6 +2444,19 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       state.selTime = null;
     }
 
+    // deep link from the home hero card: ?date=YYYY-MM-DD&time=HH:MM (applied once)
+    if (state.presetDate) {
+      var pd = state.presetDate, pt = state.presetTime;
+      state.presetDate = null; state.presetTime = null;
+      var pdSlots = state.days ? state.days[pd] : null;
+      if (pdSlots && pdSlots.length && pd >= today && pd <= state.lastDate) {
+        state.selDate = pd;
+        state.selTime = (pt && pdSlots.indexOf(pt) !== -1) ? pt : null;
+        var pdp = parseYMD(pd);
+        state.viewY = pdp.y; state.viewM = pdp.m;
+      }
+    }
+
     // first load: auto-pick the nearest date that has open times
     if (!state.selDate) {
       var open = daysWithSlots();
@@ -2798,7 +2813,13 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     var qName = (params.get("name") || "").trim().slice(0, 100);
     var qEmail = (params.get("email") || "").trim().slice(0, 254);
     var qCode = (params.get("code") || "").trim().toLowerCase().slice(0, 32);
+    var qDate = (params.get("date") || "").trim().slice(0, 10);
+    var qTime = (params.get("time") || "").trim().slice(0, 5);
     var fromUrl = !!(qName || qEmail || qCode);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(qDate)) {
+      state.presetDate = qDate;
+      if (/^\d{2}:\d{2}$/.test(qTime)) state.presetTime = qTime;
+    }
 
     // 1) saved profile on this device
     var saved = readSavedProfile();
@@ -2824,7 +2845,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     updateRememberUI();
 
     // 5) tidy the address bar: drop personal params, keep only lang + mode=pass
-    if (fromUrl) {
+    if (fromUrl || state.presetDate) {
       try {
         if (window.history && window.history.replaceState) {
           var keep = new URLSearchParams();
