@@ -395,21 +395,27 @@
   .pkg.featured .pkg-price{color:#fff}
   .pkg-cur{font-family:var(--sans);font-size:.5em;font-weight:600;letter-spacing:0;vertical-align:.38em;margin-right:4px}
   .pkg-was{
-    font-family:var(--serif);font-size:22px;font-weight:500;line-height:1;color:var(--muted);letter-spacing:-.005em;
-    text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(184,151,88,.95);
+    font-family:var(--serif);font-size:24px;font-weight:500;line-height:1;color:#6B7370;letter-spacing:-.005em;
+    text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(22,63,51,.48);
     white-space:nowrap;padding-bottom:2px;
   }
-  .pkg.featured .pkg-was{color:rgba(255,255,255,.55);text-decoration-color:var(--gold-soft)}
+  .pkg.featured .pkg-was{color:rgba(255,255,255,.66);text-decoration-color:var(--gold-soft)}
   .pkg-was[hidden]{display:none}
   .pkg-per{margin-top:12px;font-size:13px;color:var(--muted)}
   .pkg.featured .pkg-per{color:rgba(255,255,255,.72)}
   .pkg-discount{
-    display:inline-flex;align-self:flex-start;align-items:center;margin-top:14px;padding:6px 11px;border-radius:999px;
-    background:rgba(184,151,88,.13);border:1px solid rgba(184,151,88,.42);color:var(--forest);
-    font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1.2;white-space:nowrap;
+    position:absolute;top:-12px;right:22px;display:inline-flex;align-items:center;
+    padding:7px 13px;border-radius:999px;background:#9E2A2B;border:1px solid rgba(255,255,255,.16);color:#FFF7EC;
+    font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.15;white-space:nowrap;
+    box-shadow:0 10px 20px -10px rgba(158,42,43,.72);
   }
-  .pkg.featured .pkg-discount{background:rgba(217,192,141,.16);border-color:rgba(217,192,141,.52);color:#EEDDB8}
+  .pkg.featured .pkg-discount{background:#C04A3E;border-color:rgba(255,246,228,.22);box-shadow:0 10px 20px -10px rgba(0,0,0,.55)}
   .pkg-discount[hidden]{display:none}
+  .pkg-save{display:flex;align-items:baseline;gap:6px;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1;color:var(--forest)}
+  .pkg-save-amt{font-family:var(--serif);font-size:25px;font-weight:600;line-height:.9;letter-spacing:-.01em;color:#9E2A2B}
+  .pkg.featured .pkg-save{color:rgba(255,255,255,.86)}
+  .pkg.featured .pkg-save-amt{color:var(--gold-soft)}
+  .pkg-save[hidden]{display:none}
   .pkg-spacer{flex:1 1 auto;min-height:24px}
   .pkg-cta{
     display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
@@ -448,17 +454,38 @@
   .career-card.vip::after{content:"";position:absolute;inset:9px;border:1px solid rgba(217,192,141,.24);border-radius:12px;pointer-events:none}
   .career-card.vip:hover{border-color:rgba(184,151,88,.85);box-shadow:0 44px 72px -32px rgba(22,63,51,.6)}
   .career-badge{
-    position:absolute;top:-12px;left:26px;background:var(--gold);color:#12261F;border-radius:999px;
+    position:absolute;top:-12px;left:26px;z-index:2;background:var(--gold);color:#12261F;border-radius:999px;
     font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;padding:6px 12px;white-space:nowrap;
   }
+  .career-discount{
+    position:absolute;top:-12px;right:26px;z-index:2;display:inline-flex;align-items:center;
+    padding:7px 13px;border-radius:999px;background:#9E2A2B;border:1px solid rgba(255,255,255,.16);color:#FFF7EC;
+    font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.15;white-space:nowrap;
+    box-shadow:0 10px 20px -10px rgba(158,42,43,.72);
+  }
+  .career-card.vip .career-discount{background:#C04A3E;border-color:rgba(255,246,228,.22);box-shadow:0 10px 20px -10px rgba(0,0,0,.55)}
+  .career-discount[hidden]{display:none}
   .career-tier{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .career-card.vip .career-tier{color:var(--gold-soft)}
   .career-name{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.005em;color:var(--ink);margin-top:10px}
   .career-card.vip .career-name{color:#fff}
   .career-dur{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--forest)}
   .career-card.vip .career-dur{color:var(--gold-soft)}
-  .career-price{margin-top:22px;font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
+  .career-price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .career-price{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
   .career-card.vip .career-price{color:#fff}
+  .career-was{
+    font-family:var(--serif);font-size:23px;font-weight:500;line-height:1;color:#6B7370;letter-spacing:-.005em;
+    text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(22,63,51,.48);
+    white-space:nowrap;padding-bottom:2px;
+  }
+  .career-card.vip .career-was{color:rgba(255,255,255,.66);text-decoration-color:var(--gold-soft)}
+  .career-was[hidden]{display:none}
+  .career-save{display:flex;align-items:baseline;gap:6px;margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1;color:var(--forest)}
+  .career-save-amt{font-family:var(--serif);font-size:24px;font-weight:600;line-height:.9;letter-spacing:-.01em;color:#9E2A2B}
+  .career-card.vip .career-save{color:rgba(255,255,255,.86)}
+  .career-card.vip .career-save-amt{color:var(--gold-soft)}
+  .career-save[hidden]{display:none}
   .career-note{display:block;margin-top:9px;font-size:12px;letter-spacing:.03em;color:var(--muted)}
   .career-card.vip .career-note{color:rgba(255,255,255,.6)}
   .career-note[hidden]{display:none}
@@ -482,6 +509,7 @@
   .career-card.vip .career-cta:hover{background:var(--gold);border-color:var(--gold);color:#12261F}
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .career-tier,
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .career-badge,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .career-discount,
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .career-cta{letter-spacing:.05em}
 
   /* ---------- Reviews ---------- */
@@ -702,10 +730,11 @@
     .pkgs{grid-template-columns:1fr;row-gap:28px}
     .pkg{padding:26px 22px 22px}
     .pkg-price{font-size:42px}
-    .pkg-was{font-size:20px}
+    .pkg-was{font-size:22px}
     .career-card{padding:28px 22px 22px}
     .career-name{font-size:27px}
     .career-price{font-size:40px}
+    .career-was{font-size:21px}
     .review{padding:26px 22px 22px}
     .guide{padding:24px 20px 20px}
     .guide-strip{padding:22px 20px}
@@ -1061,18 +1090,19 @@
         <p class="eyebrow"><span class="sec-no">02</span><span data-i18n="pkg.eyebrow">Lesson Pricing</span></p>
         <h2 class="section-title" data-i18n="pkg.title">Simple pricing. Private every time.</h2>
       </div>
-      <p class="section-sub" data-i18n="pkg.sub">Every lesson is 1:1 and 50 minutes online. Package savings are measured against the single-lesson price — no inflated list prices.</p>
+      <p class="section-sub" data-i18n="pkg.sub">Every lesson is 1:1 and 50 minutes online. Book directly and save 13%–23% off the standard $20.70 single-lesson rate.</p>
     </div>
 
     <div class="pkgs">
       <article class="pkg reveal" style="--d:0ms" data-lessons="1" data-usd="18">
+        <span class="pkg-discount" data-discount>-13%</span>
         <p class="pkg-name" data-i18n="pkg.p1">Single Lesson</p>
         <div class="pkg-price-row">
           <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>18</span></p>
-          <s class="pkg-was" data-was hidden></s>
+          <s class="pkg-was" data-was>$20.70</s>
         </div>
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$18</span></p>
-        <p class="pkg-discount" data-discount hidden></p>
+        <p class="pkg-save" data-i18n-html="pkg.saveTpl">Save <strong class="pkg-save-amt" data-save>$2.70</strong></p>
         <span class="pkg-spacer"></span>
         <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
@@ -1081,13 +1111,14 @@
       </article>
 
       <article class="pkg reveal" style="--d:70ms" data-lessons="5" data-usd="85">
+        <span class="pkg-discount" data-discount>-18%</span>
         <p class="pkg-name" data-i18n="pkg.p5">5 Lessons</p>
         <div class="pkg-price-row">
           <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>85</span></p>
-          <s class="pkg-was" data-was>$90</s>
+          <s class="pkg-was" data-was>$103.50</s>
         </div>
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$17</span></p>
-        <p class="pkg-discount" data-discount>Save $5 · 6% OFF</p>
+        <p class="pkg-save" data-i18n-html="pkg.saveTpl">Save <strong class="pkg-save-amt" data-save>$18.50</strong></p>
         <span class="pkg-spacer"></span>
         <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
@@ -1097,13 +1128,14 @@
 
       <article class="pkg featured reveal" style="--d:140ms" data-lessons="10" data-usd="165">
         <span class="pkg-badge" data-i18n="pkg.popular">Most Popular</span>
+        <span class="pkg-discount" data-discount>-20%</span>
         <p class="pkg-name" data-i18n="pkg.p10">10 Lessons</p>
         <div class="pkg-price-row">
           <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>165</span></p>
-          <s class="pkg-was" data-was>$180</s>
+          <s class="pkg-was" data-was>$207</s>
         </div>
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$16.50</span></p>
-        <p class="pkg-discount" data-discount>Save $15 · 8% OFF</p>
+        <p class="pkg-save" data-i18n-html="pkg.saveTpl">Save <strong class="pkg-save-amt" data-save>$42</strong></p>
         <span class="pkg-spacer"></span>
         <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
@@ -1112,13 +1144,14 @@
       </article>
 
       <article class="pkg reveal" style="--d:210ms" data-lessons="20" data-usd="320">
+        <span class="pkg-discount" data-discount>-23%</span>
         <p class="pkg-name" data-i18n="pkg.p20">20 Lessons</p>
         <div class="pkg-price-row">
           <p class="pkg-price"><span class="pkg-cur" data-cur-sym>$</span><span class="pkg-amt" data-amt>320</span></p>
-          <s class="pkg-was" data-was>$360</s>
+          <s class="pkg-was" data-was>$414</s>
         </div>
         <p class="pkg-per"><span data-i18n="pkg.perLesson">per lesson</span> · <span data-per>$16</span></p>
-        <p class="pkg-discount" data-discount>Save $40 · 11% OFF</p>
+        <p class="pkg-save" data-i18n-html="pkg.saveTpl">Save <strong class="pkg-save-amt" data-save>$94</strong></p>
         <span class="pkg-spacer"></span>
         <a class="pkg-cta" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
           <span data-i18n="pkg.cta">Book this package</span>
@@ -1149,11 +1182,16 @@
     </div>
 
     <div class="career-grid">
-      <article class="career-card reveal" style="--d:0ms" data-krw="99000">
+      <article class="career-card reveal" style="--d:0ms" data-krw="99000" data-c-was-krw="129000">
+        <span class="career-discount" data-c-discount>-23%</span>
         <p class="career-tier">BASIC</p>
         <h3 class="career-name" data-i18n="car.t1sub">Career Direction</h3>
         <p class="career-dur"><span class="dot"></span><span data-i18n="car.t1dur">1:1 consultation</span></p>
-        <p class="career-price"><span data-c-amt>₩99,000</span></p>
+        <div class="career-price-row">
+          <p class="career-price"><span data-c-amt>₩99,000</span></p>
+          <s class="career-was" data-c-was>₩129,000</s>
+        </div>
+        <p class="career-save" data-i18n-html="car.saveTpl">Save <strong class="career-save-amt" data-c-save>₩30,000</strong></p>
         <p class="career-note" data-c-note hidden>₩99,000</p>
         <ul class="career-list">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.b1">Career direction consultation</span></li>
@@ -1167,12 +1205,17 @@
         </a>
       </article>
 
-      <article class="career-card featured-gold reveal" style="--d:90ms" data-krw="299000">
+      <article class="career-card featured-gold reveal" style="--d:90ms" data-krw="299000" data-c-was-krw="390000">
         <span class="career-badge" data-i18n="car.popular">Most Chosen</span>
+        <span class="career-discount" data-c-discount>-23%</span>
         <p class="career-tier">STANDARD</p>
         <h3 class="career-name" data-i18n="car.t2sub">Group Career Course</h3>
         <p class="career-dur"><span class="dot"></span><span data-i18n="car.t2dur">4-week group course</span></p>
-        <p class="career-price"><span data-c-amt>₩299,000</span></p>
+        <div class="career-price-row">
+          <p class="career-price"><span data-c-amt>₩299,000</span></p>
+          <s class="career-was" data-c-was>₩390,000</s>
+        </div>
+        <p class="career-save" data-i18n-html="car.saveTpl">Save <strong class="career-save-amt" data-c-save>₩91,000</strong></p>
         <p class="career-note" data-c-note hidden>₩299,000</p>
         <ul class="career-list">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.s1">Resume &amp; cover letter editing</span></li>
@@ -1187,11 +1230,16 @@
         </a>
       </article>
 
-      <article class="career-card vip reveal" style="--d:180ms" data-krw="590000">
+      <article class="career-card vip reveal" style="--d:180ms" data-krw="590000" data-c-was-krw="790000">
+        <span class="career-discount" data-c-discount>-25%</span>
         <p class="career-tier">PREMIUM</p>
         <h3 class="career-name" data-i18n="car.t3sub">VIP 1:1 Career Track</h3>
         <p class="career-dur"><span class="dot"></span><span data-i18n="car.t3dur">8-week tailored program</span></p>
-        <p class="career-price"><span data-c-amt>₩590,000</span></p>
+        <div class="career-price-row">
+          <p class="career-price"><span data-c-amt>₩590,000</span></p>
+          <s class="career-was" data-c-was>₩790,000</s>
+        </div>
+        <p class="career-save" data-i18n-html="car.saveTpl">Save <strong class="career-save-amt" data-c-save>₩200,000</strong></p>
         <p class="career-note" data-c-note hidden>₩590,000</p>
         <ul class="career-list">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="car.p1">1:1 private career coaching</span></li>
@@ -1472,7 +1520,7 @@
   var FX_FALLBACK = { KRW: 1338.19, TWD: 33.0986, date: "2026-12-24" };
   var RATE_STEP = { USD: 1, KRW: 1000, TWD: 10 };
   var PER_STEP  = { USD: 0.01, KRW: 100,  TWD: 10 };
-  var SINGLE_USD = 18; // single-lesson USD price — the only basis for "was" prices
+  var SINGLE_USD = 20.70; // standard single-lesson USD rate — the only basis for "was" prices
 
   /* ====== i18n dictionary: EN / 繁體中文 / 简体中文 / Tiếng Việt / 日本語 / 한국어 ====== */
   var I18N = {
@@ -1521,11 +1569,12 @@
       pkg: {
         eyebrow: "Lesson Pricing",
         title: "Simple pricing. Private every time.",
-        sub: "Every lesson is 1:1 and 50 minutes online. Package savings are measured against the single-lesson price — no inflated list prices.",
+        sub: "Every lesson is 1:1 and 50 minutes online. Book directly and save 13%–23% off the standard $20.70 single-lesson rate.",
         popular: "Most Popular",
         p1: "Single Lesson", p5: "5 Lessons", p10: "10 Lessons", p20: "20 Lessons",
         perLesson: "per lesson",
-        discountTpl: "Save {amount} · {pct}% OFF",
+        offTpl: "-{pct}%",
+        saveTpl: "Save <strong class=\"pkg-save-amt\" data-save>{amount}</strong>",
         cta: "Book this package",
         trial: "New students get one free 25-minute trial lesson — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">message us on Instagram</a>.",
         fine: "Rates in KRW and TWD are converted for reference only; payment is charged in USD when you book. Group classes (3–6 students) are ₩15,000 per lesson per person — online, or in person at a separately quoted fee. See Group Classes."
@@ -1543,6 +1592,7 @@
         s1: "Resume & cover letter editing", s2: "Interview prep for Korean companies", s3: "Workplace Korean", s4: "Group career coaching",
         p1: "1:1 private career coaching", p2: "Tailored application documents", p3: "Live mock interviews", p4: "Individual Korean for your job",
         cta: "Book a consultation",
+        saveTpl: "Save <strong class=\"career-save-amt\" data-c-save>{amount}</strong>",
         fine: "Prices are set in KRW; USD and TWD are converted for reference only. Consultations are arranged through Instagram DM."
       },
       ab: {
@@ -1650,11 +1700,12 @@
       pkg: {
         eyebrow: "課程費用",
         title: "價格單純，每一堂都是一對一。",
-        sub: "所有課程皆為線上 1:1、每堂 50 分鐘。套餐優惠一律以單堂原價計算，沒有刻意拉高的假原價。",
+        sub: "所有課程皆為線上 1:1、每堂 50 分鐘。直接預約即享標準單堂價 US$20.70 的 13%–23% 優惠。",
         popular: "最受歡迎",
         p1: "單堂", p5: "5 堂", p10: "10 堂", p20: "20 堂",
         perLesson: "每堂",
-        discountTpl: "省 {amount} · {pct}% OFF",
+        offTpl: "-{pct}%",
+        saveTpl: "省 <strong class=\"pkg-save-amt\" data-save>{amount}</strong>",
         cta: "購買此方案",
         trial: "新學員可免費體驗一次 25 分鐘課程 — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">透過 Instagram 私訊預約</a>。",
         fine: "韓元與新台幣價格僅供參考，實際付款於預約時以美元（USD）結算。3–6 人團體課程每人每堂 ₩15,000，線上或實體皆可（實體學費另行報價）。詳見團體課程頁。"
@@ -1672,6 +1723,7 @@
         s1: "履歷與自我介紹書修改", s2: "韓國企業面試準備", s3: "職場實務韓語", s4: "團體求職輔導",
         p1: "1:1 個人求職輔導", p2: "客製化應徵文件修改", p3: "實戰模擬面試", p4: "個人化求職韓語課程",
         cta: "私訊預約諮詢",
+        saveTpl: "省 <strong class=\"career-save-amt\" data-c-save>{amount}</strong>",
         fine: "費用以韓元（KRW）定價，美元與新台幣僅供參考換算。諮詢請透過 Instagram 私訊預約。"
       },
       ab: {
@@ -1780,11 +1832,12 @@
       pkg: {
         eyebrow: "课程价格",
         title: "价格简单，每节都是一对一。",
-        sub: "所有课程均为线上 1:1、每节 50 分钟。套餐优惠一律按单节原价计算，没有虚高的原价。",
+        sub: "所有课程均为线上 1:1、每节 50 分钟。直接预约即享标准单节价 US$20.70 的 13%–23% 优惠。",
         popular: "最受欢迎",
         p1: "单节", p5: "5 节", p10: "10 节", p20: "20 节",
         perLesson: "每节",
-        discountTpl: "省 {amount} · {pct}% OFF",
+        offTpl: "-{pct}%",
+        saveTpl: "省 <strong class=\"pkg-save-amt\" data-save>{amount}</strong>",
         cta: "购买此套餐",
         trial: "新学员可免费体验一次 25 分钟课程 — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">通过 Instagram 私信预约</a>。",
         fine: "韩元与新台币价格仅供参考，实际付款于预约时以美元（USD）结算。3–6 人团体课程每人每节 ₩15,000，线上或线下皆可（线下学费另行报价）。详见团体课程页。"
@@ -1802,6 +1855,7 @@
         s1: "简历与自我介绍书修改", s2: "韩国企业面试准备", s3: "职场实务韩语", s4: "团体求职辅导",
         p1: "1:1 个人求职辅导", p2: "个性化应聘材料修改", p3: "实战模拟面试", p4: "个人化求职韩语课程",
         cta: "私信预约咨询",
+        saveTpl: "省 <strong class=\"career-save-amt\" data-c-save>{amount}</strong>",
         fine: "价格以韩元（KRW）为准，美元与新台币仅供换算参考。咨询请通过 Instagram 私信预约。"
       },
       ab: {
@@ -1910,11 +1964,12 @@
       pkg: {
         eyebrow: "Học phí",
         title: "Giá đơn giản. Lúc nào cũng 1:1.",
-        sub: "Mọi buổi học đều 1:1, 50 phút, trực tuyến. Ưu đãi gói được tính từ giá một buổi lẻ — không có giá gốc bị thổi lên.",
+        sub: "Mọi buổi học đều 1:1, 50 phút, trực tuyến. Đặt trực tiếp để tiết kiệm 13%–23% so với giá tiêu chuẩn US$20.70 mỗi buổi.",
         popular: "Phổ biến nhất",
         p1: "1 buổi", p5: "5 buổi", p10: "10 buổi", p20: "20 buổi",
         perLesson: "mỗi buổi",
-        discountTpl: "Tiết kiệm {amount} · giảm {pct}%",
+        offTpl: "-{pct}%",
+        saveTpl: "Tiết kiệm <strong class=\"pkg-save-amt\" data-save>{amount}</strong>",
         cta: "Chọn gói này",
         trial: "Học viên mới được một buổi học thử 25 phút miễn phí — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">nhắn tin cho chúng tôi trên Instagram</a>.",
         fine: "Giá KRW và TWD chỉ để tham khảo; thanh toán bằng USD khi đặt lịch. Lớp nhóm (3–6 học viên) là ₩15.000 mỗi buổi mỗi người — học online, hoặc trực tiếp với học phí báo riêng. Xem Lớp nhóm."
@@ -1932,6 +1987,7 @@
         s1: "Chỉnh sửa CV & thư giới thiệu", s2: "Chuẩn bị phỏng vấn công ty Hàn Quốc", s3: "Tiếng Hàn thực hành nơi làm việc", s4: "Coaching nhóm",
         p1: "Coaching nghề nghiệp 1:1", p2: "Chỉnh sửa hồ sơ ứng tuyển theo riêng bạn", p3: "Phỏng vấn thử thực tế", p4: "Tiếng Hàn nghề nghiệp cá nhân hóa",
         cta: "Nhắn tin tư vấn",
+        saveTpl: "Tiết kiệm <strong class=\"career-save-amt\" data-c-save>{amount}</strong>",
         fine: "Giá niêm yết bằng KRW; USD và TWD chỉ để tham khảo. Vui lòng nhắn tin Instagram để sắp xếp tư vấn."
       },
       ab: {
@@ -2040,11 +2096,12 @@
       pkg: {
         eyebrow: "レッスン料金",
         title: "シンプルな料金。いつでもマンツーマン。",
-        sub: "すべてのレッスンはオンライン1対1・50分。パック割引は1回あたりの料金が基準です。水増しした定価は使いません。",
+        sub: "すべてのレッスンはオンライン1対1・50分。直接予約で、標準料金 US$20.70／回から13%〜23%お得です。",
         popular: "一番人気",
         p1: "1回", p5: "5回", p10: "10回", p20: "20回",
         perLesson: "1回あたり",
-        discountTpl: "{amount}お得 · {pct}% OFF",
+        offTpl: "-{pct}%",
+        saveTpl: "<strong class=\"pkg-save-amt\" data-save>{amount}</strong>お得",
         cta: "このパックを予約",
         trial: "新規の方は25分の無料体験レッスンを1回受けられます — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">InstagramのDMでお申し込みください</a>。",
         fine: "KRW・TWD表示は参考換算で、お支払いは予約時にUSDで行われます。3–6名のグループレッスンは1回1名 ₩15,000（オンライン、または対面は別途お見積り）。詳しくはグループレッスンへ。"
@@ -2062,6 +2119,7 @@
         s1: "履歴書・自己紹介書の添削", s2: "韓国企業の面接対策", s3: "就労実務の韓国語", s4: "グループ就職コーチング",
         p1: "1対1の個別就職コーチング", p2: "応募書類のオーダーメイド添削", p3: "実践的な模擬面接", p4: "個人別の就職韓国語レッスン",
         cta: "相談を申し込む",
+        saveTpl: "<strong class=\"career-save-amt\" data-c-save>{amount}</strong>お得",
         fine: "料金は韓国ウォン（KRW）基準で、米ドル・台湾ドルは参考換算です。ご相談はInstagramのDMで承ります。"
       },
       ab: {
@@ -2170,11 +2228,12 @@
       pkg: {
         eyebrow: "수업 단가표",
         title: "가격은 단순하게, 매번 1:1로.",
-        sub: "모든 수업은 온라인 1:1, 50분입니다. 패키지 할인은 1회 단가를 기준으로 계산합니다 — 부풀린 정가는 없습니다.",
+        sub: "모든 수업은 온라인 1:1, 50분입니다. 직접 예약하면 기준 단가 US$20.70에서 13%~23% 할인됩니다.",
         popular: "가장 인기",
         p1: "1회권", p5: "5회권", p10: "10회권", p20: "20회권",
         perLesson: "1회당",
-        discountTpl: "{amount} 절약 · {pct}% 할인",
+        offTpl: "-{pct}%",
+        saveTpl: "<strong class=\"pkg-save-amt\" data-save>{amount}</strong> 절약",
         cta: "이 패키지로 예약하기",
         trial: "신규 학생 1인 1회, 25분 무료 체험 수업 — <a href=\"https://ig.me/m/withmate__korean\" target=\"_blank\" rel=\"noopener\">Instagram으로 문의하기</a>.",
         fine: "KRW·TWD 표시는 참고용 환산이며, 실제 결제는 예약 시 USD로 진행됩니다. 단체 수업(3~6명)은 회당 1인 ₩15,000 — 온라인 또는 대면(별도 문의)으로 가능합니다. 단체 수업 안내를 참고하세요."
@@ -2192,6 +2251,7 @@
         s1: "이력서 및 자기소개서 첨삭", s2: "한국 기업 면접 준비", s3: "취업 실무 한국어", s4: "그룹 취업 코칭",
         p1: "1:1 개인 취업 코칭", p2: "맞춤형 지원 서류 첨삭", p3: "실전 모의 면접", p4: "개인별 취업 한국어 교육",
         cta: "상담 문의하기",
+        saveTpl: "<strong class=\"career-save-amt\" data-c-save>{amount}</strong> 절약",
         fine: "가격은 KRW 기준이며 USD·TWD는 참고용 환산입니다. 상담은 Instagram DM으로 진행합니다."
       },
       ab: {
@@ -2311,7 +2371,8 @@
   function rateOf(cur){ return cur === "USD" ? 1 : state.rates[cur]; }
   function roundTo(v, step){ return Math.round(v / step) * step; }
   function parts(v, cur){
-    var frac = (cur === "USD") ? (Number.isInteger(v) ? 0 : 2) : 0;
+    var whole = Math.abs(v - Math.round(v)) < 1e-9;
+    var frac = (cur === "USD") ? (whole ? 0 : 2) : 0;
     var num = v.toLocaleString("en-US", { minimumFractionDigits: frac, maximumFractionDigits: frac });
     var sym = cur === "USD" ? "$" : (cur === "KRW" ? "₩" : "NT$");
     return { sym: sym, num: num };
@@ -2321,14 +2382,21 @@
   function renderPrices(){
     var cur = state.currency;
 
-    /* Lesson packages: current price, struck "was" price (18 x lessons) and savings badge */
+    /* Lesson packages: current price, struck standard price (SINGLE_USD x lessons), % off pill and savings line */
     document.querySelectorAll(".pkg").forEach(function(card){
       var lessons = parseInt(card.getAttribute("data-lessons"), 10);
       var usd = parseFloat(card.getAttribute("data-usd"));
       var total = roundTo(usd * rateOf(cur), RATE_STEP[cur]);
       var per = roundTo(total / lessons, PER_STEP[cur]);
       var fullUsd = SINGLE_USD * lessons;
-      var was = roundTo(fullUsd * rateOf(cur), RATE_STEP[cur]);
+      var was, saveAmt;
+      if (cur === "USD") {
+        was = Math.round(fullUsd * 100) / 100;
+        saveAmt = Math.round((fullUsd - usd) * 100) / 100;
+      } else {
+        was = roundTo(fullUsd * rateOf(cur), RATE_STEP[cur]);
+        saveAmt = was - total;
+      }
       var p = parts(total, cur);
       card.querySelector("[data-cur-sym]").textContent = p.sym;
       card.querySelector("[data-amt]").textContent = p.num;
@@ -2336,41 +2404,73 @@
 
       var wasEl = card.querySelector("[data-was]");
       var discEl = card.querySelector("[data-discount]");
+      var saveLine = card.querySelector(".pkg-save");
+      var saveEl = card.querySelector("[data-save]");
       if (usd < fullUsd) {
         wasEl.hidden = false;
         wasEl.textContent = fmt(was, cur);
-        var saveAmt = was - total;
         var pct = Math.round((1 - usd / fullUsd) * 100);
         discEl.hidden = false;
-        discEl.textContent = t("pkg.discountTpl").replace("{amount}", fmt(saveAmt, cur)).replace("{pct}", String(pct));
+        discEl.textContent = t("pkg.offTpl").replace("{pct}", String(pct));
+        if (saveLine) saveLine.hidden = false;
+        if (saveEl) saveEl.textContent = fmt(saveAmt, cur);
       } else {
         wasEl.hidden = true;
         wasEl.textContent = "";
         discEl.hidden = true;
         discEl.textContent = "";
+        if (saveLine) saveLine.hidden = true;
+        if (saveEl) saveEl.textContent = "";
       }
     });
 
-    /* Career Center: KRW is the source price; USD / TWD are converted for reference */
+    /* Career Center: KRW is the source price; USD / TWD are converted for reference.
+       Standard reference price (data-c-was-krw) gives the % off pill and the savings line. */
     document.querySelectorAll(".career-card").forEach(function(card){
       var krw = parseInt(card.getAttribute("data-krw"), 10);
+      var wasKrw = parseInt(card.getAttribute("data-c-was-krw"), 10) || 0;
       var amt = card.querySelector("[data-c-amt]");
       var note = card.querySelector("[data-c-note]");
+      var wasEl = card.querySelector("[data-c-was]");
+      var discEl = card.querySelector("[data-c-discount]");
+      var saveLine = card.querySelector(".career-save");
+      var saveEl = card.querySelector("[data-c-save]");
+      var curVal, wasVal;
       if (cur === "KRW") {
-        amt.textContent = "₩" + krw.toLocaleString("en-US");
+        curVal = krw;
+        wasVal = wasKrw;
         note.hidden = true;
         note.textContent = "";
       } else {
         var usd = krw / state.rates.KRW;
+        var wasUsd = wasKrw / state.rates.KRW;
         if (cur === "USD") {
-          var uv = Math.round(usd / 5) * 5;
-          amt.textContent = "$" + uv.toLocaleString("en-US");
+          curVal = Math.round(usd);
+          wasVal = Math.round(wasUsd);
         } else {
-          var tv = Math.round(usd * state.rates.TWD / 10) * 10;
-          amt.textContent = "NT$" + tv.toLocaleString("en-US");
+          curVal = Math.round(usd * state.rates.TWD / 10) * 10;
+          wasVal = Math.round(wasUsd * state.rates.TWD / 10) * 10;
         }
         note.hidden = false;
         note.textContent = "₩" + krw.toLocaleString("en-US");
+      }
+      amt.textContent = fmt(curVal, cur);
+      if (wasEl) {
+        if (wasKrw > krw) {
+          wasEl.hidden = false;
+          wasEl.textContent = fmt(wasVal, cur);
+          if (discEl) {
+            discEl.hidden = false;
+            discEl.textContent = t("pkg.offTpl").replace("{pct}", String(Math.round((1 - krw / wasKrw) * 100)));
+          }
+          if (saveLine) saveLine.hidden = false;
+          if (saveEl) saveEl.textContent = fmt(wasVal - curVal, cur);
+        } else {
+          wasEl.hidden = true;
+          wasEl.textContent = "";
+          if (discEl) discEl.hidden = true;
+          if (saveLine) saveLine.hidden = true;
+        }
       }
     });
 
