@@ -325,6 +325,18 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
   .pass-badge.is-bad{color:var(--danger);font-weight:600}
   .pass-badge.is-zero{color:var(--gold-deep);font-weight:600}
 
+  .remember-row{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 0 15px}
+  .remember-check{display:inline-flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;line-height:1.45;color:var(--muted);cursor:pointer;user-select:none;-webkit-user-select:none}
+  .remember-check input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:16px;height:16px;margin:0;position:relative;cursor:pointer;
+    border:1px solid var(--line-strong);border-radius:3px;background:#FBFAF6;
+    transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .remember-check input:checked{background:var(--forest);border-color:var(--forest)}
+  .remember-check input:checked::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .remember-check input:focus-visible{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(184,151,88,.28)}
+  .remember-clear{flex:0 0 auto;font-size:12px}
+
   .form-error{margin:2px 0 12px;font-size:13px;font-weight:600;line-height:1.5;color:var(--danger)}
   .form-error:empty{display:none}
   .btn-submit{width:100%;padding:18px 20px;font-size:12.5px}
@@ -620,6 +632,13 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
                 </div>
                 <p class="pass-badge" id="passBadge" role="status" aria-live="polite"></p>
               </div>
+              <div class="remember-row" id="rowRemember">
+                <label class="remember-check" for="fRemember">
+                  <input type="checkbox" id="fRemember" checked>
+                  <span data-i18n="form.remember">Remember my info on this device</span>
+                </label>
+                <button type="button" class="link-btn remember-clear" id="btnClearSaved" hidden data-i18n="form.clearSaved">Clear saved</button>
+              </div>
               <div class="field-row">
                 <label class="field-label" for="fMemo" data-i18n="form.memo">Memo (optional)</label>
                 <textarea id="fMemo" class="field textarea" name="memo" maxlength="500" rows="3" data-i18n-ph="form.memoPh" placeholder="Your level, goals, or anything we should prepare."></textarea>
@@ -777,6 +796,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
   var SUPABASE_URL = "https://fzgidwqczzsookivmjef.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_Y1pXg4hAzWoVJrpBR-5JaA_YyDlDgV0";
   var AVAIL_CACHE_KEY = "wm_book_avail_v1";
+  var PROFILE_KEY = "wm_book_profile_v1";   // remembered name/email/code on this device
   var AVAIL_CACHE_TTL_MS = 15 * 60 * 1000;   // show a localStorage copy for up to 15 min while refreshing
   var AVAIL_TIMEOUT_MS = 35000;              // Apps Script cold start (35s) + one automatic retry
   var AVAIL_RETRY_DELAY_MS = 1200;
@@ -831,6 +851,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.code": "Lesson pass code",
       "form.codePh": "32-character code from your pass email",
       "form.check": "Check",
+      "form.remember": "Remember my info on this device",
+      "form.clearSaved": "Clear saved",
       "form.passFound": "Remaining {remaining} of {total} lessons · used {used}",
       "form.passNone": "No pass found for this email and code.",
       "form.passZero": "This pass has 0 lessons remaining.",
@@ -950,6 +972,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.code": "課程代碼",
       "form.codePh": "課程代碼信中 32 位英數字代碼",
       "form.check": "查詢",
+      "form.remember": "在這台裝置記住我的資料",
+      "form.clearSaved": "清除",
       "form.passFound": "剩餘 {remaining} 堂（共 {total} 堂 · 已上 {used} 堂）",
       "form.passNone": "查無此電子郵件與課程代碼。",
       "form.passZero": "此課程代碼剩餘 0 堂。",
@@ -1069,6 +1093,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.code": "课程代码",
       "form.codePh": "课程邮件中 32 位字母数字代码",
       "form.check": "查询",
+      "form.remember": "在这台设备记住我的信息",
+      "form.clearSaved": "清除",
       "form.passFound": "剩余 {remaining} 课（共 {total} 课 · 已上 {used} 课）",
       "form.passNone": "未找到对应的邮箱与课程代码。",
       "form.passZero": "此课程代码剩余 0 课。",
@@ -1188,6 +1214,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.code": "Mã gói học",
       "form.codePh": "Mã 32 ký tự trong email gói học",
       "form.check": "Kiểm tra",
+      "form.remember": "Ghi nhớ thông tin của tôi trên thiết bị này",
+      "form.clearSaved": "Xóa đã lưu",
       "form.passFound": "Còn {remaining}/{total} buổi · đã dùng {used}",
       "form.passNone": "Không tìm thấy gói học khớp email và mã này.",
       "form.passZero": "Gói học này đã hết buổi.",
@@ -1307,6 +1335,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.code": "回数券コード",
       "form.codePh": "回数券メールに記載の32桁コード",
       "form.check": "確認",
+      "form.remember": "この端末に自分の情報を保存する",
+      "form.clearSaved": "削除",
       "form.passFound": "残り {remaining} / {total} 回 · 受講済み {used} 回",
       "form.passNone": "このメールとコードの回数券は見つかりませんでした。",
       "form.passZero": "この回数券は残り0回です。",
@@ -1426,6 +1456,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.code": "수강권 코드",
       "form.codePh": "수강권 안내 메일의 32자리 코드",
       "form.check": "확인",
+      "form.remember": "이 기기에 내 정보 기억하기",
+      "form.clearSaved": "지우기",
       "form.passFound": "잔여 {remaining} / {total}회 · 사용 {used}회",
       "form.passNone": "이 이메일과 코드로는 수강권을 찾을 수 없습니다.",
       "form.passZero": "이 수강권은 남은 수업이 0회입니다.",
@@ -2073,6 +2105,88 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     }
   }
 
+  /* ════════════════ SAVED PROFILE (localStorage wm_book_profile_v1) ════════════════ */
+  function readSavedProfile() {
+    try {
+      var raw = localStorage.getItem(PROFILE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return null;
+      var out = {
+        name: typeof obj.name === "string" ? obj.name : "",
+        email: typeof obj.email === "string" ? obj.email : "",
+        code: typeof obj.code === "string" ? obj.code.toLowerCase() : ""
+      };
+      if (!out.name && !out.email && !out.code) return null;
+      return out;
+    } catch (e) { return null; }
+  }
+
+  function writeSavedProfile(p) {
+    if (!p) return false;
+    var name = String(p.name || "").trim().slice(0, 100);
+    var email = String(p.email || "").trim().slice(0, 254);
+    var code = String(p.code || "").trim().toLowerCase();
+    if (!/^[a-f0-9]{32}$/.test(code)) code = ""; // code is saved only when present & valid
+    if (!name && !email && !code) return false;
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: name, email: email, code: code })); } catch (e) { return false; }
+    updateRememberUI();
+    return true;
+  }
+
+  function clearSavedProfile() {
+    try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+  }
+
+  function updateRememberUI() {
+    if (el.btnClearSaved) el.btnClearSaved.hidden = !readSavedProfile();
+  }
+
+  function rememberChecked() {
+    return !el.fRemember || !!el.fRemember.checked;
+  }
+
+  /* Save name/email (+ code only when present & valid) after a successful code check or booking. */
+  function saveProfileFromFields() {
+    if (!rememberChecked()) return;
+    var prev = readSavedProfile() || {};
+    var p = {
+      name: el.fName.value.trim(),
+      email: el.fEmail.value.trim(),
+      code: el.fCode.value.trim().toLowerCase()
+    };
+    if (!p.name && prev.name) p.name = prev.name;
+    if (!p.email && prev.email) p.email = prev.email;
+    writeSavedProfile(p);
+    updateRememberUI();
+  }
+
+  function clearSavedProfileAndFields() {
+    clearSavedProfile();
+    el.fName.value = "";
+    el.fEmail.value = "";
+    el.fCode.value = "";
+    markInvalid(el.fName, false);
+    markInvalid(el.fEmail, false);
+    markInvalid(el.fCode, false);
+    clearFormError();
+    state.pass = null;
+    state.passFor = "";
+    state.passStatus = "idle";
+    renderPassBadge();
+    updateRememberUI();
+  }
+
+  function maybeAutoCheckPass() {
+    if (state.mode !== "pass") return;
+    if (state.passStatus !== "idle") return;
+    var email = el.fEmail.value.trim();
+    var code = el.fCode.value.trim().toLowerCase();
+    if (!/^[a-f0-9]{32}$/.test(code)) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+    checkPass();
+  }
+
   function checkPass() {
     var email = el.fEmail.value.trim();
     var code = el.fCode.value.trim().toLowerCase();
@@ -2099,6 +2213,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       if (res && res.ok && res.found && res.pass) {
         state.pass = res.pass;
         state.passStatus = res.pass.remainingLessons === 0 ? "zero" : "found";
+        saveProfileFromFields();
       } else {
         state.pass = null;
         state.passStatus = "none";
@@ -2417,6 +2532,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
           remaining: verifiedPass ? Math.max(0, verifiedPass.remainingLessons - 1) : null
         };
         state.selTime = null;
+        saveProfileFromFields();
         showSuccess();
         refreshAvailability({ quiet: true });
         return;
@@ -2664,13 +2780,66 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tabTrial", "tabPass", "bookPanel",
       "calMonth", "calPrev", "calNext", "calWeekdays", "calState", "calStateText", "calRetry", "calGrid",
       "pickCard", "pickBody", "pickDate", "slotCount", "slotRefresh", "slotState", "slots", "slotEmpty",
-      "pickSummary", "bookForm", "fName", "fEmail", "rowCode", "fCode", "btnCheck", "passBadge", "fMemo",
+      "pickSummary", "bookForm", "fName", "fEmail", "rowCode", "fCode", "btnCheck", "passBadge", "fRemember", "btnClearSaved", "fMemo",
       "formError", "btnSubmit", "btnSubmitText",
       "successBox", "successSub", "successList", "zoomLink", "zoomCopy", "successRemaining", "successWarn", "btnAnother",
       "btnOpenReview", "reviewList", "reviewEmpty",
       "reviewModal", "reviewBackdrop", "reviewForm", "reviewClose", "reviewStars", "reviewComment",
       "reviewCounter", "reviewNickname", "reviewAllowSns", "reviewError", "reviewThanks", "reviewSubmit"
     ].forEach(function (id) { el[id] = $(id); });
+  }
+
+  /* ════════════════ INIT: MODE + SAVED PROFILE + 1-TAP LINKS ════════════════
+     ?mode=pass|lesson|package · ?name=..&email=..&code=.. (1-tap personal link)
+     Saved profile (localStorage wm_book_profile_v1) prefills on every visit. */
+  function initModeAndProfile() {
+    var params = new URLSearchParams(window.location.search);
+    var qMode = (params.get("mode") || "").trim().toLowerCase();
+    var qName = (params.get("name") || "").trim().slice(0, 100);
+    var qEmail = (params.get("email") || "").trim().slice(0, 254);
+    var qCode = (params.get("code") || "").trim().toLowerCase().slice(0, 32);
+    var fromUrl = !!(qName || qEmail || qCode);
+
+    // 1) saved profile on this device
+    var saved = readSavedProfile();
+    if (saved) {
+      if (saved.email) el.fEmail.value = saved.email;
+      if (saved.name) el.fName.value = saved.name;
+      if (saved.code) el.fCode.value = saved.code;
+    }
+
+    // 2) 1-tap personal link overrides saved values for the supplied fields
+    if (qName) el.fName.value = qName;
+    if (qEmail) el.fEmail.value = qEmail;
+    if (qCode) el.fCode.value = qCode;
+
+    // 3) mode: ?mode=pass|lesson|package, or any personal link that carries a code
+    var passMode = qMode === "pass" || qMode === "lesson" || qMode === "package" || !!qCode;
+    setMode(passMode ? "pass" : "trial");
+
+    // 4) remember URL-supplied details right away (checkbox is checked by default)
+    if (fromUrl && rememberChecked()) {
+      writeSavedProfile({ name: el.fName.value, email: el.fEmail.value, code: el.fCode.value });
+    }
+    updateRememberUI();
+
+    // 5) tidy the address bar: drop personal params, keep only lang + mode=pass
+    if (fromUrl) {
+      try {
+        if (window.history && window.history.replaceState) {
+          var keep = new URLSearchParams();
+          var qLang = params.get("lang");
+          if (qLang) keep.set("lang", qLang);
+          if (passMode) keep.set("mode", "pass");
+          var qs = keep.toString();
+          var clean = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+          window.history.replaceState(null, "", clean);
+        }
+      } catch (e) {}
+    }
+
+    // 6) instantly show the remaining lesson count when email + code are already known
+    maybeAutoCheckPass();
   }
 
   function initLang() {
@@ -2761,6 +2930,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     });
     el.fEmail.addEventListener("input", invalidatePass);
     el.btnCheck.addEventListener("click", checkPass);
+    if (el.btnClearSaved) el.btnClearSaved.addEventListener("click", clearSavedProfileAndFields);
     el.fCode.addEventListener("blur", function () {
       if (state.passStatus === "idle" && /^[a-f0-9]{32}$/.test(el.fCode.value.trim()) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.fEmail.value.trim())) {
         checkPass();
@@ -2832,7 +3002,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     state.viewM = nowKst.getUTCMonth() + 1;
 
     initLang();
-    setMode("trial");
+    initModeAndProfile();
 
     // Stale-while-revalidate: a localStorage copy (<= 15 min) shows the calendar instantly.
     var cached = readAvailCache(AVAIL_CACHE_TTL_MS);
