@@ -452,12 +452,28 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
   }
   .footer-bottom .domain{font-weight:600;letter-spacing:.06em;color:rgba(247,245,239,.8)}
 
+  /* ---------- Change & cancellation policy ---------- */
+  .policy{margin:26px 0 0;padding:22px 26px 22px;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:6px;box-shadow:0 30px 60px -50px rgba(22,63,51,.28)}
+  .policy-head{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:15px}
+  .policy-head .eyebrow{font-size:10.5px;letter-spacing:.2em}
+  .policy-head .eyebrow::before{width:22px}
+  .policy-title{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15;letter-spacing:-.005em;color:var(--ink);margin:0}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .policy-title{line-height:1.35}
+  .policy-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0}
+  .policy-item{display:flex;align-items:flex-start;gap:11px;padding:14px 15px 13px;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+  .policy-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;margin-top:1px;border:1px solid rgba(184,151,88,.6);border-radius:999px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-deep)}
+  .policy-body{min-width:0}
+  .policy-item-title{margin:0 0 4px;font-size:12.5px;font-weight:700;line-height:1.5;letter-spacing:.01em;color:var(--forest);overflow-wrap:break-word}
+  .policy-item-text{margin:0;font-size:12.5px;line-height:1.65;color:var(--muted);overflow-wrap:break-word}
+  html[lang="ko"] .policy-item-title,html[lang="ko"] .policy-item-text{word-break:keep-all}
+
   /* ---------- Responsive ---------- */
   @media (max-width:960px){
     .book-grid{grid-template-columns:1fr}
     .section-head{flex-direction:column;align-items:flex-start;gap:18px}
     .reviews-side{flex:none}
     .review-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .policy-list{grid-template-columns:1fr}
     .footer-inner{grid-template-columns:1fr;gap:32px;padding:42px 24px 30px}
   }
   @media (max-width:720px){
@@ -488,6 +504,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     .review-list{grid-template-columns:1fr}
     .modal{padding:12px}
     .modal-card{padding:26px 20px 22px}
+    .policy{padding:18px 18px 16px}
+    .policy-item{padding:13px 14px 12px}
     .footer-bottom{padding:18px 20px 26px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -672,6 +690,37 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
           </div>
         </article>
       </div>
+
+      <!-- ============ CHANGE & CANCELLATION POLICY ============ -->
+      <section class="policy" id="policy" aria-labelledby="policyTitle">
+        <div class="policy-head">
+          <p class="eyebrow"><span data-i18n="policy.kicker">Before you book</span></p>
+          <h2 class="policy-title" id="policyTitle" data-i18n="policy.title">Reschedule &amp; Cancellation</h2>
+        </div>
+        <ol class="policy-list">
+          <li class="policy-item">
+            <span class="policy-no" aria-hidden="true">01</span>
+            <div class="policy-body">
+              <p class="policy-item-title" data-i18n="policy.t1Title">Up to 24 hours before</p>
+              <p class="policy-item-text" data-i18n="policy.t1Text">Change or cancel your lesson free of charge.</p>
+            </div>
+          </li>
+          <li class="policy-item">
+            <span class="policy-no" aria-hidden="true">02</span>
+            <div class="policy-body">
+              <p class="policy-item-title" data-i18n="policy.t2Title">Within 24 hours — urgent situation</p>
+              <p class="policy-item-text" data-i18n="policy.t2Text">Message us at least 1 hour before the lesson. After the teacher confirms, we can adjust it once.</p>
+            </div>
+          </li>
+          <li class="policy-item">
+            <span class="policy-no" aria-hidden="true">03</span>
+            <div class="policy-body">
+              <p class="policy-item-title" data-i18n="policy.t3Title">Within 1 hour · No-show</p>
+              <p class="policy-item-text" data-i18n="policy.t3Text">One lesson is deducted from your pass.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
       <p class="alt-help">
         <span data-i18n="fallback.help">Having trouble booking? Message us on Instagram</span>
@@ -896,6 +945,14 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "success.another": "Book another lesson",
       "success.icsNote": "Add it to your calendar — the Zoom link is in your email.",
       "success.localLabel": "your time",
+      "policy.kicker": "Before you book",
+      "policy.title": "Reschedule & Cancellation",
+      "policy.t1Title": "Up to 24 hours before",
+      "policy.t1Text": "Change or cancel your lesson free of charge.",
+      "policy.t2Title": "Within 24 hours — urgent situation",
+      "policy.t2Text": "Message us at least 1 hour before the lesson. After the teacher confirms, we can adjust it once.",
+      "policy.t3Title": "Within 1 hour · No-show",
+      "policy.t3Text": "One lesson is deducted from your pass.",
       "reviews.eyebrow": "Student Reviews",
       "reviews.title": "What students say.",
       "reviews.sub": "Real notes from students after their lessons. Recently booked a lesson? Tell us how it went.",
@@ -1017,6 +1074,14 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "success.another": "再預約一堂課",
       "success.icsNote": "請把時間加入行事曆 — Zoom 連結就在確認信裡。",
       "success.localLabel": "你的時間",
+      "policy.kicker": "預約前請留意",
+      "policy.title": "課程變更・取消規定",
+      "policy.t1Title": "課程開始 24 小時前",
+      "policy.t1Text": "可免費變更或取消預約。",
+      "policy.t2Title": "24 小時內有急事",
+      "policy.t2Text": "最晚於課程開始 1 小時前以訊息聯絡，經老師確認後可協調一次。",
+      "policy.t3Title": "1 小時內聯絡・無故缺席（No-show）",
+      "policy.t3Text": "扣除課程 1 次。",
       "reviews.eyebrow": "學生評價",
       "reviews.title": "學生怎麼說。",
       "reviews.sub": "上完課的學生留下的真心話。剛預約過？跟我們分享你的心得。",
@@ -1138,6 +1203,14 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "success.another": "再预约一节课",
       "success.icsNote": "请把时间加入日历 — Zoom 链接就在确认邮件里。",
       "success.localLabel": "你的时间",
+      "policy.kicker": "预约前请留意",
+      "policy.title": "课程变更・取消规定",
+      "policy.t1Title": "课程开始 24 小时前",
+      "policy.t1Text": "可免费变更或取消预约。",
+      "policy.t2Title": "24 小时内有急事",
+      "policy.t2Text": "最晚于课程开始 1 小时前发消息联系，经老师确认后可协调一次。",
+      "policy.t3Title": "1 小时内联系・无故缺席（No-show）",
+      "policy.t3Text": "扣除课程 1 次。",
       "reviews.eyebrow": "学员评价",
       "reviews.title": "学员怎么说。",
       "reviews.sub": "上完课的学员留下的真实感受。刚预约过？欢迎分享你的心得。",
@@ -1259,6 +1332,14 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "success.another": "Đặt lịch buổi khác",
       "success.icsNote": "Hãy thêm vào lịch của bạn — link Zoom có trong email.",
       "success.localLabel": "giờ của bạn",
+      "policy.kicker": "Trước khi đặt lịch",
+      "policy.title": "Đổi lịch & Hủy lớp",
+      "policy.t1Title": "Trước giờ học 24 giờ",
+      "policy.t1Text": "Có thể đổi lịch hoặc hủy lớp miễn phí.",
+      "policy.t2Title": "Trong vòng 24 giờ — có việc gấp",
+      "policy.t2Text": "Hãy nhắn tin cho chúng tôi trước ít nhất 1 giờ. Sau khi giáo viên xác nhận, có thể sắp xếp lại 1 lần.",
+      "policy.t3Title": "Trong vòng 1 giờ · Nghỉ không báo",
+      "policy.t3Text": "Trừ 1 buổi trong gói học.",
       "reviews.eyebrow": "Đánh giá học viên",
       "reviews.title": "Học viên nói gì.",
       "reviews.sub": "Cảm nhận thật từ học viên sau buổi học. Vừa đặt lịch? Hãy chia sẻ với chúng tôi.",
@@ -1380,6 +1461,14 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "success.another": "続けて予約する",
       "success.icsNote": "カレンダーに登録しておきましょう — Zoomリンクはメールにあります。",
       "success.localLabel": "現地時間",
+      "policy.kicker": "ご予約の前に",
+      "policy.title": "レッスンの変更・キャンセル規定",
+      "policy.t1Title": "レッスン開始 24 時間前まで",
+      "policy.t1Text": "無料で日程の変更・キャンセルができます。",
+      "policy.t2Title": "24 時間以内の急用",
+      "policy.t2Text": "開始 1 時間前までにメッセージでご連絡いただければ、先生の確認後に 1 回だけ調整できます。",
+      "policy.t3Title": "1 時間以内の連絡・無断欠席",
+      "policy.t3Text": "レッスン 1 回分が消費されます。",
       "reviews.eyebrow": "生徒様の声",
       "reviews.title": "生徒様の感想。",
       "reviews.sub": "レッスン後の率直な感想です。受講された方はぜひ教えてください。",
@@ -1501,6 +1590,14 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "success.another": "다른 수업 예약하기",
       "success.icsNote": "캘린더에 추가해 두세요 — Zoom 링크는 메일 안에 있습니다.",
       "success.localLabel": "내 시간",
+      "policy.kicker": "예약 전에 알아두세요",
+      "policy.title": "수업 변경·취소 규정",
+      "policy.t1Title": "수업 시작 24시간 전까지",
+      "policy.t1Text": "무료로 일정 변경·취소가 가능합니다.",
+      "policy.t2Title": "24시간 이내 급한 사정",
+      "policy.t2Text": "최소 1시간 전까지 메시지로 연락 주시면, 선생님 확인 후 1회 조율할 수 있습니다.",
+      "policy.t3Title": "1시간 이내 연락 · 무단 결석(노쇼)",
+      "policy.t3Text": "수업 1회가 차감됩니다.",
       "reviews.eyebrow": "수강생 후기",
       "reviews.title": "수강생들은 이렇게 말합니다.",
       "reviews.sub": "수업을 마친 학생들이 남긴 솔직한 후기입니다. 수업을 예약하셨나요? 후기를 들려주세요.",
