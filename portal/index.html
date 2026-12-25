@@ -422,7 +422,7 @@
           <span class="next-chip" id="nextChip">Lesson 4</span>
         </div>
         <div class="next-sub" id="nextSub">22:00 KST · 50 min · Zoom / VooV</div>
-        <a class="pass-book" href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
+        <a class="pass-book" id="passBookLink" href="https://withmatekorean.com/book/?mode=pass" target="_blank" rel="noopener">
           <span data-i18n="pass.book">Book Next Lesson</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -453,7 +453,7 @@
     <div class="side-note">
       <b data-i18n="side.noteTitle">Booking &amp; changes</b>
       <p data-i18n="side.noteBody">Book a new lesson or check your pass on the booking page.</p>
-      <a href="https://withmatekorean.com/book/" target="_blank" rel="noopener">
+      <a id="sideBookLink" href="https://withmatekorean.com/book/?mode=pass" target="_blank" rel="noopener">
         <span data-i18n="side.noteLink">Open the Book page</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
       </a>
@@ -892,6 +892,9 @@ function renderPass() {
   $('#passUsed').textContent = t('pass.used', { used: Math.max(0, st.total - st.remaining), left: st.remaining });
   $('#passStudent').textContent = st.name;
   $('#passCode').textContent = st.code || '—';
+  const bu = bookUrl();
+  const pbl = $('#passBookLink'); if (pbl) pbl.href = bu;
+  const sbl = $('#sideBookLink'); if (sbl) sbl.href = bu;
 
   const segs = $('#passSegs'); segs.innerHTML = '';
   for (let i = 0; i < st.total; i++) {
@@ -927,6 +930,20 @@ function pendingHomeworkCount() {
   return state.data.notes.filter(n => n.homework && String(n.homework).trim() && !n.checked).length;
 }
 function reviewUrl() { return BOOK_URL + '?lang=' + encodeURIComponent(state.lang) + '#reviews'; }
+/* 1-tap booking link: /book/ prefills name/email/code, remembers them on the device, and shows the remaining count at once. */
+function bookUrl() {
+  const st = (state.data && state.data.student) || {};
+  const p = new URLSearchParams();
+  p.set('lang', state.lang || 'en');
+  p.set('mode', 'pass');
+  const code = String(st.code || '').trim().toLowerCase();
+  if (/^[a-f0-9]{32}$/.test(code) && st.email) {
+    if (st.name) p.set('name', st.name);
+    p.set('email', st.email);
+    p.set('code', code);
+  }
+  return BOOK_URL + '?' + p.toString();
+}
 
 function renderTabs() {
   const unread = unreadForStudent();
