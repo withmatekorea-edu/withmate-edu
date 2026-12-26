@@ -4,13 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teacher Desk — WITHMATE KOREAN</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="WITHMATE KOREAN teacher desk — reply to students, publish lesson notes and share study files.">
 <meta name="theme-color" content="#0E2B23">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#F1EEE7;
@@ -28,8 +34,8 @@
     --stone:#EFECE4;
     --sage:#E9F0EC;
     --alert:#B4452F;
-    --serif:'Cormorant Garamond','Noto Serif KR',Georgia,'Times New Roman',serif;
-    --sans:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --serif:'Pretendard Variable',Pretendard,'Noto Sans KR','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --sans:'Pretendard Variable',Pretendard,'Noto Sans KR','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
@@ -59,7 +65,7 @@
   .top-link:hover{background:rgba(247,245,240,.1);border-color:rgba(217,192,141,.6)}
   .top-link svg{width:12px;height:12px;fill:none;stroke:var(--gold-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .user-chip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid rgba(247,245,240,.2);border-radius:999px;background:rgba(247,245,240,.06)}
-  .avatar{width:28px;height:28px;border-radius:999px;background:#F7F5F0;color:var(--forest);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:600;flex:none}
+  .avatar{width:28px;height:28px;border-radius:999px;background:#F7F5F0;color:var(--forest);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:700;flex:none}
   .user-chip .u-name{font-size:12px;font-weight:600;color:#F7F5F0;white-space:nowrap}
 
   /* ── Desk grid ────────────────────────────────────────────── */
@@ -69,7 +75,7 @@
   /* ── Left: students ───────────────────────────────────────── */
   .list-head{padding:15px 14px 11px;border-bottom:1px solid var(--line);flex:none}
   .list-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .list-title{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1;margin:0;letter-spacing:-.01em}
+  .list-title{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1;margin:0;letter-spacing:-.02em}
   .list-count{font-family:var(--mono);font-size:10px;color:var(--muted)}
   .search{margin-top:11px;position:relative}
   .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
@@ -105,10 +111,10 @@
 
   /* ── Center: chat ─────────────────────────────────────────── */
   .chat-head{display:flex;align-items:center;gap:13px;padding:13px 20px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
-  .chat-ava{width:44px;height:44px;border-radius:999px;background:var(--forest);color:#F7F5F0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:600;flex:none;box-shadow:inset 0 0 0 1px rgba(184,151,88,.5)}
+  .chat-ava{width:44px;height:44px;border-radius:999px;background:var(--forest);color:#F7F5F0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:700;flex:none;box-shadow:inset 0 0 0 1px rgba(184,151,88,.5)}
   .chat-id{min-width:0}
   .chat-name-row{display:flex;align-items:center;gap:8px;min-width:0}
-  .chat-name{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-name{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chat-meta{margin-top:5px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .chat-meta b{color:var(--forest);font-weight:600}
   .chat-meta i{font-style:normal;color:var(--line-strong)}
@@ -125,7 +131,7 @@
   .day::before,.day::after{content:"";height:1px;background:var(--line);flex:1}
   .msg{display:flex;gap:9px;margin-bottom:8px;align-items:flex-end}
   .msg.me{flex-direction:row-reverse}
-  .msg-ava{width:27px;height:27px;border-radius:99px;background:var(--stone);color:var(--forest);font-family:var(--serif);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)}
+  .msg-ava{width:27px;height:27px;border-radius:99px;background:var(--stone);color:var(--forest);font-family:var(--serif);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)}
   .msg-ava.ghost{visibility:hidden}
   .msg-col{max-width:76%;display:flex;flex-direction:column;align-items:flex-start}
   .msg.me .msg-col{align-items:flex-end}
@@ -173,7 +179,7 @@
   .card-head{padding:13px 16px 11px;border-bottom:1px solid var(--line);flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
   .card-eyebrow{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
   .card-eyebrow::before{content:"";width:14px;height:1px;background:var(--gold);flex:none}
-  .card-title{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.1;margin:5px 0 0;color:var(--ink);letter-spacing:-.01em}
+  .card-title{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.1;margin:5px 0 0;color:var(--ink);letter-spacing:-.02em}
   .card-sub{margin-top:4px;font-size:11px;color:var(--muted)}
   .card-badge{font-family:var(--mono);font-size:9.5px;color:var(--muted);padding:3px 8px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;flex:none}
   .note-form{padding:13px 16px 15px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;min-height:0;scrollbar-width:thin}
@@ -237,9 +243,9 @@
   .cal-view{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:16px 18px 28px;display:flex;flex-direction:column;gap:14px}
   .cal-card{overflow:visible}
   .cal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px 12px}
-  .cal-title{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1;margin:5px 0 0;color:var(--ink);letter-spacing:-.01em}
+  .cal-title{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1;margin:5px 0 0;color:var(--ink);letter-spacing:-.02em}
   .cal-month-nav{display:flex;align-items:center;gap:8px}
-  .cal-month-label{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);min-width:140px;text-align:center;line-height:1}
+  .cal-month-label{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);min-width:140px;text-align:center;line-height:1}
   .cal-nav-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--forest);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s;flex:none}
   .cal-nav-btn:hover{background:var(--sage);border-color:var(--line-strong)}
   .cal-nav-btn:disabled{opacity:.35;cursor:default}
@@ -268,7 +274,7 @@
   .cal-legend span{display:inline-flex;align-items:center;gap:6px}
   .cal-day-card{overflow:visible}
   .cal-day-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
-  .cal-day-title{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.1;margin:5px 0 0;color:var(--ink);letter-spacing:-.01em}
+  .cal-day-title{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.1;margin:5px 0 0;color:var(--ink);letter-spacing:-.02em}
   .cal-day-list{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px}
   .lesson-card{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 14px 30px -26px rgba(14,43,35,.5);padding:12px 14px 12px 0}
   .lesson-bar{width:5px;border-radius:0 3px 3px 0;flex:none;background:#2F8F70;margin-right:13px}
@@ -285,7 +291,7 @@
   .lesson-student{font-size:13px;font-weight:600;color:var(--ink)}
   .lesson-badge{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2.5px 7px;border-radius:999px;border:1px solid rgba(184,151,88,.65);color:var(--gold-ink);background:#FBF8F0}
   .lesson-badge.is-wm{border-color:rgba(22,63,51,.3);color:var(--forest);background:var(--sage)}
-  .lesson-avatar{width:46px;height:46px;border-radius:999px;background:var(--stone);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:600;color:var(--forest);flex:none;align-self:center;margin-left:12px;overflow:hidden;white-space:nowrap}
+  .lesson-avatar{width:46px;height:46px;border-radius:999px;background:var(--stone);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--forest);flex:none;align-self:center;margin-left:12px;overflow:hidden;white-space:nowrap}
   .cal-empty{padding:34px 16px 38px;text-align:center;color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:12px}
   .cal-empty svg{width:64px;height:64px;fill:none;stroke:#C5CAC5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .cal-state{padding:30px 18px;text-align:center;color:var(--muted);font-size:12.5px}
@@ -298,7 +304,7 @@
   .gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
   .gate-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px 30px 26px;box-shadow:0 30px 70px -40px rgba(14,43,35,.45)}
   .gate-card img{height:34px;width:auto;display:block;margin-bottom:18px}
-  .gate-card h1{font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
+  .gate-card h1{font-family:var(--serif);font-weight:700;font-size:29px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
   .gate-card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 16px}
   .gate-card label{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .gate-card input{width:100%;padding:12px;border:1px solid var(--line-strong);border-radius:2px;font-size:14px;color:var(--ink);background:#fff;outline:none;margin-bottom:12px}
