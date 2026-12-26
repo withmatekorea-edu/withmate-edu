@@ -708,7 +708,7 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:1180px){
-    .nav,.lang-dd,.header-controls > .seg{display:none}
+    .nav,.header-controls > .seg{display:none}
     .menu-btn{display:inline-flex}
     .header-controls{margin-left:auto}
   }
@@ -1154,6 +1154,183 @@
     .promo-stats b{font-size:15px}
   }
 
+  /* ---------- About: specialty tags (6 languages) ---------- */
+  .about-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .about-tags li{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(217,192,141,.36);color:rgba(247,245,239,.94);font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
+  .about-tags li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--gold-soft)}
+  @media (max-width:640px){
+    .about-tags{gap:7px;margin-top:18px}
+    .about-tags li{font-size:12px;padding:7px 11px 7px 10px;gap:6px}
+  }
+
+  /* ---------- Entry promo modal: 3 core tracks ---------- */
+  .promo-tracks{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:left}
+  .promo-tracks li{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:14px;background:linear-gradient(180deg,#F3F7F4,#EAF1EC);border:1px solid rgba(22,63,51,.08)}
+  .promo-tracks .pt-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:999px;background:var(--grad-forest);color:#fff;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.02em;line-height:1}
+  .promo-tracks .pt-t{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.015em;line-height:1.35;color:var(--ink)}
+  .promo-tracks .pt-d{display:block;margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.45;color:var(--muted)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .promo-tracks .pt-t,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .promo-tracks .pt-d{word-break:keep-all}
+  @media (max-width:640px){
+    .promo-tracks{gap:7px;margin-bottom:14px}
+    .promo-tracks li{padding:10px 11px;gap:9px}
+    .promo-tracks .pt-t{font-size:13px}
+    .promo-tracks .pt-d{font-size:11px}
+  }
+
+  /* ---------- Rich class cards (2026-12-27, product-card layout) ---------- */
+  .tracks{gap:18px;align-items:stretch}
+  .track{padding:18px 18px 18px;border-radius:26px;border:1px solid rgba(20,24,22,.06);background:#fff;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;overflow:visible}
+  .track:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.5);box-shadow:var(--shadow-md)}
+  .tk-head{display:flex;align-items:flex-start;gap:14px}
+  .tk-thumb{flex:0 0 92px;width:92px;height:92px;border-radius:18px;overflow:hidden;background:var(--sage-deep);box-shadow:0 10px 20px -14px rgba(14,43,35,.5)}
+  .tk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .tk-info{min-width:0;flex:1 1 auto}
+  .tk-tag{display:inline-flex;align-items:center;max-width:100%;padding:4px 9px;border-radius:999px;background:var(--sage);color:var(--forest);font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1.25}
+  .tk-tag.is-hot{background:#F3A33B;color:#3A1F00}
+  .tk-info .track-name{margin:8px 0 0;font-size:21px;line-height:1.18;letter-spacing:-.025em;font-weight:800;color:var(--ink)}
+  .tk-info .track-desc{margin:6px 0 0;padding:0;font-size:13px;line-height:1.55;color:var(--muted)}
+  .tk-meta{margin:8px 0 0;font-size:11px;font-weight:700;color:var(--forest);letter-spacing:.01em;line-height:1.35}
+  .tk-price{display:flex;align-items:stretch;gap:0;padding:11px 14px;border-radius:16px;background:linear-gradient(180deg,#F6F4EE 0%,#F0EEE6 100%);border:1px solid rgba(20,24,22,.05)}
+  .tk-pi{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .tk-pi + .tk-pi{padding-left:12px;margin-left:12px;border-left:1px dashed rgba(20,24,22,.16)}
+  .tk-pl{font-size:10px;font-weight:600;color:var(--muted);line-height:1.3;letter-spacing:.01em}
+  .tk-pv{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--forest);line-height:1.15;white-space:nowrap}
+  .tk-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+  .tk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 10px;border-radius:14px;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .tk-btn-detail{background:#fff;border:1px solid rgba(22,63,51,.24);color:var(--forest)}
+  .tk-btn-detail:hover{background:var(--sage);border-color:rgba(22,63,51,.4)}
+  .tk-btn-book{background:var(--grad-forest);border:1px solid transparent;color:#fff;box-shadow:0 12px 22px -14px rgba(22,63,51,.85),inset 0 1px 0 rgba(255,255,255,.14)}
+  .tk-btn-book:hover{transform:translateY(-1px);box-shadow:0 16px 26px -14px rgba(22,63,51,.9)}
+  @media (max-width:1020px){
+    .tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  }
+  @media (max-width:640px){
+    .tracks{grid-template-columns:1fr;gap:14px}
+    .track{padding:14px;border-radius:22px;gap:12px}
+    .tk-head{gap:12px}
+    .tk-thumb{flex-basis:84px;width:84px;height:84px;border-radius:16px}
+    .tk-info .track-name{font-size:19px;margin-top:6px}
+    .tk-info .track-desc{font-size:12.5px}
+    .tk-meta{font-size:10.5px}
+    .tk-price{padding:10px 12px;border-radius:14px}
+    .tk-pi + .tk-pi{padding-left:10px;margin-left:10px}
+    .tk-pl{font-size:9.5px}
+    .tk-pv{font-size:18px}
+    .tk-btn{min-height:44px;font-size:12.5px;border-radius:13px}
+  }
+
+  /* ---------- Learning-growth curve (animated SVG, scroll-triggered) ---------- */
+  .curve-band{background:linear-gradient(180deg,#FBF9F4 0%,#EEF3EF 100%);border-top:1px solid rgba(20,24,22,.05);border-bottom:1px solid rgba(20,24,22,.05)}
+  .curve-card{background:#fff;border:1px solid rgba(20,24,22,.06);border-radius:28px;padding:26px 28px 20px;box-shadow:var(--shadow-md)}
+  .curve-chart{position:relative;width:100%;aspect-ratio:1000/400;margin:2px 0 0}
+  .curve-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  .curve-path-up{transition:stroke-dashoffset 2.1s cubic-bezier(.25,.6,.3,1)}
+  .curve-area{opacity:1;transition:opacity 1.3s ease .9s}
+  .curve-path-down{opacity:1;transition:opacity .9s ease .8s}
+  .curve-chart.curve-armed .curve-area,
+  .curve-chart.curve-armed .curve-path-down{opacity:0}
+  .curve-chart.curve-armed.is-drawn .curve-area,
+  .curve-chart.curve-armed.is-drawn .curve-path-down{opacity:1}
+  .curve-dot{position:absolute;left:var(--x);top:var(--y);z-index:3;display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#2A6C57 0%,#163F33 62%,#0E2B23 100%);border:2px solid #fff;box-shadow:0 10px 20px -10px rgba(14,43,35,.65);transform:translate(-50%,-50%) scale(1);opacity:1;transition:opacity .35s ease, transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(.3s + var(--i)*.42s)}
+  .curve-dot i{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:800;color:#F4E4BC;line-height:1}
+  .curve-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(201,164,92,.65);opacity:0;pointer-events:none}
+  .curve-chart.curve-armed .curve-dot{opacity:0;transform:translate(-50%,-50%) scale(.25)}
+  .curve-chart.curve-armed.is-drawn .curve-dot{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .curve-chart.is-drawn .curve-dot::after{animation:cvPulse 2.8s ease-out infinite;animation-delay:calc(1s + var(--i)*.45s)}
+  @keyframes cvPulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.3);opacity:0}100%{transform:scale(2.3);opacity:0}}
+  .curve-d1{--x:15%;--y:75%}
+  .curve-d2{--x:39%;--y:58%}
+  .curve-d3{--x:64%;--y:38%}
+  .curve-d4{--x:88%;--y:17.5%}
+  .curve-lbl{position:absolute;left:calc(var(--x) + 16px);top:var(--y);z-index:4;width:max-content;max-width:220px;margin-top:-24px;transform:translate(-100%,-100%);text-align:right;font-family:var(--sans);font-size:14px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;opacity:1;transition:opacity .5s ease;transition-delay:calc(.55s + var(--i)*.42s)}
+  .curve-lbl.curve-d1{left:0;max-width:240px;transform:translateY(-100%);text-align:left}
+  .curve-chart.curve-armed .curve-lbl{opacity:0}
+  .curve-chart.curve-armed.is-drawn .curve-lbl{opacity:1}
+  .curve-downlbl{position:absolute;left:25%;top:89%;z-index:2;width:max-content;max-width:260px;transform:translate(-50%,-100%);text-align:center;font-size:12.5px;font-weight:700;line-height:1.35;color:#7F8E87;word-break:keep-all;overflow-wrap:anywhere;opacity:1;transition:opacity .7s ease 1.2s}
+  .curve-pin{position:absolute;left:60%;top:97%;z-index:3;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid #8FA199;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(143,161,153,.18);opacity:1;transition:opacity .6s ease 1.35s}
+  .curve-giveup{position:absolute;left:62%;top:94%;z-index:2;width:max-content;max-width:200px;transform:translateY(-100%);text-align:left;font-size:12.5px;font-weight:800;line-height:1.3;color:#6F8079;word-break:keep-all;overflow-wrap:anywhere;opacity:1;transition:opacity .7s ease 1.45s}
+  .curve-chart.curve-armed .curve-downlbl,
+  .curve-chart.curve-armed .curve-pin,
+  .curve-chart.curve-armed .curve-giveup{opacity:0}
+  .curve-chart.curve-armed.is-drawn .curve-downlbl,
+  .curve-chart.curve-armed.is-drawn .curve-pin,
+  .curve-chart.curve-armed.is-drawn .curve-giveup{opacity:1}
+  .curve-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:14px 2px 0;list-style:none;border-top:1px solid rgba(20,24,22,.07)}
+  .curve-legend li{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.3}
+  .clg{flex:0 0 auto;display:inline-block;width:22px;height:0;border-radius:999px}
+  .clg-up{height:4px;background:linear-gradient(90deg,#163F33 0%,#2E6A56 55%,#C9A45C 100%)}
+  .clg-down{height:0;border-top:2.5px dashed #9BA9A2}
+  .curve-note{margin:10px 2px 0;font-size:11px;line-height:1.55;color:var(--muted)}
+  @media (max-width:1180px){
+    .curve-chart{aspect-ratio:1000/520}
+    .curve-lbl{font-size:12px;max-width:150px;margin-top:-24px}
+    .curve-lbl.curve-d1{left:0;transform:translateY(-100%);text-align:left;max-width:150px;margin-top:-34px}
+    .curve-lbl.curve-d2,.curve-lbl.curve-d3{left:calc(var(--x) + 14px);transform:translate(-100%,-100%);text-align:right}
+    .curve-lbl.curve-d4{left:calc(var(--x) + 14px);transform:translate(-100%,-100%);text-align:right}
+    .curve-downlbl{font-size:11px;max-width:180px;top:90%}
+    .curve-giveup{left:auto;right:0;top:94%;max-width:160px;font-size:11px;text-align:right}
+  }
+  @media (max-width:640px){
+    .curve-card{padding:16px 14px 14px;border-radius:22px}
+    .curve-chart{aspect-ratio:360/360}
+    .curve-dot{width:24px;height:24px}
+    .curve-dot i{font-size:10px}
+    .curve-lbl{font-size:10.5px;max-width:104px;margin-top:-26px;line-height:1.25}
+    .curve-lbl.curve-d1{left:0;transform:translateY(-100%);text-align:left;max-width:88px;margin-top:-40px}
+    .curve-lbl.curve-d2,.curve-lbl.curve-d3{left:calc(var(--x) + 12px);transform:translate(-100%,-100%);text-align:right;max-width:104px;margin-top:-30px}
+    .curve-lbl.curve-d4{left:auto;right:0;transform:translateY(-100%);text-align:right;max-width:104px;margin-top:-24px}
+    .curve-downlbl{display:none}
+    .curve-pin{width:9px;height:9px;border-width:2.5px}
+    .curve-giveup{left:auto;right:0;top:93%;max-width:140px;font-size:10.5px;text-align:right}
+    .curve-legend{gap:6px 14px;padding-top:12px;margin-top:10px}
+    .curve-legend li{font-size:11px}
+    .curve-note{font-size:10px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .curve-path-up{stroke-dashoffset:0 !important;transition:none !important}
+    .curve-area,.curve-path-down,.curve-dot,.curve-lbl,.curve-downlbl,.curve-pin,.curve-giveup{opacity:1 !important;transition:none !important}
+    .curve-dot{transform:translate(-50%,-50%) scale(1) !important}
+    .curve-chart.is-drawn .curve-dot::after{animation:none !important}
+  }
+
+  /* =====================================================================
+     2026-12-27 Mobile header — language + currency selectors always visible
+     (compact pills beside the header CTA; desktop header unchanged)
+     ===================================================================== */
+  .lang-label-short{display:none}
+  .cur-dd{position:relative;display:none}
+  .cur-btn{height:34px;padding:0 9px 0 11px;gap:4px}
+  .cur-btn #curBtnLabel{min-width:0;font-size:11.5px;font-weight:700;letter-spacing:.01em}
+  .cur-btn .chev{width:12px;height:12px;color:var(--muted);transition:transform .2s ease}
+  .cur-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .cur-menu{min-width:158px}
+  .cur-menu button[aria-pressed="true"]{background:var(--bg);color:var(--forest);font-weight:600}
+  .cur-menu button[aria-pressed="true"] svg{opacity:1}
+  @media (max-width:1180px){
+    .cur-dd{display:block}
+  }
+  @media (max-width:640px){
+    .header-inner{padding:0 10px;gap:4px}
+    .header-controls{gap:5px}
+    .brand{gap:6px}
+    .brand-name{font-size:10px;letter-spacing:.05em}
+    .brand-sub{font-size:7.5px;letter-spacing:.12em;margin-top:3px}
+    .header-controls .lang-btn{height:34px;padding:0 6px;gap:2px;font-size:10.5px}
+    .header-controls .lang-btn .globe{width:13px;height:13px}
+    .header-controls .lang-btn .chev{width:10px;height:10px}
+    .header-controls .cur-btn{padding:0 6px;gap:2px}
+    .header-controls .cur-btn #curBtnLabel{min-width:18px;text-align:center;font-size:10.5px}
+    .lang-label-long{display:none}
+    .lang-label-short{display:inline}
+    .header-cta{padding:8px 10px;font-size:10px;letter-spacing:.02em;white-space:nowrap}
+    .menu-btn{width:34px;height:34px}
+    .header-controls .lang-menu{left:0;right:auto}
+  }
+  @media (max-width:389px){
+    .brand-word{display:none}
+  }
+
 </style>
 <script type="application/ld+json">
 {
@@ -1503,7 +1680,8 @@
       <div class="lang-dd" id="langDD">
         <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language" data-i18n-aria="a11y.lang">
           <svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
-          <span id="langBtnLabel">EN</span>
+          <span class="lang-label-long" id="langBtnLabel">EN</span>
+          <span class="lang-label-short" id="langBtnShort">EN</span>
           <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <ul class="lang-menu" id="langMenu" hidden>
@@ -1519,6 +1697,17 @@
         <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
         <button type="button" data-cur="TWD" aria-pressed="false">TWD</button>
         <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+      </div>
+      <div class="cur-dd" id="curDD">
+        <button type="button" class="lang-btn cur-btn" id="curBtn" aria-haspopup="true" aria-expanded="false" aria-controls="curMenu" aria-label="Currency" data-i18n-aria="a11y.currency">
+          <span id="curBtnLabel">$</span>
+          <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu cur-menu" id="curMenu" hidden>
+          <li><button type="button" data-cur="KRW" aria-pressed="false"><span>KRW · ₩</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button type="button" data-cur="TWD" aria-pressed="false"><span>TWD · NT$</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button type="button" data-cur="USD" aria-pressed="true"><span>USD · $</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        </ul>
       </div>
       <a class="btn btn-primary btn-sm header-cta" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass" data-i18n="cta.bookClass">Book Class</a>
       <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobilePanel" aria-label="Menu" data-i18n-aria="a11y.menu">
@@ -1701,9 +1890,9 @@
     <div class="section-head reveal">
       <div>
         <p class="eyebrow"><span class="sec-no">01</span><span data-i18n="trk.eyebrow">Korean Classes</span></p>
-        <h2 class="section-title" data-i18n="trk.title">Three tracks. Private, every time.</h2>
+        <h2 class="section-title" data-i18n="trk.title">Five classes. Pick the one that fits you.</h2>
       </div>
-      <p class="section-sub" data-i18n="trk.sub">Whether you want to chat like a local, pass TOPIK, or speak up at work — pick your track and we build the lessons around you.</p>
+      <p class="section-sub" data-i18n="trk.sub">1:1 conversation, TOPIK and business Korean, small-group classes, and career &amp; working-holiday prep — pick a card and book in a tap.</p>
     </div>
 
     <div class="goal-tabs" role="group" aria-label="Course goals">
@@ -1716,60 +1905,99 @@
 
     <div class="tracks">
       <article class="track reveal" id="track-conv" data-track="1" style="--d:0ms">
-        <div class="track-thumb"><img src="./assets/course-conv.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></div>
-        <div class="track-top">
-          <span class="track-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg></span>
-          <span class="track-tag" data-i18n="trk.t1tag">All levels</span>
+        <div class="tk-head">
+          <div class="tk-thumb"><img src="./assets/course-conv.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></div>
+          <div class="tk-info">
+            <span class="tk-tag" data-i18n="trk.t1tag">All levels</span>
+            <h3 class="track-name" data-i18n="trk.t1name">Conversation</h3>
+            <p class="track-desc" data-i18n="trk.t1desc">Speak naturally, from your first sentence. Pronunciation, rhythm and the everyday expressions Koreans actually use.</p>
+            <p class="tk-meta" data-i18n="tk.meta">50 min · Custom materials</p>
+          </div>
         </div>
-        <h3 class="track-name" data-i18n="trk.t1name">Conversation</h3>
-        <p class="track-desc" data-i18n="trk.t1desc">Speak naturally, from your first sentence. Pronunciation, rhythm and the everyday expressions Koreans actually use.</p>
-        <ul class="track-list">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t1b1">Pronunciation &amp; intonation</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t1b2">Real-life dialogue practice</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t1b3">Feedback notes after each lesson</span></li>
-        </ul>
-        <a class="link-arrow track-cta" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass">
-          <span data-i18n="trk.t1cta">Book a 1:1 class</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
+        <div class="tk-price">
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.p1">1 lesson</span><b class="tk-pv" data-tk-usd="18">$18</b></div>
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.p10">10 lessons</span><b class="tk-pv" data-tk-usd="165">$165</b></div>
+        </div>
+        <div class="tk-actions">
+          <a class="tk-btn tk-btn-detail" href="#pricing" data-i18n="tk.detail">Details</a>
+          <a class="tk-btn tk-btn-book" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass" data-i18n="tk.book">Book now</a>
+        </div>
       </article>
-
       <article class="track reveal" id="track-topik" data-track="2" style="--d:90ms">
-        <div class="track-thumb"><img src="./assets/course-topik.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></div>
-        <div class="track-top">
-          <span class="track-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-          <span class="track-tag" data-i18n="trk.t2tag">TOPIK I · II</span>
+        <div class="tk-head">
+          <div class="tk-thumb"><img src="./assets/course-topik.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></div>
+          <div class="tk-info">
+            <span class="tk-tag" data-i18n="trk.t2tag">TOPIK I · II</span>
+            <h3 class="track-name" data-i18n="trk.t2name">TOPIK</h3>
+            <p class="track-desc" data-i18n="trk.t2desc">Reach the score you need with a plan built around your target level — reading, listening and writing, step by step.</p>
+            <p class="tk-meta" data-i18n="tk.meta">50 min · Custom materials</p>
+          </div>
         </div>
-        <h3 class="track-name" data-i18n="trk.t2name">TOPIK</h3>
-        <p class="track-desc" data-i18n="trk.t2desc">Reach the score you need with a plan built around your target level — reading, listening and writing, step by step.</p>
-        <ul class="track-list">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t2b1">Goal-level study plan</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t2b2">Timed past-paper practice</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t2b3">Writing correction (쓰기)</span></li>
-        </ul>
-        <a class="link-arrow track-cta" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass">
-          <span data-i18n="trk.t2cta">Book TOPIK class</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
+        <div class="tk-price">
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.p1">1 lesson</span><b class="tk-pv" data-tk-usd="18">$18</b></div>
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.p10">10 lessons</span><b class="tk-pv" data-tk-usd="165">$165</b></div>
+        </div>
+        <div class="tk-actions">
+          <a class="tk-btn tk-btn-detail" href="#pricing" data-i18n="tk.detail">Details</a>
+          <a class="tk-btn tk-btn-book" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass" data-i18n="tk.book">Book now</a>
+        </div>
       </article>
-
       <article class="track reveal" id="track-biz" data-track="3" style="--d:180ms">
-        <div class="track-thumb"><img src="./assets/course-biz.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
-        <div class="track-top">
-          <span class="track-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-          <span class="track-tag" data-i18n="trk.t3tag">For work in Korea</span>
+        <div class="tk-head">
+          <div class="tk-thumb"><img src="./assets/course-biz.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+          <div class="tk-info">
+            <span class="tk-tag" data-i18n="trk.t3tag">For work in Korea</span>
+            <h3 class="track-name" data-i18n="trk.t3name">Business Korean</h3>
+            <p class="track-desc" data-i18n="trk.t3desc">Communicate with confidence at work — meetings, emails, phone calls and the office etiquette textbooks leave out.</p>
+            <p class="tk-meta" data-i18n="tk.meta">50 min · Custom materials</p>
+          </div>
         </div>
-        <h3 class="track-name" data-i18n="trk.t3name">Business Korean</h3>
-        <p class="track-desc" data-i18n="trk.t3desc">Communicate with confidence at work — meetings, emails, phone calls and the office etiquette textbooks leave out.</p>
-        <ul class="track-list">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t3b1">Meeting &amp; email Korean</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t3b2">Workplace phrases &amp; etiquette</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trk.t3b3">Role-play for real situations</span></li>
-        </ul>
-        <a class="link-arrow track-cta" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass">
-          <span data-i18n="trk.t3cta">Book Business Korean class</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
+        <div class="tk-price">
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.p1">1 lesson</span><b class="tk-pv" data-tk-usd="18">$18</b></div>
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.p10">10 lessons</span><b class="tk-pv" data-tk-usd="165">$165</b></div>
+        </div>
+        <div class="tk-actions">
+          <a class="tk-btn tk-btn-detail" href="#pricing" data-i18n="tk.detail">Details</a>
+          <a class="tk-btn tk-btn-book" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass" data-i18n="tk.book">Book now</a>
+        </div>
+      </article>
+      <article class="track reveal" id="track-group" data-track="4" style="--d:270ms">
+        <div class="tk-head">
+          <div class="tk-thumb"><img src="./assets/course-group.webp" alt="" width="900" height="506" loading="lazy" decoding="async"></div>
+          <div class="tk-info">
+            <span class="tk-tag is-hot" data-i18n="tk.g1tag">HOT · 3–6 students</span>
+            <h3 class="track-name" data-i18n="tk.g1name">Small-Group Class</h3>
+            <p class="track-desc" data-i18n="tk.g1desc">Learn with friends — twice the speaking practice, a lighter bill.</p>
+            <p class="tk-meta" data-i18n="tk.g1meta">2-month course · 3–6 students · online or in person</p>
+          </div>
+        </div>
+        <div class="tk-price">
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.g2l1">per lesson · per person</span><b class="tk-pv" data-tk-krw="15000">₩15,000</b></div>
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.g2l2">2 months · 2×/week (16)</span><b class="tk-pv" data-tk-krw="240000">₩240,000</b></div>
+        </div>
+        <div class="tk-actions">
+          <a class="tk-btn tk-btn-detail" href="./group/?lang=en" data-lang-href="group" data-i18n="tk.detail">Details</a>
+          <a class="tk-btn tk-btn-book" href="./group/?lang=en" data-lang-href="group" data-i18n="tk.book">Book now</a>
+        </div>
+      </article>
+      <article class="track reveal" id="track-career" style="--d:360ms">
+        <div class="tk-head">
+          <div class="tk-thumb"><img src="./assets/hero-lesson.webp" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
+          <div class="tk-info">
+            <span class="tk-tag" data-i18n="tk.c1tag">Jobs in Korea · Working Holiday</span>
+            <h3 class="track-name" data-i18n="tk.c1name">Career &amp; Working Holiday Prep</h3>
+            <p class="track-desc" data-i18n="tk.c1desc">Resume &amp; cover-letter editing through real pressure-interview practice.</p>
+            <p class="tk-meta" data-i18n="tk.c1meta">1:1 coaching · Korean company interviews</p>
+          </div>
+        </div>
+        <div class="tk-price">
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.c2l1">BASIC · 1:1 consultation</span><b class="tk-pv" data-tk-krw="99000">₩99,000</b></div>
+          <div class="tk-pi"><span class="tk-pl" data-i18n="tk.c2l2">STANDARD · 4-week group (8)</span><b class="tk-pv" data-tk-krw="299000">₩299,000</b></div>
+        </div>
+        <div class="tk-actions">
+          <a class="tk-btn tk-btn-detail" href="#career" data-i18n="tk.detail">Details</a>
+          <a class="tk-btn tk-btn-book" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener" data-i18n="tk.book">Book now</a>
+        </div>
       </article>
     </div>
 
@@ -1797,20 +2025,59 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="guide-strip group-strip reveal">
-      <div class="group-strip-media">
-        <img src="./assets/course-group.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+<!-- ============ LEARNING CURVE (animated on scroll) ============ -->
+<section class="section curve-band" id="curve">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span data-i18n="cv.eyebrow">Learning Curve</span></p>
+        <h2 class="section-title" data-i18n="cv.title">From zero to hired — four rising steps</h2>
       </div>
-      <div class="group-strip-copy">
-        <span class="grp-badge" data-i18n="grpBadge">HOT · 3–6 students</span>
-        <p class="guide-strip-title" data-i18n="grp.title">Learn with friends — Group Classes</p>
-        <p class="guide-strip-sub" data-i18n="grp.sub">3–6 students · ₩15,000 per lesson · 2-month course · Online &amp; in person (in-person fee quoted separately).</p>
+      <p class="section-sub" data-i18n="cv.sub">Start anywhere — with direction, the curve looks different.</p>
+    </div>
+
+    <div class="curve-card reveal">
+      <div class="curve-chart" id="curveChart">
+        <svg class="curve-svg" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="cvStroke" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#163F33"/>
+              <stop offset=".55" stop-color="#2E6A56"/>
+              <stop offset="1" stop-color="#C9A45C"/>
+            </linearGradient>
+            <linearGradient id="cvFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#163F33" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#163F33" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="curve-area" d="M 24 344 C 45.0 336.7, 89.0 318.7, 150 300 C 211.0 281.3, 308.3 256.7, 390 232 C 471.7 207.3, 558.3 179.0, 640 152 C 721.7 125.0, 822.7 88.0, 880 70 C 937.3 52.0, 966.7 48.3, 984 44 L 984 400 L 24 400 Z" fill="url(#cvFill)"/>
+          <path class="curve-path-up" d="M 24 344 C 45.0 336.7, 89.0 318.7, 150 300 C 211.0 281.3, 308.3 256.7, 390 232 C 471.7 207.3, 558.3 179.0, 640 152 C 721.7 125.0, 822.7 88.0, 880 70 C 937.3 52.0, 966.7 48.3, 984 44" fill="none" stroke="url(#cvStroke)" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path class="curve-path-down" d="M 24 368 C 76.7 370.0, 234.0 376.3, 340 380 C 446.0 383.7, 552.7 387.0, 660 390 C 767.3 393.0, 930.0 396.7, 984 398" fill="none" stroke="#9BA9A2" stroke-width="2.4" stroke-dasharray="7 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+
+        <span class="curve-dot curve-d1" style="--i:0" aria-hidden="true"><i>1</i></span>
+        <span class="curve-dot curve-d2" style="--i:1" aria-hidden="true"><i>2</i></span>
+        <span class="curve-dot curve-d3" style="--i:2" aria-hidden="true"><i>3</i></span>
+        <span class="curve-dot curve-d4" style="--i:3" aria-hidden="true"><i>4</i></span>
+
+        <span class="curve-lbl curve-d1" style="--i:0" data-i18n="cv.n1">Zero basics · core understanding</span>
+        <span class="curve-lbl curve-d2" style="--i:1" data-i18n="cv.n2">1:1 &amp; group practice routine</span>
+        <span class="curve-lbl curve-d3" style="--i:2" data-i18n="cv.n3">Feedback &amp; pressure interviews</span>
+        <span class="curve-lbl curve-d4" style="--i:3" data-i18n="cv.n4">Natural speaking · hired</span>
+
+        <span class="curve-downlbl" data-i18n="cv.dl">Self-study alone · big-class memorising</span>
+        <span class="curve-pin" aria-hidden="true"></span>
+        <span class="curve-giveup" data-i18n="cv.giveup">Where most people give up</span>
       </div>
-      <a class="btn btn-primary" href="./group/?lang=en" data-lang-href="group">
-        <span data-i18n="grp.cta">See Group Classes</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      </a>
+
+      <ul class="curve-legend">
+        <li><i class="clg clg-up" aria-hidden="true"></i><span data-i18n="cv.lgUp">WITHMATE KOREAN — 1:1 · group · feedback</span></li>
+        <li><i class="clg clg-down" aria-hidden="true"></i><span data-i18n="cv.lgDown">Self-study alone · big-class memorising</span></li>
+      </ul>
+      <p class="curve-note" data-i18n="cv.note">* An illustrative concept diagram — not measured learning-outcome data.</p>
     </div>
   </div>
 </section>
@@ -2057,8 +2324,15 @@
         <h2 class="section-title" data-i18n="ab.title">1:1 coaching that helps you speak naturally from the very first lesson.</h2>
         <p class="about-lead" data-i18n-html="ab.lead"><span translate="no">Jun Lee (이인준)</span> — Founder &amp; CEO · Lead Korean Instructor. 8 years of teaching real-world Korean beyond the textbook. Trained in interpretation and translation with an extensive library of custom materials, specializing in Korean resume &amp; interview coaching (multiple students successfully hired in Korea), fast-track TOPIK Writing prep, and TOPIK Level 6 achievers. Multilingual instruction in Korean, Chinese, and English.</p>
         <p class="about-p" data-i18n="ab.p1">When a grammar point feels impossible, Jun breaks it down in Chinese or English, then brings you back to Korean.</p>
-        <p class="about-p" data-i18n="ab.p2">Every class is live and one-to-one, on Zoom (VooV for mainland China). Materials are matched to your level and goal, with notes after each session so progress carries over.</p>
+        <p class="about-p" data-i18n="ab.p2">Classes are live on Zoom (VooV for mainland China) — 1:1 private lessons and small-group classes (3–6). Materials are matched to your level and goal, with notes after each session so progress carries over.</p>
         <p class="about-p" data-i18n="ab.p3">From your first Hangul syllable to a job interview in Korea, the lesson follows your pace.</p>
+        <ul class="about-tags">
+          <li data-i18n="ab.s1">Job Prep &amp; Mock/Pressure Interviews</li>
+          <li data-i18n="ab.s2">Resume &amp; Cover Letter Editing</li>
+          <li data-i18n="ab.s3">Translation &amp; Interpretation Training</li>
+          <li data-i18n="ab.s4">Current-Affairs Discussions</li>
+          <li data-i18n="ab.s5">Zero-Beginner Friendly · Custom Materials</li>
+        </ul>
         <p class="about-sign"><span class="sig" translate="no">Jun</span><span data-i18n="ab.sign" translate="no">Jun Lee (이인준) · Founder &amp; CEO, Withmate Edu</span></p>
         <div class="about-actions">
           <a class="btn btn-outline" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
@@ -2082,8 +2356,8 @@
             <span class="fact-label" data-i18n="ab.f1l">Teaching Korean</span>
           </div>
           <div class="fact">
-            <span class="fact-num" data-i18n="ab.f2v">1:1 only</span>
-            <span class="fact-label" data-i18n="ab.f2l">Private lessons · 50 min</span>
+            <span class="fact-num is-mid" data-i18n="ab.f2v">1:1 &amp; Group</span>
+            <span class="fact-label" data-i18n="ab.f2l">Private · Small group (3–6)</span>
           </div>
           <div class="fact">
             <span class="fact-num is-text" data-i18n="ab.f3v">Chinese · English · Korean</span>
@@ -2091,10 +2365,10 @@
           </div>
           <div class="fact">
             <span class="fact-num is-mid" data-i18n="ab.f4v">Zoom · VooV</span>
-            <span class="fact-label" data-i18n="ab.f4l">Live online, 1:1</span>
+            <span class="fact-label" data-i18n="ab.f4l">Live online · 1:1 &amp; group</span>
           </div>
         </div>
-        <p class="about-side-note" data-i18n="ab.note">Online 1:1 is the core. Small-group and in-person lessons in Seoul and Gyeonggi are available on request.</p>
+        <p class="about-side-note" data-i18n="ab.note">Online 1:1 and small-group (3–6) classes are our core. In-person lessons in Seoul and Gyeonggi are available on request.</p>
       </div>
     </div>
   </div>
@@ -2275,21 +2549,30 @@
     </button>
     <div class="promo-media">
       <img src="./assets/course-group.webp" alt="" width="900" height="506" decoding="async">
-      <span class="promo-badge" data-i18n="pop.badge">SMALL GROUP CLASS · 3–6 students</span>
+      <span class="promo-badge" data-i18n="pop.badge">3 CORE TRACKS · WITHMATE KOREAN</span>
     </div>
     <div class="promo-body">
-      <h2 class="promo-title" id="promoTitle" data-i18n-html="pop.title">Learn together —<br><em>small-group Korean</em> that costs far less</h2>
-      <p class="promo-sub" id="promoSub" data-i18n="pop.sub">Twice the speaking practice, a lighter bill · Gather your friends or colleagues</p>
-      <div class="promo-stats">
-        <div><b data-i18n="pop.k1v">3+</b><span data-i18n="pop.k1l">students to open</span></div>
-        <div><b data-i18n="pop.k2v">2 months</b><span data-i18n="pop.k2l">8-week course</span></div>
-        <div><b data-i18n="pop.k3v">₩15,000</b><span data-i18n="pop.k3l">per lesson · per person</span></div>
-      </div>
+      <h2 class="promo-title" id="promoTitle" data-i18n-html="pop.title">Three ways to reach<br><em>your Korean goal</em></h2>
+      <p class="promo-sub" id="promoSub" data-i18n="pop.sub">Career prep, study abroad &amp; working holiday, or a small-group class — choose what fits you.</p>
+      <ol class="promo-tracks">
+        <li>
+          <span class="pt-no" aria-hidden="true">01</span>
+          <div><b class="pt-t" data-i18n="pop.t1t">University &amp; Grad Career Prep</b><span class="pt-d" data-i18n="pop.t1d">Resume, cover letter &amp; pressure-interview coaching for jobs in Korea</span></div>
+        </li>
+        <li>
+          <span class="pt-no" aria-hidden="true">02</span>
+          <div><b class="pt-t" data-i18n="pop.t2t">Study Abroad &amp; Working Holiday</b><span class="pt-d" data-i18n="pop.t2d">Essential real-life Korean for campus, part-time jobs &amp; daily life</span></div>
+        </li>
+        <li>
+          <span class="pt-no" aria-hidden="true">03</span>
+          <div><b class="pt-t" data-i18n="pop.t3t">Small-Group Class (3+)</b><span class="pt-d" data-i18n="pop.t3d">2 months · ₩15,000 per lesson · learn together with friends</span></div>
+        </li>
+      </ol>
       <a class="btn btn-primary promo-cta" id="promoCta" href="./group/?lang=en" data-lang-href="group">
         <span data-i18n="pop.cta">See Group Classes</span>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </a>
-      <a class="promo-more" href="#pricing" data-promo-close data-i18n="pop.more">View 1:1 packages</a>
+      <a class="promo-more" href="#career" data-promo-close data-i18n="pop.more">Explore the Career Center</a>
     </div>
     <div class="promo-foot">
       <button type="button" class="promo-dont" id="promoDont" data-i18n="pop.dontShow">Don't show for 24 hours</button>
@@ -2336,8 +2619,8 @@
       trust: { l1: "Verified reviews", l2: "Five-star rating", l3: "Returning students", l4: "Live 1:1 lessons" },
       trk: {
         eyebrow: "Korean Classes",
-        title: "Three tracks. Private, every time.",
-        sub: "Whether you want to chat like a local, pass TOPIK, or speak up at work — pick your track and we build the lessons around you.",
+        title: "Five classes. Pick the one that fits you.",
+        sub: "1:1 conversation, TOPIK and business Korean, small-group classes, and career & working-holiday prep — pick a card and book in a tap.",
         t1tag: "All levels", t1name: "Conversation",
         t1desc: "Speak naturally, from your first sentence. Pronunciation, rhythm and the everyday expressions Koreans actually use.",
         t1b1: "Pronunciation & intonation", t1b2: "Real-life dialogue practice", t1b3: "Feedback notes after each lesson", t1cta: "Book a 1:1 class",
@@ -2347,6 +2630,48 @@
         t3tag: "For work in Korea", t3name: "Business Korean",
         t3desc: "Communicate with confidence at work — meetings, emails, phone calls and the office etiquette textbooks leave out.",
         t3b1: "Meeting & email Korean", t3b2: "Workplace phrases & etiquette", t3b3: "Role-play for real situations", t3cta: "Book Business Korean class"
+      },
+      cv: {
+        eyebrow: "Learning Curve",
+        title: "From zero to hired — four rising steps",
+        sub: "Start anywhere — with direction, the curve looks different.",
+        n1: "Zero basics · core understanding",
+        n2: "1:1 & group practice routine",
+        n3: "Feedback & pressure interviews",
+        n4: "Natural speaking · hired",
+        dl: "Self-study alone · big-class memorising",
+        giveup: "Where most people give up",
+        lgUp: "WITHMATE KOREAN — 1:1 · group · feedback",
+        lgDown: "Self-study alone · big-class memorising",
+        note: "* An illustrative concept diagram — not measured learning-outcome data. Individual results differ.",
+      },
+      tk: {
+        meta: "50 min · Custom materials",
+        detail: "Details",
+        book: "Book now",
+        p1: "1 lesson",
+        p10: "10 lessons",
+        t1tag: "All levels",
+        t1name: "Conversation",
+        t1desc: "Speak naturally, from your first sentence. Pronunciation, rhythm and the everyday expressions Koreans actually use.",
+        t2tag: "TOPIK I · II",
+        t2name: "TOPIK",
+        t2desc: "Reach the score you need with a plan built around your target level — reading, listening and writing, step by step.",
+        t3tag: "For work in Korea",
+        t3name: "Business Korean",
+        t3desc: "Communicate with confidence at work — meetings, emails, phone calls and the office etiquette textbooks leave out.",
+        g1tag: "HOT · 3–6 students",
+        g1name: "Small-Group Class",
+        g1desc: "Learn with friends — twice the speaking practice, a lighter bill.",
+        g1meta: "2-month course · 3–6 students · online or in person",
+        g2l1: "per lesson · per person",
+        g2l2: "2 months · 2×/week (16)",
+        c1tag: "Jobs in Korea · Working Holiday",
+        c1name: "Career & Working Holiday Prep",
+        c1desc: "Resume & cover-letter editing through real pressure-interview practice.",
+        c1meta: "1:1 coaching · Korean company interviews",
+        c2l1: "BASIC · 1:1 consultation",
+        c2l2: "STANDARD · 4-week group (8)",
       },
       flow: {
         label: "How it works",
@@ -2388,15 +2713,20 @@
         title: "1:1 coaching that helps you speak naturally from the very first lesson.",
         lead: "<span translate=\"no\">Jun Lee (이인준)</span> — Founder &amp; CEO · Lead Korean Instructor. 8 years of teaching real-world Korean beyond the textbook. Trained in interpretation and translation with an extensive library of custom materials, specializing in Korean resume &amp; interview coaching (multiple students successfully hired in Korea), fast-track TOPIK Writing prep, and TOPIK Level 6 achievers. Multilingual instruction in Korean, Chinese, and English.",
         p1: "When a grammar point feels impossible, Jun breaks it down in Chinese or English, then brings you back to Korean.",
-        p2: "Every class is live and one-to-one, on Zoom (VooV for mainland China). Materials are matched to your level and goal, with notes after each session so progress carries over.",
+        p2: "Classes are live on Zoom (VooV for mainland China) — 1:1 private lessons and small-group classes (3–6). Materials are matched to your level and goal, with notes after each session so progress carries over.",
         p3: "From your first Hangul syllable to a job interview in Korea, the lesson follows your pace.",
+        s1: "Job Prep & Mock/Pressure Interviews",
+        s2: "Resume & Cover Letter Editing",
+        s3: "Translation & Interpretation Training",
+        s4: "Current-Affairs Discussions",
+        s5: "Zero-Beginner Friendly · Custom Materials",
         sign: "Jun Lee (이인준) · Founder & CEO, Withmate Edu",
         cta: "Book a free trial",
         f1v: "8 years", f1l: "Teaching Korean",
-        f2v: "1:1 only", f2l: "Private lessons · 50 min",
+        f2v: "1:1 & Group", f2l: "Private · Small group (3–6)",
         f3v: "Chinese · English · Korean", f3l: "Coaching languages",
-        f4v: "Zoom · VooV", f4l: "Live online, 1:1",
-        note: "Online 1:1 is the core. Small-group and in-person lessons in Seoul and Gyeonggi are available on request.",
+        f4v: "Zoom · VooV", f4l: "Live online · 1:1 & group",
+        note: "Online 1:1 and small-group (3–6) classes are our core. In-person lessons in Seoul and Gyeonggi are available on request.",
         cap: "Jun Lee (이인준) · Founder & CEO, Withmate Edu"
       },
       rv: {
@@ -2447,7 +2777,7 @@
       fab: { inquiry: "Message us on Instagram", inquiryShort: "Chat", top: "Back to top" },
       step: { s1: "Step 1", s2: "Step 2", s3: "Step 3" },
       grpBadge: "HOT \u00b7 3\u20136 students",
-      pop: { badge: "SMALL GROUP CLASS \u00b7 3\u20136 students", title: "Learn together \u2014<br><em>small-group Korean</em> that costs far less", sub: "Twice the speaking practice, a lighter bill \u00b7 Gather your friends or colleagues", k1v: "3+", k1l: "students to open", k2v: "2 months", k2l: "8-week course", k3v: "\u20a915,000", k3l: "per lesson \u00b7 per person", cta: "See Group Classes", more: "View 1:1 packages", dontShow: "Don't show for 24 hours", close: "Close", closeAria: "Close promotion" },
+      pop: { badge: "3 CORE TRACKS \u00b7 WITHMATE KOREAN", title: "Three ways to reach<br><em>your Korean goal</em>", sub: "Career prep, study abroad & working holiday, or a small-group class \u2014 choose what fits you.", t1t: "University & Grad Career Prep", t1d: "Resume, cover letter & pressure-interview coaching for jobs in Korea", t2t: "Study Abroad & Working Holiday", t2d: "Essential real-life Korean for campus, part-time jobs & daily life", t3t: "Small-Group Class (3+)", t3d: "2 months \u00b7 \u20a915,000 per lesson \u00b7 learn together with friends", cta: "See Group Classes", more: "Explore the Career Center", dontShow: "Don't show for 24 hours", close: "Close", closeAria: "Close promotion" },
     },
     "zh-Hant": {
       htmlLang: "zh-Hant",
@@ -2475,17 +2805,59 @@
       trust: { l1: "實際學員評價", l2: "五星評價比例", l3: "回購率", l4: "線上 1:1 私人課程" },
       trk: {
         eyebrow: "韓語課程",
-        title: "三條學習路線，全程一對一。",
-        sub: "想說得像在地人、想考過 TOPIK，還是想在工作上用韓語表達？選一條路線，我們依你量身安排課程。",
+        title: "五種課程，現在就能預約。",
+        sub: "1:1 會話・TOPIK・商務韓語，加上小班團體課與韓國就職・打工度假準備 — 選一張最適合你的卡片，立即預約。",
         t1tag: "所有程度", t1name: "會話",
         t1desc: "從第一句話開始，說得自然。發音、語調，以及韓國人真正在用的日常表達。",
         t1b1: "發音與語調", t1b2: "真實情境對話練習", t1b3: "每堂課後回饋筆記", t1cta: "預約 1:1 課程",
         t2tag: "TOPIK I · II", t2name: "TOPIK",
-        t2desc: "依目標級數規劃，讀、聽、寫一步步準備，拿到你需要的那個分數。",
+        t2desc: "依你的目標級數規劃讀書計畫，閱讀、聽力、寫作一步步達標。",
         t2b1: "依目標級數的讀書計畫", t2b2: "真題與計時練習", t2b3: "寫作（쓰기）批改", t2cta: "預約 TOPIK 課程",
-        t3tag: "在韓國工作", t3name: "商務韓語",
-        t3desc: "在職場上自信表達——會議、Email、電話，以及教科書沒教的辦公室禮儀。",
+        t3tag: "在韓國工作適用", t3name: "商務韓語",
+        t3desc: "開會、信件、電話到教科書沒教的職場禮儀，都能自信開口。",
         t3b1: "會議與 Email 韓語", t3b2: "職場常用表達與禮儀", t3b3: "真實情境角色演練", t3cta: "預約商務韓語課程"
+      },
+      cv: {
+        eyebrow: "學習成長曲線",
+        title: "從零基礎到錄取，四個上升階段",
+        sub: "從哪裡開始都不要緊，方向對了，曲線就不一樣。",
+        n1: "零基礎 · 核心理解",
+        n2: "1:1・小班 實戰練習",
+        n3: "批改 · 壓力面試輔導",
+        n4: "自然開口 · 錄取",
+        dl: "獨自自學・語學堂大班死背",
+        giveup: "大多數人放棄的時刻",
+        lgUp: "WITHMATE KOREAN — 1:1・小班・批改輔導",
+        lgDown: "獨自自學・語學堂大班死背",
+        note: "* 為幫助理解學習歷程的概念圖，並非實際學習成效的測量數據。個人成效因人而異。",
+      },
+      tk: {
+        meta: "50 分鐘 · 客製教材",
+        detail: "查看詳情",
+        book: "立即預約",
+        p1: "單堂",
+        p10: "10 堂",
+        t1tag: "所有程度",
+        t1name: "會話",
+        t1desc: "從第一句話開始，說得自然。發音、語調，以及韓國人真正在用的日常表達。",
+        t2tag: "TOPIK I · II",
+        t2name: "TOPIK",
+        t2desc: "依你的目標級數規劃讀書計畫，閱讀、聽力、寫作一步步達標。",
+        t3tag: "在韓國工作適用",
+        t3name: "商務韓語",
+        t3desc: "開會、信件、電話到教科書沒教的職場禮儀，都能自信開口。",
+        g1tag: "HOT · 3–6 人",
+        g1name: "精緻小班團體課",
+        g1desc: "和朋友一起，開口機會加倍、負擔更輕。",
+        g1meta: "2 個月課程 · 3–6 人 · 線上／實體",
+        g2l1: "每堂 · 每人",
+        g2l2: "2 個月 · 每週 2 次（16 堂）",
+        c1tag: "韓國就職・打工度假",
+        c1name: "就職・打工度假準備班",
+        c1desc: "從履歷、自傳批改到實戰壓力模擬面試。",
+        c1meta: "1:1 輔導 · 韓國企業面試準備",
+        c2l1: "BASIC · 1:1 諮詢 1 次",
+        c2l2: "STANDARD · 4 週團體 8 次",
       },
       flow: {
         label: "上課流程",
@@ -2527,15 +2899,20 @@
         title: "從第一堂課開始，讓你自然開口的 1:1 輔導。",
         lead: "<span translate=\"no\">李仁俊（Jun Lee）</span>— 創辦人暨首席韓語老師。8 年實戰韓語教學經驗，跳脫教科書、直指真實使用的韓語。受過專業口筆譯訓練，並自行編寫大量實戰教材；專精韓文履歷與自傳批改、面試輔導（多位學員成功錄取韓國企業）、TOPIK 寫作短期衝刺與 TOPIK 6 級考取指導。韓／中／英三語授課與輔助解說。",
         p1: "遇到難懂文法時，用中文或英文慢慢拆解，再帶你回到韓語繼續往前。",
-        p2: "每堂課都是線上一對一，使用 Zoom（中國大陸可用 VooV）。教材依你的程度與目標挑選，課後附筆記，讓進度延續到下一堂。",
+        p2: "課程以線上直播進行（Zoom，中國大陸可用 VooV），一對一與 3–6 人小班都有。教材依你的程度與目標挑選，課後附筆記，讓進度延續到下一堂。",
         p3: "從第一個韓文字母，到韓國公司的面試，課程都跟著你的腳步走。",
+        s1: "韓國就職・實戰壓力面試",
+        s2: "履歷・自傳逐句修改",
+        s3: "口筆譯實戰課程",
+        s4: "時事深度討論",
+        s5: "從零基礎開始・全程客製教材",
         sign: "Jun Lee（이인준）· Withmate Edu（위드메이트에듀）創辦人暨執行長",
         cta: "預約免費體驗",
         f1v: "8 年", f1l: "韓語教學經驗",
-        f2v: "1:1", f2l: "私人課程 · 每堂 50 分鐘",
+        f2v: "1對1 · 小班", f2l: "一對一・少人數團體 (3–6人)",
         f3v: "中文 · 英文 · 韓文", f3l: "授課語言",
-        f4v: "Zoom · VooV", f4l: "線上直播 1:1",
-        note: "以線上 1:1 為主；首爾、京畿地區的小班與實體課程可另行洽詢。",
+        f4v: "Zoom · VooV", f4l: "線上直播 1:1・小班",
+        note: "以線上 1:1 與 3–6 人小班為主；首爾、京畿地區的實體課程可另行洽詢。",
         cap: "Jun Lee（이인준）· Withmate Edu 創辦人暨執行長"
       },
       rv: {
@@ -2586,7 +2963,7 @@
       fab: { inquiry: "\u900f\u904e Instagram \u79c1\u8a0a\u6211\u5011", inquiryShort: "\u8a62\u554f", top: "\u56de\u5230\u9802\u90e8" },
       step: { s1: "\u6b65\u9a5f 1", s2: "\u6b65\u9a5f 2", s3: "\u6b65\u9a5f 3" },
       grpBadge: "HOT \u00b7 3\u20136 \u4eba\u5c0f\u73ed",
-      pop: { badge: "SMALL GROUP CLASS \u00b7 3\u20136 \u4eba\u5c0f\u73ed", title: "\u548c\u670b\u53cb\u4e00\u8d77\u4e0a\uff0c<br>\u8ca0\u64d4\u8f15\u9b06\u8a31\u591a\u7684<em>\u7cbe\u7dfb\u5c0f\u73ed\u5718\u8ab2</em>", sub: "\u958b\u53e3\u7df4\u7fd2\u52a0\u500d\uff0c\u8cbb\u7528\u66f4\u8f15\u9b06 \u00b7 \u6b63\u5728\u52df\u96c6\u670b\u53cb\u3001\u540c\u4e8b\u7d44\u968a", k1v: "3 \u4eba+", k1l: "\u6210\u73ed\u4eba\u6578", k2v: "2 \u500b\u6708", k2l: "8 \u9031\u8ab2\u7a0b", k3v: "\u20a915,000", k3l: "\u6bcf\u5802 \u00b7 \u6bcf\u4eba", cta: "\u67e5\u770b\u5718\u9ad4\u8ab2\u7a0b", more: "\u67e5\u770b 1:1 \u6b63\u898f\u8ab2\u7a0b", dontShow: "24 \u5c0f\u6642\u5167\u4e0d\u518d\u986f\u793a", close: "\u95dc\u9589", closeAria: "\u95dc\u9589\u6d3b\u52d5\u8996\u7a97" },
+      pop: { badge: "3 \u5927\u6838\u5fc3\u8ab2\u7a0b \u00b7 WITHMATE KOREAN", title: "\u4e09\u689d\u8def\u7dda\uff0c<br><em>\u4e00\u6b65\u6b65\u9054\u6210\u97d3\u8a9e\u76ee\u6a19</em>", sub: "\u97d3\u570b\u6c42\u8077\u6e96\u5099\u3001\u7559\u5b78\u30fb\u6253\u5de5\u5ea6\u5047\u3001\u5c0f\u73ed\u5718\u9ad4\u8ab2\u2014\u2014\u9078\u4e00\u689d\u6700\u9069\u5408\u4f60\u7684\u8def\u7dda\u3002", t1t: "\u5927\u5b78\u30fb\u7814\u7a76\u6240\u7562\u696d\u524d \u97d3\u570b\u5c31\u696d\u6e96\u5099\u73ed", t1d: "\u97d3\u6587\u5c65\u6b77\u3001\u81ea\u50b3\u9010\u53e5\u4fee\u6539\uff0c\u5be6\u6230\u58d3\u529b\u6a21\u64ec\u9762\u8a66", t2t: "\u97d3\u570b\u7559\u5b78\u30fb\u6253\u5de5\u5ea6\u5047 \u5fc5\u5099\u6e9d\u901a\u529b", t2d: "\u6821\u5712\u3001\u6253\u5de5\u3001\u65e5\u5e38\u751f\u6d3b\u90fd\u7528\u5f97\u4e0a\u7684\u5be6\u6230\u97d3\u8a9e", t3t: "\u7cbe\u7dfb\u5c0f\u73ed\u5718\u9ad4\u8ab2\uff083 \u4eba\u4ee5\u4e0a\uff09", t3d: "2 \u500b\u6708\u8ab2\u7a0b\u30fb\u6bcf\u5802 \u20a915,000\uff08\u6bcf\u4eba\uff09\u30fb\u548c\u670b\u53cb\u4e00\u8d77\u958b\u53e3", cta: "\u67e5\u770b\u5718\u9ad4\u8ab2\u7a0b", more: "\u67e5\u770b\u6c42\u8077\u4e2d\u5fc3", dontShow: "24 \u5c0f\u6642\u5167\u4e0d\u518d\u986f\u793a", close: "\u95dc\u9589", closeAria: "\u95dc\u9589\u6d3b\u52d5\u8996\u7a97" },
     },
 
     "zh-Hans": {
@@ -2615,17 +2992,59 @@
       trust: { l1: "真实学员评价", l2: "五星评价比例", l3: "复购率", l4: "线上 1:1 私人课程" },
       trk: {
         eyebrow: "韩语课程",
-        title: "三条学习路线，全程一对一。",
-        sub: "想说得像当地人、想通过 TOPIK，还是想在工作上用韩语表达？选一条路线，我们按你的情况量身安排课程。",
+        title: "五种课程，现在就能预约。",
+        sub: "1:1 会话・TOPIK・商务韩语，加上小班团体课与韩国就业・打工度假准备 — 选一张最适合你的卡片，立即预约。",
         t1tag: "所有水平", t1name: "会话",
         t1desc: "从第一句话开始，说得自然。发音、语调，以及韩国人真正在用的日常表达。",
         t1b1: "发音与语调", t1b2: "真实场景对话练习", t1b3: "每节课后的反馈笔记", t1cta: "预约 1:1 课程",
         t2tag: "TOPIK I · II", t2name: "TOPIK",
-        t2desc: "按目标等级制定计划，读、听、写一步步准备，拿下你需要的分数。",
+        t2desc: "根据你的目标等级制定学习计划，阅读、听力、写作一步步达标。",
         t2b1: "按目标等级的学习计划", t2b2: "真题与计时练习", t2b3: "写作（쓰기）批改", t2cta: "预约 TOPIK 课程",
-        t3tag: "在韩国工作", t3name: "商务韩语",
-        t3desc: "在职场自信表达——会议、邮件、电话，以及教科书里没教的办公室礼仪。",
+        t3tag: "在韩国工作适用", t3name: "商务韩语",
+        t3desc: "开会、邮件、电话到教科书没教的职场礼仪，都能自信开口。",
         t3b1: "会议与邮件韩语", t3b2: "职场常用表达与礼仪", t3b3: "真实场景角色演练", t3cta: "预约商务韩语课程"
+      },
+      cv: {
+        eyebrow: "学习成长曲线",
+        title: "从零基础到录取，四个上升阶段",
+        sub: "从哪里开始都不要紧，方向对了，曲线就不一样。",
+        n1: "零基础 · 核心理解",
+        n2: "1:1・小班 实战练习",
+        n3: "批改 · 压力面试辅导",
+        n4: "自然开口 · 录取",
+        dl: "独自自学・语学堂大班死记",
+        giveup: "大多数人放弃的时刻",
+        lgUp: "WITHMATE KOREAN — 1:1・小班・批改辅导",
+        lgDown: "独自自学・语学堂大班死记",
+        note: "* 为帮助理解学习历程的概念图，并非实际学习成效的测量数据。个人成效因人而异。",
+      },
+      tk: {
+        meta: "50 分钟 · 定制教材",
+        detail: "查看详情",
+        book: "立即预约",
+        p1: "单节",
+        p10: "10 节",
+        t1tag: "所有水平",
+        t1name: "会话",
+        t1desc: "从第一句话开始，说得自然。发音、语调，以及韩国人真正在用的日常表达。",
+        t2tag: "TOPIK I · II",
+        t2name: "TOPIK",
+        t2desc: "根据你的目标等级制定学习计划，阅读、听力、写作一步步达标。",
+        t3tag: "在韩国工作适用",
+        t3name: "商务韩语",
+        t3desc: "开会、邮件、电话到教科书没教的职场礼仪，都能自信开口。",
+        g1tag: "HOT · 3–6 人",
+        g1name: "精品小班团体课",
+        g1desc: "和朋友一起，开口机会加倍、负担更轻。",
+        g1meta: "2 个月课程 · 3–6 人 · 线上／线下",
+        g2l1: "每节 · 每人",
+        g2l2: "2 个月 · 每周 2 次（16 节）",
+        c1tag: "韩国就业・打工度假",
+        c1name: "就业・打工度假准备班",
+        c1desc: "从简历、自传修改到实战压力模拟面试。",
+        c1meta: "1:1 辅导 · 韩国企业面试准备",
+        c2l1: "BASIC · 1:1 咨询 1 次",
+        c2l2: "STANDARD · 4 周团体 8 次",
       },
       flow: {
         label: "上课流程",
@@ -2667,15 +3086,20 @@
         title: "从第一节课开始，让你自然开口的 1:1 辅导。",
         lead: "<span translate=\"no\">李仁俊（Jun Lee）</span>— 创始人兼首席韩语老师。8 年实战韩语教学经验，跳出教科书、直指真实使用的韩语。受过专业口笔译训练，并自行编写大量实战教材；专精韩文简历与自传修改、面试辅导（多位学员成功入职韩国企业）、TOPIK 写作短期冲刺与 TOPIK 6 级考取指导。韩／中／英三语授课与辅助解说。",
         p1: "遇到难懂的语法时，用中文或英文慢慢拆解，再带你回到韩语继续前进。",
-        p2: "每节课都是线上一对一，使用 Zoom（中国大陆可用 VooV）。教材按你的水平和目标挑选，课后附笔记，让进度延续到下一节。",
+        p2: "课程以线上直播进行（Zoom，中国大陆可用 VooV），一对一与 3–6 人小班都有。教材按你的水平和目标挑选，课后附笔记，让进度延续到下一节。",
         p3: "从第一个韩文字母，到韩国公司的面试，课程都跟着你的脚步。",
+        s1: "韩国就职・实战压力面试",
+        s2: "简历・自传逐句修改",
+        s3: "口笔译实战课程",
+        s4: "时事深度讨论",
+        s5: "从零基础开始・全程定制教材",
         sign: "Jun Lee（이인준）· Withmate Edu（위드메이트에듀）创始人兼首席执行官",
         cta: "预约免费体验",
         f1v: "8 年", f1l: "韩语教学经验",
-        f2v: "1:1", f2l: "私人课程 · 每节 50 分钟",
+        f2v: "1对1 · 小班", f2l: "一对一・小班团体 (3–6人)",
         f3v: "中文 · 英文 · 韩文", f3l: "授课语言",
-        f4v: "Zoom · VooV", f4l: "线上直播 1:1",
-        note: "以线上 1:1 为主；首尔、京畿地区的小班与线下课程可另行咨询。",
+        f4v: "Zoom · VooV", f4l: "线上直播 1:1・小班",
+        note: "以线上 1:1 与 3–6 人小班为主；首尔、京畿地区的线下课程可另行咨询。",
         cap: "Jun Lee（이인준）· Withmate Edu 创始人兼首席执行官"
       },
       rv: {
@@ -2726,7 +3150,7 @@
       fab: { inquiry: "\u901a\u8fc7 Instagram \u79c1\u4fe1\u6211\u4eec", inquiryShort: "\u54a8\u8be2", top: "\u56de\u5230\u9876\u90e8" },
       step: { s1: "\u6b65\u9aa4 1", s2: "\u6b65\u9aa4 2", s3: "\u6b65\u9aa4 3" },
       grpBadge: "HOT \u00b7 3\u20136 \u4eba\u5c0f\u73ed",
-      pop: { badge: "SMALL GROUP CLASS \u00b7 3\u20136 \u4eba\u5c0f\u73ed", title: "\u548c\u670b\u53cb\u4e00\u8d77\u4e0a\uff0c<br>\u8d1f\u62c5\u8f7b\u677e\u8bb8\u591a\u7684<em>\u7cbe\u54c1\u5c0f\u73ed\u56e2\u8bfe</em>", sub: "\u5f00\u53e3\u7ec3\u4e60\u52a0\u500d\uff0c\u8d39\u7528\u66f4\u8f7b\u677e \u00b7 \u6b63\u5728\u62db\u52df\u670b\u53cb\u3001\u540c\u4e8b\u7ec4\u961f", k1v: "3 \u4eba+", k1l: "\u6210\u73ed\u4eba\u6570", k2v: "2 \u4e2a\u6708", k2l: "8 \u5468\u8bfe\u7a0b", k3v: "\u20a915,000", k3l: "\u6bcf\u8282 \u00b7 \u6bcf\u4eba", cta: "\u67e5\u770b\u56e2\u4f53\u8bfe\u7a0b", more: "\u67e5\u770b 1:1 \u6b63\u89c4\u8bfe\u7a0b", dontShow: "24 \u5c0f\u65f6\u5185\u4e0d\u518d\u663e\u793a", close: "\u5173\u95ed", closeAria: "\u5173\u95ed\u6d3b\u52a8\u5f39\u7a97" },
+      pop: { badge: "3 \u5927\u6838\u5fc3\u8bfe\u7a0b \u00b7 WITHMATE KOREAN", title: "\u4e09\u6761\u8def\u7ebf\uff0c<br><em>\u4e00\u6b65\u6b65\u8fbe\u6210\u97e9\u8bed\u76ee\u6807</em>", sub: "\u97e9\u56fd\u6c42\u804c\u51c6\u5907\u3001\u7559\u5b66\u30fb\u6253\u5de5\u5ea6\u5047\u3001\u5c0f\u73ed\u56e2\u4f53\u8bfe\u2014\u2014\u9009\u4e00\u6761\u6700\u9002\u5408\u4f60\u7684\u8def\u7ebf\u3002", t1t: "\u5927\u5b66\u30fb\u7814\u7a76\u751f\u6bd5\u4e1a\u524d \u97e9\u56fd\u5c31\u4e1a\u51c6\u5907\u73ed", t1d: "\u97e9\u6587\u7b80\u5386\u3001\u81ea\u4f20\u9010\u53e5\u4fee\u6539\uff0c\u5b9e\u6218\u538b\u529b\u6a21\u62df\u9762\u8bd5", t2t: "\u97e9\u56fd\u7559\u5b66\u30fb\u6253\u5de5\u5ea6\u5047 \u5fc5\u5907\u6c9f\u901a\u529b", t2d: "\u6821\u56ed\u3001\u517c\u804c\u3001\u65e5\u5e38\u751f\u6d3b\u90fd\u7528\u5f97\u4e0a\u7684\u5b9e\u6218\u97e9\u8bed", t3t: "\u7cbe\u54c1\u5c0f\u73ed\u56e2\u4f53\u8bfe\uff083 \u4eba\u4ee5\u4e0a\uff09", t3d: "2 \u4e2a\u6708\u8bfe\u7a0b\u30fb\u6bcf\u8282 \u20a915,000\uff08\u6bcf\u4eba\uff09\u30fb\u548c\u670b\u53cb\u4e00\u8d77\u5f00\u53e3", cta: "\u67e5\u770b\u56e2\u4f53\u8bfe\u7a0b", more: "\u67e5\u770b\u6c42\u804c\u4e2d\u5fc3", dontShow: "24 \u5c0f\u65f6\u5185\u4e0d\u518d\u663e\u793a", close: "\u5173\u95ed", closeAria: "\u5173\u95ed\u6d3b\u52a8\u5f39\u7a97" },
     },
 
     vi: {
@@ -2755,17 +3179,59 @@
       trust: { l1: "Đánh giá đã xác minh", l2: "Tỷ lệ đánh giá 5 sao", l3: "Tỷ lệ học lại", l4: "Lớp 1:1 trực tuyến" },
       trk: {
         eyebrow: "Khóa học tiếng Hàn",
-        title: "Ba lộ trình. Lúc nào cũng 1:1.",
-        sub: "Muốn nói tự nhiên như người bản xứ, đạt TOPIK hay tự tin nói ở nơi làm việc — chọn lộ trình và chúng tôi thiết kế bài học theo riêng bạn.",
+        title: "Năm lớp học. Chọn lớp phù hợp với bạn.",
+        sub: "Giao tiếp, TOPIK và tiếng Hàn công việc 1:1, lớp nhóm nhỏ, cùng chuẩn bị việc làm – working holiday — chọn thẻ phù hợp và đặt ngay.",
         t1tag: "Mọi trình độ", t1name: "Giao tiếp",
         t1desc: "Nói tự nhiên ngay từ câu đầu tiên. Phát âm, nhịp điệu và những cách nói thường ngày người Hàn thật sự dùng.",
         t1b1: "Phát âm & ngữ điệu", t1b2: "Luyện hội thoại thực tế", t1b3: "Ghi chú phản hồi sau mỗi buổi", t1cta: "Đặt lịch lớp 1:1",
         t2tag: "TOPIK I · II", t2name: "TOPIK",
-        t2desc: "Đạt điểm bạn cần với kế hoạch theo cấp độ mục tiêu — đọc, nghe và viết, từng bước một.",
+        t2desc: "Đạt mục tiêu điểm với lộ trình riêng theo trình độ — đọc, nghe và viết từng bước.",
         t2b1: "Lộ trình theo cấp độ mục tiêu", t2b2: "Luyện đề có bấm giờ", t2b3: "Sửa bài viết (쓰기)", t2cta: "Đặt lịch lớp TOPIK",
-        t3tag: "Làm việc tại Hàn Quốc", t3name: "Tiếng Hàn công việc",
-        t3desc: "Tự tin giao tiếp nơi công sở — cuộc họp, email, điện thoại và cả phép lịch sự mà giáo trình không dạy.",
+        t3tag: "Dành cho công việc tại Hàn", t3name: "Tiếng Hàn công việc",
+        t3desc: "Tự tin giao tiếp nơi làm việc — họp, email, điện thoại và cả nghi thức văn phòng sách không dạy.",
         t3b1: "Tiếng Hàn họp & email", t3b2: "Câu nói & phép lịch sự công sở", t3b3: "Đóng vai tình huống thực tế", t3cta: "Đặt lịch lớp tiếng Hàn công việc"
+      },
+      cv: {
+        eyebrow: "Đường cong tiến bộ",
+        title: "Từ con số 0 đến đậu phỏng vấn — bốn bước đi lên",
+        sub: "Bắt đầu từ đâu cũng được; có định hướng, đường cong sẽ khác.",
+        n1: "Từ số 0 · hiểu cốt lõi",
+        n2: "Luyện 1:1 & nhóm đều đặn",
+        n3: "Sửa bài · phỏng vấn áp lực",
+        n4: "Nói tự nhiên · đậu",
+        dl: "Tự học một mình · học thuộc lớp đông",
+        giveup: "Thời điểm phần lớn bỏ cuộc",
+        lgUp: "WITHMATE KOREAN — 1:1 · nhóm · sửa bài",
+        lgDown: "Tự học một mình · học thuộc lớp đông",
+        note: "* Sơ đồ minh họa khái niệm, không phải dữ liệu đo hiệu quả học tập thực tế. Kết quả tùy mỗi người.",
+      },
+      tk: {
+        meta: "50 phút · giáo trình riêng",
+        detail: "Chi tiết",
+        book: "Đặt ngay",
+        p1: "1 buổi",
+        p10: "10 buổi",
+        t1tag: "Mọi trình độ",
+        t1name: "Giao tiếp",
+        t1desc: "Nói tự nhiên ngay từ câu đầu tiên. Phát âm, nhịp điệu và những cách nói thường ngày người Hàn thật sự dùng.",
+        t2tag: "TOPIK I · II",
+        t2name: "TOPIK",
+        t2desc: "Đạt mục tiêu điểm với lộ trình riêng theo trình độ — đọc, nghe và viết từng bước.",
+        t3tag: "Dành cho công việc tại Hàn",
+        t3name: "Tiếng Hàn công việc",
+        t3desc: "Tự tin giao tiếp nơi làm việc — họp, email, điện thoại và cả nghi thức văn phòng sách không dạy.",
+        g1tag: "HOT · 3–6 người",
+        g1name: "Lớp nhóm nhỏ",
+        g1desc: "Học cùng bạn bè — luyện nói gấp đôi, chi phí nhẹ hơn.",
+        g1meta: "Khóa 2 tháng · 3–6 người · online hoặc trực tiếp",
+        g2l1: "mỗi buổi · mỗi người",
+        g2l2: "2 tháng · 2 buổi/tuần (16 buổi)",
+        c1tag: "Việc làm · Working Holiday",
+        c1name: "Chuẩn bị việc làm & Working Holiday",
+        c1desc: "Từ sửa CV, thư xin việc đến luyện phỏng vấn áp lực thực tế.",
+        c1meta: "Coaching 1:1 · phỏng vấn công ty Hàn",
+        c2l1: "BASIC · tư vấn 1:1",
+        c2l2: "STANDARD · nhóm 4 tuần (8 buổi)",
       },
       flow: {
         label: "Quy trình học",
@@ -2807,15 +3273,20 @@
         title: "Lộ trình 1:1 giúp bạn nói tự nhiên ngay từ buổi học đầu tiên.",
         lead: "<span translate=\"no\">Jun Lee (이인준)</span> — Nhà sáng lập &amp; CEO · Giảng viên tiếng Hàn chính. 8 năm dạy tiếng Hàn thực tế vượt ra ngoài sách giáo khoa. Được đào tạo phiên dịch – biên dịch cùng kho tài liệu thực chiến tự biên soạn phong phú; chuyên sửa CV, thư xin việc và luyện phỏng vấn xin việc bằng tiếng Hàn (nhiều học viên trúng tuyển vào các công ty Hàn Quốc), luyện thi viết TOPIK cấp tốc và đồng hành cùng nhiều học viên đạt TOPIK cấp 6. Giảng dạy và giải thích bằng ba ngôn ngữ Hàn, Trung, Anh.",
         p1: "Khi gặp điểm ngữ pháp khó, thầy giải thích bằng tiếng Trung hoặc tiếng Anh rồi đưa bạn quay lại tiếng Hàn mà không bị mất đà.",
-        p2: "Mỗi buổi học đều trực tiếp và 1:1 trên Zoom (VooV cho Trung Quốc đại lục). Giáo trình chọn theo trình độ và mục tiêu, kèm ghi chú sau mỗi buổi để tiến bộ nối tiếp buổi sau.",
+        p2: "Các buổi học đều trực tiếp trên Zoom (VooV cho Trung Quốc đại lục) — có lớp 1:1 và lớp nhóm nhỏ 3–6 người. Giáo trình chọn theo trình độ và mục tiêu, kèm ghi chú sau mỗi buổi để tiến bộ nối tiếp buổi sau.",
         p3: "Từ chữ Hangul đầu tiên đến buổi phỏng vấn ở công ty Hàn Quốc, bài học luôn đi theo bạn.",
+        s1: "Luyện phỏng vấn xin việc & phỏng vấn áp lực",
+        s2: "Sửa CV & thư xin việc từng câu",
+        s3: "Khóa phiên dịch – biên dịch thực chiến",
+        s4: "Thảo luận thời sự chuyên sâu",
+        s5: "Từ con số 0 · giáo trình riêng",
         sign: "Jun Lee (이인준) · Nhà sáng lập & CEO, Withmate Edu (위드메이트에듀)",
         cta: "Đặt học thử miễn phí",
         f1v: "8 năm", f1l: "Kinh nghiệm dạy tiếng Hàn",
-        f2v: "1:1", f2l: "Lớp riêng tư · 50 phút/buổi",
+        f2v: "1:1 & Nhóm", f2l: "Lớp riêng · Nhóm nhỏ (3–6)",
         f3v: "Trung · Anh · Hàn", f3l: "Ngôn ngữ giảng dạy",
-        f4v: "Zoom · VooV", f4l: "Trực tuyến 1:1",
-        note: "Trọng tâm là lớp 1:1 trực tuyến. Lớp nhóm nhỏ và lớp trực tiếp tại Seoul, Gyeonggi có thể sắp xếp khi cần.",
+        f4v: "Zoom · VooV", f4l: "Trực tuyến 1:1 & nhóm",
+        note: "Trọng tâm là lớp 1:1 trực tuyến và lớp nhóm nhỏ (3–6 người). Lớp trực tiếp tại Seoul, Gyeonggi có thể sắp xếp khi cần.",
         cap: "Jun Lee (이인준) · Nhà sáng lập & CEO, Withmate Edu"
       },
       rv: {
@@ -2866,7 +3337,7 @@
       fab: { inquiry: "Nh\u1eafn tin qua Instagram", inquiryShort: "H\u1ecfi", top: "L\u00ean \u0111\u1ea7u trang" },
       step: { s1: "B\u01b0\u1edbc 1", s2: "B\u01b0\u1edbc 2", s3: "B\u01b0\u1edbc 3" },
       grpBadge: "HOT \u00b7 Nh\u00f3m 3\u20136 ng\u01b0\u1eddi",
-      pop: { badge: "SMALL GROUP CLASS \u00b7 Nh\u00f3m 3\u20136 ng\u01b0\u1eddi", title: "H\u1ecdc c\u00f9ng b\u1ea1n b\u00e8 \u2014<br><em>l\u1edbp nh\u00f3m tinh g\u1ecdn</em> nh\u1eb9 h\u01a1n v\u1ec1 chi ph\u00ed", sub: "Luy\u1ec7n n\u00f3i g\u1ea5p \u0111\u00f4i, chi ph\u00ed nh\u1eb9 h\u01a1n \u00b7 \u0110ang tuy\u1ec3n b\u1ea1n b\u00e8, \u0111\u1ed3ng nghi\u1ec7p l\u1eadp nh\u00f3m", k1v: "3+", k1l: "h\u1ecdc vi\u00ean m\u1edf l\u1edbp", k2v: "2 th\u00e1ng", k2l: "kh\u00f3a 8 tu\u1ea7n", k3v: "\u20a915.000", k3l: "m\u1ed7i bu\u1ed5i \u00b7 m\u1ed7i ng\u01b0\u1eddi", cta: "Xem l\u1edbp nh\u00f3m", more: "Xem g\u00f3i 1:1 ch\u00ednh th\u1ee9c", dontShow: "Kh\u00f4ng hi\u1ec3n th\u1ecb trong 24 gi\u1edd", close: "\u0110\u00f3ng", closeAria: "\u0110\u00f3ng th\u00f4ng b\u00e1o" },
+      pop: { badge: "3 L\u1ed8 TR\u00ccNH CH\u00cdNH \u00b7 WITHMATE KOREAN", title: "Ba l\u1ed9 tr\u00ecnh,<br><em>c\u00f9ng chung m\u1ed9t m\u1ee5c ti\u00eau ti\u1ebfng H\u00e0n</em>", sub: "Chu\u1ea9n b\u1ecb vi\u1ec7c l\u00e0m t\u1ea1i H\u00e0n, du h\u1ecdc \u2013 working holiday hay l\u1edbp nh\u00f3m nh\u1ecf \u2014 ch\u1ecdn h\u01b0\u1edbng ph\u00f9 h\u1ee3p v\u1edbi b\u1ea1n.", t1t: "Chu\u1ea9n b\u1ecb vi\u1ec7c l\u00e0m t\u1ea1i H\u00e0n (n\u0103m cu\u1ed1i \u0110H & sau \u0110H)", t1d: "S\u1eeda CV, th\u01b0 xin vi\u1ec7c & luy\u1ec7n ph\u1ecfng v\u1ea5n \u00e1p l\u1ef1c", t2t: "Du h\u1ecdc & Working Holiday t\u1ea1i H\u00e0n", t2d: "Ti\u1ebfng H\u00e0n giao ti\u1ebfp thi\u1ebft y\u1ebfu: campus, l\u00e0m th\u00eam, \u0111\u1eddi s\u1ed1ng h\u1eb1ng ng\u00e0y", t3t: "L\u1edbp nh\u00f3m nh\u1ecf (t\u1eeb 3 ng\u01b0\u1eddi)", t3d: "2 th\u00e1ng \u00b7 \u20a915.000/bu\u1ed5i/ng\u01b0\u1eddi \u00b7 h\u1ecdc c\u00f9ng b\u1ea1n b\u00e8", cta: "Xem l\u1edbp nh\u00f3m", more: "Xem trung t\u00e2m ngh\u1ec1 nghi\u1ec7p", dontShow: "Kh\u00f4ng hi\u1ec3n th\u1ecb trong 24 gi\u1edd", close: "\u0110\u00f3ng", closeAria: "\u0110\u00f3ng th\u00f4ng b\u00e1o" },
     },
 
     ja: {
@@ -2895,17 +3366,59 @@
       trust: { l1: "受講生のレビュー", l2: "5つ星の割合", l3: "リピート率", l4: "オンライン1対1レッスン" },
       trk: {
         eyebrow: "韓国語レッスン",
-        title: "3つのコース。いつでもマンツーマン。",
-        sub: "ネイティブのように話したい、TOPIKに合格したい、職場で堂々と話したい。コースを選んだら、あとはあなたに合わせてレッスンを組み立てます。",
+        title: "5つのレッスンから選べます。",
+        sub: "1対1の会話・TOPIK・ビジネス韓国語、少人数グループ、韓国就職・ワーホリ準備まで — 自分に合うカードを選んで予約するだけ。",
         t1tag: "初級〜上級", t1name: "会話",
         t1desc: "最初の一文から、自然に話せるように。発音とリズム、そして韓国人が本当に使う日常表現を身につけます。",
         t1b1: "発音とイントネーション", t1b2: "リアルな会話練習", t1b3: "毎回のフィードバックノート", t1cta: "1:1レッスンを予約",
         t2tag: "TOPIK I · II", t2name: "TOPIK",
-        t2desc: "目標級に合わせたプランで、必要なスコアまで。読解・リスニング・作文を一歩ずつ。",
+        t2desc: "目標級に合わせた学習プランで、読解・聴解・作文を一歩ずつ。",
         t2b1: "目標級別の学習プラン", t2b2: "過去問と時間制限のある演習", t2b3: "作文（쓰기）の添削", t2cta: "TOPIKレッスンを予約",
-        t3tag: "韓国で働くために", t3name: "ビジネス韓国語",
-        t3desc: "職場で自信を持って伝える — 会議、メール、電話、そして教科書には載らない職場のマナー。",
+        t3tag: "韓国での仕事向け", t3name: "ビジネス韓国語",
+        t3desc: "会議、メール、電話、そして教科書が教えない職場のマナーまで自信を持って。",
         t3b1: "会議・メールの韓国語", t3b2: "職場での表現とマナー", t3b3: "実践的なロールプレイ", t3cta: "ビジネス韓国語を予約"
+      },
+      cv: {
+        eyebrow: "学習成長カーブ",
+        title: "ゼロ基礎から合格まで、4つのステップ",
+        sub: "どこから始めても、方向があればカーブが変わります。",
+        n1: "ゼロ基礎・核心の理解",
+        n2: "1対1・グループ実戦ルーティン",
+        n3: "添削・プレッシャー面接指導",
+        n4: "自然な話し方・合格",
+        dl: "独学・語学堂の大人数クラスで暗記",
+        giveup: "多くの人が諦めるタイミング",
+        lgUp: "WITHMATE KOREAN — 1対1・グループ・添削",
+        lgDown: "独学・語学堂の大人数クラスで暗記",
+        note: "* 学習の流れを理解するための概念図であり、実際の学習効果を測定したデータではありません。個人差があります。",
+      },
+      tk: {
+        meta: "50分・オーダーメイド教材",
+        detail: "詳細を見る",
+        book: "予約する",
+        p1: "1回",
+        p10: "10回",
+        t1tag: "初級〜上級",
+        t1name: "会話",
+        t1desc: "最初の一文から、自然に話せるように。発音とリズム、そして韓国人が本当に使う日常表現を身につけます。",
+        t2tag: "TOPIK I · II",
+        t2name: "TOPIK",
+        t2desc: "目標級に合わせた学習プランで、読解・聴解・作文を一歩ずつ。",
+        t3tag: "韓国での仕事向け",
+        t3name: "ビジネス韓国語",
+        t3desc: "会議、メール、電話、そして教科書が教えない職場のマナーまで自信を持って。",
+        g1tag: "HOT · 3〜6名",
+        g1name: "少人数グループレッスン",
+        g1desc: "仲間と一緒に、話す機会は2倍・負担は軽く。",
+        g1meta: "2か月コース · 3〜6名 · オンライン／対面",
+        g2l1: "1回・1名",
+        g2l2: "2か月・週2回（16回）",
+        c1tag: "韓国就職・ワーホリ",
+        c1name: "就職・ワーホリ準備クラス",
+        c1desc: "履歴書・自己PR添削から実戦プレッシャー面接まで。",
+        c1meta: "1対1コーチング · 韓国企業の面接対策",
+        c2l1: "BASIC・1対1相談1回",
+        c2l2: "STANDARD・4週グループ8回",
       },
       flow: {
         label: "レッスンの流れ",
@@ -2947,15 +3460,20 @@
         title: "最初のレッスンから、自然に話せるように。1対1の韓国語コーチング。",
         lead: "<span translate=\"no\">Jun Lee（이인준）</span>— 創業者兼CEO・メイン講師。教科書の枠を超えた実践的な韓国語を8年間指導。通訳・翻訳を学び、独自に作成した実践教材を多数保有。韓国語の履歴書・自己PR添削と面接指導（複数の受講生が韓国企業へ就職）、TOPIK作文の短期合格対策、TOPIK 6級合格者多数の指導実績。韓国語・中国語・英語の3言語で指導・解説可能。",
         p1: "文法がどうしても分かりにくいときは中国語や英語で丁寧に解説し、そのまま韓国語の学習を前に進めます。",
-        p2: "レッスンはすべてオンラインの1対1。Zoom（中国大陸からはVooV）で行い、教材はレベルと目標に合わせて選びます。毎回のフィードバックノートで、進歩が次のレッスンにつながります。",
+        p2: "レッスンはすべてオンライン、Zoom（中国大陸からはVooV）で行います。1対1のマンツーマンから3〜6名の少人数グループまで対応。教材はレベルと目標に合わせて選び、毎回のフィードバックノートで、進歩が次のレッスンにつながります。",
         p3: "最初のハングル一文字から、韓国企業の面接まで。レッスンはあなたの歩みに寄り添います。",
+        s1: "韓国就職・実戦プレッシャー面接",
+        s2: "履歴書・自己PRの添削",
+        s3: "通訳・翻訳の実践レッスン",
+        s4: "時事の深掘りディスカッション",
+        s5: "ゼロ基礎から・オーダーメイド教材",
         sign: "Jun Lee（이인준）・Withmate Edu（위드메이트에듀）創業者兼CEO",
         cta: "無料体験を予約する",
         f1v: "8年", f1l: "韓国語の指導歴",
-        f2v: "1:1", f2l: "マンツーマン・1回50分",
+        f2v: "1対1・少人数", f2l: "マンツーマン・少人数 (3〜6名)",
         f3v: "中国語・英語・韓国語", f3l: "指導・説明の言語",
-        f4v: "Zoom · VooV", f4l: "オンライン1対1",
-        note: "中心はオンライン1対1。ソウル・京畿圏での少人数・対面レッスンもご相談ください。",
+        f4v: "Zoom · VooV", f4l: "オンライン1対1・少人数",
+        note: "中心はオンライン1対1と3〜6名の少人数グループ。ソウル・京畿圏での対面レッスンもご相談ください。",
         cap: "Jun Lee（이인준）・Withmate Edu 創業者兼CEO"
       },
       rv: {
@@ -3006,7 +3524,7 @@
       fab: { inquiry: "Instagram\u3067\u304a\u554f\u3044\u5408\u308f\u305b", inquiryShort: "\u76f8\u8ac7", top: "\u30c8\u30c3\u30d7\u3078\u623b\u308b" },
       step: { s1: "\u30b9\u30c6\u30c3\u30d71", s2: "\u30b9\u30c6\u30c3\u30d72", s3: "\u30b9\u30c6\u30c3\u30d73" },
       grpBadge: "HOT \u00b7 3\u301c6\u540d\u306e\u5c11\u4eba\u6570",
-      pop: { badge: "SMALL GROUP CLASS \u00b7 \u5c11\u4eba\u6570\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3", title: "\u53cb\u3060\u3061\u3068\u4e00\u7dd2\u306a\u3089\u8ca0\u62c5\u3082\u3050\u3063\u3068\u6e1b\u308b<br><em>\u5c11\u4eba\u6570\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3</em>", sub: "\u4e00\u4eba\u3088\u308a\u8a71\u3059\u7df4\u7fd2\u306f2\u500d\u3001\u8cbb\u7528\u306f\u8efd\u3084\u304b\u306b \u00b7 \u53cb\u3060\u3061\u30fb\u540c\u50da\u306e\u30c1\u30fc\u30e0\u52df\u96c6\u4e2d", k1v: "3\u540d+", k1l: "\u958b\u8b1b\u4eba\u6570", k2v: "2\u30f6\u6708", k2l: "8\u9031\u9593\u30b3\u30fc\u30b9", k3v: "\u20a915,000", k3l: "1\u56de\u30fb1\u540d", cta: "\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3\u3092\u898b\u308b", more: "1:1\u6b63\u898f\u30ec\u30c3\u30b9\u30f3\u3092\u898b\u308b", dontShow: "24\u6642\u9593\u306f\u8868\u793a\u3057\u306a\u3044", close: "\u9589\u3058\u308b", closeAria: "\u304a\u77e5\u3089\u305b\u3092\u9589\u3058\u308b" },
+      pop: { badge: "3\u3064\u306e\u30b3\u30a2\u30b3\u30fc\u30b9 \u00b7 WITHMATE KOREAN", title: "3\u3064\u306e\u30eb\u30fc\u30c8\u3067\u3001<br><em>\u97d3\u56fd\u8a9e\u306e\u76ee\u6a19\u3092\u53f6\u3048\u308b</em>", sub: "\u97d3\u56fd\u5c31\u8077\u6e96\u5099\u3001\u7559\u5b66\u30fb\u30ef\u30fc\u30db\u30ea\u3001\u5c11\u4eba\u6570\u30b0\u30eb\u30fc\u30d7 \u2014 \u81ea\u5206\u306b\u5408\u3063\u305f\u9053\u3092\u9078\u3079\u307e\u3059\u3002", t1t: "\u5927\u5b66\u30fb\u5927\u5b66\u9662\u306e\u5352\u696d\u524d\u306b \u97d3\u56fd\u5c31\u8077\u6e96\u5099\u30af\u30e9\u30b9", t1d: "\u97d3\u56fd\u8a9e\u306e\u5c65\u6b74\u66f8\u30fb\u81ea\u5df1PR\u6dfb\u524a\u3001\u5b9f\u6226\u30d7\u30ec\u30c3\u30b7\u30e3\u30fc\u9762\u63a5\u5bfe\u7b56", t2t: "\u97d3\u56fd\u7559\u5b66\u30fb\u30ef\u30fc\u30db\u30ea \u5fc5\u9808\u30b3\u30df\u30e5\u30cb\u30b1\u30fc\u30b7\u30e7\u30f3\u529b", t2d: "\u30ad\u30e3\u30f3\u30d1\u30b9\u30fb\u30a2\u30eb\u30d0\u30a4\u30c8\u30fb\u65e5\u5e38\u751f\u6d3b\u3067\u4f7f\u3048\u308b\u5b9f\u8df5\u97d3\u56fd\u8a9e", t3t: "\u5c11\u4eba\u6570\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3\uff083\u540d\u301c\uff09", t3d: "2\u304b\u6708\u30fb1\u56de \u20a915,000\uff081\u4eba\uff09\u30fb\u4ef2\u9593\u3068\u4e00\u7dd2\u306b\u5b66\u3076", cta: "\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3\u3092\u898b\u308b", more: "\u30ad\u30e3\u30ea\u30a2\u30bb\u30f3\u30bf\u30fc\u3092\u898b\u308b", dontShow: "24\u6642\u9593\u306f\u8868\u793a\u3057\u306a\u3044", close: "\u9589\u3058\u308b", closeAria: "\u304a\u77e5\u3089\u305b\u3092\u9589\u3058\u308b" },
     },
 
     ko: {
@@ -3035,17 +3553,59 @@
       trust: { l1: "실제 수강생 후기", l2: "5점 평가 비율", l3: "재등록률", l4: "온라인 1:1 수업" },
       trk: {
         eyebrow: "한국어 수업",
-        title: "세 갈래 트랙, 언제나 1:1.",
-        sub: "현지인처럼 말하고 싶거나, TOPIK을 통과하거나, 직장에서 한국어로 말하고 싶다면 — 트랙을 고르면 나머지는 나에게 맞춰 짭니다.",
+        title: "다섯 가지 수업, 지금 바로 예약하세요.",
+        sub: "1:1 회화·TOPIK·비즈니스 한국어, 소수정예 그룹수업, 취업·워킹홀리데이 준비까지 — 맞는 카드를 골라 바로 예약하세요.",
         t1tag: "모든 수준", t1name: "회화",
         t1desc: "첫 문장부터 자연스럽게. 발음과 리듬, 한국인이 실제로 쓰는 일상 표현을 익힙니다.",
         t1b1: "발음·억양과 리듬", t1b2: "실제 상황 대화 연습", t1b3: "매 수업 후 피드백 노트", t1cta: "1:1 수업 예약하기",
         t2tag: "TOPIK I · II", t2name: "TOPIK",
-        t2desc: "목표 급수에 맞춘 계획으로 필요한 점수까지 — 읽기, 듣기, 쓰기를 한 단계씩.",
+        t2desc: "목표 급수에 맞춘 학습 계획으로 읽기·듣기·쓰기를 단계별로.",
         t2b1: "목표 급수별 학습 계획", t2b2: "기출·시간 측정 연습", t2b3: "쓰기 첨삭", t2cta: "TOPIK 수업 예약하기",
-        t3tag: "한국에서 일하기", t3name: "비즈니스 한국어",
-        t3desc: "직장에서 자신 있게 — 회의, 이메일, 전화, 그리고 교과서에는 없는 사내 예절까지.",
+        t3tag: "한국에서 일할 때", t3name: "비즈니스 한국어",
+        t3desc: "회의·이메일·전화, 교과서가 다루지 않는 직장 예절까지 자신 있게.",
         t3b1: "회의·이메일 한국어", t3b2: "직장 표현과 예절", t3b3: "실전 롤플레이", t3cta: "비즈니스 한국어 수업 예약하기"
+      },
+      cv: {
+        eyebrow: "학습 성장 곡선",
+        title: "영기초에서 합격까지, 올라가는 4단계",
+        sub: "어디서 시작해도 방향이 있으면 곡선이 달라집니다.",
+        n1: "영기초 · 핵심 이해",
+        n2: "1:1 · 그룹 실전 루틴",
+        n3: "첨삭 · 압박 면접 코칭",
+        n4: "자연스러운 말하기 · 합격",
+        dl: "혼자 독학 · 어학당 대반 암기",
+        giveup: "대부분 포기하는 시점",
+        lgUp: "WITHMATE KOREAN — 1:1 · 그룹 · 첨삭",
+        lgDown: "혼자 독학 · 어학당 대반 암기",
+        note: "* 학습 이해를 돕기 위한 개념도이며, 실제 학습 효과를 측정한 데이터가 아닙니다. 개인차가 있습니다.",
+      },
+      tk: {
+        meta: "50분 · 맞춤 교재",
+        detail: "상세보기",
+        book: "예약하기",
+        p1: "1회 수강",
+        p10: "10회 수강",
+        t1tag: "모든 수준",
+        t1name: "회화",
+        t1desc: "첫 문장부터 자연스럽게. 발음과 리듬, 한국인이 실제로 쓰는 일상 표현을 익힙니다.",
+        t2tag: "TOPIK I · II",
+        t2name: "TOPIK",
+        t2desc: "목표 급수에 맞춘 학습 계획으로 읽기·듣기·쓰기를 단계별로.",
+        t3tag: "한국에서 일할 때",
+        t3name: "비즈니스 한국어",
+        t3desc: "회의·이메일·전화, 교과서가 다루지 않는 직장 예절까지 자신 있게.",
+        g1tag: "HOT · 3–6명",
+        g1name: "소수정예 그룹수업",
+        g1desc: "친구와 함께, 말할 기회는 두 배로 — 부담은 가볍게.",
+        g1meta: "2개월 과정 · 3–6명 · 온라인/오프라인",
+        g2l1: "회당 · 1인",
+        g2l2: "2개월 · 주2회 16회",
+        c1tag: "취업 · 워킹홀리데이",
+        c1name: "취업·워홀 준비반",
+        c1desc: "이력서·자소서 첨삭부터 실전 압박 면접까지.",
+        c1meta: "1:1 코칭 · 한국 기업 면접 대비",
+        c2l1: "BASIC · 1:1 상담 1회",
+        c2l2: "STANDARD · 4주 그룹 8회",
       },
       flow: {
         label: "수업 진행 방식",
@@ -3087,15 +3647,20 @@
         title: "첫 수업부터 자연스럽게 말하게 돕는 1:1 코칭.",
         lead: "<span translate=\"no\">이인준 (Jun Lee)</span> — Founder &amp; CEO · 대표 강사. 8년간 교과서 밖 진짜 한국어를 가르쳐 왔습니다. 통번역 교육을 이수하고 자체 제작한 실전 자료를 다수 보유하고 있으며, 한국어 이력서·자기소개서 첨삭과 면접 코칭(다수 한국 기업 최종 합격), TOPIK 쓰기 단기 합격 지도, TOPIK 6급 다수 배출을 전문으로 합니다. 한국어·중국어·영어 3개 국어 설명 가능.",
         p1: "문법이 도무지 이해되지 않을 때는 중국어나 영어로 차근차근 설명한 뒤 다시 한국어로 앞으로 나아갑니다.",
-        p2: "수업은 언제나 실시간 1:1, Zoom(중국 본토는 VooV)으로 진행합니다. 교재는 수준과 목표에 맞춰 고르고, 매 수업 후 노트를 남겨 진도가 다음 수업으로 이어집니다.",
+        p2: "수업은 모두 실시간 온라인, Zoom(중국 본토는 VooV)으로 진행합니다. 1:1 개인 수업부터 3–6명 소수정예 그룹 수업까지 있습니다. 교재는 수준과 목표에 맞춰 고르고, 매 수업 후 노트를 남겨 진도가 다음 수업으로 이어집니다.",
         p3: "첫 한글부터 한국 기업 면접까지, 수업은 당신의 속도를 따라갑니다.",
+        s1: "취업 준비 & 압박 면접",
+        s2: "이력서·자소서 첨삭",
+        s3: "통번역 수업",
+        s4: "시사 토론",
+        s5: "영기초부터 맞춤 교재",
         sign: "Jun Lee(이인준) · Withmate Edu(위드메이트에듀) 창립자 겸 CEO",
         cta: "무료 체험 예약하기",
         f1v: "8년", f1l: "한국어 교육 경력",
-        f2v: "1:1", f2l: "개인 수업 · 50분",
+        f2v: "1:1 · 그룹", f2l: "개인 · 소수정예 (3–6명)",
         f3v: "중국어 · 영어 · 한국어", f3l: "코칭 언어",
-        f4v: "Zoom · VooV", f4l: "온라인 실시간 1:1",
-        note: "온라인 1:1이 기본입니다. 서울·경기권 소그룹·오프라인 수업은 문의 시 협의 가능합니다.",
+        f4v: "Zoom · VooV", f4l: "온라인 실시간 1:1·그룹",
+        note: "온라인 1:1과 3–6명 소수정예 그룹이 기본입니다. 서울·경기권 오프라인 수업은 문의 시 협의 가능합니다.",
         cap: "Jun Lee(이인준) · Withmate Edu 창립자 겸 CEO"
       },
       rv: {
@@ -3146,11 +3711,12 @@
       fab: { inquiry: "Instagram\uc73c\ub85c \ubb38\uc758\ud558\uae30", inquiryShort: "\ubb38\uc758", top: "\ub9e8 \uc704\ub85c" },
       step: { s1: "Step 1", s2: "Step 2", s3: "Step 3" },
       grpBadge: "HOT \u00b7 3~6\uba85 \uc18c\uc218\uc815\uc608",
-      pop: { badge: "SMALL GROUP CLASS \u00b7 \uc18c\uc218\uc815\uc608 \ub2e8\uccb4\ubc18", title: "\uce5c\uad6c\ub791 \uac19\uc774 \ub4e4\uc73c\uba74<br>\ubd80\ub2f4 \ud655 \uc904\uc5b4\ub4dc\ub294 <em>\uc18c\uc218\uc815\uc608 \uadf8\ub8f9\uc218\uc5c5</em>", sub: "\ud63c\uc790\ubcf4\ub2e4 \ub9d0\ud558\uae30 \uc5f0\uc2b5\uc740 2\ubc30, \ube44\uc6a9\uc740 \uac00\ubccd\uac8c \u00b7 \uce5c\uad6c\u00b7\ub3d9\ub8cc \ud300 \ubaa8\uc9d1 \uc911", k1v: "3\uba85+", k1l: "3~6\uba85 \uc18c\uc218\uc815\uc608", k2v: "2\uac1c\uc6d4", k2l: "8\uc8fc \uacfc\uc815", k3v: "\u20a915,000", k3l: "\ud68c\ub2f9 \u00b7 1\uc778", cta: "\uadf8\ub8f9\uc218\uc5c5 \uc790\uc138\ud788 \ubcf4\uae30", more: "1:1 \uc815\uaddc \uc218\uac15\uad8c \ubcf4\uae30", dontShow: "24\uc2dc\uac04 \ub3d9\uc548 \ubcf4\uc9c0 \uc54a\uae30", close: "\ub2eb\uae30", closeAria: "\uadf8\ub8f9\uc218\uc5c5 \uc548\ub0b4 \ub2eb\uae30" },
+      pop: { badge: "3\ub300 \ud575\uc2ec \ud2b8\ub799 \u00b7 WITHMATE KOREAN", title: "\uc138 \uac00\uc9c0 \ud2b8\ub799,<br><em>\ub2f9\uc2e0\uc5d0\uac8c \ub9de\ub294 \ud55c\uad6d\uc5b4</em>", sub: "\ud55c\uad6d \ucde8\uc5c5 \uc900\ube44, \uc720\ud559\u00b7\uc6cc\ud0b9\ud640\ub9ac\ub370\uc774, \uc18c\uc218\uc815\uc608 \uadf8\ub8f9\uc218\uc5c5 \u2014 \uc9c0\uae08 \ud544\uc694\ud55c \uae38\uc744 \uace0\ub974\uc138\uc694.", t1t: "\ub300\ud559\uad50\u00b7\ub300\ud559\uc6d0 \uc878\uc5c5 \ub300\ube44 \ud55c\uad6d \ucde8\uc5c5 \uc900\ube44\ubc18", t1d: "\uc774\ub825\uc11c\u00b7\uc790\uc18c\uc11c \ucca8\uc0ad \u00b7 \uc2e4\uc804 \uc555\ubc15 \uba74\uc811", t2t: "\ud55c\uad6d \uc720\ud559\u00b7\uc6cc\ud0b9\ud640\ub9ac\ub370\uc774 \ud544\uc218 \uc18c\ud1b5\ub2a5\ub825", t2d: "\uc77c\uc0c1\u00b7\uc54c\ubc14\u00b7\ucea0\ud37c\uc2a4\uc5d0\uc11c \ubc14\ub85c \uc4f0\ub294 \uc2e4\uc804 \ud55c\uad6d\uc5b4", t3t: "\uc18c\uc218\uc815\uc608 \uadf8\ub8f9\uc218\uc5c5 (3\uba85+)", t3d: "2\uac1c\uc6d4 \u00b7 \ud68c\ub2f9 \u20a915,000 / 1\uc778", cta: "\uadf8\ub8f9\uc218\uc5c5 \uc790\uc138\ud788 \ubcf4\uae30", more: "\ucde8\uc5c5\uc13c\ud130 \ubcf4\uae30", dontShow: "24\uc2dc\uac04 \ub3d9\uc548 \ubcf4\uc9c0 \uc54a\uae30", close: "\ub2eb\uae30", closeAria: "\uadf8\ub8f9\uc218\uc5c5 \uc548\ub0b4 \ub2eb\uae30" },
     }
   };
 
   var LANG_LABEL = { en: "EN", "zh-Hant": "繁體", "zh-Hans": "简体", vi: "VI", ja: "日本語", ko: "한국어" };
+  var LANG_SHORT = { en: "EN", "zh-Hant": "繁體", "zh-Hans": "简体", vi: "VI", ja: "JA", ko: "한국어" };
   var state = { lang: "en", currency: "USD", rates: { KRW: FX_FALLBACK.KRW, TWD: FX_FALLBACK.TWD }, fxDate: FX_FALLBACK.date };
 
   function t(key){
@@ -3341,6 +3907,8 @@
     });
     var lbl = document.getElementById("langBtnLabel");
     if (lbl) lbl.textContent = LANG_LABEL[lang] || "EN";
+    var lblShort = document.getElementById("langBtnShort");
+    if (lblShort) lblShort.textContent = LANG_SHORT[lang] || "EN";
     var qLang = encodeURIComponent(lang);
     document.querySelectorAll("a[data-book]").forEach(function(a){
       var kind = a.getAttribute("data-book");
@@ -3467,6 +4035,25 @@
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-cur") === cur));
     });
 
+    /* Class cards: 1:1 package prices (USD base) and KRW-based prices, converted with the same rate */
+    document.querySelectorAll("[data-tk-usd]").forEach(function(el){
+      var usd = parseFloat(el.getAttribute("data-tk-usd"));
+      if (isNaN(usd)) return;
+      el.textContent = fmt(roundTo(usd * rateOf(cur), RATE_STEP[cur]), cur);
+    });
+    document.querySelectorAll("[data-tk-krw]").forEach(function(el){
+      var krw = parseInt(el.getAttribute("data-tk-krw"), 10);
+      if (isNaN(krw)) return;
+      var v;
+      if (cur === "KRW") v = krw;
+      else if (cur === "USD") v = Math.round(krw / state.rates.KRW);
+      else v = Math.round(krw / state.rates.KRW * state.rates.TWD / 10) * 10;
+      el.textContent = fmt(v, cur);
+    });
+
+    var curLbl = document.getElementById("curBtnLabel");
+    if (curLbl) curLbl.textContent = cur === "USD" ? "$" : (cur === "KRW" ? "₩" : "NT$");
+
     var fxRate = document.getElementById("fxRate");
     var fxDate = document.getElementById("fxDate");
     if (fxRate) {
@@ -3508,22 +4095,36 @@
   var langDD = document.getElementById("langDD");
   var langBtn = document.getElementById("langBtn");
   var langMenu = document.getElementById("langMenu");
+  var curDD = document.getElementById("curDD");
+  var curBtn = document.getElementById("curBtn");
+  var curMenu = document.getElementById("curMenu");
+  function setCurMenu(open){
+    if (!curMenu || !curBtn) return;
+    curMenu.hidden = !open;
+    curBtn.setAttribute("aria-expanded", String(open));
+  }
   function setLangMenu(open){
     if (!langMenu || !langBtn) return;
     langMenu.hidden = !open;
     langBtn.setAttribute("aria-expanded", String(open));
+    if (open) setCurMenu(false);
   }
   if (langBtn) langBtn.addEventListener("click", function(e){
     e.stopPropagation();
     setLangMenu(langMenu.hidden);
+  });
+  if (curBtn) curBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    setCurMenu(curMenu.hidden);
+    setLangMenu(false);
   });
 
   /* ====== Events ====== */
   document.addEventListener("click", function(e){
     var langPick = e.target.closest ? e.target.closest("[data-lang]") : null;
     if (langPick) { applyLang(langPick.getAttribute("data-lang")); setLangMenu(false); return; }
-    var curBtn = e.target.closest ? e.target.closest("[data-cur]") : null;
-    if (curBtn) { setCurrency(curBtn.getAttribute("data-cur")); return; }
+    var curPick = e.target.closest ? e.target.closest("[data-cur]") : null;
+    if (curPick) { setCurrency(curPick.getAttribute("data-cur")); setCurMenu(false); setLangMenu(false); return; }
     var chip = e.target.closest ? e.target.closest("#heroBookingCard .mock-time") : null;
     if (chip) {
       var slot = chip.getAttribute("data-slot") || "";
@@ -3552,6 +4153,7 @@
       return;
     }
     if (langMenu && !langMenu.hidden && langDD && !langDD.contains(e.target)) setLangMenu(false);
+    if (curMenu && !curMenu.hidden && curDD && !curDD.contains(e.target)) setCurMenu(false);
   });
 
   var header = document.getElementById("siteHeader");
@@ -3581,7 +4183,7 @@
       ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
       : '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg>';
   }
-  if (menuBtn) menuBtn.addEventListener("click", function(){ setLangMenu(false); setMenu(panel.hidden); });
+  if (menuBtn) menuBtn.addEventListener("click", function(){ setLangMenu(false); setCurMenu(false); setMenu(panel.hidden); });
   if (panel) {
     panel.addEventListener("click", function(e){
       if (e.target.closest && e.target.closest(".mobile-nav a, .mobile-cta")) setMenu(false);
@@ -3591,12 +4193,43 @@
     if (e.key === "Escape") {
       if (promoEl && !promoEl.hidden) closePromo(true);
       if (langMenu && !langMenu.hidden) setLangMenu(false);
+      if (curMenu && !curMenu.hidden) setCurMenu(false);
       if (panel && !panel.hidden) setMenu(false);
     }
   });
   window.addEventListener("resize", function(){
     if (window.innerWidth > 1180 && panel && !panel.hidden) setMenu(false);
+    if (window.innerWidth > 1180) setCurMenu(false);
   });
+
+  /* ====== Learning curve: draw the stroke when it scrolls into view ====== */
+  function initCurve(){
+    var chart = document.getElementById("curveChart");
+    if (!chart) return;
+    var up = chart.querySelector(".curve-path-up");
+    if (up && up.getTotalLength) {
+      try {
+        var len = up.getTotalLength();
+        up.style.strokeDasharray = len + " " + (len + 2);
+        up.style.strokeDashoffset = String(len);
+        chart.classList.add("curve-armed");
+      } catch (e) {}
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function draw(){
+      if (up) up.style.strokeDashoffset = "0";
+      chart.classList.add("is-drawn");
+    }
+    if (reduce || !("IntersectionObserver" in window)) { draw(); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        draw();
+        io.disconnect();
+      });
+    }, { threshold: 0.25 });
+    io.observe(chart);
+  }
 
   /* ====== Scroll reveal (prefers-reduced-motion is honoured in CSS) ====== */
   function initReveal(){
@@ -3651,6 +4284,7 @@
     fetchFx();
     fetchHeroAvailability();
     initReveal();
+    initCurve();
     if (!params.has("nopromo")) window.setTimeout(openPromo, 380);
   }
   init();
