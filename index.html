@@ -641,6 +641,11 @@
     font-size:12px;letter-spacing:.02em;color:rgba(247,245,239,.55);
   }
   .footer-bottom .domain{font-weight:600;letter-spacing:.06em;color:rgba(247,245,239,.8)}
+  .footer-biz{flex-basis:100%;order:3;font-size:11.5px;line-height:1.75;letter-spacing:.01em;color:rgba(247,245,239,.5)}
+  .footer-biz-founder{color:rgba(247,245,239,.66);letter-spacing:.02em}
+  .footer-biz-founder b{font-weight:600;color:rgba(247,245,239,.86)}
+  .footer-biz a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(247,245,239,.22)}
+  .footer-biz a:hover{color:#fff;border-color:rgba(255,255,255,.5)}
 
   /* ---------- Interior depth: border sheen, dark About band, scroll reveal ---------- */
   .track::before,.pkg::before,.career-card::before,.guide::before{
@@ -1161,16 +1166,62 @@
         "위드메이트 코리안",
         "WITHMATE EDU"
       ],
+      "legalName": "Withmate Edu (위드메이트에듀)",
       "url": "https://withmatekorean.com/",
       "logo": "https://withmatekorean.com/logo.png",
       "image": "https://withmatekorean.com/og-image.png?v=2",
       "email": "withmate.korea@gmail.com",
-      "description": "WITHMATE KOREAN is an online Korean tutor and language school offering 1:1 Korean private lessons (韓文一對一教學), TOPIK preparation, small-group classes, and Korean job coaching (韓國就業輔導) for learners worldwide. 8 years teaching experience, 3,000+ lessons with Taiwanese students, Chinese-language support available.",
+      "telephone": "+82-10-4027-1038",
+      "taxID": "585-66-00773",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR"
+      },
+      "description": "WITHMATE KOREAN is the online Korean school of Withmate Edu (위드메이트에듀), offering 1:1 Korean private lessons (韓文一對一教學), TOPIK preparation, small-group classes, and Korean job coaching (韓國就業輔導) for learners worldwide. Jun Lee (이인준) — Founder & CEO · Lead Korean Instructor. 8 years of teaching real-world Korean beyond the textbook. Trained in interpretation and translation with an extensive library of custom materials, specializing in Korean resume & interview coaching (multiple students successfully hired in Korea), fast-track TOPIK Writing prep, and TOPIK Level 6 achievers. Multilingual instruction in Korean, Chinese, and English.",
       "founder": {
         "@type": "Person",
-        "name": "Injun Lee",
-        "alternateName": "Jun",
-        "jobTitle": "Korean Language Instructor"
+        "name": "Jun Lee",
+        "alternateName": [
+          "이인준",
+          "Injun Lee"
+        ],
+        "jobTitle": "Founder & CEO · Lead Korean Instructor",
+        "description": "Jun Lee (이인준) — Founder & CEO · Lead Korean Instructor. 8 years of teaching real-world Korean beyond the textbook. Trained in interpretation and translation with an extensive library of custom materials, specializing in Korean resume & interview coaching (multiple students successfully hired in Korea), fast-track TOPIK Writing prep, and TOPIK Level 6 achievers. Multilingual instruction in Korean, Chinese, and English.",
+        "worksFor": {
+          "@id": "https://withmatekorean.com/#organization"
+        },
+        "knowsLanguage": [
+          "ko",
+          "zh",
+          "en"
+        ],
+        "knowsAbout": [
+          "Online Korean teaching",
+          "Korean private lessons",
+          "Korean conversation",
+          "TOPIK preparation",
+          "TOPIK Writing (쓰기) fast-track prep",
+          "TOPIK Level 6 achievement",
+          "Korean resume & cover letter editing",
+          "Korean job interview coaching",
+          "Korean career coaching",
+          "Interpretation and translation",
+          "Business Korean"
+        ]
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "telephone": "+82-10-4027-1038",
+        "email": "withmate.korea@gmail.com",
+        "availableLanguage": [
+          "English",
+          "Korean",
+          "Traditional Chinese",
+          "Simplified Chinese",
+          "Japanese",
+          "Vietnamese"
+        ]
       },
       "knowsLanguage": [
         "ko",
@@ -1218,7 +1269,20 @@
             }
           }
         ]
-      }
+      },
+      "knowsAbout": [
+        "Online Korean teaching",
+        "Korean private lessons",
+        "Korean conversation",
+        "TOPIK preparation",
+        "TOPIK Writing (쓰기) fast-track prep",
+        "TOPIK Level 6 achievement",
+        "Korean resume & cover letter editing",
+        "Korean job interview coaching",
+        "Korean career coaching",
+        "Interpretation and translation",
+        "Business Korean"
+      ]
     },
     {
       "@type": "Course",
@@ -1229,7 +1293,7 @@
         "Korean Private Lessons",
         "韓文一對一教學"
       ],
-      "description": "Live 1:1 online Korean private lessons (50 minutes per session) built around your level and goals — speaking, pronunciation, grammar, business Korean, study abroad and job interviews in Korea. 8 years teaching experience, 3,000+ lessons with Taiwanese students, and Chinese-language support available.",
+      "description": "Live 1:1 online Korean private lessons (50 minutes per session) built around your level and goals — speaking, pronunciation, grammar, business Korean, study abroad and job interviews in Korea. 8 years of teaching real-world Korean beyond the textbook; trained in interpretation and translation with an extensive library of custom materials; multilingual instruction in Korean, Chinese, and English.",
       "provider": {
         "@id": "https://withmatekorean.com/#organization"
       },
@@ -1286,7 +1350,7 @@
         "TOPIK 準備",
         "TOPIK 대비"
       ],
-      "description": "1:1 TOPIK preparation covering listening, reading, writing (TOPIK II 쓰기), vocabulary and grammar, with mock-test practice and feedback tailored to your target score — led by an online Korean tutor with 8 years teaching experience.",
+      "description": "1:1 TOPIK preparation covering listening, reading, writing (TOPIK II 쓰기), vocabulary and grammar, with mock-test practice and feedback tailored to your target score — including fast-track TOPIK Writing prep and a proven track record of TOPIK Level 6 achievers, led by an online Korean tutor with 8 years of teaching real-world Korean beyond the textbook.",
       "provider": {
         "@id": "https://withmatekorean.com/#organization"
       },
@@ -1330,7 +1394,7 @@
         "Korean job coaching",
         "취업 코칭"
       ],
-      "description": "Korean job coaching for international job seekers and working-holiday visitors: career direction consultation, Korean resume and cover letter editing, workplace Korean, interview preparation for Korean companies, and live mock interviews (打工度假面試).",
+      "description": "Korean job coaching for international job seekers and working-holiday visitors: career direction consultation, Korean resume and cover letter editing, workplace Korean, interview preparation for Korean companies, and live mock interviews (打工度假面試) — specializing in resume & interview coaching, with multiple students successfully hired in Korea.",
       "provider": {
         "@id": "https://withmatekorean.com/#organization"
       },
@@ -1375,7 +1439,7 @@
           "name": "How can I book 1:1 online Korean private lessons with an Online Korean Tutor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Book a 50-minute 1:1 Korean private lesson online at withmatekorean.com/book — lessons run on Zoom (VooV for students in mainland China) and are built around your level and goals, from Hangul basics to natural conversation, TOPIK and job interviews in Korea. Your tutor has 8 years teaching experience and has taught 3,000+ lessons with Taiwanese students, with Chinese-language support available."
+            "text": "Book a 50-minute 1:1 Korean private lesson online at withmatekorean.com/book — lessons run on Zoom (VooV for students in mainland China) and are built around your level and goals, from Hangul basics to natural conversation, TOPIK and job interviews in Korea. Taught by Jun Lee (이인준), Founder & CEO · Lead Korean Instructor — 8 years of teaching real-world Korean beyond the textbook, with multilingual instruction in Korean, Chinese, and English."
           }
         },
         {
@@ -1388,10 +1452,10 @@
         },
         {
           "@type": "Question",
-          "name": "韓文一對一教學怎麼上課？適合台灣學生嗎？",
+          "name": "韓文一對一教學怎麼上課？適合國際學習者嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "WITHMATE KOREAN 提供線上韓文一對一教學，每堂 50 分鐘，透過 Zoom 上課（中國大陸可用 VooV），依你的程度與目標安排會話、發音、文法、TOPIK 準備與商務韓語。老師有 8 年韓語教學經驗，累積 3,000+ 堂台灣學生課程，可用中文說明，並提供繁體中文學習資源與小班韓語課程。"
+            "text": "WITHMATE KOREAN 提供線上韓文一對一教學，每堂 50 分鐘，透過 Zoom 上課（中國大陸可用 VooV），依你的程度與目標安排會話、發音、文法、TOPIK 準備與商務韓語。由李仁俊（Jun Lee）老師親授，擁有 8 年實戰韓語教學經驗，協助全球學員自然開口說韓文、拿下 TOPIK、順利通過韓國求職面試。韓／中／英三語授課與輔助解說，並提供繁體中文學習資源與小班韓語課程。"
           }
         },
         {
@@ -1399,7 +1463,7 @@
           "name": "韓國就業輔導包含哪些內容？可以準備打工度假面試嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "韓國就業輔導（Korean job coaching）包含職涯方向諮詢、韓文履歷與自傳修改、職場韓語、韓國企業面試準備與即時模擬面試，適合打工度假面試與在韓國求職的國際學生。方案分為 BASIC 一對一諮詢 ₩99,000、STANDARD 四週團體職涯課程 ₩299,000、PREMIUM VIP 八週一對一職涯輔導 ₩590,000。"
+            "text": "韓國就業輔導（Korean job coaching）包含職涯方向諮詢、韓文履歷與自傳修改、職場韓語、韓國企業面試準備與即時模擬面試，適合打工度假面試與在韓國求職的國際學生；已協助多位學員成功錄取韓國企業。方案分為 BASIC 一對一諮詢 ₩99,000、STANDARD 四週團體職涯課程 ₩299,000、PREMIUM VIP 八週一對一職涯輔導 ₩590,000。"
           }
         }
       ]
@@ -1624,8 +1688,8 @@
       <span class="trust-label" data-i18n="trust.l3">Returning students</span>
     </div>
     <div class="trust-item">
-      <span class="trust-num">5,000+</span>
-      <span class="trust-label" data-i18n="trust.l4">Lessons taught</span>
+      <span class="trust-num">1:1</span>
+      <span class="trust-label" data-i18n="trust.l4">Live 1:1 lessons</span>
     </div>
   </div>
 </section>
@@ -1990,11 +2054,11 @@
       <div class="about-copy reveal">
         <p class="eyebrow"><span class="sec-no">05</span><span data-i18n="ab.eyebrow">About Us</span></p>
         <h2 class="section-title" data-i18n="ab.title">1:1 coaching that helps you speak naturally from the very first lesson.</h2>
-        <p class="about-lead" data-i18n="ab.lead">Jun has taught Korean for 8 years — more than 5,000 one-to-one lessons with learners from Taiwan, mainland China, Vietnam and beyond.</p>
-        <p class="about-p" data-i18n="ab.p1">He studied in Beijing, so when a grammar point feels impossible, he can explain it in Chinese or in English — and keep you moving forward in Korean.</p>
+        <p class="about-lead" data-i18n="ab.lead">Jun Lee (이인준) — Founder &amp; CEO · Lead Korean Instructor. 8 years of teaching real-world Korean beyond the textbook. Trained in interpretation and translation with an extensive library of custom materials, specializing in Korean resume &amp; interview coaching (multiple students successfully hired in Korea), fast-track TOPIK Writing prep, and TOPIK Level 6 achievers. Multilingual instruction in Korean, Chinese, and English.</p>
+        <p class="about-p" data-i18n="ab.p1">When a grammar point feels impossible, Jun breaks it down in Chinese or English, then brings you back to Korean.</p>
         <p class="about-p" data-i18n="ab.p2">Every class is live and one-to-one, on Zoom (VooV for mainland China). Materials are matched to your level and goal, with notes after each session so progress carries over.</p>
         <p class="about-p" data-i18n="ab.p3">From your first Hangul syllable to a job interview in Korea, the lesson follows your pace.</p>
-        <p class="about-sign"><span class="sig">Jun</span><span data-i18n="ab.sign">Head of Education, Withmate Edu</span></p>
+        <p class="about-sign"><span class="sig">Jun</span><span data-i18n="ab.sign">Jun Lee (이인준) · Founder &amp; CEO, Withmate Edu</span></p>
         <div class="about-actions">
           <a class="btn btn-outline" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
             <span data-i18n="ab.cta">Book a free trial</span>
@@ -2009,7 +2073,7 @@
               <img src="./teacher.webp" alt="Jun, founder and lead Korean coach at Withmate Korean" width="532" height="709" decoding="async">
             </div>
           </div>
-          <figcaption class="about-portrait-cap" data-i18n="ab.cap">Jun · Founder &amp; Lead Korean Coach</figcaption>
+          <figcaption class="about-portrait-cap" data-i18n="ab.cap">Jun Lee (이인준) · Founder &amp; CEO, Withmate Edu</figcaption>
         </figure>
         <div class="facts">
           <div class="fact">
@@ -2017,8 +2081,8 @@
             <span class="fact-label" data-i18n="ab.f1l">Teaching Korean</span>
           </div>
           <div class="fact">
-            <span class="fact-num" data-i18n="ab.f2v">5,000+</span>
-            <span class="fact-label" data-i18n="ab.f2l">1:1 lessons taught</span>
+            <span class="fact-num" data-i18n="ab.f2v">1:1 only</span>
+            <span class="fact-label" data-i18n="ab.f2l">Private lessons · 50 min</span>
           </div>
           <div class="fact">
             <span class="fact-num is-text" data-i18n="ab.f3v">Chinese · English · Korean</span>
@@ -2175,8 +2239,10 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Withmate Edu · Business Reg. 585-66-00773</p>
+    <p>© 2026 Withmate Edu</p>
     <p class="domain">withmatekorean.com</p>
+    <p class="footer-biz footer-biz-founder"><b>Founder &amp; CEO · Lead Korean Instructor — Jun Lee (이인준)</b> · 8 years of teaching real-world Korean beyond the textbook · Trained in interpretation &amp; translation · Korean resume &amp; interview coaching (students hired in Korea) · TOPIK Writing fast-track &amp; Level 6 specialist · Multilingual instruction in Korean, Chinese, and English</p>
+    <p class="footer-biz">Business Name: Withmate Edu (위드메이트에듀) · Business Reg. No. 585-66-00773 · Official Email: <a href="mailto:withmate.korea@gmail.com">withmate.korea@gmail.com</a> · Tel: <a href="tel:+821040271038">+82-10-4027-1038</a></p>
   </div>
 </footer>
 
@@ -2266,7 +2332,7 @@
         focus1: "Natural pronunciation & rhythm", focus2: "Everyday conversation", focus3: "Feedback notes after class",
         btn: "Book this slot", rating: "5.0 ★ · 1,623 reviews", instant: "Instant booking · Zoom / VooV"
       },
-      trust: { l1: "Verified reviews", l2: "Five-star rating", l3: "Returning students", l4: "Lessons taught" },
+      trust: { l1: "Verified reviews", l2: "Five-star rating", l3: "Returning students", l4: "Live 1:1 lessons" },
       trk: {
         eyebrow: "Korean Classes",
         title: "Three tracks. Private, every time.",
@@ -2319,18 +2385,18 @@
       ab: {
         eyebrow: "About Us",
         title: "1:1 coaching that helps you speak naturally from the very first lesson.",
-        lead: "Jun has taught Korean for 8 years — more than 5,000 one-to-one lessons with learners from Taiwan, mainland China, Vietnam and beyond.",
-        p1: "He studied in Beijing, so when a grammar point feels impossible, he can explain it in Chinese or in English — and keep you moving forward in Korean.",
+        lead: "Jun Lee (이인준) — Founder & CEO · Lead Korean Instructor. 8 years of teaching real-world Korean beyond the textbook. Trained in interpretation and translation with an extensive library of custom materials, specializing in Korean resume & interview coaching (multiple students successfully hired in Korea), fast-track TOPIK Writing prep, and TOPIK Level 6 achievers. Multilingual instruction in Korean, Chinese, and English.",
+        p1: "When a grammar point feels impossible, Jun breaks it down in Chinese or English, then brings you back to Korean.",
         p2: "Every class is live and one-to-one, on Zoom (VooV for mainland China). Materials are matched to your level and goal, with notes after each session so progress carries over.",
         p3: "From your first Hangul syllable to a job interview in Korea, the lesson follows your pace.",
-        sign: "Head of Education, Withmate Edu",
+        sign: "Jun Lee (이인준) · Founder & CEO, Withmate Edu",
         cta: "Book a free trial",
         f1v: "8 years", f1l: "Teaching Korean",
-        f2v: "5,000+", f2l: "1:1 lessons taught",
+        f2v: "1:1 only", f2l: "Private lessons · 50 min",
         f3v: "Chinese · English · Korean", f3l: "Coaching languages",
         f4v: "Zoom · VooV", f4l: "Live online, 1:1",
         note: "Online 1:1 is the core. Small-group and in-person lessons in Seoul and Gyeonggi are available on request.",
-        cap: "Jun · Founder & Lead Korean Coach"
+        cap: "Jun Lee (이인준) · Founder & CEO, Withmate Edu"
       },
       rv: {
         eyebrow: "Student Reviews", title: "Real students. Real progress.",
@@ -2405,7 +2471,7 @@
         focus1: "自然發音與語調", focus2: "日常會話", focus3: "課後回饋筆記",
         btn: "預約這個時段", rating: "5.0 ★ · 1,623 則評價", instant: "即時預約 · Zoom / VooV"
       },
-      trust: { l1: "實際學員評價", l2: "五星評價比例", l3: "回購率", l4: "累積授課" },
+      trust: { l1: "實際學員評價", l2: "五星評價比例", l3: "回購率", l4: "線上 1:1 私人課程" },
       trk: {
         eyebrow: "韓語課程",
         title: "三條學習路線，全程一對一。",
@@ -2458,18 +2524,18 @@
       ab: {
         eyebrow: "關於我們",
         title: "從第一堂課開始，讓你自然開口的 1:1 輔導。",
-        lead: "Jun 老師教韓語 8 年，累積超過 5,000 堂一對一課程，學生來自台灣、中國大陸、越南等地。",
-        p1: "他曾在中國北京留學，遇到難懂文法時，能用中文或英文慢慢拆解，再帶你回到韓語繼續往前。",
+        lead: "李仁俊（Jun Lee）— 創辦人暨首席韓語老師。8 年實戰韓語教學經驗，跳脫教科書、直指真實使用的韓語。受過專業口筆譯訓練，並自行編寫大量實戰教材；專精韓文履歷與自傳批改、面試輔導（多位學員成功錄取韓國企業）、TOPIK 寫作短期衝刺與 TOPIK 6 級考取指導。韓／中／英三語授課與輔助解說。",
+        p1: "遇到難懂文法時，用中文或英文慢慢拆解，再帶你回到韓語繼續往前。",
         p2: "每堂課都是線上一對一，使用 Zoom（中國大陸可用 VooV）。教材依你的程度與目標挑選，課後附筆記，讓進度延續到下一堂。",
         p3: "從第一個韓文字母，到韓國公司的面試，課程都跟著你的腳步走。",
-        sign: "Withmate Edu 教學總監",
+        sign: "Jun Lee（이인준）· Withmate Edu（위드메이트에듀）創辦人暨執行長",
         cta: "預約免費體驗",
         f1v: "8 年", f1l: "韓語教學經驗",
-        f2v: "5,000+", f2l: "一對一授課堂數",
+        f2v: "1:1", f2l: "私人課程 · 每堂 50 分鐘",
         f3v: "中文 · 英文 · 韓文", f3l: "授課語言",
         f4v: "Zoom · VooV", f4l: "線上直播 1:1",
         note: "以線上 1:1 為主；首爾、京畿地區的小班與實體課程可另行洽詢。",
-        cap: "Jun · 創辦人暨首席韓語教練"
+        cap: "Jun Lee（이인준）· Withmate Edu 創辦人暨執行長"
       },
       rv: {
         eyebrow: "學員評價", title: "真實的學生，真實的進步。",
@@ -2545,7 +2611,7 @@
         focus1: "自然发音与语调", focus2: "日常会话", focus3: "课后反馈笔记",
         btn: "预约这个时段", rating: "5.0 ★ · 1,623 条评价", instant: "即时预约 · Zoom / VooV"
       },
-      trust: { l1: "真实学员评价", l2: "五星评价比例", l3: "复购率", l4: "累计授课" },
+      trust: { l1: "真实学员评价", l2: "五星评价比例", l3: "复购率", l4: "线上 1:1 私人课程" },
       trk: {
         eyebrow: "韩语课程",
         title: "三条学习路线，全程一对一。",
@@ -2598,18 +2664,18 @@
       ab: {
         eyebrow: "关于我们",
         title: "从第一节课开始，让你自然开口的 1:1 辅导。",
-        lead: "Jun 老师教韩语 8 年，累计超过 5,000 节一对一课程，学员来自台湾、中国大陆、越南等地。",
-        p1: "他曾在北京留学，遇到难懂的语法时，能用中文或英文慢慢拆解，再带你回到韩语继续前进。",
+        lead: "李仁俊（Jun Lee）— 创始人兼首席韩语老师。8 年实战韩语教学经验，跳出教科书、直指真实使用的韩语。受过专业口笔译训练，并自行编写大量实战教材；专精韩文简历与自传修改、面试辅导（多位学员成功入职韩国企业）、TOPIK 写作短期冲刺与 TOPIK 6 级考取指导。韩／中／英三语授课与辅助解说。",
+        p1: "遇到难懂的语法时，用中文或英文慢慢拆解，再带你回到韩语继续前进。",
         p2: "每节课都是线上一对一，使用 Zoom（中国大陆可用 VooV）。教材按你的水平和目标挑选，课后附笔记，让进度延续到下一节。",
         p3: "从第一个韩文字母，到韩国公司的面试，课程都跟着你的脚步。",
-        sign: "Withmate Edu 教学总监",
+        sign: "Jun Lee（이인준）· Withmate Edu（위드메이트에듀）创始人兼首席执行官",
         cta: "预约免费体验",
         f1v: "8 年", f1l: "韩语教学经验",
-        f2v: "5,000+", f2l: "一对一授课节数",
+        f2v: "1:1", f2l: "私人课程 · 每节 50 分钟",
         f3v: "中文 · 英文 · 韩文", f3l: "授课语言",
         f4v: "Zoom · VooV", f4l: "线上直播 1:1",
         note: "以线上 1:1 为主；首尔、京畿地区的小班与线下课程可另行咨询。",
-        cap: "Jun · 创始人兼首席韩语教练"
+        cap: "Jun Lee（이인준）· Withmate Edu 创始人兼首席执行官"
       },
       rv: {
         eyebrow: "学员评价", title: "真实的学生，真实的进步。",
@@ -2685,7 +2751,7 @@
         focus1: "Phát âm & nhịp điệu tự nhiên", focus2: "Giao tiếp hằng ngày", focus3: "Ghi chú phản hồi sau buổi học",
         btn: "Đặt buổi này", rating: "5.0 ★ · 1,623 đánh giá", instant: "Đặt lịch ngay · Zoom / VooV"
       },
-      trust: { l1: "Đánh giá đã xác minh", l2: "Tỷ lệ đánh giá 5 sao", l3: "Tỷ lệ học lại", l4: "Buổi đã dạy" },
+      trust: { l1: "Đánh giá đã xác minh", l2: "Tỷ lệ đánh giá 5 sao", l3: "Tỷ lệ học lại", l4: "Lớp 1:1 trực tuyến" },
       trk: {
         eyebrow: "Khóa học tiếng Hàn",
         title: "Ba lộ trình. Lúc nào cũng 1:1.",
@@ -2738,18 +2804,18 @@
       ab: {
         eyebrow: "Giới thiệu",
         title: "Lộ trình 1:1 giúp bạn nói tự nhiên ngay từ buổi học đầu tiên.",
-        lead: "Thầy Jun đã dạy tiếng Hàn 8 năm — hơn 5.000 buổi học 1:1 với học viên từ Đài Loan, Trung Quốc đại lục, Việt Nam và nhiều nơi khác.",
-        p1: "Thầy từng du học ở Bắc Kinh, nên khi gặp điểm ngữ pháp khó, thầy có thể giải thích bằng tiếng Trung hoặc tiếng Anh — rồi đưa bạn quay lại tiếng Hàn mà không bị mất đà.",
+        lead: "Jun Lee (이인준) — Nhà sáng lập & CEO · Giảng viên tiếng Hàn chính. 8 năm dạy tiếng Hàn thực tế vượt ra ngoài sách giáo khoa. Được đào tạo phiên dịch – biên dịch với kho tài liệu thực hành tự biên soạn phong phú; chuyên sửa CV, thư xin việc và luyện phỏng vấn tiếng Hàn (nhiều học viên đỗ vào doanh nghiệp Hàn Quốc), luyện viết TOPIK cấp tốc và đồng hành cùng nhiều học viên đạt TOPIK cấp 6. Giảng dạy và giải thích bằng ba ngôn ngữ Hàn, Trung, Anh.",
+        p1: "Khi gặp điểm ngữ pháp khó, thầy giải thích bằng tiếng Trung hoặc tiếng Anh rồi đưa bạn quay lại tiếng Hàn mà không bị mất đà.",
         p2: "Mỗi buổi học đều trực tiếp và 1:1 trên Zoom (VooV cho Trung Quốc đại lục). Giáo trình chọn theo trình độ và mục tiêu, kèm ghi chú sau mỗi buổi để tiến bộ nối tiếp buổi sau.",
         p3: "Từ chữ Hangul đầu tiên đến buổi phỏng vấn ở công ty Hàn Quốc, bài học luôn đi theo bạn.",
-        sign: "Giám đốc đào tạo, Withmate Edu",
+        sign: "Jun Lee (이인준) · Nhà sáng lập & CEO, Withmate Edu (위드메이트에듀)",
         cta: "Đặt học thử miễn phí",
         f1v: "8 năm", f1l: "Kinh nghiệm dạy tiếng Hàn",
-        f2v: "5.000+", f2l: "Buổi học 1:1 đã dạy",
+        f2v: "1:1", f2l: "Lớp riêng tư · 50 phút/buổi",
         f3v: "Trung · Anh · Hàn", f3l: "Ngôn ngữ giảng dạy",
         f4v: "Zoom · VooV", f4l: "Trực tuyến 1:1",
         note: "Trọng tâm là lớp 1:1 trực tuyến. Lớp nhóm nhỏ và lớp trực tiếp tại Seoul, Gyeonggi có thể sắp xếp khi cần.",
-        cap: "Jun · Nhà sáng lập & Huấn luyện viên tiếng Hàn chính"
+        cap: "Jun Lee (이인준) · Nhà sáng lập & CEO, Withmate Edu"
       },
       rv: {
         eyebrow: "Đánh giá học viên", title: "Học viên thật, tiến bộ thật.",
@@ -2825,7 +2891,7 @@
         focus1: "自然な発音とリズム", focus2: "日常会話", focus3: "レッスン後のフィードバックノート",
         btn: "この枠を予約", rating: "5.0 ★ · 1,623件のレビュー", instant: "即時予約 · Zoom / VooV"
       },
-      trust: { l1: "受講生のレビュー", l2: "5つ星の割合", l3: "リピート率", l4: "累計レッスン数" },
+      trust: { l1: "受講生のレビュー", l2: "5つ星の割合", l3: "リピート率", l4: "オンライン1対1レッスン" },
       trk: {
         eyebrow: "韓国語レッスン",
         title: "3つのコース。いつでもマンツーマン。",
@@ -2878,18 +2944,18 @@
       ab: {
         eyebrow: "講師紹介",
         title: "最初のレッスンから、自然に話せるように。1対1の韓国語コーチング。",
-        lead: "Junは韓国語を教えて8年、台湾・中国大陸・ベトナムなどから集まった受講生と5,000回以上のマンツーマンレッスンを行ってきました。",
-        p1: "北京に留学した経験があり、文法がどうしても分かりにくいときは中国語や英語で丁寧に解説し、そのまま韓国語の学習を前に進めます。",
+        lead: "Jun Lee（이인준）— 創業者兼CEO・メイン講師。教科書の枠を超えた実践的な韓国語を8年間指導。通訳・翻訳を学び、独自に作成した実践教材を多数保有。韓国語の履歴書・自己PR添削と面接指導（複数の受講生が韓国企業に内定）、TOPIK作文の短期合格対策、TOPIK 6級合格者多数の指導実績。韓国語・中国語・英語の3言語で指導・解説可能。",
+        p1: "文法がどうしても分かりにくいときは中国語や英語で丁寧に解説し、そのまま韓国語の学習を前に進めます。",
         p2: "レッスンはすべてオンラインの1対1。Zoom（中国大陸からはVooV）で行い、教材はレベルと目標に合わせて選びます。毎回のフィードバックノートで、進歩が次のレッスンにつながります。",
         p3: "最初のハングル一文字から、韓国企業の面接まで。レッスンはあなたの歩みに寄り添います。",
-        sign: "Withmate Edu 教育責任者",
+        sign: "Jun Lee（이인준）・Withmate Edu（위드메이트에듀）創業者兼CEO",
         cta: "無料体験を予約する",
         f1v: "8年", f1l: "韓国語の指導歴",
-        f2v: "5,000+", f2l: "マンツーマンレッスン",
+        f2v: "1:1", f2l: "マンツーマン・1回50分",
         f3v: "中国語・英語・韓国語", f3l: "指導・説明の言語",
         f4v: "Zoom · VooV", f4l: "オンライン1対1",
         note: "中心はオンライン1対1。ソウル・京畿圏での少人数・対面レッスンもご相談ください。",
-        cap: "Jun · 創業者・首席韓国語コーチ"
+        cap: "Jun Lee（이인준）・Withmate Edu 創業者兼CEO"
       },
       rv: {
         eyebrow: "受講生の声", title: "本当の受講生、本当の成長。",
@@ -2965,7 +3031,7 @@
         focus1: "자연스러운 발음과 리듬", focus2: "일상 대화", focus3: "수업 후 피드백 노트",
         btn: "이 시간 예약하기", rating: "5.0 ★ · 후기 1,623개", instant: "즉시 예약 · Zoom / VooV"
       },
-      trust: { l1: "실제 수강생 후기", l2: "5점 평가 비율", l3: "재등록률", l4: "누적 수업" },
+      trust: { l1: "실제 수강생 후기", l2: "5점 평가 비율", l3: "재등록률", l4: "온라인 1:1 수업" },
       trk: {
         eyebrow: "한국어 수업",
         title: "세 갈래 트랙, 언제나 1:1.",
@@ -3018,18 +3084,18 @@
       ab: {
         eyebrow: "소개",
         title: "첫 수업부터 자연스럽게 말하게 돕는 1:1 코칭.",
-        lead: "준쌤은 한국어를 8년 가르쳐 왔습니다 — 대만·중국 본토·베트남 등에서 온 학생들과 5,000회 넘는 1:1 수업을 함께했습니다.",
-        p1: "베이징에서 공부한 경험이 있어, 문법이 도무지 이해되지 않을 때는 중국어나 영어로 차근차근 설명한 뒤 다시 한국어로 앞으로 나아갑니다.",
+        lead: "이인준 (Jun Lee) — Founder & CEO · 대표 강사. 8년간 교과서 밖 진짜 한국어를 가르쳐 왔습니다. 통번역 교육을 이수하고 자체 제작한 실전 자료를 다수 보유하고 있으며, 한국어 이력서·자기소개서 첨삭과 면접 코칭(다수 한국 기업 최종 합격), TOPIK 쓰기 단기 합격 지도, TOPIK 6급 다수 배출을 전문으로 합니다. 한국어·중국어·영어 3개 국어 설명 가능.",
+        p1: "문법이 도무지 이해되지 않을 때는 중국어나 영어로 차근차근 설명한 뒤 다시 한국어로 앞으로 나아갑니다.",
         p2: "수업은 언제나 실시간 1:1, Zoom(중국 본토는 VooV)으로 진행합니다. 교재는 수준과 목표에 맞춰 고르고, 매 수업 후 노트를 남겨 진도가 다음 수업으로 이어집니다.",
         p3: "첫 한글부터 한국 기업 면접까지, 수업은 당신의 속도를 따라갑니다.",
-        sign: "Withmate Edu 교육 총괄",
+        sign: "Jun Lee(이인준) · Withmate Edu(위드메이트에듀) 창립자 겸 CEO",
         cta: "무료 체험 예약하기",
         f1v: "8년", f1l: "한국어 교육 경력",
-        f2v: "5,000+", f2l: "1:1 누적 수업",
+        f2v: "1:1", f2l: "개인 수업 · 50분",
         f3v: "중국어 · 영어 · 한국어", f3l: "코칭 언어",
         f4v: "Zoom · VooV", f4l: "온라인 실시간 1:1",
         note: "온라인 1:1이 기본입니다. 서울·경기권 소그룹·오프라인 수업은 문의 시 협의 가능합니다.",
-        cap: "Jun · 창립자 겸 수석 한국어 코치"
+        cap: "Jun Lee(이인준) · Withmate Edu 창립자 겸 CEO"
       },
       rv: {
         eyebrow: "수강생 후기", title: "실제 학생, 실제 변화.",
