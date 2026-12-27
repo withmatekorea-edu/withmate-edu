@@ -1388,6 +1388,23 @@
     .inq-title{font-size:19px}
   }
 
+  /* ---------- 2026-12-28 real 1:1 lesson gallery (tutor camera + screen share · no students shown) ---------- */
+  .rc-badge svg{width:14px;height:14px;color:var(--gold)}
+  .rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .rc-card{cursor:zoom-in}
+  .rc-thumb{position:relative;display:block;border-radius:14px;overflow:hidden;background:#10271F;box-shadow:inset 0 0 0 1px rgba(20,24,22,.08)}
+  .rc-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .rc-thumb.rc-tile{aspect-ratio:616/391}
+  .rc-thumb.rc-wide{aspect-ratio:1080/437}
+  .rc-card .sw-body{padding-top:14px}
+  @media (max-width:960px){
+    .rc-grid{gap:16px}
+  }
+  @media (max-width:640px){
+    .rc-grid{grid-template-columns:1fr;gap:14px}
+    .rc-thumb{border-radius:12px}
+  }
+
   /* ---------- 2026-12-27 student work gallery (real homework · TOPIK writing notes) ---------- */
   .sw-badge svg{width:14px;height:14px;color:var(--gold)}
   .sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -1410,6 +1427,12 @@
   .sw-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .sw-actions .btn{padding:13px 20px;font-size:11.5px;letter-spacing:.05em;white-space:nowrap}
   .sw-actions .btn svg{width:14px;height:14px}
+
+  /* ---------- 2026-12-28 #student-work 상단 안내 — '첨삭 전 원본' 고지 강조 ---------- */
+  .sw-sub-note{display:block;margin:18px 0 0;max-width:640px;padding:13px 18px 13px 16px;border-left:3px solid var(--gold);border-radius:0 14px 14px 0;background:linear-gradient(90deg,rgba(184,151,88,.16) 0%,rgba(184,151,88,.04) 100%);font-size:14px;line-height:1.7;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    .sw-sub-note{font-size:13px;line-height:1.66;padding:12px 14px}
+  }
 
   /* ---------- Student work lightbox ---------- */
   body.sw-lb-open{overflow:hidden}
@@ -2510,6 +2533,136 @@
     </div>
   </div>
 </section>
+<!-- ============ REAL 1:1 LESSONS ============ -->
+<section class="section band-stone rc-section" id="real-class">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="sec-no">LIVE</span><span data-i18n="rc.eyebrow">Real 1:1 Lessons</span></p>
+        <h2 class="section-title" data-i18n="rc.title">What a real Withmate 1:1 lesson looks like — on camera and on screen.</h2>
+        <p class="section-sub" style="margin-top:16px;max-width:580px;flex:none" data-i18n="rc.sub">Live moments from an actual Withmate 1:1 class: the tutor on camera, and screen shares of a TOPIK reading passage and a picture question marked up in blue pen during the lesson. No student’s face, name or personal details appear in any of these photos.</p>
+      </div>
+      <span class="rating-badge sw-badge rc-badge">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/></svg>
+        <span data-i18n="rc.badge">4 photos · real class</span>
+      </span>
+    </div>
+
+    <div class="rc-grid">
+      <button class="sw-card rc-card reveal" type="button" data-rc-open="0" style="--d:0ms">
+        <span class="rc-thumb rc-tile">
+          <img src="./assets/real-class/tutor-01.webp" alt="Tutor on camera in a live 1:1 online Korean lesson" width="616" height="391" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="rc.c1tag">1:1 live · tutor camera</span>
+          <span class="sw-name" data-i18n="rc.c1t">Your tutor on camera, the whole lesson</span>
+          <span class="sw-desc" data-i18n="rc.c1d">1:1 lessons run live on Zoom or VooV, with the tutor’s camera on — so pronunciation, intonation and phrasing are corrected the moment you speak.</span>
+        </span>
+      </button>
+      <button class="sw-card rc-card reveal" type="button" data-rc-open="1" style="--d:70ms">
+        <span class="rc-thumb rc-tile">
+          <img src="./assets/real-class/tutor-02.webp" alt="Tutor smiling on camera during a 1:1 online Korean lesson" width="616" height="391" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="rc.c2tag">1:1 live · tutor camera</span>
+          <span class="sw-name" data-i18n="rc.c2t">Face-to-face feedback, not a pre-recorded video</span>
+          <span class="sw-desc" data-i18n="rc.c2d">Every answer comes back as natural, native phrasing right away; when a word won’t come out, the tutor switches to Chinese or English for a moment and you keep going.</span>
+        </span>
+      </button>
+      <button class="sw-card rc-card reveal" type="button" data-rc-open="2" style="--d:140ms">
+        <span class="rc-thumb rc-wide">
+          <img src="./assets/real-class/screen-01.webp" alt="Shared TOPIK reading passage with blue-pen corrections written over it" width="1080" height="437" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="rc.c3tag">Screen share · TOPIK reading</span>
+          <span class="sw-name" data-i18n="rc.c3t">A TOPIK reading passage, marked word by word in blue pen</span>
+          <span class="sw-desc" data-i18n="rc.c3d">The textbook page stays on screen while you read together: key vocabulary and grammar get circled, underlined and written straight onto the passage.</span>
+        </span>
+      </button>
+      <button class="sw-card rc-card reveal" type="button" data-rc-open="3" style="--d:210ms">
+        <span class="rc-thumb rc-wide">
+          <img src="./assets/real-class/screen-02.webp" alt="Shared picture question from a TOPIK reading task with blue-pen notes" width="1080" height="437" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="rc.c4tag">Screen share · picture question</span>
+          <span class="sw-name" data-i18n="rc.c4t">A picture question worked through, choice by choice</span>
+          <span class="sw-desc" data-i18n="rc.c4d">Who makes the best impression, and why — the tutor circles the clue in each choice and writes the deciding word right beside it.</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="sw-foot reveal">
+      <p class="sw-note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="rc.note">Taken from real Withmate 1:1 lessons. The camera photos show only the tutor’s own video tile, with the student’s side cropped away entirely; in the screen shares, the student’s thumbnail is blurred. No student’s face or name is visible anywhere.</span>
+      </p>
+      <div class="sw-actions">
+        <a class="btn btn-primary" href="https://withmatekorean.com/book/?type=trial&lang=en" data-book="trial">
+          <span data-i18n="rc.cta1">Ask about 1:1 lessons</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline" href="./test/?lang=en" data-lang-href="test">
+          <span data-i18n="rc.cta2">Free Korean level test</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REAL 1:1 LESSON LIGHTBOX ============ -->
+<div class="sw-lb" id="rcLb" hidden role="dialog" aria-modal="true" aria-label="Real 1:1 lesson — enlarged photo" data-i18n-aria="rc.lb">
+  <div class="sw-lb-backdrop" data-rc-close></div>
+  <button class="sw-lb-btn sw-lb-x" type="button" data-rc-close aria-label="Close" data-i18n-aria="rc.close">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+  </button>
+  <div class="sw-lb-shell">
+    <div class="sw-lb-stage">
+        <figure class="sw-lb-slide" data-rc-slide>
+          <img src="./assets/real-class/tutor-01.webp" alt="Tutor on camera in a live 1:1 online Korean lesson" width="616" height="391" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="rc.c1t">Your tutor on camera, the whole lesson</p>
+            <p class="sw-lb-desc" data-i18n="rc.c1d">1:1 lessons run live on Zoom or VooV, with the tutor’s camera on — so pronunciation, intonation and phrasing are corrected the moment you speak.</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-rc-slide hidden>
+          <img src="./assets/real-class/tutor-02.webp" alt="Tutor smiling on camera during a 1:1 online Korean lesson" width="616" height="391" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="rc.c2t">Face-to-face feedback, not a pre-recorded video</p>
+            <p class="sw-lb-desc" data-i18n="rc.c2d">Every answer comes back as natural, native phrasing right away; when a word won’t come out, the tutor switches to Chinese or English for a moment and you keep going.</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-rc-slide hidden>
+          <img src="./assets/real-class/screen-01.webp" alt="Shared TOPIK reading passage with blue-pen corrections written over it" width="1080" height="437" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="rc.c3t">A TOPIK reading passage, marked word by word in blue pen</p>
+            <p class="sw-lb-desc" data-i18n="rc.c3d">The textbook page stays on screen while you read together: key vocabulary and grammar get circled, underlined and written straight onto the passage.</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-rc-slide hidden>
+          <img src="./assets/real-class/screen-02.webp" alt="Shared picture question from a TOPIK reading task with blue-pen notes" width="1080" height="437" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="rc.c4t">A picture question worked through, choice by choice</p>
+            <p class="sw-lb-desc" data-i18n="rc.c4d">Who makes the best impression, and why — the tutor circles the clue in each choice and writes the deciding word right beside it.</p>
+          </figcaption>
+        </figure>
+    </div>
+    <div class="sw-lb-bar">
+      <button class="sw-lb-btn" type="button" data-rc-prev aria-label="Previous photo" data-i18n-aria="rc.prev">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <span class="sw-lb-count" id="rcLbCount">1 / 4</span>
+      <button class="sw-lb-btn" type="button" data-rc-next aria-label="Next photo" data-i18n-aria="rc.next">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ STUDENT WORK ============ -->
 <section class="section band-white" id="student-work">
   <div class="section-inner">
@@ -2517,11 +2670,11 @@
       <div>
         <p class="eyebrow"><span class="sec-no">06</span><span data-i18n="sw.eyebrow">Real Student Work</span></p>
         <h2 class="section-title" data-i18n="sw.title">Actual homework and TOPIK writing notes, in students’ own handwriting.</h2>
-        <p class="section-sub" style="margin-top:16px;max-width:580px;flex:none" data-i18n="sw.sub">Pages submitted by students in real 1:1 lessons — social-issue essays, TOPIK II 53-point answer sheets and a 54-point essay with the tutor’s corrections. Tap any page to read it up close.</p>
+        <p class="sw-sub-note" data-i18n="sw.sub">※ All photos below are students’ original handwritten submissions before correction. After personal review, detailed feedback and a corrected version are sent directly via private message or email.</p>
       </div>
       <span class="rating-badge sw-badge">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16 18 4l2 2L8 18l-3 1z"/></svg>
-        <span data-i18n="sw.badge">6 pages · real handwriting</span>
+        <span data-i18n="sw.badge">Before correction · 6 pages</span>
       </span>
     </div>
 
@@ -2539,13 +2692,13 @@
       </button>
       <button class="sw-card reveal" type="button" data-sw-open="1" style="--d:70ms">
         <span class="sw-thumb">
-          <img src="./assets/student-work/topik54-success-essay.webp" alt="Handwritten TOPIK II 54 essay about success, with red-pen corrections" width="1200" height="901" loading="lazy" decoding="async">
+          <img src="./assets/student-work/topik54-success-essay.webp" alt="Handwritten TOPIK II 54 essay draft about success by a student" width="1200" height="901" loading="lazy" decoding="async">
           <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
         </span>
         <span class="sw-body">
           <span class="sw-tag" data-i18n="sw.c2tag">TOPIK II · 54 essay</span>
-          <span class="sw-name" data-i18n="sw.c2t">54-point essay with the tutor’s corrections</span>
-          <span class="sw-desc" data-i18n="sw.c2d">An essay on “success” built around NVIDIA CEO Jensen Huang — red-pen corrections kept exactly as marked.</span>
+          <span class="sw-name" data-i18n="sw.c2t">54-point essay — student’s original draft</span>
+          <span class="sw-desc" data-i18n="sw.c2d">A student’s original 54-point essay draft on “success”, built around NVIDIA CEO Jensen Huang — kept exactly as submitted.</span>
         </span>
       </button>
       <button class="sw-card reveal" type="button" data-sw-open="2" style="--d:140ms">
@@ -2629,10 +2782,10 @@
           </figcaption>
         </figure>
         <figure class="sw-lb-slide" data-sw-slide hidden>
-          <img src="./assets/student-work/topik54-success-essay.webp" alt="Handwritten TOPIK II 54 essay about success, with red-pen corrections" width="1200" height="901" decoding="async">
+          <img src="./assets/student-work/topik54-success-essay.webp" alt="Handwritten TOPIK II 54 essay draft about success by a student" width="1200" height="901" decoding="async">
           <figcaption class="sw-lb-cap">
-            <p class="sw-lb-title" data-i18n="sw.c2t">54-point essay with the tutor’s corrections</p>
-            <p class="sw-lb-desc" data-i18n="sw.c2d">An essay on “success” built around NVIDIA CEO Jensen Huang — red-pen corrections kept exactly as marked.</p>
+            <p class="sw-lb-title" data-i18n="sw.c2t">54-point essay — student’s original draft</p>
+            <p class="sw-lb-desc" data-i18n="sw.c2d">A student’s original 54-point essay draft on “success”, built around NVIDIA CEO Jensen Huang — kept exactly as submitted.</p>
           </figcaption>
         </figure>
         <figure class="sw-lb-slide" data-sw-slide hidden>
@@ -3090,15 +3243,15 @@
       },
       sw: {
         eyebrow: "Real Student Work", title: "Actual homework and TOPIK writing notes, in students’ own handwriting.",
-        sub: "Pages submitted by students in real 1:1 lessons — social-issue essays, TOPIK II 53-point answer sheets and a 54-point essay with the tutor’s corrections. Tap any page to read it up close.",
-        badge: "6 pages · real handwriting",
+        sub: "※ All photos below are students’ original handwritten submissions before correction. After personal review, detailed feedback and a corrected version are sent directly via private message or email.",
+        badge: "Before correction · 6 pages",
         note: "Real homework submitted by Withmate students in 1:1 lessons. Names and personal details have been removed; nothing here is a mock-up or a testimonial we wrote for them.",
         cta1: "Ask about a 25-min free trial", cta2: "Free Korean level test",
         close: "Close", prev: "Previous page", next: "Next page", lb: "Student work — enlarged page",
         c1tag: "TOPIK II · 53 · 109th test", c1t: "TOPIK II 53 answer sheet — 109th exam",
         c1d: "Pet-food sales at the Korea Food Research Institute, 2015 → 2025, written by hand on a standard 원고지 answer grid.",
-        c2tag: "TOPIK II · 54 essay", c2t: "54-point essay with the tutor’s corrections",
-        c2d: "An essay on “success” built around NVIDIA CEO Jensen Huang — red-pen corrections kept exactly as marked.",
+        c2tag: "TOPIK II · 54 essay", c2t: "54-point essay — student’s original draft",
+        c2d: "A student’s original 54-point essay draft on “success”, built around NVIDIA CEO Jensen Huang — kept exactly as submitted.",
         c3tag: "TOPIK II · 53 formula", c3t: "53-point writing formula, handwritten",
         c3d: "① introduce the data ② first chart ③ second chart ④ cause / effect / solution ⑤ conclusion — a student’s own formula notes with Chinese explanations.",
         c4tag: "Current-affairs essay", c4t: "Social issues: seniors living alone & senior poverty",
@@ -3108,6 +3261,23 @@
         c6tag: "TOPIK II · 53", c6t: "TOPIK II 53 answer sheet — credit-card usage",
         c6d: "Chart-description practice on spending categories, how many cards people hold, and why they use them."
       },
+      rc: {
+        eyebrow: "Real 1:1 Lessons", title: "What a real Withmate 1:1 lesson looks like — on camera and on screen.",
+        sub: "Live moments from an actual Withmate 1:1 class: the tutor on camera, and screen shares of a TOPIK reading passage and a picture question marked up in blue pen during the lesson. No student’s face, name or personal details appear in any of these photos.",
+        badge: "4 photos · real class",
+        note: "Taken from real Withmate 1:1 lessons. The camera photos show only the tutor’s own video tile, with the student’s side cropped away entirely; in the screen shares, the student’s thumbnail is blurred. No student’s face or name is visible anywhere.",
+        cta1: "Ask about 1:1 lessons", cta2: "Free Korean level test",
+        close: "Close", prev: "Previous photo", next: "Next photo", lb: "Real 1:1 lesson — enlarged photo",
+        c1tag: "1:1 live · tutor camera", c1t: "Your tutor on camera, the whole lesson",
+        c1d: "1:1 lessons run live on Zoom or VooV, with the tutor’s camera on — so pronunciation, intonation and phrasing are corrected the moment you speak.",
+        c2tag: "1:1 live · tutor camera", c2t: "Face-to-face feedback, not a pre-recorded video",
+        c2d: "Every answer comes back as natural, native phrasing right away; when a word won’t come out, the tutor switches to Chinese or English for a moment and you keep going.",
+        c3tag: "Screen share · TOPIK reading", c3t: "A TOPIK reading passage, marked word by word in blue pen",
+        c3d: "The textbook page stays on screen while you read together: key vocabulary and grammar get circled, underlined and written straight onto the passage.",
+        c4tag: "Screen share · picture question", c4t: "A picture question worked through, choice by choice",
+        c4d: "Who makes the best impression, and why — the tutor circles the clue in each choice and writes the deciding word right beside it."
+      },
+
       rv: {
         eyebrow: "Student Reviews", title: "Real students. Real progress.",
         sub: "Real reviews from actual students, anonymized for privacy.",
@@ -3315,15 +3485,15 @@
       },
       sw: {
         eyebrow: "學生真實作業", title: "真實的作業與 TOPIK 寫作筆記，都是學生親筆寫的。",
-        sub: "1:1 課程中學生實際交來的作業——時事作文、TOPIK II 53 題稿紙作答，還有老師紅筆批改的 54 題論說文。點選照片就能放大細看。",
-        badge: "6 張 · 真實手寫",
+        sub: "※ 以下照片皆為學生親筆提交的「批改前原稿」。老師親自逐句審閱後，會再透過私人訊息或電子郵件另行寄出詳細回饋與修改版本。",
+        badge: "批改前原稿 · 6 張",
         note: "以上都是 Withmate 學生在 1:1 課程中實際交過的作業，姓名與個人資料都已移除；沒有模擬照，也沒有代寫的評語。",
         cta1: "詢問 25 分鐘免費體驗", cta2: "免費韓語程度測驗",
         close: "關閉", prev: "上一張", next: "下一張", lb: "學生作業 — 放大檢視",
         c1tag: "TOPIK II · 53 題 · 第 109 屆", c1t: "TOPIK II 53 題稿紙作答（第 109 屆）",
         c1d: "「韓國食品研究所 寵物食品銷售額變化」——實際寫在韓文原稿紙上的手寫答案。",
-        c2tag: "TOPIK II · 54 題論說文", c2t: "54 題論說文・老師批改痕跡",
-        c2d: "以「成功」為題、引用 NVIDIA 黃仁勳為例的論說文——紅筆批改的痕跡原樣保留。",
+        c2tag: "TOPIK II · 54 題論說文", c2t: "54 題論說文 — 學生原稿",
+        c2d: "以「成功」為題、引用 NVIDIA 黃仁勳為例的 54 題論說文原稿——維持學生提交時的原樣。",
         c3tag: "TOPIK II · 53 題公式", c3t: "53 題核心公式手寫筆記",
         c3d: "①介紹資料 ②寫第一個圖 ③寫第二個圖 ④原因／影響／解決方法 ⑤結尾——附中文說明的 53 題公式筆記。",
         c4tag: "時事寫作", c4t: "社會議題：獨居老人與老年貧窮",
@@ -3333,6 +3503,23 @@
         c6tag: "TOPIK II · 53 題", c6t: "TOPIK II 53 題稿紙作答：信用卡使用現況",
         c6d: "依序說明支出項目、持有張數與使用原因的圖表描述練習。"
       },
+      rc: {
+        eyebrow: "真實 1:1 課堂", title: "真實的 Withmate 1:1 線上課程——鏡頭與畫面分享，原樣呈現。",
+        sub: "這是實際 Withmate 1:1 課程的片段：鏡頭前的老師，以及上課時用藍筆親手批改的 TOPIK 閱讀文章與圖片題畫面分享。所有照片都不會出現學生的臉、姓名或個人資料。",
+        badge: "4 張 · 真實課堂",
+        note: "照片全部來自真實的 Withmate 1:1 課程。鏡頭照片只裁切保留老師的畫面，學生一側完全不會出現；畫面分享中的學生縮圖已做模糊處理。學生的臉與姓名在任何地方都看不見。",
+        cta1: "詢問 1:1 課程", cta2: "免費韓語程度測驗",
+        close: "關閉", prev: "上一張", next: "下一張", lb: "真實 1:1 課堂 — 放大檢視",
+        c1tag: "1:1 直播 · 老師鏡頭", c1t: "整堂課都開著的老師鏡頭",
+        c1d: "1:1 課程以 Zoom・VooV 即時進行，老師的鏡頭全程開著，你一開口就能立刻修正發音、語調與說法。",
+        c2tag: "1:1 直播 · 老師鏡頭", c2t: "不是預錄影片，是面對面的即時回饋",
+        c2d: "每次回答都立刻換成自然的韓語說法回給你；一時卡住，也能用中文或英文接一下再繼續。",
+        c3tag: "畫面分享 · TOPIK 閱讀", c3t: "TOPIK 閱讀文章，用藍筆逐字批改",
+        c3d: "一起看課本畫面，把關鍵單字和文法圈起來、畫底線，筆記直接寫在文章上。",
+        c4tag: "畫面分享 · 圖片題", c4t: "圖片題，一個選項一個選項一起確認",
+        c4d: "哪一位給人的印象最好、為什麼——每個選項的線索都圈起來，決定答案的關鍵字就寫在旁邊。"
+      },
+
       rv: {
         eyebrow: "學員評價", title: "真實的學生，真實的進步。",
         sub: "實際學員的真實評價，為保護隱私已匿名處理。",
@@ -3541,15 +3728,15 @@
       },
       sw: {
         eyebrow: "学生真实作业", title: "真实的作业与 TOPIK 写作笔记，都是学生亲笔写的。",
-        sub: "1:1 课程中学生实际交来的作业——时事作文、TOPIK II 53 题原稿纸作答，还有老师红笔批改的 54 题论述文。点击照片就能放大细看。",
-        badge: "6 张 · 真实手写",
+        sub: "※ 以下照片均为学生亲笔书写并提交的「批改前原稿」。老师亲自逐句审阅后，会再通过私人消息或电子邮件另行发出详细反馈与修改版本。",
+        badge: "批改前原稿 · 6 张",
         note: "以上都是 Withmate 学生在 1:1 课程中实际交过的作业，姓名与个人资料都已移除；没有摆拍照，也没有代写的评语。",
         cta1: "咨询 25 分钟免费体验", cta2: "免费韩语水平测试",
         close: "关闭", prev: "上一张", next: "下一张", lb: "学生作业 — 放大查看",
         c1tag: "TOPIK II · 53 题 · 第 109 届", c1t: "TOPIK II 53 题原稿纸作答（第 109 届）",
         c1d: "“韩国食品研究所 宠物食品销售额变化”——实际写在韩文原稿纸上的手写答案。",
-        c2tag: "TOPIK II · 54 题论述文", c2t: "54 题论述文・老师批改痕迹",
-        c2d: "以“成功”为题、引用 NVIDIA 黄仁勋为例的论述文——红笔批改的痕迹原样保留。",
+        c2tag: "TOPIK II · 54 题论述文", c2t: "54 题论述文 — 学生原稿",
+        c2d: "以“成功”为题、引用 NVIDIA 黄仁勋为例的 54 题论述文原稿——保持学生提交时的原样。",
         c3tag: "TOPIK II · 53 题公式", c3t: "53 题核心公式手写笔记",
         c3d: "①介绍资料 ②写第一个图 ③写第二个图 ④原因／影响／解决方法 ⑤结尾——附中文说明的 53 题公式笔记。",
         c4tag: "时事写作", c4t: "社会议题：独居老人与老年贫困",
@@ -3559,6 +3746,23 @@
         c6tag: "TOPIK II · 53 题", c6t: "TOPIK II 53 题原稿纸作答：信用卡使用现状",
         c6d: "依次说明支出项目、持有张数与使用原因的图表描述练习。"
       },
+      rc: {
+        eyebrow: "真实 1:1 课堂", title: "真实的 Withmate 1:1 线上课程——镜头与屏幕分享，原样呈现。",
+        sub: "这是实际 Withmate 1:1 课程的片段：镜头前的老师，以及上课时用蓝笔亲手批改的 TOPIK 阅读文章与图片题屏幕分享。所有照片都不会出现学生的脸、姓名或个人资料。",
+        badge: "4 张 · 真实课堂",
+        note: "照片全部来自真实的 Withmate 1:1 课程。镜头照片只裁剪保留老师的画面，学生一侧完全不会出现；屏幕分享中的学生缩略图已做模糊处理。学生的脸与姓名在任何地方都看不见。",
+        cta1: "咨询 1:1 课程", cta2: "免费韩语水平测试",
+        close: "关闭", prev: "上一张", next: "下一张", lb: "真实 1:1 课堂 — 放大查看",
+        c1tag: "1:1 直播 · 老师镜头", c1t: "整节课都开着的老师镜头",
+        c1d: "1:1 课程通过 Zoom・VooV 实时进行，老师的镜头全程开着，你一开口就能立刻纠正发音、语调和说法。",
+        c2tag: "1:1 直播 · 老师镜头", c2t: "不是录播视频，是面对面的实时反馈",
+        c2d: "每次回答都立刻换成自然的韩语说法回给你；一时卡住，也能用中文或英文接一下再继续。",
+        c3tag: "屏幕分享 · TOPIK 阅读", c3t: "TOPIK 阅读文章，用蓝笔逐字批改",
+        c3d: "一起看教材画面，把关键词汇和语法圈起来、画下划线，笔记直接写在文章上。",
+        c4tag: "屏幕分享 · 图片题", c4t: "图片题，一个选项一个选项一起确认",
+        c4d: "哪一位给人印象最好、为什么——每个选项的线索都圈起来，决定答案的关键词就写在旁边。"
+      },
+
       rv: {
         eyebrow: "学员评价", title: "真实的学生，真实的进步。",
         sub: "实际学员的真实评价，为保护隐私已匿名处理。",
@@ -3767,15 +3971,15 @@
       },
       sw: {
         eyebrow: "Bài làm thật của học viên", title: "Bài tập về nhà và ghi chú viết TOPIK từ lớp học thật",
-        sub: "Bài làm học viên thực sự nộp trong các buổi học 1:1: bài luận thời sự, bài làm TOPIK II câu 53 trên giấy thi, và bài luận câu 54 có bút đỏ chữa bài. Chạm vào ảnh để xem phóng to.",
-        badge: "6 trang · chữ viết tay thật",
+        sub: "※ Tất cả ảnh bên dưới đều là bản viết tay gốc của học viên, trước khi được chữa. Sau khi giáo viên trực tiếp xem xét từng bài, nhận xét chi tiết và bản đã chỉnh sửa sẽ được gửi riêng qua tin nhắn cá nhân hoặc email.",
+        badge: "Bản gốc trước khi chữa · 6 trang",
         note: "Đây là bài tập thật được học viên Withmate nộp trong lớp 1:1. Tên và thông tin cá nhân đã được xóa; không có ảnh dàn dựng hay lời nhận xét tự viết.",
         cta1: "Hỏi về buổi học thử miễn phí 25 phút", cta2: "Bài kiểm tra trình độ tiếng Hàn miễn phí",
         close: "Đóng", prev: "Ảnh trước", next: "Ảnh sau", lb: "Bài làm học viên — xem phóng to",
         c1tag: "TOPIK II · Câu 53 · Kỳ 109", c1t: "Bài làm TOPIK II câu 53 (kỳ 109)",
         c1d: "“Doanh thu thức ăn cho thú cưng của Viện Nghiên cứu Thực phẩm Hàn Quốc” — viết tay trên giấy thi 원고지 chuẩn.",
-        c2tag: "TOPIK II · Câu 54 luận", c2t: "Bài luận câu 54 · có bút đỏ chữa bài",
-        c2d: "Bài luận về “thành công” với ví dụ tổng giám đốc NVIDIA Jensen Huang — giữ nguyên dấu chữa bằng bút đỏ của giáo viên.",
+        c2tag: "TOPIK II · Câu 54 luận", c2t: "Bài luận câu 54 — bản gốc của học viên",
+        c2d: "Bản thảo bài luận câu 54 về “thành công” với ví dụ tổng giám đốc NVIDIA Jensen Huang — giữ nguyên như lúc học viên nộp.",
         c3tag: "TOPIK II · Công thức câu 53", c3t: "Ghi chú công thức câu 53 viết tay",
         c3d: "①giới thiệu dữ liệu ②biểu đồ thứ nhất ③biểu đồ thứ hai ④nguyên nhân / ảnh hưởng / cách giải quyết ⑤kết bài — sổ tay công thức câu 53 có chú thích tiếng Trung.",
         c4tag: "Bài luận thời sự", c4t: "Vấn đề xã hội: người cao tuổi sống một mình & nghèo đói tuổi già",
@@ -3785,6 +3989,23 @@
         c6tag: "TOPIK II · Câu 53", c6t: "Bài làm TOPIK II câu 53: tình hình sử dụng thẻ tín dụng",
         c6d: "Luyện mô tả biểu đồ: hạng mục chi tiêu, số thẻ sở hữu và lý do sử dụng."
       },
+      rc: {
+        eyebrow: "Lớp 1:1 thật", title: "Một buổi học 1:1 của Withmate trông như thế nào — qua camera và màn hình chia sẻ.",
+        sub: "Những khoảnh khắc thật trong lớp 1:1 của Withmate: giáo viên trước camera, và màn hình chia sẻ bài đọc hiểu TOPIK cùng câu hỏi hình ảnh được chữa trực tiếp bằng bút xanh trong giờ học. Không bức ảnh nào có gương mặt, tên hay thông tin cá nhân của học viên.",
+        badge: "4 ảnh · lớp học thật",
+        note: "Chụp từ các lớp 1:1 thật của Withmate. Ảnh camera chỉ giữ khung hình của chính giáo viên, phần học viên đã bị cắt bỏ hoàn toàn; ảnh chia sẻ màn hình đã làm mờ khung thu nhỏ của học viên. Không nơi nào nhìn thấy gương mặt hay tên học viên.",
+        cta1: "Hỏi về lớp 1:1", cta2: "Bài kiểm tra trình độ tiếng Hàn miễn phí",
+        close: "Đóng", prev: "Ảnh trước", next: "Ảnh sau", lb: "Lớp 1:1 thật — xem phóng to",
+        c1tag: "1:1 trực tiếp · camera giáo viên", c1t: "Camera giáo viên luôn bật suốt buổi học",
+        c1d: "Lớp 1:1 diễn ra trực tiếp trên Zoom hoặc VooV; camera giáo viên luôn mở nên phát âm, ngữ điệu và cách diễn đạt được sửa ngay lúc bạn nói.",
+        c2tag: "1:1 trực tiếp · camera giáo viên", c2t: "Phản hồi trực tiếp, không phải video quay sẵn",
+        c2d: "Mỗi câu trả lời được đổi ngay sang cách nói tự nhiên của người Hàn; khi bí từ, giáo viên chuyển nhanh sang tiếng Trung hoặc tiếng Anh rồi học tiếp.",
+        c3tag: "Chia sẻ màn hình · đọc hiểu TOPIK", c3t: "Bài đọc TOPIK, chữa từng từ bằng bút xanh",
+        c3d: "Cùng xem trang giáo trình được chia sẻ: khoanh, gạch chân từ vựng và ngữ pháp chính, ghi chú thẳng lên bài đọc.",
+        c4tag: "Chia sẻ màn hình · câu hỏi hình ảnh", c4t: "Câu hỏi hình ảnh, xem từng đáp án cùng nhau",
+        c4d: "Ai gây ấn tượng tốt nhất và vì sao — giáo viên khoanh gợi ý trong từng đáp án và ghi từ quyết định ngay bên cạnh."
+      },
+
       rv: {
         eyebrow: "Đánh giá học viên", title: "Học viên thật, tiến bộ thật.",
         sub: "Đánh giá thật từ học viên, đã ẩn danh để bảo vệ quyền riêng tư.",
@@ -3993,15 +4214,15 @@
       },
       sw: {
         eyebrow: "生徒の実際の課題", title: "実際のレッスンで書かれた宿題とTOPIK作文ノート",
-        sub: "1対1レッスンで生徒が実際に提出した課題です。時事エッセイ、TOPIK II 53番の原稿用紙解答、先生の添削が入った54番の作文まで——写真をタップすると大きく見られます。",
-        badge: "6枚 · 本物の手書き",
+        sub: "※ 下の写真はすべて、生徒が自分で書いて提出した「添削前の原本」です。講師が一つひとつ直接確認したうえで、詳しいフィードバックと修正版を個別メッセージまたはメールで別途お送りします。",
+        badge: "添削前の原本・6枚",
         note: "Jun先生の1対1レッスンで生徒が実際に提出した宿題です。名前と個人情報はすべて削除しており、演出した写真や作り話の感想はありません。",
         cta1: "25分無料体験を問い合わせる", cta2: "無料韓国語レベルテスト",
         close: "閉じる", prev: "前の写真", next: "次の写真", lb: "生徒の課題 — 拡大表示",
         c1tag: "TOPIK II・53番・第109回", c1t: "TOPIK II 53番 原稿用紙の解答（第109回）",
         c1d: "「韓国食品研究所 ペットフード販売額の変化」——実際の原稿用紙に手書きした解答。",
-        c2tag: "TOPIK II・54番 作文", c2t: "54番 作文・先生の添削入り",
-        c2d: "「成功」をテーマにNVIDIAのジェンスン・フアンを例に挙げた作文——赤ペンの添削跡もそのまま。",
+        c2tag: "TOPIK II・54番 作文", c2t: "54番 作文 — 生徒の原本",
+        c2d: "「成功」をテーマにNVIDIAのジェンスン・フアンを例に挙げた54番の作文原本——提出時のまま。",
         c3tag: "TOPIK II・53番 公式", c3t: "53番 核心公式の手書きノート",
         c3d: "①資料の紹介 ②1つ目のグラフ ③2つ目のグラフ ④原因・影響・解決策 ⑤まとめ——中国語の説明付きでまとめた53番の公式ノート。",
         c4tag: "時事エッセイ", c4t: "社会問題：独居老人と高齢者の貧困",
@@ -4011,6 +4232,23 @@
         c6tag: "TOPIK II・53番", c6t: "TOPIK II 53番 原稿用紙の解答：クレジットカード利用状況",
         c6d: "支出項目・保有枚数・利用理由を順に説明するグラフ記述の練習。"
       },
+      rc: {
+        eyebrow: "実際の 1:1 レッスン", title: "Withmate の 1:1 レッスンの実際の様子——カメラと画面共有をそのまま。",
+        sub: "実際の Withmate 1:1 レッスンのひとコマです。カメラに向かう講師、そして授業中に青ペンで直接書き込む TOPIK 読解の文章とイラスト問題の画面共有。どの写真にも生徒の顔・名前・個人情報は映っていません。",
+        badge: "4枚 · 実際のレッスン",
+        note: "実際の Withmate 1:1 レッスンから撮った写真です。カメラ写真は講師の枠だけを切り出して生徒側は全く映さず、画面共有写真は生徒のサムネイルをぼかしています。生徒の顔と名前はどこにも写っていません。",
+        cta1: "1:1 レッスンを相談する", cta2: "無料韓国語レベルテスト",
+        close: "閉じる", prev: "前の写真", next: "次の写真", lb: "実際の 1:1 レッスン — 拡大表示",
+        c1tag: "1:1 ライブ · 講師カメラ", c1t: "レッスン中ずっと映る講師のカメラ",
+        c1d: "1:1 レッスンは Zoom・VooV でリアルタイムに行い、講師のカメラは常にオン。発音・イントネーション・言い回しを、話したその場で直します。",
+        c2tag: "1:1 ライブ · 講師カメラ", c2t: "録画動画ではなく、顔を合わせたリアルタイムのフィードバック",
+        c2d: "答えるたびに自然な韓国語の言い回しにすぐ言い換えて返します。言葉に詰まったら少しだけ中国語や英語に切り替えて進みます。",
+        c3tag: "画面共有 · TOPIK 読解", c3t: "TOPIK 読解の文章を、青ペンで一語ずつ添削",
+        c3d: "教材の画面を共有したまま、大切な単語や文法を丸で囲んだり下線を引いたり、メモを直接文章に書き込みます。",
+        c4tag: "画面共有 · イラスト問題", c4t: "イラスト問題を、選択肢ごとに一緒に確認",
+        c4d: "誰が一番印象が良いか、その理由は何か——選択肢ごとに手がかりを丸で囲み、答えの決め手の単語を横に書いていきます。"
+      },
+
       rv: {
         eyebrow: "受講生の声", title: "本当の受講生、本当の成長。",
         sub: "実際の受講生によるレビューです。プライバシー保護のため匿名にしています。",
@@ -4219,15 +4457,15 @@
       },
       sw: {
         eyebrow: "실제 학생 과제", title: "실제 수업에서 나온 숙제와 TOPIK 쓰기 노트",
-        sub: "1:1 수업에서 학생들이 실제로 제출한 과제입니다. 시사 에세이, TOPIK II 53번 원고지 답안, 선생님 첨삭이 들어간 54번 논술까지 — 사진을 누르면 크게 볼 수 있어요.",
-        badge: "6장 · 실제 손글씨",
+        sub: "※ 아래 사진은 모두 학생이 직접 손으로 써서 제출한 '첨삭 전 원본'입니다. 선생님이 하나씩 직접 검토한 뒤, 개인 메시지나 이메일로 상세 피드백과 수정본을 별도로 보내드립니다.",
+        badge: "첨삭 전 원본 · 6장",
         note: "인준 선생님의 1:1 수업에서 학생들이 실제로 제출한 숙제입니다. 이름과 개인정보는 모두 지웠고, 지어낸 후기나 연출한 사진은 없습니다.",
         cta1: "25분 무료 체험 문의", cta2: "무료 한국어 레벨 테스트",
         close: "닫기", prev: "이전 사진", next: "다음 사진", lb: "학생 과제 — 크게 보기",
         c1tag: "TOPIK II · 53번 · 제109회", c1t: "TOPIK II 53번 원고지 답안 (제109회)",
         c1d: "‘한국식품연구소 반려동물 식품 판매액 변화’ — 실제 원고지에 손으로 쓴 답안.",
-        c2tag: "TOPIK II · 54번 논술", c2t: "54번 논술 · 선생님 첨삭 반영",
-        c2d: "‘성공’을 주제로 엔비디아 젠슨 황 사례를 든 논술 — 빨간 펜 첨삭 흔적까지 그대로.",
+        c2tag: "TOPIK II · 54번 논술", c2t: "54번 논술 — 학생 원본 답안",
+        c2d: "‘성공’을 주제로 엔비디아 젠슨 황 사례를 든 54번 논술 원본 — 제출한 그대로.",
         c3tag: "TOPIK II · 53번 공식", c3t: "53번 핵심 공식 손글씨 노트",
         c3d: "①내용 소개 ②첫 번째 그래프 ③두 번째 그래프 ④원인·영향·해결 방법 ⑤마무리 — 중국어 설명과 함께 정리한 53번 공식 노트.",
         c4tag: "시사 에세이", c4t: "사회 이슈: 독거노인과 노년 빈곤",
@@ -4237,6 +4475,23 @@
         c6tag: "TOPIK II · 53번", c6t: "TOPIK II 53번 원고지 답안: 신용 카드 사용 현황",
         c6d: "지출 항목, 보유 개수, 이용 이유를 차례로 설명한 그래프 묘사 연습."
       },
+      rc: {
+        eyebrow: "실제 1:1 수업", title: "실제 위드메이트 1:1 수업 — 카메라와 화면 공유 그대로.",
+        sub: "실제 위드메이트 1:1 수업의 순간들입니다. 카메라 앞의 선생님, 그리고 수업 중 파란 펜으로 직접 첨삭한 TOPIK 읽기 지문과 그림 문제 화면 공유입니다. 학생의 얼굴·이름·개인정보는 사진 어디에도 나오지 않습니다.",
+        badge: "실제 수업 사진 4장",
+        note: "실제 위드메이트 1:1 수업에서 나온 사진입니다. 카메라 사진은 선생님 타일만 잘라내 학생 쪽은 아예 나오지 않고, 화면 공유 사진은 학생 썸네일을 블러 처리했습니다. 학생의 얼굴과 이름은 어디에도 보이지 않습니다.",
+        cta1: "1:1 수업 상담하기", cta2: "무료 한국어 레벨 테스트",
+        close: "닫기", prev: "이전 사진", next: "다음 사진", lb: "실제 1:1 수업 — 크게 보기",
+        c1tag: "1:1 실시간 · 선생님 카메라", c1t: "수업 내내 켜져 있는 선생님 카메라",
+        c1d: "1:1 수업은 Zoom·VooV로 실시간 진행하고, 선생님 카메라가 계속 켜져 있어 말하는 순간마다 발음·억양·표현을 바로잡습니다.",
+        c2tag: "1:1 실시간 · 선생님 카메라", c2t: "녹화 영상이 아닌, 얼굴 맞댄 실시간 피드백",
+        c2d: "답할 때마다 자연스러운 원어민 표현으로 바로 돌려주고, 말문이 막히면 잠깐 중국어나 영어로 바꿔 이어 갑니다.",
+        c3tag: "화면 공유 · TOPIK 읽기", c3t: "TOPIK 읽기 지문, 파란 펜으로 한 단어씩 첨삭",
+        c3d: "교재 화면을 함께 보며 핵심 어휘와 문법에 동그라미·밑줄을 치고, 메모를 지문 위에 바로 적어 넣습니다.",
+        c4tag: "화면 공유 · 그림 문제", c4t: "그림 문제, 보기 하나씩 함께 확인",
+        c4d: "누가 가장 인상이 좋은지, 이유는 무엇인지 — 보기마다 단서에 동그라미를 치고 정답을 가르는 단어를 옆에 적어 둡니다."
+      },
+
       rv: {
         eyebrow: "수강생 후기", title: "실제 학생, 실제 변화.",
         sub: "실제 수강생의 후기입니다. 개인정보 보호를 위해 익명 처리했습니다.",
@@ -5002,6 +5257,52 @@
     if (e.target.closest("[data-sw-close]")) { close(); return; }
     if (e.target.closest("[data-sw-prev]")) { show(cur - 1); return; }
     if (e.target.closest("[data-sw-next]")) { show(cur + 1); return; }
+    var img = e.target.closest(".sw-lb-slide img");
+    if (img) { var sl = img.closest(".sw-lb-slide"); if (sl) sl.classList.toggle("is-zoomed"); }
+  });
+  document.addEventListener("keydown", function(e){
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
+})();
+</script>
+<script>
+(function(){
+  var lb = document.getElementById("rcLb");
+  if (!lb) return;
+  var slides = Array.prototype.slice.call(lb.querySelectorAll("[data-rc-slide]"));
+  if (!slides.length) return;
+  var stage = lb.querySelector(".sw-lb-stage");
+  var countEl = document.getElementById("rcLbCount");
+  var cur = 0, lastFocus = null;
+  function show(i){
+    cur = ((i % slides.length) + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.hidden = k !== cur; s.classList.remove("is-zoomed"); });
+    if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+    if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+  }
+  function open(i){
+    lastFocus = document.activeElement;
+    show(i);
+    lb.hidden = false;
+    document.body.classList.add("sw-lb-open");
+    var x = lb.querySelector(".sw-lb-x");
+    if (x) x.focus();
+  }
+  function close(){
+    lb.hidden = true;
+    document.body.classList.remove("sw-lb-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-rc-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){ open(parseInt(btn.getAttribute("data-rc-open"), 10) || 0); });
+  });
+  lb.addEventListener("click", function(e){
+    if (e.target.closest("[data-rc-close]")) { close(); return; }
+    if (e.target.closest("[data-rc-prev]")) { show(cur - 1); return; }
+    if (e.target.closest("[data-rc-next]")) { show(cur + 1); return; }
     var img = e.target.closest(".sw-lb-slide img");
     if (img) { var sl = img.closest(".sw-lb-slide"); if (sl) sl.classList.toggle("is-zoomed"); }
   });
