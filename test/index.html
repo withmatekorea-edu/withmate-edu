@@ -352,6 +352,22 @@
     .flow-trial-btn{font-size:15px}
   }
 
+  /* ---------- result coupon (TEST10) ---------- */
+  .coupon-card{position:relative;margin-top:14px;padding:18px 18px 16px;border-radius:24px;border:1.5px dashed rgba(184,151,88,.85);background:linear-gradient(135deg,#FCF8EE 0%,#F7EFDD 55%,#F1E4C8 100%);box-shadow:0 16px 34px -24px rgba(184,151,88,.55),0 2px 6px rgba(22,63,51,.04);overflow:hidden}
+  .coupon-card::after{content:"";position:absolute;right:-46px;top:-56px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(184,151,88,.26), rgba(184,151,88,0) 70%);pointer-events:none}
+  .coupon-card .cp-kicker{position:relative;z-index:1;margin:0 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold-deep)}
+  .coupon-card .cp-title{position:relative;z-index:1;margin:0 0 5px;font-size:19px;line-height:1.32;font-weight:800;letter-spacing:-.02em;color:var(--forest-deep)}
+  .coupon-card .cp-desc{position:relative;z-index:1;margin:0 0 12px;font-size:13.5px;line-height:1.6;font-weight:600;color:#3A3324}
+  .cp-code-row{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cp-code{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:12px;border:1.5px dashed var(--gold-deep);background:rgba(255,255,255,.74);font-family:var(--mono);font-size:20px;font-weight:800;letter-spacing:.12em;color:var(--forest-deep);line-height:1.1}
+  .cp-copy{background:rgba(255,255,255,.74)}
+  .coupon-card .cp-note{position:relative;z-index:1;margin:10px 0 0;font-size:11.5px;line-height:1.55;color:#7A6A45}
+  .coupon-card .cp-go{position:relative;z-index:1;margin-top:14px}
+  @media (max-width:400px){
+    .coupon-card .cp-title{font-size:17.5px}
+    .cp-code{font-size:18px;padding:8px 13px}
+  }
+
   /* ---------- desktop ---------- */
   @media (min-width:640px){
     .wrap{padding:0 22px}
@@ -446,12 +462,12 @@
 
 <noscript><div class="wrap"><p>This diagnostic needs JavaScript. Please enable JavaScript to take the test.</p></div></noscript>
 
-<script src="lang/en.js"></script>
-<script src="lang/ko.js"></script>
-<script src="lang/zh-Hant.js"></script>
-<script src="lang/zh-Hans.js"></script>
-<script src="lang/ja.js"></script>
-<script src="lang/vi.js"></script>
-<script src="app.js"></script>
+<script src="lang/en.js?v=20261228"></script>
+<script src="lang/ko.js?v=20261228"></script>
+<script src="lang/zh-Hant.js?v=20261228"></script>
+<script src="lang/zh-Hans.js?v=20261228"></script>
+<script src="lang/ja.js?v=20261228"></script>
+<script src="lang/vi.js?v=20261228"></script>
+<script src="app.js?v=20261228"></script>
 </body>
 </html>

@@ -283,6 +283,36 @@
       + '</div></div>';
   }
 
+  function couponCardHTML(kind, u, lang) {
+    var ql = encodeURIComponent(lang);
+    return '<div class="card coupon-card fade-in" data-coupon="TEST10">'
+      + '<p class="cp-kicker">' + esc(u.couponKicker) + '</p>'
+      + '<h3 class="cp-title">' + esc(u.couponTitle) + '</h3>'
+      + '<p class="cp-desc">' + esc(u.couponDesc) + '</p>'
+      + '<div class="cp-code-row">'
+      + '<span class="cp-code" id="' + kind + 'CouponCode">TEST10</span>'
+      + '<button type="button" class="chip-btn cp-copy" id="' + kind + 'CouponCopy">' + copySvg() + '<span>' + esc(u.couponCopy) + '</span></button>'
+      + '</div>'
+      + '<p class="cp-note">' + esc(u.couponNote) + '</p>'
+      + '<a class="btn btn-primary cp-go" href="/book/?coupon=TEST10&lang=' + ql + '" data-cta="coupon">' + esc(u.couponCta) + arrowSvg() + '</a>'
+      + '</div>';
+  }
+  function bindCouponCopy(kind) {
+    var btn = el(kind + 'CouponCopy');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      copyToClipboard('TEST10').then(function () {
+        toast(U().copied);
+        var sp = btn.querySelector('span');
+        if (sp && !btn.dataset.orig) { btn.dataset.orig = sp.textContent; }
+        btn.classList.add('ok');
+        if (sp) sp.textContent = U().copied;
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { btn.classList.remove('ok'); if (sp && btn.dataset.orig) sp.textContent = btn.dataset.orig; btn.dataset.orig = ''; }, 2200);
+      }).catch(function () { toast(U().copyFail); });
+    });
+  }
+
   function routineHTML(arr) {
     return '<div class="routine">' + arr.map(function (row) {
       return '<div class="routine-row"><span class="tm">' + esc(row[0]) + '</span><span class="tx">' + esc(row[1]) + '</span></div>';
@@ -430,6 +460,7 @@
       + '<div class="res-grid">' + radarCard + '</div>'
       + '<div class="res-body">' + body + '</div>'
       + ctaHTML('p', u, lang)
+      + couponCardHTML('p', u, lang)
       + '<p class="disclaimer">' + esc(u.disclaimerP) + '</p>'
       + '</div>';
   }
@@ -465,6 +496,7 @@
       });
     });
     bindResultActions('p', personaCopyText, renderPersonaCard, function () { state.persona = { screen: 'intro', idx: 0, answers: blank(), busy: false }; renderPersona(); scrollToEl(el('panel-persona')); });
+    bindCouponCopy('p');
   }
 
   /* ---------------- level ---------------- */
@@ -563,6 +595,7 @@
       + (advice ? '<div class="res-body">' + advice + '</div>' : '')
       + '<div class="res-body">' + review + '</div>'
       + ctaHTML('l', u, lang)
+      + couponCardHTML('l', u, lang)
       + '<p class="disclaimer">' + esc(u.disclaimerL) + '</p>'
       + '</div>';
   }
@@ -598,6 +631,7 @@
       });
     });
     bindResultActions('l', levelCopyText, renderLevelCard, function () { state.level = { screen: 'intro', idx: 0, answers: blank(), busy: false }; renderLevel(); scrollToEl(el('panel-level')); });
+    bindCouponCopy('l');
   }
 
   /* ---------------- copy / download / retry bindings ---------------- */
