@@ -180,16 +180,52 @@
   .sns-arrow{flex:0 0 auto;width:18px;height:18px;color:#9BA39E;stroke-width:1.8;transition:color .2s ease,transform .2s ease}
   .sns:hover .sns-arrow{color:var(--forest);transform:translateX(2px)}
 
-  /* WITHMATE KOREA quiet link */
-  .korea-link{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    margin-top:14px;padding:10px 6px;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--muted);
-    transition:color .2s ease;
+  /* WITHMATE KOREA concierge card — sister service, visually distinct from KOREAN (charcoal + champagne gold) */
+  .korea-divider{display:flex;align-items:center;gap:12px;margin:22px 4px 12px}
+  .korea-divider::before,.korea-divider::after{
+    content:"";height:1px;flex:1 1 auto;min-width:0;
+    background:linear-gradient(90deg,rgba(201,169,110,0),rgba(201,169,110,.55));
   }
-  .korea-link strong{font-weight:600;color:var(--ink);letter-spacing:.12em;font-size:11px;text-transform:uppercase}
-  .korea-link .icon{width:13px;height:13px;stroke-width:1.7;color:var(--gold)}
-  .korea-link:hover{color:var(--forest)}
-  .korea-link:hover strong{color:var(--forest)}
+  .korea-divider::after{transform:scaleX(-1)}
+  .korea-divider i{
+    display:block;flex:0 0 auto;width:6px;height:6px;transform:rotate(45deg);
+    border:1px solid rgba(201,169,110,.9);background:rgba(201,169,110,.2);
+  }
+  .korea-card{
+    position:relative;display:block;overflow:hidden;
+    padding:13px 16px 14px;border-radius:16px;
+    background:linear-gradient(155deg,#1A212C 0%,#0F141C 100%);
+    border:1px solid rgba(201,169,110,.45);color:#F4EFE4;
+    box-shadow:0 16px 32px -24px rgba(11,13,16,.7),0 2px 6px rgba(20,24,22,.05);
+    transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+  }
+  .korea-card::before{
+    content:"";position:absolute;inset:4px;border:1px solid rgba(201,169,110,.16);border-radius:12px;pointer-events:none;
+  }
+  .korea-card:hover{border-color:rgba(201,169,110,.82);box-shadow:0 20px 36px -22px rgba(11,13,16,.78),0 2px 6px rgba(20,24,22,.05)}
+  .korea-card:active{transform:scale(.992)}
+  .korea-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .korea-kicker{
+    display:inline-flex;align-items:center;gap:8px;min-width:0;
+    font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;color:#D8BE8A;
+  }
+  .korea-kicker::before{
+    content:"";flex:0 0 auto;width:5px;height:5px;transform:rotate(45deg);
+    border:1px solid #C9A96E;background:rgba(201,169,110,.25);
+  }
+  .korea-linkgo{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;
+    font-size:9.5px;font-weight:500;letter-spacing:.03em;line-height:1;color:rgba(244,239,228,.55);
+  }
+  .korea-linkgo .icon{width:12px;height:12px;stroke-width:1.9;color:#D8BE8A;transition:transform .2s ease}
+  .korea-card:hover .korea-linkgo .icon{transform:translate(1.5px,-1.5px)}
+  .korea-title{margin-top:6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;line-height:1.25}
+  .korea-name{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#D8BE8A}
+  .korea-dot{font-size:12px;font-weight:500;color:rgba(216,190,138,.55)}
+  .korea-role{font-size:15px;font-weight:700;letter-spacing:.01em;color:#F7F3EA}
+  .korea-desc{margin-top:4px;font-size:11.5px;font-weight:400;line-height:1.5;letter-spacing:.01em;color:rgba(244,239,228,.68)}
+  html:is([lang="ko"],[lang="zh-Hant"]) .korea-kicker{letter-spacing:.1em}
+  html:is([lang="ko"],[lang="zh-Hant"]) .korea-desc{word-break:keep-all;overflow-wrap:anywhere}
 
   footer{margin-top:18px;text-align:center;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8A928D}
 
@@ -198,6 +234,10 @@
     .brand{font-size:26px}
     .site-card{padding:24px 20px 20px}
     .sns{padding:12px 13px 12px 11px;gap:11px}
+    .korea-card{padding:13px 14px 14px}
+    .korea-top{gap:8px}
+    .korea-kicker{font-size:9px;letter-spacing:.1em;gap:7px}
+    .korea-linkgo{font-size:9px;letter-spacing:.01em;gap:3px}
   }
   @media (min-width:640px){
     .wrap{padding-top:20px}
@@ -317,11 +357,18 @@
       </a>
     </nav>
 
-    <!-- WITHMATE KOREA secondary -->
-    <a class="korea-link" href="https://withmatekorea.com/" target="_blank" rel="noopener"
-       data-i18n-aria="koreaAria" aria-label="WITHMATE KOREA — withmatekorea.com">
-      <span><strong>WITHMATE KOREA</strong> · withmatekorea.com</span>
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    <!-- WITHMATE KOREA — sister concierge service (separate brand from WITHMATE KOREAN) -->
+    <div class="korea-divider" aria-hidden="true"><i></i></div>
+    <a class="korea-card" id="korea-card" href="https://withmatekorea.com/?lang=en" target="_blank" rel="noopener"
+       data-i18n-aria="koreaAria" aria-label="WITHMATE KOREA — concierge help in Korea · withmatekorea.com">
+      <span class="korea-top">
+        <span class="korea-kicker" data-i18n="koreaKicker">NEED HELP IN KOREA?</span>
+        <span class="korea-linkgo" aria-hidden="true">withmatekorea.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+      <span class="korea-title">
+        <span class="korea-name">WITHMATE KOREA</span> <span class="korea-dot" aria-hidden="true">·</span> <span class="korea-role" data-i18n="koreaRole">Concierge</span>
+      </span>
+      <span class="korea-desc" data-i18n="koreaDesc">Lost items · Bookings · Hospital · Delivery</span>
     </a>
   </main>
 
@@ -341,7 +388,11 @@
       siteAria: "Visit the official WITHMATE KOREAN site — withmatekorean.com",
       followLabel: "FOLLOW",
       socialAria: "Social channels",
-      koreaAria: "WITHMATE KOREA — withmatekorea.com",
+      koreaAria: "WITHMATE KOREA — concierge help in Korea · withmatekorea.com",
+      koreaKicker: "NEED HELP IN KOREA?",
+      koreaRole: "Concierge",
+      koreaDesc: "Lost items · Bookings · Hospital · Delivery",
+      koreaHref: "https://withmatekorea.com/?lang=en",
       siteHref: "https://withmatekorean.com/",
       diagKicker: "FREE DIAGNOSTIC",
       diagTitle: "Free Learning Diagnostic",
@@ -359,7 +410,11 @@
       siteAria: "前往 WITHMATE KOREAN 官方網站 — withmatekorean.com",
       followLabel: "追蹤",
       socialAria: "社群平台",
-      koreaAria: "WITHMATE KOREA — withmatekorea.com",
+      koreaAria: "WITHMATE KOREA — 韓國禮賓服務 · withmatekorea.com",
+      koreaKicker: "需要韓國在地協助？",
+      koreaRole: "韓國禮賓",
+      koreaDesc: "失物協尋 · 預約代訂 · 陪同翻譯 · 國際寄送",
+      koreaHref: "https://withmatekorea.com/?lang=zh-Hant",
       siteHref: "https://withmatekorean.com/?lang=zh",
       diagKicker: "免費測驗",
       diagTitle: "免費韓文學習診斷",
@@ -377,7 +432,11 @@
       siteAria: "WITHMATE KOREAN 공식 사이트 — withmatekorean.com",
       followLabel: "팔로우",
       socialAria: "SNS 채널",
-      koreaAria: "WITHMATE KOREA — withmatekorea.com",
+      koreaAria: "WITHMATE KOREA — 한국 생활·여행 컨시어지 · withmatekorea.com",
+      koreaKicker: "한국 생활·여행 문제 해결",
+      koreaRole: "컨시어지",
+      koreaDesc: "분실물 · 예약 대행 · 병원 동행 · 국제 발송",
+      koreaHref: "https://withmatekorea.com/?lang=ko",
       siteHref: "https://withmatekorean.com/?lang=ko",
       diagKicker: "무료 진단 테스트",
       diagTitle: "무료 학습 진단",
@@ -395,6 +454,7 @@
   var btns = document.querySelectorAll(".lang button");
   var siteCard = document.getElementById("site-card");
   var diagCard = document.getElementById("diag-card");
+  var koreaCard = document.getElementById("korea-card");
 
   function apply(lang){
     if(!I18N[lang]) lang = "en";
@@ -417,6 +477,7 @@
     }
     if(siteCard) siteCard.href = t.siteHref;
     if(diagCard) diagCard.href = t.diagHref;
+    if(koreaCard) koreaCard.href = t.koreaHref;
     for(var b=0;b<btns.length;b++){
       btns[b].setAttribute("aria-pressed", btns[b].getAttribute("data-lang") === lang ? "true" : "false");
     }
