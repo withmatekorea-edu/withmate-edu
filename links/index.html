@@ -126,6 +126,30 @@
   .site-card:hover .site-cta{background:#E6D0A3}
   html:is([lang="ko"],[lang="zh-Hant"]) .site-cta,html:is([lang="ko"],[lang="zh-Hant"]) .site-kicker{letter-spacing:.1em}
 
+  /* free diagnostic test card */
+  .diag-card{
+    display:flex;align-items:center;gap:14px;
+    margin-top:12px;padding:16px 18px;
+    background:var(--surface);border:1px solid rgba(184,151,88,.5);border-radius:20px;
+    box-shadow:0 10px 26px -22px rgba(22,63,51,.45),0 2px 6px rgba(20,24,22,.04);
+    transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+  }
+  .diag-card:hover{border-color:var(--gold);box-shadow:0 16px 30px -20px rgba(22,63,51,.4)}
+  .diag-card:active{transform:scale(.992)}
+  .diag-icon{
+    flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#F8F1E1,#EFE2C6);color:var(--forest);border:1px solid rgba(184,151,88,.35);
+  }
+  .diag-icon .icon{width:20px;height:20px;stroke-width:1.7}
+  .diag-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-align:left}
+  .diag-kicker{font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);line-height:1.2}
+  .diag-title{margin-top:4px;font-size:15px;font-weight:700;line-height:1.25;letter-spacing:.005em;color:var(--ink)}
+  .diag-desc{margin-top:3px;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted)}
+  .diag-arrow{flex:0 0 auto;width:18px;height:18px;color:#9BA39E;stroke-width:1.8;transition:color .2s ease,transform .2s ease}
+  .diag-card:hover .diag-arrow{color:var(--forest);transform:translateX(2px)}
+  html:is([lang="ko"],[lang="zh-Hant"]) .diag-kicker{letter-spacing:.1em}
+
   /* section label */
   .section-label{
     display:flex;align-items:center;gap:12px;margin:24px 2px 12px;
@@ -214,6 +238,20 @@
       </span>
     </a>
 
+    <!-- FREE DIAGNOSTIC TEST -->
+    <a class="diag-card" id="diag-card" href="https://withmatekorean.com/test/?lang=en"
+       data-i18n-aria="diagAria" aria-label="Free Korean learning diagnostic — withmatekorean.com/test/">
+      <span class="diag-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 14l2 2l4 -4"/></svg>
+      </span>
+      <span class="diag-text">
+        <span class="diag-kicker" data-i18n="diagKicker">FREE DIAGNOSTIC</span>
+        <span class="diag-title" data-i18n="diagTitle">Free Learning Diagnostic</span>
+        <span class="diag-desc" data-i18n="diagDesc">10-question learning-type test · quick level check · free result card</span>
+      </span>
+      <svg class="icon diag-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+
     <!-- 3 SNS CHANNELS -->
     <p class="section-label" data-i18n="followLabel">FOLLOW</p>
     <nav class="social" aria-label="Social channels / 社群平台 / SNS" data-i18n-aria="socialAria">
@@ -279,7 +317,12 @@
       followLabel: "FOLLOW",
       socialAria: "Social channels",
       koreaAria: "WITHMATE KOREA — withmatekorea.com",
-      siteHref: "https://withmatekorean.com/"
+      siteHref: "https://withmatekorean.com/",
+      diagKicker: "FREE DIAGNOSTIC",
+      diagTitle: "Free Learning Diagnostic",
+      diagDesc: "10-question learning-type test · quick level check · free result card",
+      diagAria: "Free Korean learning diagnostic — withmatekorean.com/test/",
+      diagHref: "https://withmatekorean.com/test/?lang=en"
     },
     zh: {
       htmlLang: "zh-Hant",
@@ -292,7 +335,12 @@
       followLabel: "追蹤",
       socialAria: "社群平台",
       koreaAria: "WITHMATE KOREA — withmatekorea.com",
-      siteHref: "https://withmatekorean.com/?lang=zh"
+      siteHref: "https://withmatekorean.com/?lang=zh",
+      diagKicker: "免費測驗",
+      diagTitle: "免費韓文學習診斷",
+      diagDesc: "10 題學習人格測驗・5 大領域實力快測・免費結果卡",
+      diagAria: "免費韓文學習診斷 — withmatekorean.com/test/",
+      diagHref: "https://withmatekorean.com/test/?lang=zh-Hant"
     },
     ko: {
       htmlLang: "ko",
@@ -305,7 +353,12 @@
       followLabel: "팔로우",
       socialAria: "SNS 채널",
       koreaAria: "WITHMATE KOREA — withmatekorea.com",
-      siteHref: "https://withmatekorean.com/?lang=ko"
+      siteHref: "https://withmatekorean.com/?lang=ko",
+      diagKicker: "무료 진단 테스트",
+      diagTitle: "무료 학습 진단",
+      diagDesc: "10문항 학습 성향 테스트 · 5개 영역 실력 진단 · 무료 결과 카드",
+      diagAria: "무료 한국어 학습 진단 — withmatekorean.com/test/",
+      diagHref: "https://withmatekorean.com/test/?lang=ko"
     }
   };
 
@@ -316,6 +369,7 @@
   var ogUrl = document.querySelector('meta[property="og:url"]');
   var btns = document.querySelectorAll(".lang button");
   var siteCard = document.getElementById("site-card");
+  var diagCard = document.getElementById("diag-card");
 
   function apply(lang){
     if(!I18N[lang]) lang = "en";
@@ -337,6 +391,7 @@
       if(t[ka] !== undefined) arias[j].setAttribute("aria-label", t[ka]);
     }
     if(siteCard) siteCard.href = t.siteHref;
+    if(diagCard) diagCard.href = t.diagHref;
     for(var b=0;b<btns.length;b++){
       btns[b].setAttribute("aria-pressed", btns[b].getAttribute("data-lang") === lang ? "true" : "false");
     }
