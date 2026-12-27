@@ -225,11 +225,55 @@
   }
 
   /* ---------------- shared result pieces ---------------- */
+  function personaDirection(r) {
+    var l = L(), types = l.types;
+    return types[r.topTypes[0]].classDir[0];
+  }
+  /* Compact result summary sent to /book/ (?memo=) so the teacher sees it with the trial request. */
+  function trialMemo(kind) {
+    var l = L(), u = U(), lang = state.lang, lines = [];
+    var url = 'https://withmatekorean.com/test/?lang=' + encodeURIComponent(lang) + (kind === 'l' ? '&tab=level' : '');
+    if (kind === 'p') {
+      var r = computePersona(state.persona.answers), types = l.types;
+      lines.push(u.copyTitleP);
+      if (r.kind === 'single') lines.push(u.copyType + ': ' + r.topTypes[0] + ' ' + types[r.topTypes[0]].name);
+      else if (r.kind === 'composite') lines.push(u.copyType + ': ' + u.compositeWord + ' — ' + types[r.topTypes[0]].name + ' × ' + types[r.topTypes[1]].name);
+      else lines.push(u.copyType + ': ' + u.balancedWord);
+      lines.push(u.copyTrack + ': ' + personaDirection(r));
+    } else {
+      var s = computeLevel(state.level.answers);
+      lines.push(u.copyTitleL);
+      lines.push(u.copyBand + ': ' + l.bands[s.band].name + ' (' + s.total + '/100)');
+      lines.push(u.copyAreas + ': ' + LEVEL_KEYS.map(function (k) { return l.areas[k].name + ' ' + scoreOf(s, k); }).join(' · '));
+      if (s.weak.length) lines.push(u.copyWeak + ': ' + s.weak.map(function (k) { return l.areas[k].name; }).join(', '));
+      lines.push(l.bands[s.band].next);
+    }
+    lines.push(url);
+    return lines.join('\n');
+  }
+  function trialUrl(kind, lang) {
+    var ql = encodeURIComponent(lang);
+    return '/book/?type=trial&lang=' + ql + '&from=test&memo=' + encodeURIComponent(trialMemo(kind));
+  }
+  function flowCardHTML(kind, u, lang, dirText) {
+    return '<div class="card flow-cta fade-in">'
+      + '<p class="flow-kicker">' + esc(u.flowKicker) + '</p>'
+      + '<ol class="flow-steps">'
+      + '<li class="is-done"><span>1</span>' + esc(u.flowStep1) + '</li>'
+      + '<li class="is-now"><span>2</span>' + esc(u.flowStep2) + '</li>'
+      + '<li><span>3</span>' + esc(u.flowStep3) + '</li>'
+      + '</ol>'
+      + '<h3 class="flow-title">' + esc(u.flowTitle) + '</h3>'
+      + '<div class="flow-dir"><span class="flow-dir-k">' + esc(u.flowDirLabel) + '</span><p>' + esc(dirText) + '</p></div>'
+      + '<a class="btn btn-primary flow-trial-btn" href="' + trialUrl(kind, lang) + '" data-cta="trial">' + esc(u.ctaTrial) + arrowSvg() + '</a>'
+      + '<p class="flow-note">' + esc(u.flowTrialNote) + '</p>'
+      + '</div>';
+  }
   function ctaHTML(kind, u, lang) {
     var ql = encodeURIComponent(lang);
     return '<div class="cta-block">'
       + '<div class="cta-row">'
-      + '<a class="btn btn-primary" href="/book/?lang=' + ql + '" target="_blank" rel="noopener" data-cta="book">' + esc(u.ctaBook) + arrowSvg() + '</a>'
+      + '<a class="btn btn-primary" href="' + trialUrl(kind, lang) + '" data-cta="trial">' + esc(u.ctaTrial) + arrowSvg() + '</a>'
       + '<a class="btn btn-outline" href="/group/?lang=' + ql + '" target="_blank" rel="noopener" data-cta="group">' + esc(u.ctaGroup) + arrowSvg() + '</a>'
       + '</div>'
       + '<div class="mini-actions">'
@@ -382,6 +426,7 @@
 
     return '<div class="fade-in">'
       + personaHeroHTML(r)
+      + flowCardHTML('p', u, lang, personaDirection(r))
       + '<div class="res-grid">' + radarCard + '</div>'
       + '<div class="res-body">' + body + '</div>'
       + ctaHTML('p', u, lang)
@@ -510,7 +555,10 @@
     }).join('');
     var review = '<div class="card"><h3 class="sec-head">' + esc(u.secReview) + '</h3><div class="review">' + rev + '</div></div>';
 
+    var dirText = band.next;
+    if (s.weak.length) dirText += ' · ' + u.copyWeak + ': ' + s.weak.map(function (k) { return l.areas[k].name; }).join(', ');
     return '<div class="fade-in">' + hero
+      + flowCardHTML('l', u, lang, dirText)
       + '<div class="res-grid">' + radarCard + '</div>'
       + (advice ? '<div class="res-body">' + advice + '</div>' : '')
       + '<div class="res-body">' + review + '</div>'
