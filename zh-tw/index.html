@@ -1387,6 +1387,67 @@
     .inq-card{padding:22px 18px 18px;border-radius:20px}
     .inq-title{font-size:19px}
   }
+
+  /* ---------- 2026-12-27 student work gallery (real homework · TOPIK writing notes) ---------- */
+  .sw-badge svg{width:14px;height:14px;color:var(--gold)}
+  .sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .sw-card{display:flex;flex-direction:column;text-align:left;background:var(--surface);border:1px solid rgba(20,24,22,.07);border-radius:22px;padding:12px 12px 18px;cursor:zoom-in;box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,border-color .3s ease;-webkit-appearance:none;appearance:none}
+  .sw-card:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.55);box-shadow:var(--shadow-md)}
+  .sw-thumb{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#F3F0E8 0%,#E8E4D9 100%)}
+  .sw-thumb img{width:100%;height:100%;object-fit:contain}
+  .sw-zoom{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.94);color:var(--forest);border:1px solid rgba(22,63,51,.12);box-shadow:0 8px 18px -10px rgba(14,43,35,.5);transition:background-color .2s ease,color .2s ease,transform .2s ease}
+  .sw-zoom svg{width:15px;height:15px}
+  .sw-card:hover .sw-zoom,.sw-card:focus-visible .sw-zoom{background:var(--forest);color:#fff;transform:scale(1.06)}
+  .sw-body{display:flex;flex-direction:column;gap:5px;padding:15px 6px 0}
+  .sw-tag{align-self:flex-start;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(184,151,88,.14);color:#8A6A32;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.4}
+  .sw-name{font-family:var(--serif);font-size:19px;font-weight:800;line-height:1.32;letter-spacing:-.015em;color:var(--ink);margin-top:5px;word-break:keep-all;overflow-wrap:anywhere}
+  .sw-desc{font-size:13px;line-height:1.65;color:var(--muted)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .sw-tag{letter-spacing:.05em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .sw-name{letter-spacing:-.01em;line-height:1.45}
+  .sw-foot{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:34px;padding:20px 24px;border-radius:20px;background:linear-gradient(180deg,#FBFDFB 0%,#F1F6F2 100%);border:1px dashed rgba(22,63,51,.22)}
+  .sw-note{display:flex;align-items:flex-start;gap:9px;flex:1 1 320px;max-width:640px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .sw-note svg{width:15px;height:15px;margin-top:2px;color:var(--gold)}
+  .sw-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sw-actions .btn{padding:13px 20px;font-size:11.5px;letter-spacing:.05em;white-space:nowrap}
+  .sw-actions .btn svg{width:14px;height:14px}
+
+  /* ---------- Student work lightbox ---------- */
+  body.sw-lb-open{overflow:hidden}
+  .sw-lb{position:fixed;inset:0;z-index:230;display:flex;align-items:center;justify-content:center;padding:16px}
+  .sw-lb[hidden]{display:none}
+  .sw-lb-backdrop{position:absolute;inset:0;background:rgba(8,22,18,.87);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+  .sw-lb-shell{position:relative;z-index:1;width:min(1080px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .sw-lb-stage{width:100%;max-height:calc(100dvh - 112px);overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:flex-start;align-items:flex-start;border-radius:14px}
+  .sw-lb-slide{margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+  .sw-lb-slide[hidden]{display:none}
+  .sw-lb-slide img{display:block;max-width:100%;max-height:calc(100dvh - 210px);width:auto;height:auto;border-radius:12px;background:#fff;box-shadow:0 34px 90px -24px rgba(0,0,0,.7);cursor:zoom-in}
+  .sw-lb-slide.is-zoomed{align-items:flex-start}
+  .sw-lb-slide.is-zoomed img{max-width:none;max-height:none;cursor:zoom-out}
+  .sw-lb-cap{max-width:660px;text-align:center;padding:0 8px 4px}
+  .sw-lb-title{font-family:var(--serif);font-size:17px;font-weight:800;line-height:1.4;color:#fff}
+  .sw-lb-desc{margin-top:4px;font-size:12.5px;line-height:1.68;color:rgba(255,255,255,.8)}
+  .sw-lb-bar{display:flex;align-items:center;justify-content:center;gap:14px}
+  .sw-lb-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+  .sw-lb-btn:hover{background:#fff;color:var(--forest)}
+  .sw-lb-btn svg{width:18px;height:18px}
+  .sw-lb-x{position:absolute;z-index:2;top:14px;right:14px;background:rgba(255,255,255,.14)}
+  .sw-lb-count{min-width:56px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.88)}
+  @media (max-width:960px){
+    .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  }
+  @media (max-width:640px){
+    .sw-grid{grid-template-columns:1fr;gap:14px}
+    .sw-card{padding:10px 10px 15px}
+    .sw-name{font-size:18px}
+    .sw-foot{padding:16px 18px;margin-top:24px}
+    .sw-actions{width:100%}
+    .sw-actions .btn{width:100%}
+    .sw-lb{padding:8px}
+    .sw-lb-stage{max-height:calc(100dvh - 104px)}
+    .sw-lb-slide img{max-height:calc(100dvh - 200px)}
+    .sw-lb-title{font-size:15px}
+    .sw-lb-x{top:10px;right:10px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -2449,12 +2510,178 @@
     </div>
   </div>
 </section>
+<!-- ============ STUDENT WORK ============ -->
+<section class="section band-white" id="student-work">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="sec-no">06</span><span data-i18n="sw.eyebrow">學生真實作業</span></p>
+        <h2 class="section-title" data-i18n="sw.title">真實的作業與 TOPIK 寫作筆記，都是學生親筆寫的。</h2>
+        <p class="section-sub" style="margin-top:16px;max-width:580px;flex:none" data-i18n="sw.sub">1:1 課程中學生實際交來的作業——時事作文、TOPIK II 53 題稿紙作答，還有老師紅筆批改的 54 題論說文。點選照片就能放大細看。</p>
+      </div>
+      <span class="rating-badge sw-badge">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16 18 4l2 2L8 18l-3 1z"/></svg>
+        <span data-i18n="sw.badge">6 張 · 真實手寫</span>
+      </span>
+    </div>
+
+    <div class="sw-grid">
+      <button class="sw-card reveal" type="button" data-sw-open="0" style="--d:0ms">
+        <span class="sw-thumb">
+          <img src="/assets/student-work/topik53-109-petfood.webp" alt="寫在韓文原稿紙上的 TOPIK II 53 題手寫答案（第 109 屆）" width="955" height="695" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="sw.c1tag">TOPIK II · 53 題 · 第 109 屆</span>
+          <span class="sw-name" data-i18n="sw.c1t">TOPIK II 53 題稿紙作答（第 109 屆）</span>
+          <span class="sw-desc" data-i18n="sw.c1d">「韓國食品研究所 寵物食品銷售額變化」——實際寫在韓文原稿紙上的手寫答案。</span>
+        </span>
+      </button>
+      <button class="sw-card reveal" type="button" data-sw-open="1" style="--d:70ms">
+        <span class="sw-thumb">
+          <img src="/assets/student-work/topik54-success-essay.webp" alt="以成功為題、留有紅筆批改的 TOPIK II 54 題手寫論說文" width="1200" height="901" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="sw.c2tag">TOPIK II · 54 題論說文</span>
+          <span class="sw-name" data-i18n="sw.c2t">54 題論說文・老師批改痕跡</span>
+          <span class="sw-desc" data-i18n="sw.c2d">以「成功」為題、引用 NVIDIA 黃仁勳為例的論說文——紅筆批改的痕跡原樣保留。</span>
+        </span>
+      </button>
+      <button class="sw-card reveal" type="button" data-sw-open="2" style="--d:140ms">
+        <span class="sw-thumb">
+          <img src="/assets/student-work/topik53-formula-notes-zht.webp" alt="以中文與韓文整理的手寫 TOPIK II 53 題寫作公式筆記" width="900" height="1200" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="sw.c3tag">TOPIK II · 53 題公式</span>
+          <span class="sw-name" data-i18n="sw.c3t">53 題核心公式手寫筆記</span>
+          <span class="sw-desc" data-i18n="sw.c3d">①介紹資料 ②寫第一個圖 ③寫第二個圖 ④原因／影響／解決方法 ⑤結尾——附中文說明的 53 題公式筆記。</span>
+        </span>
+      </button>
+      <button class="sw-card reveal" type="button" data-sw-open="3" style="--d:210ms">
+        <span class="sw-thumb">
+          <img src="/assets/student-work/essay-senior-poverty.webp" alt="以獨居老人與老年貧窮為題的手寫作文作業" width="1200" height="1037" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="sw.c4tag">時事寫作</span>
+          <span class="sw-name" data-i18n="sw.c4t">社會議題：獨居老人與老年貧窮</span>
+          <span class="sw-desc" data-i18n="sw.c4d">課後寫的作業——以「獨居老人」「老年貧窮」為題，兩個問題都用完整句子作答。</span>
+        </span>
+      </button>
+      <button class="sw-card reveal" type="button" data-sw-open="4" style="--d:280ms">
+        <span class="sw-thumb">
+          <img src="/assets/student-work/essay-influencer-pros-cons.webp" alt="談網紅優缺點的手寫討論段落" width="1200" height="390" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="sw.c5tag">討論型寫作</span>
+          <span class="sw-name" data-i18n="sw.c5t">討論型寫作：網紅的優點與缺點</span>
+          <span class="sw-desc" data-i18n="sw.c5d">用一整段平衡寫出網紅的兩個優點與兩個缺點。</span>
+        </span>
+      </button>
+      <button class="sw-card reveal" type="button" data-sw-open="5" style="--d:350ms">
+        <span class="sw-thumb">
+          <img src="/assets/student-work/topik53-credit-card.webp" alt="TOPIK II 53 題信用卡使用現況手寫答案" width="1200" height="752" loading="lazy" decoding="async">
+          <span class="sw-zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+        </span>
+        <span class="sw-body">
+          <span class="sw-tag" data-i18n="sw.c6tag">TOPIK II · 53 題</span>
+          <span class="sw-name" data-i18n="sw.c6t">TOPIK II 53 題稿紙作答：信用卡使用現況</span>
+          <span class="sw-desc" data-i18n="sw.c6d">依序說明支出項目、持有張數與使用原因的圖表描述練習。</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="sw-foot reveal">
+      <p class="sw-note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="sw.note">以上都是 Withmate 學生在 1:1 課程中實際交過的作業，姓名與個人資料都已移除；沒有模擬照，也沒有代寫的評語。</span>
+      </p>
+      <div class="sw-actions">
+        <a class="btn btn-primary" href="https://withmatekorean.com/book/?type=trial&lang=zh-Hant" data-book="trial">
+          <span data-i18n="sw.cta1">詢問 25 分鐘免費體驗</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline" href="/test/?lang=zh-Hant" data-lang-href="test">
+          <span data-i18n="sw.cta2">免費韓語程度測驗</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDENT WORK LIGHTBOX ============ -->
+<div class="sw-lb" id="swLb" hidden role="dialog" aria-modal="true" aria-label="學生作業 — 放大檢視" data-i18n-aria="sw.lb">
+  <div class="sw-lb-backdrop" data-sw-close></div>
+  <button class="sw-lb-btn sw-lb-x" type="button" data-sw-close aria-label="關閉" data-i18n-aria="sw.close">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+  </button>
+  <div class="sw-lb-shell">
+    <div class="sw-lb-stage">
+        <figure class="sw-lb-slide" data-sw-slide>
+          <img src="/assets/student-work/topik53-109-petfood.webp" alt="寫在韓文原稿紙上的 TOPIK II 53 題手寫答案（第 109 屆）" width="955" height="695" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="sw.c1t">TOPIK II 53 題稿紙作答（第 109 屆）</p>
+            <p class="sw-lb-desc" data-i18n="sw.c1d">「韓國食品研究所 寵物食品銷售額變化」——實際寫在韓文原稿紙上的手寫答案。</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-sw-slide hidden>
+          <img src="/assets/student-work/topik54-success-essay.webp" alt="以成功為題、留有紅筆批改的 TOPIK II 54 題手寫論說文" width="1200" height="901" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="sw.c2t">54 題論說文・老師批改痕跡</p>
+            <p class="sw-lb-desc" data-i18n="sw.c2d">以「成功」為題、引用 NVIDIA 黃仁勳為例的論說文——紅筆批改的痕跡原樣保留。</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-sw-slide hidden>
+          <img src="/assets/student-work/topik53-formula-notes-zht.webp" alt="以中文與韓文整理的手寫 TOPIK II 53 題寫作公式筆記" width="900" height="1200" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="sw.c3t">53 題核心公式手寫筆記</p>
+            <p class="sw-lb-desc" data-i18n="sw.c3d">①介紹資料 ②寫第一個圖 ③寫第二個圖 ④原因／影響／解決方法 ⑤結尾——附中文說明的 53 題公式筆記。</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-sw-slide hidden>
+          <img src="/assets/student-work/essay-senior-poverty.webp" alt="以獨居老人與老年貧窮為題的手寫作文作業" width="1200" height="1037" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="sw.c4t">社會議題：獨居老人與老年貧窮</p>
+            <p class="sw-lb-desc" data-i18n="sw.c4d">課後寫的作業——以「獨居老人」「老年貧窮」為題，兩個問題都用完整句子作答。</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-sw-slide hidden>
+          <img src="/assets/student-work/essay-influencer-pros-cons.webp" alt="談網紅優缺點的手寫討論段落" width="1200" height="390" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="sw.c5t">討論型寫作：網紅的優點與缺點</p>
+            <p class="sw-lb-desc" data-i18n="sw.c5d">用一整段平衡寫出網紅的兩個優點與兩個缺點。</p>
+          </figcaption>
+        </figure>
+        <figure class="sw-lb-slide" data-sw-slide hidden>
+          <img src="/assets/student-work/topik53-credit-card.webp" alt="TOPIK II 53 題信用卡使用現況手寫答案" width="1200" height="752" decoding="async">
+          <figcaption class="sw-lb-cap">
+            <p class="sw-lb-title" data-i18n="sw.c6t">TOPIK II 53 題稿紙作答：信用卡使用現況</p>
+            <p class="sw-lb-desc" data-i18n="sw.c6d">依序說明支出項目、持有張數與使用原因的圖表描述練習。</p>
+          </figcaption>
+        </figure>
+    </div>
+    <div class="sw-lb-bar">
+      <button class="sw-lb-btn" type="button" data-sw-prev aria-label="上一張" data-i18n-aria="sw.prev">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <span class="sw-lb-count" id="swLbCount">1 / 6</span>
+      <button class="sw-lb-btn" type="button" data-sw-next aria-label="下一張" data-i18n-aria="sw.next">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ REVIEWS ============ -->
 <section class="section" id="reviews">
   <div class="section-inner">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow"><span class="sec-no">06</span><span data-i18n="rv.eyebrow">學員評價</span></p>
+        <p class="eyebrow"><span class="sec-no">07</span><span data-i18n="rv.eyebrow">學員評價</span></p>
         <h2 class="section-title" data-i18n="rv.title">真實的學生，真實的進步。</h2>
         <p class="section-sub" style="margin-top:16px;max-width:520px;flex:none" data-i18n="rv.sub">實際學員的真實評價，為保護隱私已匿名處理。</p>
       </div>
@@ -2861,6 +3088,26 @@
         note: "Online 1:1 and small-group (3–6) classes are our core. In-person lessons in Seoul and Gyeonggi are available on request.",
         cap: "Jun Lee (이인준) · Founder & CEO, Withmate Edu"
       },
+      sw: {
+        eyebrow: "Real Student Work", title: "Actual homework and TOPIK writing notes, in students’ own handwriting.",
+        sub: "Pages submitted by students in real 1:1 lessons — social-issue essays, TOPIK II 53-point answer sheets and a 54-point essay with the tutor’s corrections. Tap any page to read it up close.",
+        badge: "6 pages · real handwriting",
+        note: "Real homework submitted by Withmate students in 1:1 lessons. Names and personal details have been removed; nothing here is a mock-up or a testimonial we wrote for them.",
+        cta1: "Ask about a 25-min free trial", cta2: "Free Korean level test",
+        close: "Close", prev: "Previous page", next: "Next page", lb: "Student work — enlarged page",
+        c1tag: "TOPIK II · 53 · 109th test", c1t: "TOPIK II 53 answer sheet — 109th exam",
+        c1d: "Pet-food sales at the Korea Food Research Institute, 2015 → 2025, written by hand on a standard 원고지 answer grid.",
+        c2tag: "TOPIK II · 54 essay", c2t: "54-point essay with the tutor’s corrections",
+        c2d: "An essay on “success” built around NVIDIA CEO Jensen Huang — red-pen corrections kept exactly as marked.",
+        c3tag: "TOPIK II · 53 formula", c3t: "53-point writing formula, handwritten",
+        c3d: "① introduce the data ② first chart ③ second chart ④ cause / effect / solution ⑤ conclusion — a student’s own formula notes with Chinese explanations.",
+        c4tag: "Current-affairs essay", c4t: "Social issues: seniors living alone & senior poverty",
+        c4d: "Homework written after class on “독거노인” and “노년 빈곤” — both questions answered in full sentences.",
+        c5tag: "Discussion writing", c5t: "Discussion writing: influencers, pros and cons",
+        c5d: "One balanced paragraph with two advantages and two disadvantages of being an influencer.",
+        c6tag: "TOPIK II · 53", c6t: "TOPIK II 53 answer sheet — credit-card usage",
+        c6d: "Chart-description practice on spending categories, how many cards people hold, and why they use them."
+      },
       rv: {
         eyebrow: "Student Reviews", title: "Real students. Real progress.",
         sub: "Real reviews from actual students, anonymized for privacy.",
@@ -3065,6 +3312,26 @@
         f4v: "Zoom · VooV", f4l: "線上直播 1:1・小班",
         note: "以線上 1:1 與 3–6 人小班為主；首爾、京畿地區的實體課程可另行洽詢。",
         cap: "Jun Lee（이인준）· Withmate Edu 創辦人暨執行長"
+      },
+      sw: {
+        eyebrow: "學生真實作業", title: "真實的作業與 TOPIK 寫作筆記，都是學生親筆寫的。",
+        sub: "1:1 課程中學生實際交來的作業——時事作文、TOPIK II 53 題稿紙作答，還有老師紅筆批改的 54 題論說文。點選照片就能放大細看。",
+        badge: "6 張 · 真實手寫",
+        note: "以上都是 Withmate 學生在 1:1 課程中實際交過的作業，姓名與個人資料都已移除；沒有模擬照，也沒有代寫的評語。",
+        cta1: "詢問 25 分鐘免費體驗", cta2: "免費韓語程度測驗",
+        close: "關閉", prev: "上一張", next: "下一張", lb: "學生作業 — 放大檢視",
+        c1tag: "TOPIK II · 53 題 · 第 109 屆", c1t: "TOPIK II 53 題稿紙作答（第 109 屆）",
+        c1d: "「韓國食品研究所 寵物食品銷售額變化」——實際寫在韓文原稿紙上的手寫答案。",
+        c2tag: "TOPIK II · 54 題論說文", c2t: "54 題論說文・老師批改痕跡",
+        c2d: "以「成功」為題、引用 NVIDIA 黃仁勳為例的論說文——紅筆批改的痕跡原樣保留。",
+        c3tag: "TOPIK II · 53 題公式", c3t: "53 題核心公式手寫筆記",
+        c3d: "①介紹資料 ②寫第一個圖 ③寫第二個圖 ④原因／影響／解決方法 ⑤結尾——附中文說明的 53 題公式筆記。",
+        c4tag: "時事寫作", c4t: "社會議題：獨居老人與老年貧窮",
+        c4d: "課後寫的作業——以「獨居老人」「老年貧窮」為題，兩個問題都用完整句子作答。",
+        c5tag: "討論型寫作", c5t: "討論型寫作：網紅的優點與缺點",
+        c5d: "用一整段平衡寫出網紅的兩個優點與兩個缺點。",
+        c6tag: "TOPIK II · 53 題", c6t: "TOPIK II 53 題稿紙作答：信用卡使用現況",
+        c6d: "依序說明支出項目、持有張數與使用原因的圖表描述練習。"
       },
       rv: {
         eyebrow: "學員評價", title: "真實的學生，真實的進步。",
@@ -3272,6 +3539,26 @@
         note: "以线上 1:1 与 3–6 人小班为主；首尔、京畿地区的线下课程可另行咨询。",
         cap: "Jun Lee（이인준）· Withmate Edu 创始人兼首席执行官"
       },
+      sw: {
+        eyebrow: "学生真实作业", title: "真实的作业与 TOPIK 写作笔记，都是学生亲笔写的。",
+        sub: "1:1 课程中学生实际交来的作业——时事作文、TOPIK II 53 题原稿纸作答，还有老师红笔批改的 54 题论述文。点击照片就能放大细看。",
+        badge: "6 张 · 真实手写",
+        note: "以上都是 Withmate 学生在 1:1 课程中实际交过的作业，姓名与个人资料都已移除；没有摆拍照，也没有代写的评语。",
+        cta1: "咨询 25 分钟免费体验", cta2: "免费韩语水平测试",
+        close: "关闭", prev: "上一张", next: "下一张", lb: "学生作业 — 放大查看",
+        c1tag: "TOPIK II · 53 题 · 第 109 届", c1t: "TOPIK II 53 题原稿纸作答（第 109 届）",
+        c1d: "“韩国食品研究所 宠物食品销售额变化”——实际写在韩文原稿纸上的手写答案。",
+        c2tag: "TOPIK II · 54 题论述文", c2t: "54 题论述文・老师批改痕迹",
+        c2d: "以“成功”为题、引用 NVIDIA 黄仁勋为例的论述文——红笔批改的痕迹原样保留。",
+        c3tag: "TOPIK II · 53 题公式", c3t: "53 题核心公式手写笔记",
+        c3d: "①介绍资料 ②写第一个图 ③写第二个图 ④原因／影响／解决方法 ⑤结尾——附中文说明的 53 题公式笔记。",
+        c4tag: "时事写作", c4t: "社会议题：独居老人与老年贫困",
+        c4d: "课后写的作业——以“独居老人”“老年贫困”为题，两个问题都用完整句子作答。",
+        c5tag: "讨论型写作", c5t: "讨论型写作：网红的优点与缺点",
+        c5d: "用一整段平衡写出网红的两个优点和两个缺点。",
+        c6tag: "TOPIK II · 53 题", c6t: "TOPIK II 53 题原稿纸作答：信用卡使用现状",
+        c6d: "依次说明支出项目、持有张数与使用原因的图表描述练习。"
+      },
       rv: {
         eyebrow: "学员评价", title: "真实的学生，真实的进步。",
         sub: "实际学员的真实评价，为保护隐私已匿名处理。",
@@ -3477,6 +3764,26 @@
         f4v: "Zoom · VooV", f4l: "Trực tuyến 1:1 & nhóm",
         note: "Trọng tâm là lớp 1:1 trực tuyến và lớp nhóm nhỏ (3–6 người). Lớp trực tiếp tại Seoul, Gyeonggi có thể sắp xếp khi cần.",
         cap: "Jun Lee (이인준) · Nhà sáng lập & CEO, Withmate Edu"
+      },
+      sw: {
+        eyebrow: "Bài làm thật của học viên", title: "Bài tập về nhà và ghi chú viết TOPIK từ lớp học thật",
+        sub: "Bài làm học viên thực sự nộp trong các buổi học 1:1: bài luận thời sự, bài làm TOPIK II câu 53 trên giấy thi, và bài luận câu 54 có bút đỏ chữa bài. Chạm vào ảnh để xem phóng to.",
+        badge: "6 trang · chữ viết tay thật",
+        note: "Đây là bài tập thật được học viên Withmate nộp trong lớp 1:1. Tên và thông tin cá nhân đã được xóa; không có ảnh dàn dựng hay lời nhận xét tự viết.",
+        cta1: "Hỏi về buổi học thử miễn phí 25 phút", cta2: "Bài kiểm tra trình độ tiếng Hàn miễn phí",
+        close: "Đóng", prev: "Ảnh trước", next: "Ảnh sau", lb: "Bài làm học viên — xem phóng to",
+        c1tag: "TOPIK II · Câu 53 · Kỳ 109", c1t: "Bài làm TOPIK II câu 53 (kỳ 109)",
+        c1d: "“Doanh thu thức ăn cho thú cưng của Viện Nghiên cứu Thực phẩm Hàn Quốc” — viết tay trên giấy thi 원고지 chuẩn.",
+        c2tag: "TOPIK II · Câu 54 luận", c2t: "Bài luận câu 54 · có bút đỏ chữa bài",
+        c2d: "Bài luận về “thành công” với ví dụ tổng giám đốc NVIDIA Jensen Huang — giữ nguyên dấu chữa bằng bút đỏ của giáo viên.",
+        c3tag: "TOPIK II · Công thức câu 53", c3t: "Ghi chú công thức câu 53 viết tay",
+        c3d: "①giới thiệu dữ liệu ②biểu đồ thứ nhất ③biểu đồ thứ hai ④nguyên nhân / ảnh hưởng / cách giải quyết ⑤kết bài — sổ tay công thức câu 53 có chú thích tiếng Trung.",
+        c4tag: "Bài luận thời sự", c4t: "Vấn đề xã hội: người cao tuổi sống một mình & nghèo đói tuổi già",
+        c4d: "Bài tập viết sau buổi học về “người cao tuổi sống một mình” và “nghèo đói tuổi già” — trả lời đủ hai câu hỏi bằng câu hoàn chỉnh.",
+        c5tag: "Viết dạng thảo luận", c5t: "Viết dạng thảo luận: ưu và nhược điểm của người có ảnh hưởng",
+        c5d: "Một đoạn văn cân bằng nêu hai ưu điểm và hai nhược điểm của việc trở thành influencer.",
+        c6tag: "TOPIK II · Câu 53", c6t: "Bài làm TOPIK II câu 53: tình hình sử dụng thẻ tín dụng",
+        c6d: "Luyện mô tả biểu đồ: hạng mục chi tiêu, số thẻ sở hữu và lý do sử dụng."
       },
       rv: {
         eyebrow: "Đánh giá học viên", title: "Học viên thật, tiến bộ thật.",
@@ -3684,6 +3991,26 @@
         note: "中心はオンライン1対1と3〜6名の少人数グループ。ソウル・京畿圏での対面レッスンもご相談ください。",
         cap: "Jun Lee（이인준）・Withmate Edu 創業者兼CEO"
       },
+      sw: {
+        eyebrow: "生徒の実際の課題", title: "実際のレッスンで書かれた宿題とTOPIK作文ノート",
+        sub: "1対1レッスンで生徒が実際に提出した課題です。時事エッセイ、TOPIK II 53番の原稿用紙解答、先生の添削が入った54番の作文まで——写真をタップすると大きく見られます。",
+        badge: "6枚 · 本物の手書き",
+        note: "Jun先生の1対1レッスンで生徒が実際に提出した宿題です。名前と個人情報はすべて削除しており、演出した写真や作り話の感想はありません。",
+        cta1: "25分無料体験を問い合わせる", cta2: "無料韓国語レベルテスト",
+        close: "閉じる", prev: "前の写真", next: "次の写真", lb: "生徒の課題 — 拡大表示",
+        c1tag: "TOPIK II・53番・第109回", c1t: "TOPIK II 53番 原稿用紙の解答（第109回）",
+        c1d: "「韓国食品研究所 ペットフード販売額の変化」——実際の原稿用紙に手書きした解答。",
+        c2tag: "TOPIK II・54番 作文", c2t: "54番 作文・先生の添削入り",
+        c2d: "「成功」をテーマにNVIDIAのジェンスン・フアンを例に挙げた作文——赤ペンの添削跡もそのまま。",
+        c3tag: "TOPIK II・53番 公式", c3t: "53番 核心公式の手書きノート",
+        c3d: "①資料の紹介 ②1つ目のグラフ ③2つ目のグラフ ④原因・影響・解決策 ⑤まとめ——中国語の説明付きでまとめた53番の公式ノート。",
+        c4tag: "時事エッセイ", c4t: "社会問題：独居老人と高齢者の貧困",
+        c4d: "レッスンの後に書いた宿題——「独居老人」「高齢者の貧困」の2つの問いに、文でしっかり答えています。",
+        c5tag: "討論型ライティング", c5t: "討論型ライティング：インフルエンサーの長所と短所",
+        c5d: "インフルエンサーの長所2つ・短所2つをバランスよく書いた1段落。",
+        c6tag: "TOPIK II・53番", c6t: "TOPIK II 53番 原稿用紙の解答：クレジットカード利用状況",
+        c6d: "支出項目・保有枚数・利用理由を順に説明するグラフ記述の練習。"
+      },
       rv: {
         eyebrow: "受講生の声", title: "本当の受講生、本当の成長。",
         sub: "実際の受講生によるレビューです。プライバシー保護のため匿名にしています。",
@@ -3889,6 +4216,26 @@
         f4v: "Zoom · VooV", f4l: "온라인 실시간 1:1·그룹",
         note: "온라인 1:1과 3–6명 소수정예 그룹이 기본입니다. 서울·경기권 오프라인 수업은 문의 시 협의 가능합니다.",
         cap: "Jun Lee(이인준) · Withmate Edu 창립자 겸 CEO"
+      },
+      sw: {
+        eyebrow: "실제 학생 과제", title: "실제 수업에서 나온 숙제와 TOPIK 쓰기 노트",
+        sub: "1:1 수업에서 학생들이 실제로 제출한 과제입니다. 시사 에세이, TOPIK II 53번 원고지 답안, 선생님 첨삭이 들어간 54번 논술까지 — 사진을 누르면 크게 볼 수 있어요.",
+        badge: "6장 · 실제 손글씨",
+        note: "인준 선생님의 1:1 수업에서 학생들이 실제로 제출한 숙제입니다. 이름과 개인정보는 모두 지웠고, 지어낸 후기나 연출한 사진은 없습니다.",
+        cta1: "25분 무료 체험 문의", cta2: "무료 한국어 레벨 테스트",
+        close: "닫기", prev: "이전 사진", next: "다음 사진", lb: "학생 과제 — 크게 보기",
+        c1tag: "TOPIK II · 53번 · 제109회", c1t: "TOPIK II 53번 원고지 답안 (제109회)",
+        c1d: "‘한국식품연구소 반려동물 식품 판매액 변화’ — 실제 원고지에 손으로 쓴 답안.",
+        c2tag: "TOPIK II · 54번 논술", c2t: "54번 논술 · 선생님 첨삭 반영",
+        c2d: "‘성공’을 주제로 엔비디아 젠슨 황 사례를 든 논술 — 빨간 펜 첨삭 흔적까지 그대로.",
+        c3tag: "TOPIK II · 53번 공식", c3t: "53번 핵심 공식 손글씨 노트",
+        c3d: "①내용 소개 ②첫 번째 그래프 ③두 번째 그래프 ④원인·영향·해결 방법 ⑤마무리 — 중국어 설명과 함께 정리한 53번 공식 노트.",
+        c4tag: "시사 에세이", c4t: "사회 이슈: 독거노인과 노년 빈곤",
+        c4d: "수업 뒤에 쓴 숙제 — ‘독거노인’과 ‘노년 빈곤’ 두 질문에 완전한 문장으로 답했습니다.",
+        c5tag: "토론형 쓰기", c5t: "토론형 쓰기: 인플루언서의 장점과 단점",
+        c5d: "인플루언서의 장점 2가지와 단점 2가지를 균형 있게 쓴 한 문단.",
+        c6tag: "TOPIK II · 53번", c6t: "TOPIK II 53번 원고지 답안: 신용 카드 사용 현황",
+        c6d: "지출 항목, 보유 개수, 이용 이유를 차례로 설명한 그래프 묘사 연습."
       },
       rv: {
         eyebrow: "수강생 후기", title: "실제 학생, 실제 변화.",
@@ -4618,6 +4965,52 @@
     if (!params.has("nopromo")) window.setTimeout(openPromo, 380);
   }
   init();
+})();
+</script>
+<script>
+(function(){
+  var lb = document.getElementById("swLb");
+  if (!lb) return;
+  var slides = Array.prototype.slice.call(lb.querySelectorAll("[data-sw-slide]"));
+  if (!slides.length) return;
+  var stage = lb.querySelector(".sw-lb-stage");
+  var countEl = document.getElementById("swLbCount");
+  var cur = 0, lastFocus = null;
+  function show(i){
+    cur = ((i % slides.length) + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.hidden = k !== cur; s.classList.remove("is-zoomed"); });
+    if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+    if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+  }
+  function open(i){
+    lastFocus = document.activeElement;
+    show(i);
+    lb.hidden = false;
+    document.body.classList.add("sw-lb-open");
+    var x = lb.querySelector(".sw-lb-x");
+    if (x) x.focus();
+  }
+  function close(){
+    lb.hidden = true;
+    document.body.classList.remove("sw-lb-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-sw-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){ open(parseInt(btn.getAttribute("data-sw-open"), 10) || 0); });
+  });
+  lb.addEventListener("click", function(e){
+    if (e.target.closest("[data-sw-close]")) { close(); return; }
+    if (e.target.closest("[data-sw-prev]")) { show(cur - 1); return; }
+    if (e.target.closest("[data-sw-next]")) { show(cur + 1); return; }
+    var img = e.target.closest(".sw-lb-slide img");
+    if (img) { var sl = img.closest(".sw-lb-slide"); if (sl) sl.classList.toggle("is-zoomed"); }
+  });
+  document.addEventListener("keydown", function(e){
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
 })();
 </script>
 </body>
