@@ -1023,6 +1023,8 @@
   .fab .icon{width:20px;height:20px;stroke-width:1.8}
   .fab-inquiry{background:var(--grad-forest);color:#fff}
   .fab-inquiry span{font-size:9.5px;font-weight:700;letter-spacing:.01em;line-height:1}
+  .fab-line{background:#06C755;color:#fff}
+  .fab-line span{font-size:9px;font-weight:800;letter-spacing:.02em;line-height:1}
   .fab-top{width:46px;height:46px;background:#fff;color:var(--forest);border:1px solid rgba(20,24,22,.08);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
   .fab-top.is-shown{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
   @media (max-width:768px){
@@ -1030,6 +1032,9 @@
     .fab-inquiry{width:54px;height:54px}
     .fab-inquiry .icon{width:18px;height:18px}
     .fab-inquiry span{font-size:8.5px}
+    .fab-line{width:54px;height:54px}
+    .fab-line .icon{width:18px;height:18px}
+    .fab-line span{font-size:8.5px}
     .fab-top{width:42px;height:42px}
     .fab-top .icon{width:17px;height:17px}
   }
@@ -1377,6 +1382,8 @@
   .inq-actions .btn{width:100%;padding:14px 12px;font-size:12.5px;font-weight:800;letter-spacing:.02em}
   .inq-actions .btn svg{width:15px;height:15px}
   .inq-two{display:grid;grid-template-columns:1fr;gap:8px}
+  .inq-actions .btn.inq-line{background:#06C755;border-color:#06C755;color:#fff;box-shadow:0 12px 22px -14px rgba(6,199,85,.7)}
+  .inq-actions .btn.inq-line:hover{background:#05B34C;border-color:#05B34C;color:#fff}
   .inq-note{margin:12px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
   @media (max-width:640px){
     .hero-student-links{margin-top:12px;font-size:12px}
@@ -1558,7 +1565,8 @@
         "https://www.instagram.com/withmate__korean/",
         "https://www.threads.com/@withmate__korean",
         "https://www.tiktok.com/@withmate_korean",
-        "https://www.youtube.com/@withmatekorean"
+        "https://www.youtube.com/@withmatekorean",
+        "https://line.me/R/ti/p/@601ywdof"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -3001,6 +3009,7 @@
 
     <div class="footer-col">
       <p class="footer-label" data-i18n="ft.follow">追蹤</p>
+      <a href="https://line.me/R/ti/p/@601ywdof" target="_blank" rel="noopener" aria-label="LINE · @601ywdof"><span class="fl-name" translate="no">LINE</span><span class="fl-handle" translate="no">@601ywdof</span></a>
       <a href="https://www.instagram.com/withmate__korean/" target="_blank" rel="noopener"><span class="fl-name">Instagram</span><span class="fl-handle">@withmate__korean</span></a>
       <a href="https://www.tiktok.com/@withmate_korean" target="_blank" rel="noopener"><span class="fl-name">TikTok</span><span class="fl-handle">@withmate_korean</span></a>
       <a href="https://www.instagram.com/withmate__korea/" target="_blank" rel="noopener"><span class="fl-name" translate="no">WITHMATE KOREA</span><span class="fl-handle">@withmate__korea</span></a>
@@ -3029,6 +3038,10 @@
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     <span data-i18n="fab.inquiryShort">詢問</span>
   </a>
+  <a class="fab fab-line" href="https://line.me/R/ti/p/@601ywdof" target="_blank" rel="noopener" data-i18n-aria="fab.line" aria-label="透過 LINE 私訊我們 — @601ywdof">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.5 0 10 3.4 10 7.7s-4.5 7.7 -10 7.7c-.9 0 -1.8 -.1 -2.6 -.2L5 21l.8 -3.8C3.5 15.7 2 13.3 2 10.7 2 6.4 6.5 3 12 3z"/><path d="M8 10.5v.01"/><path d="M12 10.5v.01"/><path d="M16 10.5v.01"/></svg>
+    <span translate="no">LINE</span>
+  </a>
   <button class="fab fab-top" type="button" id="toTop" data-i18n-aria="fab.top" aria-label="回到頂部">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
   </button>
@@ -3056,6 +3069,10 @@
         <span id="inqCopyText" data-i18n="inq.copy">複製訊息</span>
       </button>
       <div class="inq-two">
+        <a class="btn inq-line" id="inqLine" href="https://line.me/R/ti/p/@601ywdof" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.5 0 10 3.4 10 7.7s-4.5 7.7 -10 7.7c-.9 0 -1.8 -.1 -2.6 -.2L5 21l.8 -3.8C3.5 15.7 2 13.3 2 10.7 2 6.4 6.5 3 12 3z"/><path d="M8 10.5v.01"/><path d="M12 10.5v.01"/><path d="M16 10.5v.01"/></svg>
+          <span data-i18n="inq.line">用 LINE 傳送</span>
+        </a>
         <a class="btn btn-outline" id="inqDm" href="https://ig.me/m/withmate__korean" target="_blank" rel="noopener">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span data-i18n="inq.dm">用 Instagram 私訊傳送</span>
@@ -3066,7 +3083,7 @@
         </a>
       </div>
     </div>
-    <p class="inq-note" data-i18n="inq.note">複製訊息後，透過 Instagram 私訊或電子郵件傳給我們，我們會回覆付款方式與開課說明。</p>
+    <p class="inq-note" data-i18n="inq.note">複製訊息後，透過 LINE、Instagram 私訊或電子郵件傳給我們，我們會回覆付款方式與開課說明。</p>
   </div>
 </div>
 
@@ -3236,7 +3253,8 @@
         copyFail: "Couldn't copy — select the text and copy it manually.",
         dm: "Send via Instagram DM",
         mail: "Send by email",
-        note: "Copy this message and send it via Instagram DM or email. We'll reply with payment details and get your pass started.",
+        line: "Send via LINE",
+        note: "Copy this message and send it via LINE, Instagram DM or email. We'll reply with payment details and get your pass started.",
         close: "Close",
         msgTpl: "Hi WITHMATE KOREAN! I'd like to ask about buying a lesson package.\n\n· Package: {pkg}\n· Price: {price} ({per})\n\nPreferred start date: \nName: ",
         subjTpl: "Package inquiry · {pkg}"
@@ -3364,7 +3382,7 @@
       ft: { tagline: "Private Korean coaching and local help in Korea.", explore: "Explore", pricing: "Lesson Pricing", career: "Career Center", follow: "Follow" },
       quick: { conv: "1:1 Speaking", topik: "TOPIK", biz: "Business", group: "Group Class", hot: "HOT", career: "Career", pricing: "Packages", guides: "Free PDFs", test: "Free Test" },
       goal: { all: "All", conv: "Conversation", topik: "TOPIK", biz: "Business", group: "Group Classes" },
-      fab: { inquiry: "Message us on Instagram", inquiryShort: "Chat", top: "Back to top" },
+      fab: { inquiry: "Message us on Instagram", inquiryShort: "Chat", top: "Back to top", line: "Chat with us on LINE — @601ywdof" },
       step: { s1: "Step 1", s2: "Step 2", s3: "Step 3" },
       grpBadge: "HOT \u00b7 3\u20136 students",
       pop: { badge: "3 CORE TRACKS \u00b7 WITHMATE KOREAN", title: "Three ways to reach <br><em>your Korean goal</em>", sub: "Career prep, study abroad & working holiday, or a small-group class \u2014 choose what fits you.", t1t: "University & Grad Career Prep", t1d: "Resume, cover letter & pressure-interview coaching for jobs in Korea", t2t: "Study Abroad & Working Holiday", t2d: "Essential real-life Korean for campus, part-time jobs & daily life", t3t: "Small-Group Class (3+)", t3d: "2 months \u00b7 \u20a915,000 per lesson \u00b7 learn together with friends", cta: "See Group Classes", more: "Explore the Career Center", dontShow: "Don't show for 24 hours", close: "Close", closeAria: "Close promotion" },
@@ -3482,7 +3500,8 @@
         copyFail: "複製失敗 — 請選取文字手動複製。",
         dm: "用 Instagram 私訊傳送",
         mail: "用電子郵件傳送",
-        note: "複製訊息後，透過 Instagram 私訊或電子郵件傳給我們，我們會回覆付款方式與開課說明。",
+        line: "用 LINE 傳送",
+        note: "複製訊息後，透過 LINE、Instagram 私訊或電子郵件傳給我們，我們會回覆付款方式與開課說明。",
         close: "關閉",
         msgTpl: "你好，WITHMATE KOREAN！我想詢問購買課程方案。\n\n· 方案：{pkg}\n· 金額：{price}（{per}）\n\n希望開始日期：\n姓名：",
         subjTpl: "課程購買諮詢 · {pkg}"
@@ -3610,7 +3629,7 @@
       ft: { tagline: "一對一韓語家教，以及韓國在地生活支援。", explore: "探索", pricing: "課程費用", career: "求職中心", follow: "追蹤" },
       quick: { conv: "1:1 \u6703\u8a71", topik: "TOPIK", biz: "\u5546\u52d9", group: "\u5718\u9ad4\u8ab2", hot: "HOT", career: "\u6c42\u8077", pricing: "\u8ab2\u7a0b\u65b9\u6848", guides: "\u514d\u8cbb PDF", test: "\u514d\u8cbb\u6e2c\u9a57" },
       goal: { all: "\u5168\u90e8", conv: "\u6703\u8a71", topik: "TOPIK", biz: "\u5546\u52d9", group: "\u5718\u9ad4\u8ab2\u7a0b" },
-      fab: { inquiry: "\u900f\u904e Instagram \u79c1\u8a0a\u6211\u5011", inquiryShort: "\u8a62\u554f", top: "\u56de\u5230\u9802\u90e8" },
+      fab: { inquiry: "\u900f\u904e Instagram \u79c1\u8a0a\u6211\u5011", inquiryShort: "\u8a62\u554f", top: "\u56de\u5230\u9802\u90e8", line: "透過 LINE 私訊我們 — @601ywdof" },
       step: { s1: "\u6b65\u9a5f 1", s2: "\u6b65\u9a5f 2", s3: "\u6b65\u9a5f 3" },
       grpBadge: "HOT \u00b7 3\u20136 \u4eba\u5c0f\u73ed",
       pop: { badge: "3 \u5927\u6838\u5fc3\u8ab2\u7a0b \u00b7 WITHMATE KOREAN", title: "\u4e09\u689d\u8def\u7dda\uff0c<br><em>\u4e00\u6b65\u6b65\u9054\u6210\u97d3\u8a9e\u76ee\u6a19</em>", sub: "\u97d3\u570b\u6c42\u8077\u6e96\u5099\u3001\u7559\u5b78\u30fb\u6253\u5de5\u5ea6\u5047\u3001\u5c0f\u73ed\u5718\u9ad4\u8ab2\u2014\u2014\u9078\u4e00\u689d\u6700\u9069\u5408\u4f60\u7684\u8def\u7dda\u3002", t1t: "\u5927\u5b78\u30fb\u7814\u7a76\u6240\u7562\u696d\u524d \u97d3\u570b\u5c31\u696d\u6e96\u5099\u73ed", t1d: "\u97d3\u6587\u5c65\u6b77\u3001\u81ea\u50b3\u9010\u53e5\u4fee\u6539\uff0c\u5be6\u6230\u58d3\u529b\u6a21\u64ec\u9762\u8a66", t2t: "\u97d3\u570b\u7559\u5b78\u30fb\u6253\u5de5\u5ea6\u5047 \u5fc5\u5099\u6e9d\u901a\u529b", t2d: "\u6821\u5712\u3001\u6253\u5de5\u3001\u65e5\u5e38\u751f\u6d3b\u90fd\u7528\u5f97\u4e0a\u7684\u5be6\u6230\u97d3\u8a9e", t3t: "\u7cbe\u7dfb\u5c0f\u73ed\u5718\u9ad4\u8ab2\uff083 \u4eba\u4ee5\u4e0a\uff09", t3d: "2 \u500b\u6708\u8ab2\u7a0b\u30fb\u6bcf\u5802 \u20a915,000\uff08\u6bcf\u4eba\uff09\u30fb\u548c\u670b\u53cb\u4e00\u8d77\u958b\u53e3", cta: "\u67e5\u770b\u5718\u9ad4\u8ab2\u7a0b", more: "\u67e5\u770b\u6c42\u8077\u4e2d\u5fc3", dontShow: "24 \u5c0f\u6642\u5167\u4e0d\u518d\u986f\u793a", close: "\u95dc\u9589", closeAria: "\u95dc\u9589\u6d3b\u52d5\u8996\u7a97" },
@@ -3729,7 +3748,8 @@
         copyFail: "复制失败 — 请选中文字手动复制。",
         dm: "用 Instagram 私信发送",
         mail: "用邮件发送",
-        note: "复制消息后，通过 Instagram 私信或邮件发给我们，我们会回复付款方式和开课说明。",
+        line: "用 LINE 发送",
+        note: "复制消息后，通过 LINE、Instagram 私信或邮件发给我们，我们会回复付款方式和开课说明。",
         close: "关闭",
         msgTpl: "你好，WITHMATE KOREAN！我想咨询购买课程套餐。\n\n· 套餐：{pkg}\n· 金额：{price}（{per}）\n\n希望开始日期：\n姓名：",
         subjTpl: "课程购买咨询 · {pkg}"
@@ -3857,7 +3877,7 @@
       ft: { tagline: "一对一韩语私教，以及韩国在地生活支持。", explore: "探索", pricing: "课程价格", career: "求职中心", follow: "关注" },
       quick: { conv: "1:1 \u4f1a\u8bdd", topik: "TOPIK", biz: "\u5546\u52a1", group: "\u56e2\u4f53\u8bfe", hot: "HOT", career: "\u6c42\u804c", pricing: "\u8bfe\u7a0b\u65b9\u6848", guides: "\u514d\u8d39 PDF", test: "\u514d\u8d39\u6d4b\u8bd5" },
       goal: { all: "\u5168\u90e8", conv: "\u4f1a\u8bdd", topik: "TOPIK", biz: "\u5546\u52a1", group: "\u56e2\u4f53\u8bfe\u7a0b" },
-      fab: { inquiry: "\u901a\u8fc7 Instagram \u79c1\u4fe1\u6211\u4eec", inquiryShort: "\u54a8\u8be2", top: "\u56de\u5230\u9876\u90e8" },
+      fab: { inquiry: "\u901a\u8fc7 Instagram \u79c1\u4fe1\u6211\u4eec", inquiryShort: "\u54a8\u8be2", top: "\u56de\u5230\u9876\u90e8", line: "通过 LINE 私信我们 — @601ywdof" },
       step: { s1: "\u6b65\u9aa4 1", s2: "\u6b65\u9aa4 2", s3: "\u6b65\u9aa4 3" },
       grpBadge: "HOT \u00b7 3\u20136 \u4eba\u5c0f\u73ed",
       pop: { badge: "3 \u5927\u6838\u5fc3\u8bfe\u7a0b \u00b7 WITHMATE KOREAN", title: "\u4e09\u6761\u8def\u7ebf\uff0c<br><em>\u4e00\u6b65\u6b65\u8fbe\u6210\u97e9\u8bed\u76ee\u6807</em>", sub: "\u97e9\u56fd\u6c42\u804c\u51c6\u5907\u3001\u7559\u5b66\u30fb\u6253\u5de5\u5ea6\u5047\u3001\u5c0f\u73ed\u56e2\u4f53\u8bfe\u2014\u2014\u9009\u4e00\u6761\u6700\u9002\u5408\u4f60\u7684\u8def\u7ebf\u3002", t1t: "\u5927\u5b66\u30fb\u7814\u7a76\u751f\u6bd5\u4e1a\u524d \u97e9\u56fd\u5c31\u4e1a\u51c6\u5907\u73ed", t1d: "\u97e9\u6587\u7b80\u5386\u3001\u81ea\u4f20\u9010\u53e5\u4fee\u6539\uff0c\u5b9e\u6218\u538b\u529b\u6a21\u62df\u9762\u8bd5", t2t: "\u97e9\u56fd\u7559\u5b66\u30fb\u6253\u5de5\u5ea6\u5047 \u5fc5\u5907\u6c9f\u901a\u529b", t2d: "\u6821\u56ed\u3001\u517c\u804c\u3001\u65e5\u5e38\u751f\u6d3b\u90fd\u7528\u5f97\u4e0a\u7684\u5b9e\u6218\u97e9\u8bed", t3t: "\u7cbe\u54c1\u5c0f\u73ed\u56e2\u4f53\u8bfe\uff083 \u4eba\u4ee5\u4e0a\uff09", t3d: "2 \u4e2a\u6708\u8bfe\u7a0b\u30fb\u6bcf\u8282 \u20a915,000\uff08\u6bcf\u4eba\uff09\u30fb\u548c\u670b\u53cb\u4e00\u8d77\u5f00\u53e3", cta: "\u67e5\u770b\u56e2\u4f53\u8bfe\u7a0b", more: "\u67e5\u770b\u6c42\u804c\u4e2d\u5fc3", dontShow: "24 \u5c0f\u65f6\u5185\u4e0d\u518d\u663e\u793a", close: "\u5173\u95ed", closeAria: "\u5173\u95ed\u6d3b\u52a8\u5f39\u7a97" },
@@ -3976,7 +3996,8 @@
         copyFail: "Không sao chép được — hãy chọn và sao chép thủ công.",
         dm: "Gửi qua Instagram DM",
         mail: "Gửi qua email",
-        note: "Sao chép tin nhắn và gửi qua Instagram DM hoặc email. Chúng tôi sẽ phản hồi cách thanh toán và hướng dẫn bắt đầu.",
+        line: "Gửi qua LINE",
+        note: "Sao chép tin nhắn và gửi qua LINE, Instagram DM hoặc email. Chúng tôi sẽ phản hồi cách thanh toán và hướng dẫn bắt đầu.",
         close: "Đóng",
         msgTpl: "Xin chào WITHMATE KOREAN! Tôi muốn hỏi về việc mua gói học.\n\n· Gói: {pkg}\n· Giá: {price} ({per})\n\nNgày bắt đầu mong muốn: \nHọ tên: ",
         subjTpl: "Hỏi mua gói học · {pkg}"
@@ -4104,7 +4125,7 @@
       ft: { tagline: "Gia sư tiếng Hàn 1:1 và hỗ trợ đời sống tại Hàn Quốc.", explore: "Khám phá", pricing: "Học phí", career: "Trung tâm nghề nghiệp", follow: "Theo dõi" },
       quick: { conv: "1:1 Giao ti\u1ebfp", topik: "TOPIK", biz: "C\u00f4ng vi\u1ec7c", group: "L\u1edbp nh\u00f3m", hot: "HOT", career: "Ngh\u1ec1 nghi\u1ec7p", pricing: "H\u1ecdc ph\u00ed", guides: "PDF mi\u1ec5n ph\u00ed", test: "Tr\u1eafc nghi\u1ec7m" },
       goal: { all: "T\u1ea5t c\u1ea3", conv: "Giao ti\u1ebfp", topik: "TOPIK", biz: "C\u00f4ng vi\u1ec7c", group: "L\u1edbp nh\u00f3m" },
-      fab: { inquiry: "Nh\u1eafn tin qua Instagram", inquiryShort: "H\u1ecfi", top: "L\u00ean \u0111\u1ea7u trang" },
+      fab: { inquiry: "Nh\u1eafn tin qua Instagram", inquiryShort: "H\u1ecfi", top: "L\u00ean \u0111\u1ea7u trang", line: "Nhắn tin qua LINE — @601ywdof" },
       step: { s1: "B\u01b0\u1edbc 1", s2: "B\u01b0\u1edbc 2", s3: "B\u01b0\u1edbc 3" },
       grpBadge: "HOT \u00b7 Nh\u00f3m 3\u20136 ng\u01b0\u1eddi",
       pop: { badge: "3 L\u1ed8 TR\u00ccNH CH\u00cdNH \u00b7 WITHMATE KOREAN", title: "Ba l\u1ed9 tr\u00ecnh,<br><em>c\u00f9ng chung m\u1ed9t m\u1ee5c ti\u00eau ti\u1ebfng H\u00e0n</em>", sub: "Chu\u1ea9n b\u1ecb vi\u1ec7c l\u00e0m t\u1ea1i H\u00e0n, du h\u1ecdc \u2013 working holiday hay l\u1edbp nh\u00f3m nh\u1ecf \u2014 ch\u1ecdn h\u01b0\u1edbng ph\u00f9 h\u1ee3p v\u1edbi b\u1ea1n.", t1t: "Chu\u1ea9n b\u1ecb vi\u1ec7c l\u00e0m t\u1ea1i H\u00e0n (n\u0103m cu\u1ed1i \u0110H & sau \u0110H)", t1d: "S\u1eeda CV, th\u01b0 xin vi\u1ec7c & luy\u1ec7n ph\u1ecfng v\u1ea5n \u00e1p l\u1ef1c", t2t: "Du h\u1ecdc & Working Holiday t\u1ea1i H\u00e0n", t2d: "Ti\u1ebfng H\u00e0n giao ti\u1ebfp thi\u1ebft y\u1ebfu: campus, l\u00e0m th\u00eam, \u0111\u1eddi s\u1ed1ng h\u1eb1ng ng\u00e0y", t3t: "L\u1edbp nh\u00f3m nh\u1ecf (t\u1eeb 3 ng\u01b0\u1eddi)", t3d: "2 th\u00e1ng \u00b7 \u20a915.000/bu\u1ed5i/ng\u01b0\u1eddi \u00b7 h\u1ecdc c\u00f9ng b\u1ea1n b\u00e8", cta: "Xem l\u1edbp nh\u00f3m", more: "Xem trung t\u00e2m ngh\u1ec1 nghi\u1ec7p", dontShow: "Kh\u00f4ng hi\u1ec3n th\u1ecb trong 24 gi\u1edd", close: "\u0110\u00f3ng", closeAria: "\u0110\u00f3ng th\u00f4ng b\u00e1o" },
@@ -4223,7 +4244,8 @@
         copyFail: "コピーできませんでした — テキストを選択して手動でコピーしてください。",
         dm: "Instagram DMで送る",
         mail: "メールで送る",
-        note: "コピーしたメッセージをInstagramのDMかメールで送ってください。お支払い方法と開始方法をご案内します。",
+        line: "LINEで送る",
+        note: "コピーしたメッセージをLINE、InstagramのDM、またはメールで送ってください。お支払い方法と開始方法をご案内します。",
         close: "閉じる",
         msgTpl: "こんにちは、WITHMATE KOREANです。レッスンパックの購入について問い合わせたいです。\n\n・パック：{pkg}\n・料金：{price}（{per}）\n\n希望開始日：\nお名前：",
         subjTpl: "パック購入の問い合わせ · {pkg}"
@@ -4351,7 +4373,7 @@
       ft: { tagline: "1対1の韓国語コーチングと、韓国での現地サポート。", explore: "見る", pricing: "レッスン料金", career: "キャリアセンター", follow: "フォロー" },
       quick: { conv: "1\u5bfe1 \u4f1a\u8a71", topik: "TOPIK", biz: "\u30d3\u30b8\u30cd\u30b9", group: "\u30b0\u30eb\u30fc\u30d7", hot: "HOT", career: "\u30ad\u30e3\u30ea\u30a2", pricing: "\u6599\u91d1\u30d7\u30e9\u30f3", guides: "\u7121\u6599PDF", test: "\u7121\u6599\u8a3a\u65ad" },
       goal: { all: "\u3059\u3079\u3066", conv: "\u4f1a\u8a71", topik: "TOPIK", biz: "\u30d3\u30b8\u30cd\u30b9", group: "\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3" },
-      fab: { inquiry: "Instagram\u3067\u304a\u554f\u3044\u5408\u308f\u305b", inquiryShort: "\u76f8\u8ac7", top: "\u30c8\u30c3\u30d7\u3078\u623b\u308b" },
+      fab: { inquiry: "Instagram\u3067\u304a\u554f\u3044\u5408\u308f\u305b", inquiryShort: "\u76f8\u8ac7", top: "\u30c8\u30c3\u30d7\u3078\u623b\u308b", line: "LINEでお問い合わせ — @601ywdof" },
       step: { s1: "\u30b9\u30c6\u30c3\u30d71", s2: "\u30b9\u30c6\u30c3\u30d72", s3: "\u30b9\u30c6\u30c3\u30d73" },
       grpBadge: "HOT \u00b7 3\u301c6\u540d\u306e\u5c11\u4eba\u6570",
       pop: { badge: "3\u3064\u306e\u30b3\u30a2\u30b3\u30fc\u30b9 \u00b7 WITHMATE KOREAN", title: "3\u3064\u306e\u30eb\u30fc\u30c8\u3067\u3001<br><em>\u97d3\u56fd\u8a9e\u306e\u76ee\u6a19\u3092\u53f6\u3048\u308b</em>", sub: "\u97d3\u56fd\u5c31\u8077\u6e96\u5099\u3001\u7559\u5b66\u30fb\u30ef\u30fc\u30db\u30ea\u3001\u5c11\u4eba\u6570\u30b0\u30eb\u30fc\u30d7 \u2014 \u81ea\u5206\u306b\u5408\u3063\u305f\u9053\u3092\u9078\u3079\u307e\u3059\u3002", t1t: "\u5927\u5b66\u30fb\u5927\u5b66\u9662\u306e\u5352\u696d\u524d\u306b \u97d3\u56fd\u5c31\u8077\u6e96\u5099\u30af\u30e9\u30b9", t1d: "\u97d3\u56fd\u8a9e\u306e\u5c65\u6b74\u66f8\u30fb\u81ea\u5df1PR\u6dfb\u524a\u3001\u5b9f\u6226\u30d7\u30ec\u30c3\u30b7\u30e3\u30fc\u9762\u63a5\u5bfe\u7b56", t2t: "\u97d3\u56fd\u7559\u5b66\u30fb\u30ef\u30fc\u30db\u30ea \u5fc5\u9808\u30b3\u30df\u30e5\u30cb\u30b1\u30fc\u30b7\u30e7\u30f3\u529b", t2d: "\u30ad\u30e3\u30f3\u30d1\u30b9\u30fb\u30a2\u30eb\u30d0\u30a4\u30c8\u30fb\u65e5\u5e38\u751f\u6d3b\u3067\u4f7f\u3048\u308b\u5b9f\u8df5\u97d3\u56fd\u8a9e", t3t: "\u5c11\u4eba\u6570\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3\uff083\u540d\u301c\uff09", t3d: "2\u304b\u6708\u30fb1\u56de \u20a915,000\uff081\u4eba\uff09\u30fb\u4ef2\u9593\u3068\u4e00\u7dd2\u306b\u5b66\u3076", cta: "\u30b0\u30eb\u30fc\u30d7\u30ec\u30c3\u30b9\u30f3\u3092\u898b\u308b", more: "\u30ad\u30e3\u30ea\u30a2\u30bb\u30f3\u30bf\u30fc\u3092\u898b\u308b", dontShow: "24\u6642\u9593\u306f\u8868\u793a\u3057\u306a\u3044", close: "\u9589\u3058\u308b", closeAria: "\u304a\u77e5\u3089\u305b\u3092\u9589\u3058\u308b" },
@@ -4470,7 +4492,8 @@
         copyFail: "복사가 안 됐어요 — 내용을 선택해 직접 복사해 주세요.",
         dm: "Instagram DM으로 보내기",
         mail: "이메일로 보내기",
-        note: "문의 내용을 복사해 Instagram DM이나 이메일로 보내 주시면, 결제 방법과 수강 안내를 바로 도와드려요.",
+        line: "LINE으로 보내기",
+        note: "문의 내용을 복사해 LINE, Instagram DM이나 이메일로 보내 주시면, 결제 방법과 수강 안내를 바로 도와드려요.",
         close: "닫기",
         msgTpl: "안녕하세요! WITHMATE KOREAN 수강권 구매를 문의드립니다.\n\n· 패키지: {pkg}\n· 금액: {price} ({per})\n\n가능한 시작일: \n이름: ",
         subjTpl: "수강권 구매 문의 · {pkg}"
@@ -4598,7 +4621,7 @@
       ft: { tagline: "1:1 한국어 코칭, 그리고 한국 현지 라이프 지원.", explore: "둘러보기", pricing: "수업 단가표", career: "취업 센터", follow: "팔로우" },
       quick: { conv: "1:1 \ud68c\ud654", topik: "TOPIK", biz: "\ube44\uc988\ub2c8\uc2a4", group: "\uadf8\ub8f9 \uc218\uc5c5", hot: "HOT", career: "\ucde8\uc5c5 \uc13c\ud130", pricing: "\uc218\uac15\uad8c", guides: "\ubb34\ub8cc \uc790\ub8cc", test: "\ubb34\ub8cc \ud559\uc2b5 \uc9c4\ub2e8" },
       goal: { all: "\uc804\uccb4", conv: "1:1 \ud68c\ud654", topik: "TOPIK", biz: "\ube44\uc988\ub2c8\uc2a4", group: "\uadf8\ub8f9 \uc218\uc5c5" },
-      fab: { inquiry: "Instagram\uc73c\ub85c \ubb38\uc758\ud558\uae30", inquiryShort: "\ubb38\uc758", top: "\ub9e8 \uc704\ub85c" },
+      fab: { inquiry: "Instagram\uc73c\ub85c \ubb38\uc758\ud558\uae30", inquiryShort: "\ubb38\uc758", top: "\ub9e8 \uc704\ub85c", line: "LINE으로 문의하기 — @601ywdof" },
       step: { s1: "Step 1", s2: "Step 2", s3: "Step 3" },
       grpBadge: "HOT \u00b7 3~6\uba85 \uc18c\uc218\uc815\uc608",
       pop: { badge: "3\ub300 \ud575\uc2ec \ud2b8\ub799 \u00b7 WITHMATE KOREAN", title: "\uc138 \uac00\uc9c0 \ud2b8\ub799,<br><em>\ub2f9\uc2e0\uc5d0\uac8c \ub9de\ub294 \ud55c\uad6d\uc5b4</em>", sub: "\ud55c\uad6d \ucde8\uc5c5 \uc900\ube44, \uc720\ud559\u00b7\uc6cc\ud0b9\ud640\ub9ac\ub370\uc774, \uc18c\uc218\uc815\uc608 \uadf8\ub8f9\uc218\uc5c5 \u2014 \uc9c0\uae08 \ud544\uc694\ud55c \uae38\uc744 \uace0\ub974\uc138\uc694.", t1t: "\ub300\ud559\uad50\u00b7\ub300\ud559\uc6d0 \uc878\uc5c5 \ub300\ube44 \ud55c\uad6d \ucde8\uc5c5 \uc900\ube44\ubc18", t1d: "\uc774\ub825\uc11c\u00b7\uc790\uc18c\uc11c \ucca8\uc0ad \u00b7 \uc2e4\uc804 \uc555\ubc15 \uba74\uc811", t2t: "\ud55c\uad6d \uc720\ud559\u00b7\uc6cc\ud0b9\ud640\ub9ac\ub370\uc774 \ud544\uc218 \uc18c\ud1b5\ub2a5\ub825", t2d: "\uc77c\uc0c1\u00b7\uc54c\ubc14\u00b7\ucea0\ud37c\uc2a4\uc5d0\uc11c \ubc14\ub85c \uc4f0\ub294 \uc2e4\uc804 \ud55c\uad6d\uc5b4", t3t: "\uc18c\uc218\uc815\uc608 \uadf8\ub8f9\uc218\uc5c5 (3\uba85+)", t3d: "2\uac1c\uc6d4 \u00b7 \ud68c\ub2f9 \u20a915,000 / 1\uc778", cta: "\uadf8\ub8f9\uc218\uc5c5 \uc790\uc138\ud788 \ubcf4\uae30", more: "\ucde8\uc5c5\uc13c\ud130 \ubcf4\uae30", dontShow: "24\uc2dc\uac04 \ub3d9\uc548 \ubcf4\uc9c0 \uc54a\uae30", close: "\ub2eb\uae30", closeAria: "\uadf8\ub8f9\uc218\uc5c5 \uc548\ub0b4 \ub2eb\uae30" },
