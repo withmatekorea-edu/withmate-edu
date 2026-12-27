@@ -513,6 +513,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     .policy-item{padding:13px 14px 12px}
     .footer-bottom{padding:18px 20px 26px}
   }
+  .memo-hint{margin:7px 0 0;font-size:12px;line-height:1.55;font-weight:600;color:var(--ok)}
+  .memo-hint[hidden]{display:none}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important;animation:none!important}
@@ -665,6 +667,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
               <div class="field-row">
                 <label class="field-label" for="fMemo" data-i18n="form.memo">Memo (optional)</label>
                 <textarea id="fMemo" class="field textarea" name="memo" maxlength="500" rows="3" data-i18n-ph="form.memoPh" placeholder="Your level, goals, or anything we should prepare."></textarea>
+                <p class="memo-hint" id="memoHint" hidden data-i18n="form.memoPrefill">Your test result summary has been filled into the memo — feel free to edit it.</p>
               </div>
 
               <p class="form-error" id="formError" role="alert"></p>
@@ -915,6 +918,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.passError": "Couldn't check the pass. Please try again.",
       "form.memo": "Memo (optional)",
       "form.memoPh": "Your level, goals, or anything we should prepare.",
+      "form.memoPrefill": "Your test result summary has been filled into the memo — feel free to edit it.",
       "form.submitTrial": "Book my free trial",
       "form.submitPass": "Confirm booking",
       "form.submitting": "Booking…",
@@ -1044,6 +1048,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.passError": "查詢失敗，請再試一次。",
       "form.memo": "備註（選填）",
       "form.memoPh": "你的程度、目標，或希望事先準備的內容。",
+      "form.memoPrefill": "測驗結果摘要已自動填入備註 — 可自由修改。",
       "form.submitTrial": "預約免費體驗課",
       "form.submitPass": "確認預約",
       "form.submitting": "預約中…",
@@ -1173,6 +1178,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.passError": "查询失败，请再试一次。",
       "form.memo": "备注（选填）",
       "form.memoPh": "你的水平、目标，或希望提前准备的内容。",
+      "form.memoPrefill": "测验结果摘要已自动填入备注 — 可自由修改。",
       "form.submitTrial": "预约免费体验课",
       "form.submitPass": "确认预约",
       "form.submitting": "预约中…",
@@ -1302,6 +1308,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.passError": "Không kiểm tra được. Vui lòng thử lại.",
       "form.memo": "Ghi chú (không bắt buộc)",
       "form.memoPh": "Trình độ, mục tiêu, hoặc điều bạn muốn chuẩn bị trước.",
+      "form.memoPrefill": "Tóm tắt kết quả bài kiểm tra đã được điền sẵn vào ghi chú — bạn có thể sửa tùy ý.",
       "form.submitTrial": "Đặt buổi học thử miễn phí",
       "form.submitPass": "Xác nhận đặt lịch",
       "form.submitting": "Đang đặt lịch…",
@@ -1431,6 +1438,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.passError": "確認できませんでした。もう一度お試しください。",
       "form.memo": "メモ（任意）",
       "form.memoPh": "レベル、目標、事前に準備してほしいことなど。",
+      "form.memoPrefill": "テスト結果の要約がメモに自動入力されました — 自由に編集できます。",
       "form.submitTrial": "無料体験を予約する",
       "form.submitPass": "予約を確定する",
       "form.submitting": "予約中…",
@@ -1560,6 +1568,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "form.passError": "확인하지 못했습니다. 다시 시도해 주세요.",
       "form.memo": "메모 (선택)",
       "form.memoPh": "수준, 목표, 미리 준비할 내용 등.",
+      "form.memoPrefill": "테스트 결과 요약이 메모에 자동으로 채워졌어요 — 자유롭게 고쳐 주세요.",
       "form.submitTrial": "무료 체험 예약하기",
       "form.submitPass": "예약 확정하기",
       "form.submitting": "예약하는 중…",
@@ -2897,7 +2906,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "tabTrial", "tabPass", "bookPanel",
       "calMonth", "calPrev", "calNext", "calWeekdays", "calState", "calStateText", "calRetry", "calGrid",
       "pickCard", "pickBody", "pickDate", "slotCount", "slotRefresh", "slotState", "slots", "slotEmpty",
-      "pickSummary", "bookForm", "fName", "fEmail", "rowCode", "fCode", "btnCheck", "passBadge", "fRemember", "btnClearSaved", "fMemo",
+      "pickSummary", "bookForm", "fName", "fEmail", "rowCode", "fCode", "btnCheck", "passBadge", "fRemember", "btnClearSaved", "fMemo", "memoHint",
       "formError", "btnSubmit", "btnSubmitText",
       "successBox", "successSub", "successList", "zoomLink", "zoomCopy", "successRemaining", "successWarn", "btnAnother",
       "btnOpenReview", "reviewList", "reviewEmpty",
@@ -2917,6 +2926,8 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     var qCode = (params.get("code") || "").trim().toLowerCase().slice(0, 32);
     var qDate = (params.get("date") || "").trim().slice(0, 10);
     var qTime = (params.get("time") || "").trim().slice(0, 5);
+    var qType = (params.get("type") || "").trim().toLowerCase();
+    var qMemo = (params.get("memo") || "").trim().slice(0, 500);
     var fromUrl = !!(qName || qEmail || qCode);
     if (/^\d{4}-\d{2}-\d{2}$/.test(qDate)) {
       state.presetDate = qDate;
@@ -2936,9 +2947,16 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     if (qEmail) el.fEmail.value = qEmail;
     if (qCode) el.fCode.value = qCode;
 
-    // 3) mode: ?mode=pass|lesson|package, or any personal link that carries a code
-    var passMode = qMode === "pass" || qMode === "lesson" || qMode === "package" || !!qCode;
+    // 3) mode: ?mode=pass|lesson|package (or ?type=pass), or any personal link that carries a code.
+    //    ?type=trial (from the free-trial CTA) always opens the new-student trial tab.
+    var passMode = qType !== "trial" && (qMode === "pass" || qMode === "lesson" || qMode === "package" || qType === "pass" || !!qCode);
     setMode(passMode ? "pass" : "trial");
+
+    // 3b) result summary passed from /test/ (?memo=...) prefills the memo field
+    if (qMemo && el.fMemo && !el.fMemo.value.trim()) {
+      el.fMemo.value = qMemo;
+      if (el.memoHint) el.memoHint.hidden = false;
+    }
 
     // 4) remember URL-supplied details right away (checkbox is checked by default)
     if (fromUrl && rememberChecked()) {
@@ -2947,7 +2965,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     updateRememberUI();
 
     // 5) tidy the address bar: drop personal params, keep only lang + mode=pass
-    if (fromUrl || state.presetDate) {
+    if (fromUrl || state.presetDate || qMemo || qType === "trial") {
       try {
         if (window.history && window.history.replaceState) {
           var keep = new URLSearchParams();
