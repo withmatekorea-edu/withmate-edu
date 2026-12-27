@@ -92,6 +92,7 @@
   /* main site card: deep forest + gold hairline */
   .site-card{
     position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
+    margin-top:12px;
     background:var(--forest);color:#F7F5EE;border-radius:20px;padding:26px 26px 24px;
     border:1px solid rgba(184,151,88,.5);
     box-shadow:0 36px 64px -38px rgba(22,63,51,.62),0 2px 8px rgba(20,24,22,.05);
@@ -109,7 +110,7 @@
   .site-kicker::before{content:"";width:22px;height:1px;background:rgba(217,192,141,.7);flex:0 0 auto}
   .site-domain{
     margin-top:10px;
-    font-family:var(--serif);font-weight:700;font-size:clamp(26px,8.2vw,40px);line-height:1.05;letter-spacing:-.02em;color:#F7F5F0;
+    font-family:var(--serif);font-weight:700;font-size:clamp(20px,7vw,34px);line-height:1.05;letter-spacing:-.02em;color:#F7F5F0;
     white-space:nowrap;
   }
   .site-desc{
@@ -129,7 +130,7 @@
   /* free diagnostic test card */
   .diag-card{
     display:flex;align-items:center;gap:14px;
-    margin-top:12px;padding:16px 18px;
+    margin-top:0;padding:16px 18px;
     background:var(--surface);border:1px solid rgba(184,151,88,.5);border-radius:20px;
     box-shadow:0 10px 26px -22px rgba(22,63,51,.45),0 2px 6px rgba(20,24,22,.04);
     transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
@@ -226,19 +227,7 @@
   </header>
 
   <main>
-    <!-- MAIN CARD: official site -->
-    <a class="site-card" id="site-card" href="https://withmatekorean.com/" target="_blank" rel="noopener"
-       data-i18n-aria="siteAria" aria-label="Visit the official WITHMATE KOREAN site — withmatekorean.com">
-      <span class="site-kicker" data-i18n="siteKicker">OFFICIAL SITE</span>
-      <span class="site-domain">withmatekorean.com</span>
-      <span class="site-desc" data-i18n="siteDesc">Book 1:1 classes · Free consultation · Free study PDFs inside</span>
-      <span class="site-cta">
-        <span data-i18n="siteCta">Visit Official Site</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      </span>
-    </a>
-
-    <!-- FREE DIAGNOSTIC TEST -->
+    <!-- 1st PRIORITY: FREE DIAGNOSTIC TEST -->
     <a class="diag-card" id="diag-card" href="https://withmatekorean.com/test/?lang=en"
        data-i18n-aria="diagAria" aria-label="Free Korean learning diagnostic — withmatekorean.com/test/">
       <span class="diag-icon" aria-hidden="true">
@@ -250,6 +239,18 @@
         <span class="diag-desc" data-i18n="diagDesc">10-question learning-type test · quick level check · free result card</span>
       </span>
       <svg class="icon diag-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+
+    <!-- MAIN CARD: official site -->
+    <a class="site-card" id="site-card" href="https://withmatekorean.com/" target="_blank" rel="noopener"
+       data-i18n-aria="siteAria" aria-label="Visit the official WITHMATE KOREAN site — withmatekorean.com">
+      <span class="site-kicker" data-i18n="siteKicker">OFFICIAL SITE</span>
+      <span class="site-domain">withmatekorean.com</span>
+      <span class="site-desc" data-i18n="siteDesc">Book 1:1 classes · Free consultation · Free study PDFs inside</span>
+      <span class="site-cta">
+        <span data-i18n="siteCta">Visit Official Site</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </span>
     </a>
 
     <!-- 3 SNS CHANNELS -->
@@ -415,6 +416,24 @@
   try{ q = new URLSearchParams(window.location.search).get("lang") || ""; }catch(e){}
   q = q.toLowerCase();
   apply(q === "zh" || q === "zh-hant" || q === "zh-hans" ? "zh" : (q === "ko" || q === "kr" ? "ko" : "en"));
+
+  // keep the domain title inside the card content box on any width / font scale
+  function fitDomain(){
+    if(!siteCard) return;
+    var dom = siteCard.querySelector(".site-domain");
+    if(!dom) return;
+    dom.style.fontSize = "";
+    var cs = getComputedStyle(siteCard);
+    var avail = siteCard.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if(!(avail > 0)) return;
+    var w = Math.max(dom.getBoundingClientRect().width, dom.scrollWidth);
+    if(w > avail){
+      dom.style.fontSize = (Math.floor(parseFloat(getComputedStyle(dom).fontSize) * avail / w * 0.97 * 10) / 10) + "px";
+    }
+  }
+  fitDomain();
+  window.addEventListener("resize", fitDomain);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitDomain); }
 })();
 </script>
 </body>
