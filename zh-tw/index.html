@@ -579,7 +579,11 @@
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .about-portrait-cap{letter-spacing:.08em}
 
   /* ---------- Guides ---------- */
-  .guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .guides-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .guides-grid .guide[data-guide-lang]{order:1}
+  .guides-grid .guide[data-guide-lang="zh"]{order:2}
+  .guides-grid.zh-first .guide[data-guide-lang="zh"]{order:1}
+  .guides-grid.zh-first .guide[data-guide-lang="en"]{order:2}
   .guide{
     display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;
     padding:26px 24px 22px;text-decoration:none;color:var(--ink);
@@ -2439,17 +2443,7 @@
     </div>
 
     <div class="guides-grid">
-      <a class="guide reveal" style="--d:0ms" href="https://drive.google.com/file/d/1KHRK_p_nRbiZ8vWAoM3JUc9sQenimhKM/view" target="_blank" rel="noopener">
-        <div class="guide-top">
-          <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
-          <span class="guide-badge" data-i18n="gd.g1badge">PDF · English</span>
-        </div>
-        <h3 class="guide-title">Korean Grammar 30</h3>
-        <p class="guide-desc" data-i18n="gd.g1desc">30 個必學文法，用英文簡單說清楚。</p>
-        <span class="guide-foot"><span data-i18n="gd.open">開啟 PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-      </a>
-
-      <a class="guide reveal" style="--d:90ms" href="https://drive.google.com/file/d/1xMWeZrhXonKQhE2nZFoT4tB3p7AL7NCS/view" target="_blank" rel="noopener">
+      <a class="guide reveal" style="--d:0ms" data-guide-lang="zh" href="https://drive.google.com/file/d/1xMWeZrhXonKQhE2nZFoT4tB3p7AL7NCS/view" target="_blank" rel="noopener">
         <div class="guide-top">
           <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
           <span class="guide-badge" data-i18n="gd.g2badge">PDF · 繁體中文</span>
@@ -2459,13 +2453,33 @@
         <span class="guide-foot"><span data-i18n="gd.open">開啟 PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
       </a>
 
-      <a class="guide reveal" style="--d:180ms" href="https://drive.google.com/file/d/10JS-jKzCTUJCMfc6xFzp0ije3W0Sy6BN/view" target="_blank" rel="noopener">
+      <a class="guide reveal" style="--d:90ms" data-guide-lang="zh" href="https://drive.google.com/file/d/10JS-jKzCTUJCMfc6xFzp0ije3W0Sy6BN/view" target="_blank" rel="noopener">
         <div class="guide-top">
           <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
           <span class="guide-badge" data-i18n="gd.g3badge">PDF · 繁體中文 · 122 頁</span>
         </div>
         <h3 class="guide-title">1,000 Core Korean Words</h3>
         <p class="guide-desc" data-i18n="gd.g3desc">從初學到日常會話，真的用得到的 1,000 個核心單字。</p>
+        <span class="guide-foot"><span data-i18n="gd.open">開啟 PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      </a>
+
+      <a class="guide reveal" style="--d:180ms" data-guide-lang="en" href="https://drive.google.com/file/d/1KHRK_p_nRbiZ8vWAoM3JUc9sQenimhKM/view" target="_blank" rel="noopener">
+        <div class="guide-top">
+          <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
+          <span class="guide-badge" data-i18n="gd.g1badge">PDF · English</span>
+        </div>
+        <h3 class="guide-title">Korean Grammar 30</h3>
+        <p class="guide-desc" data-i18n="gd.g1desc">30 個必學文法，用英文簡單說清楚。</p>
+        <span class="guide-foot"><span data-i18n="gd.open">開啟 PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      </a>
+
+      <a class="guide reveal" style="--d:270ms" data-guide-lang="en" href="https://drive.google.com/file/d/1IzPYuIrtqao-hp_-80wSh8nFfo2ZgpC1/view" target="_blank" rel="noopener">
+        <div class="guide-top">
+          <span class="guide-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
+          <span class="guide-badge" data-i18n="gd.g4badge">PDF · English · 122 頁</span>
+        </div>
+        <h3 class="guide-title">1,000 Core Korean Words</h3>
+        <p class="guide-desc" data-i18n="gd.g4desc">英文版 — 韓文、羅馬拼音與英文釋義，20 個日常主題附對話與複習測驗。</p>
         <span class="guide-foot"><span data-i18n="gd.open">開啟 PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
       </a>
     </div>
@@ -3357,6 +3371,7 @@
         g1badge: "PDF · English", g1desc: "30 must-know grammar points, explained simply in English.",
         g2badge: "PDF · 繁體中文", g2desc: "30 must-know grammar points, explained in Traditional Chinese.",
         g3badge: "PDF · 繁體中文 · 122 pages", g3desc: "From beginner to everyday conversation — the words you will actually use.",
+        g4badge: "PDF · English · 122 pages", g4desc: "English edition — Korean with romanization and English meanings, plus 20 everyday topics, dialogues and quizzes.",
         open: "Open PDF",
         stripTitle: "Want TOPIK & News Korean PDFs?",
         stripSub: "Follow @withmate__korean and DM “SAMPLE” for a free preview — full packs are included with 1:1 classes.",
@@ -3604,6 +3619,7 @@
         g1badge: "PDF · English", g1desc: "30 個必學文法，用英文簡單說清楚。",
         g2badge: "PDF · 繁體中文", g2desc: "30 個必學文法，繁體中文詳解。",
         g3badge: "PDF · 繁體中文 · 122 頁", g3desc: "從初學到日常會話，真的用得到的 1,000 個核心單字。",
+        g4badge: "PDF · English · 122 頁", g4desc: "英文版 — 韓文、羅馬拼音與英文釋義，20 個日常主題附對話與複習測驗。",
         open: "開啟 PDF",
         stripTitle: "想要 TOPIK 與新聞韓語 PDF？",
         stripSub: "追蹤 @withmate__korean 並私訊「SAMPLE」即可免費索取試讀版；完整講義隨 1:1 課程附贈。",
@@ -3852,6 +3868,7 @@
         g1badge: "PDF · English", g1desc: "30 个必学语法，用英文简单讲清楚。",
         g2badge: "PDF · 繁體中文", g2desc: "30 个必学语法，繁体中文详解。",
         g3badge: "PDF · 繁體中文 · 122 页", g3desc: "从初学到日常会话，真正用得到的 1,000 个核心单词。",
+        g4badge: "PDF · English · 122 页", g4desc: "英文版 — 韩文、罗马拼音与英文释义，20 个日常主题附对话与复习测验。",
         open: "打开 PDF",
         stripTitle: "想要 TOPIK 与新闻韩语 PDF？",
         stripSub: "关注 @withmate__korean 并私信“SAMPLE”即可免费领取试读版；完整讲义随 1:1 课程赠送。",
@@ -4100,6 +4117,7 @@
         g1badge: "PDF · English", g1desc: "30 điểm ngữ pháp cần biết, giải thích đơn giản bằng tiếng Anh.",
         g2badge: "PDF · 繁體中文", g2desc: "30 điểm ngữ pháp cần biết, giải thích bằng tiếng Trung phồn thể.",
         g3badge: "PDF · 繁體中文 · 122 trang", g3desc: "Từ vỡ lòng đến giao tiếp hằng ngày — 1.000 từ cốt lõi bạn thực sự dùng.",
+        g4badge: "PDF · English · 122 trang", g4desc: "Bản tiếng Anh — tiếng Hàn, phiên âm và nghĩa tiếng Anh, 20 chủ đề hằng ngày kèm hội thoại và bài kiểm tra.",
         open: "Mở PDF",
         stripTitle: "Cần PDF TOPIK & tin tức tiếng Hàn?",
         stripSub: "Theo dõi @withmate__korean và nhắn “SAMPLE” để nhận bản xem trước miễn phí — bộ đầy đủ được tặng kèm lớp 1:1.",
@@ -4348,6 +4366,7 @@
         g1badge: "PDF · English", g1desc: "押さえておきたい文法30個を、やさしい英語で解説。",
         g2badge: "PDF · 繁體中文", g2desc: "押さえておきたい文法30個を、繁体中文で詳しく解説。",
         g3badge: "PDF · 繁體中文 · 122ページ", g3desc: "初級から日常会話まで、実際に使える核心単語1,000語。",
+        g4badge: "PDF · English · 122ページ", g4desc: "英語版 — 韓国語・ローマ字・英語の意味つき、20の日常トピックと会話・復習クイズを収録。",
         open: "PDFを開く",
         stripTitle: "TOPIKやニュース韓国語のPDFも欲しい方へ",
         stripSub: "@withmate__korean をフォローして「SAMPLE」とDMすると、無料の試読版をお送りします。完全版は1対1レッスンに付属します。",
@@ -4596,6 +4615,7 @@
         g1badge: "PDF · English", g1desc: "꼭 알아야 할 문법 30개, 영어로 쉽게 정리.",
         g2badge: "PDF · 繁體中文", g2desc: "꼭 알아야 할 문법 30개, 번체 중국어로 자세히.",
         g3badge: "PDF · 繁體中文 · 122쪽", g3desc: "초급부터 일상 회화까지, 실제로 쓰게 되는 핵심 단어 1,000개.",
+        g4badge: "PDF · English · 122쪽", g4desc: "영어판 — 한국어·로마자·영어 뜻, 20개 일상 주제에 대화와 복습 퀴즈 수록.",
         open: "PDF 열기",
         stripTitle: "TOPIK·뉴스 한국어 PDF도 필요하세요?",
         stripSub: "@withmate__korean을 팔로우하고 \"SAMPLE\"을 DM하면 무료 미리보기를 보내드립니다. 전체 자료집은 1:1 수업에 포함됩니다.",
@@ -4916,6 +4936,8 @@
     if (lbl) lbl.textContent = LANG_LABEL[lang] || "EN";
     var lblShort = document.getElementById("langBtnShort");
     if (lblShort) lblShort.textContent = LANG_SHORT[lang] || "EN";
+    var guidesGrid = document.querySelector(".guides-grid");
+    if (guidesGrid) guidesGrid.classList.toggle("zh-first", lang === "zh-Hant" || lang === "zh-Hans");
     var qLang = encodeURIComponent(lang);
     document.querySelectorAll("a[data-book]").forEach(function(a){
       var kind = a.getAttribute("data-book");
