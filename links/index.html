@@ -125,7 +125,7 @@
   }
   .site-cta .icon{width:15px;height:15px;stroke-width:1.8}
   .site-card:hover .site-cta{background:#E6D0A3}
-  html:is([lang="ko"],[lang="zh-Hant"]) .site-cta,html:is([lang="ko"],[lang="zh-Hant"]) .site-kicker{letter-spacing:.1em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .site-cta,html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .site-kicker{letter-spacing:.1em}
 
   /* free diagnostic test card */
   .diag-card{
@@ -149,7 +149,7 @@
   .diag-desc{margin-top:3px;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted)}
   .diag-arrow{flex:0 0 auto;width:18px;height:18px;color:#9BA39E;stroke-width:1.8;transition:color .2s ease,transform .2s ease}
   .diag-card:hover .diag-arrow{color:var(--forest);transform:translateX(2px)}
-  html:is([lang="ko"],[lang="zh-Hant"]) .diag-kicker{letter-spacing:.1em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .diag-kicker{letter-spacing:.1em}
 
   /* section label */
   .section-label{
@@ -224,8 +224,9 @@
   .korea-dot{font-size:12px;font-weight:500;color:rgba(216,190,138,.55)}
   .korea-role{font-size:15px;font-weight:700;letter-spacing:.01em;color:#F7F3EA}
   .korea-desc{margin-top:4px;font-size:11.5px;font-weight:400;line-height:1.5;letter-spacing:.01em;color:rgba(244,239,228,.68)}
-  html:is([lang="ko"],[lang="zh-Hant"]) .korea-kicker{letter-spacing:.1em}
-  html:is([lang="ko"],[lang="zh-Hant"]) .korea-desc{word-break:keep-all;overflow-wrap:anywhere}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .korea-kicker{letter-spacing:.1em}
+  html[lang="vi"] .korea-kicker{letter-spacing:0;gap:7px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .korea-desc{word-break:keep-all;overflow-wrap:anywhere}
 
   footer{margin-top:18px;text-align:center;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8A928D}
 
@@ -238,6 +239,7 @@
     .korea-top{gap:8px}
     .korea-kicker{font-size:9px;letter-spacing:.1em;gap:7px}
     .korea-linkgo{font-size:9px;letter-spacing:.01em;gap:3px}
+    html[lang="vi"] .korea-kicker{letter-spacing:0;gap:6px}
   }
   @media (min-width:640px){
     .wrap{padding-top:20px}
@@ -251,10 +253,11 @@
 <div class="wrap">
 
   <div class="topbar">
-    <div class="lang" role="group" aria-label="Language / 語言 / 언어">
+    <div class="lang" role="group" aria-label="Language / 語言 / 언어 / Ngôn ngữ">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="zh" aria-pressed="false">繁體</button>
       <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="vi" aria-pressed="false">VI</button>
     </div>
   </div>
 
@@ -455,6 +458,28 @@
       diagDesc: "10문항 학습 성향 테스트 · 5개 영역 실력 진단 · 무료 결과 카드",
       diagAria: "무료 한국어 학습 진단 — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=ko"
+    },
+    vi: {
+      htmlLang: "vi",
+      pageTitle: "WITHMATE KOREAN · Liên kết chính thức",
+      pageDesc: "Trang chính thức, lớp tiếng Hàn 1:1, tư vấn miễn phí, tài liệu học PDF miễn phí và các kênh mạng xã hội — tất cả trong một.",
+      siteKicker: "TRANG CHÍNH THỨC",
+      siteDesc: "Đặt lớp học 1:1 · Tư vấn miễn phí · Tải PDF học miễn phí",
+      siteCta: "Ghé thăm trang chính thức",
+      siteAria: "Ghé thăm trang chính thức của WITHMATE KOREAN — withmatekorean.com",
+      followLabel: "THEO DÕI",
+      socialAria: "Các kênh mạng xã hội",
+      koreaAria: "WITHMATE KOREA — dịch vụ hỗ trợ tại Hàn Quốc · withmatekorea.com",
+      koreaKicker: "CẦN HỖ TRỢ TẠI HÀN QUỐC?",
+      koreaRole: "Dịch vụ hỗ trợ",
+      koreaDesc: "Đồ thất lạc · Đặt chỗ · Bệnh viện · Gửi hàng",
+      koreaHref: "https://withmatekorea.com/?lang=vi",
+      siteHref: "https://withmatekorean.com/?lang=vi",
+      diagKicker: "KIỂM TRA MIỄN PHÍ",
+      diagTitle: "Đánh giá trình độ miễn phí",
+      diagDesc: "Trắc nghiệm 10 câu · kiểm tra nhanh trình độ · thẻ kết quả miễn phí",
+      diagAria: "Đánh giá trình độ học tiếng Hàn miễn phí — withmatekorean.com/test/",
+      diagHref: "https://withmatekorean.com/test/?lang=vi"
     }
   };
 
@@ -493,9 +518,10 @@
     for(var b=0;b<btns.length;b++){
       btns[b].setAttribute("aria-pressed", btns[b].getAttribute("data-lang") === lang ? "true" : "false");
     }
+    try{ localStorage.setItem("wm_lang", lang); }catch(e){}
     try{
       var url = new URL(window.location.href);
-      if(lang === "zh" || lang === "ko"){ url.searchParams.set("lang", lang); }
+      if(lang === "zh" || lang === "ko" || lang === "vi"){ url.searchParams.set("lang", lang); }
       else { url.searchParams.delete("lang"); }
       var next = url.pathname + (url.search || "") + url.hash;
       window.history.replaceState(null, "", next);
@@ -509,10 +535,20 @@
     });
   }
 
+  function normLang(v){
+    if(v === "zh" || v === "zh-hant" || v === "zh-hans") return "zh";
+    if(v === "ko" || v === "kr") return "ko";
+    if(v === "vi" || v === "vi-vn" || v === "vietnamese") return "vi";
+    return "";
+  }
   var q = "";
   try{ q = new URLSearchParams(window.location.search).get("lang") || ""; }catch(e){}
   q = q.toLowerCase();
-  apply(q === "zh" || q === "zh-hant" || q === "zh-hans" ? "zh" : (q === "ko" || q === "kr" ? "ko" : "en"));
+  var initial = normLang(q);
+  if(!initial && !q){
+    try{ initial = normLang((localStorage.getItem("wm_lang") || "").toLowerCase()); }catch(e){}
+  }
+  apply(initial || "en");
 
   // keep the domain title inside the card content box on any width / font scale
   function fitDomain(){
