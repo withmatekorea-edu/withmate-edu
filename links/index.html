@@ -287,6 +287,23 @@
     .pack-title{font-size:20px}
   }
 
+  /* 2026-12-30 NEW direct-sale ebooks (Payhip) — 2 flagship titles */
+  .pack-card.ebook{margin-top:10px}
+  .pack-card.ebook + .pack-card.ebook{margin-top:10px}
+  .pack-card.ebook .pack-title{font-size:21px}
+  .ebook-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:13px}
+  .ebook-now{font-family:var(--serif);font-size:27px;font-weight:800;line-height:1;letter-spacing:-.01em;color:#F7F5EE}
+  .ebook-was{font-size:13px;font-weight:500;color:rgba(244,239,228,.52);text-decoration:line-through}
+  .ebook-note{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:rgba(201,162,85,.16);border:1px solid rgba(201,162,85,.42);font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;color:#E4C98F;white-space:nowrap}
+  .pack-card.ebook .pack-cta{width:100%;justify-content:center;margin-top:13px;min-height:46px;font-size:12px}
+  .pack-card.is-adv{border-color:rgba(201,162,85,.82)}
+  .pack-card.is-adv .pack-badge{background:#C9A255;border-color:#C9A255;color:#12261F}
+  .pack-card.is-adv .pack-badge::before{border-color:#12261F;background:rgba(18,38,31,.25)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .ebook-note{letter-spacing:.05em}
+  @media (max-width:359px){
+    .pack-card.ebook .pack-title{font-size:19px}
+    .ebook-now{font-size:24px}
+  }
 </style>
 </head>
 <body>
@@ -310,6 +327,39 @@
   </header>
 
   <main>
+    <!-- 2026-12-30 NEW DIRECT-SALE EBOOKS — 2 flagship titles (Payhip) -->
+    <a class="pack-card ebook" id="ebook-starter" href="https://payhip.com/b/87mFd" target="_blank" rel="noopener"
+       data-i18n-aria="eb1Aria" aria-label="All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (was $12.99) on Payhip">
+      <span class="pack-top">
+        <span class="pack-badge" data-i18n="eb1Badge">NEW EBOOK · EN + 繁體中文 2 BOOKS</span>
+        <span class="pack-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+      <span class="pack-title" data-i18n="eb1Title">All-in-One Natural Korean Starter Pack</span>
+      <span class="pack-sub" data-i18n="eb1Sub">English + 繁體中文 2-book bundle · 120 pages · 180+ essentials · from absolute basics to TOPIK 3</span>
+      <span class="ebook-price">
+        <span class="ebook-now">$7.99</span>
+        <s class="ebook-was">$12.99</s>
+        <span class="ebook-note" data-i18n="eb1Note">Launch price</span>
+      </span>
+      <span class="pack-cta"><span data-i18n="eb1Cta">Get it — $7.99</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="pack-card ebook is-adv" id="ebook-advanced" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener"
+       data-i18n-aria="eb2Aria" aria-label="Advanced Korean: News &amp; Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (was $29.99) on Payhip">
+      <span class="pack-top">
+        <span class="pack-badge" data-i18n="eb2Badge">TOPIK 5+ ONLY</span>
+        <span class="pack-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+      <span class="pack-title" data-i18n="eb2Title">Advanced Korean: News &amp; Translation Pack</span>
+      <span class="pack-sub" data-i18n="eb2Sub">7 real news &amp; editorial units · 47 pages · 70 core words · 28 translation drills with model answers</span>
+      <span class="ebook-price">
+        <span class="ebook-now">$19.99</span>
+        <s class="ebook-was">$29.99</s>
+        <span class="ebook-note" data-i18n="eb2Note">Launch price</span>
+      </span>
+      <span class="pack-cta"><span data-i18n="eb2Cta">Get it — $19.99</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+
     <!-- 1st PRIORITY: FREE DIAGNOSTIC TEST -->
     <a class="diag-card" id="diag-card" href="https://withmatekorean.com/test/?lang=en"
        data-i18n-aria="diagAria" aria-label="Free Korean learning diagnostic — withmatekorean.com/test/">
@@ -470,7 +520,19 @@
       packTitle: "K-Pop Fan Korean 50",
       packSub: "PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies & concerts",
       packCta: "Get it for $7",
-      packAria: "K-Pop Fan Korean 50 — $7 digital pack (PDF + 5 MP3s) on Payhip"
+      packAria: "K-Pop Fan Korean 50 — $7 digital pack (PDF + 5 MP3s) on Payhip",
+      eb1Badge: "NEW EBOOK · EN + 繁體中文 2 BOOKS",
+      eb1Title: "All-in-One Natural Korean Starter Pack",
+      eb1Sub: "English + 繁體中文 2-book bundle · 120 pages · 180+ essentials · from absolute basics to TOPIK 3",
+      eb1Note: "Launch price",
+      eb1Cta: "Get it — $7.99",
+      eb1Aria: "All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (was $12.99) on Payhip",
+      eb2Badge: "TOPIK 5+ ONLY",
+      eb2Title: "Advanced Korean: News & Translation Pack",
+      eb2Sub: "7 real news & editorial units · 47 pages · 70 core words · 28 translation drills with model answers",
+      eb2Note: "Launch price",
+      eb2Cta: "Get it — $19.99",
+      eb2Aria: "Advanced Korean: News & Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (was $29.99) on Payhip"
     },
     zh: {
       htmlLang: "zh-Hant",
@@ -497,7 +559,19 @@
       packTitle: "K-Pop 粉絲韓語 50",
       packSub: "PDF + 5 段 MP3 — 視訊通話、簽售、Bubble 回覆、演唱會必備 50 句",
       packCta: "以 $7 取得",
-      packAria: "K-Pop 粉絲韓語 50 — $7 數位下載包（PDF + 5 段 MP3）・Payhip"
+      packAria: "K-Pop 粉絲韓語 50 — $7 數位下載包（PDF + 5 段 MP3）・Payhip",
+      eb1Badge: "新書上架 · 英文＋繁中 2 本合購",
+      eb1Title: "All-in-One 韓語入門全能自學包",
+      eb1Sub: "英文＋繁體中文 2 本合購 · 120 頁 · 180+ 必備內容 · 從零基礎直達 TOPIK 3 級",
+      eb1Note: "開幕特價",
+      eb1Cta: "以 $7.99 取得",
+      eb1Aria: "All-in-One 韓語入門全能自學包 — 英文＋繁中 2 本合購，120 頁，$7.99（原價 $12.99）・Payhip",
+      eb2Badge: "僅限 TOPIK 5 級以上",
+      eb2Title: "高級韓語｜時事・新聞・口筆譯實戰包",
+      eb2Sub: "7 大真實新聞・社論主題 · 47 頁 · 70 核心詞彙 · 28 題翻譯演練與 1:1 模範譯文",
+      eb2Note: "開幕特價",
+      eb2Cta: "以 $19.99 取得",
+      eb2Aria: "高級韓語｜時事・新聞・口筆譯實戰包 — 僅限 TOPIK 5 級以上，47 頁，$19.99（原價 $29.99）・Payhip"
     },
     ko: {
       htmlLang: "ko",
@@ -524,7 +598,19 @@
       packTitle: "K-Pop 팬 한국어 50",
       packSub: "PDF + 원어민 MP3 5트랙 — 팬사인회·버블 답장·콘서트 필수 표현 50",
       packCta: "$7에 받기",
-      packAria: "K-Pop 팬 한국어 50 — $7 디지털 팩 (PDF + MP3 5트랙) · Payhip"
+      packAria: "K-Pop 팬 한국어 50 — $7 디지털 팩 (PDF + MP3 5트랙) · Payhip",
+      eb1Badge: "신간 · 영문 + 번체 2권 합본",
+      eb1Title: "All-in-One Natural Korean Starter Pack",
+      eb1Sub: "영문 + 繁體中文 2권 동봉 · 120쪽 · 180+ 필수 항목 · 기초부터 TOPIK 3급까지",
+      eb1Note: "오픈 특가",
+      eb1Cta: "$7.99에 받기",
+      eb1Aria: "All-in-One Natural Korean Starter Pack — 영문 + 번체 2권 동봉, 120쪽, $7.99 (정가 $12.99) · Payhip",
+      eb2Badge: "TOPIK 5급 이상 전용",
+      eb2Title: "고급 한국어 | 시사·뉴스·구술번역 실전팩",
+      eb2Sub: "실제 뉴스·사설 7개 유닛 · 47쪽 · 핵심 어휘 70 · 번역 연습 28문항 + 1:1 모범 답안",
+      eb2Note: "오픈 특가",
+      eb2Cta: "$19.99에 받기",
+      eb2Aria: "고급 한국어 | 시사·뉴스·구술번역 실전팩 — TOPIK 5급 이상 전용, 47쪽, $19.99 (정가 $29.99) · Payhip"
     },
     vi: {
       htmlLang: "vi",
@@ -551,7 +637,19 @@
       packTitle: "K-Pop Fan Korean 50",
       packSub: "PDF + 5 MP3 — 50 câu cho fancall, fansign, trả lời Bubble và concert",
       packCta: "Nhận ngay — $7",
-      packAria: "K-Pop Fan Korean 50 — gói kỹ thuật số $7 (PDF + 5 MP3) trên Payhip"
+      packAria: "K-Pop Fan Korean 50 — gói kỹ thuật số $7 (PDF + 5 MP3) trên Payhip",
+      eb1Badge: "SÁCH MỚI · 2 CUỐN (EN + 繁體中文)",
+      eb1Title: "All-in-One Natural Korean Starter Pack",
+      eb1Sub: "Bản tiếng Anh + 繁體中文 — trọn bộ 2 cuốn · 120 trang · 180+ mục thiết yếu · từ con số 0 đến TOPIK 3",
+      eb1Note: "Giá ra mắt",
+      eb1Cta: "Nhận ngay — $7.99",
+      eb1Aria: "All-in-One Natural Korean Starter Pack — 2 cuốn (EN + 繁體中文), 120 trang, $7.99 (gốc $12.99) trên Payhip",
+      eb2Badge: "CHỈ DÀNH CHO TOPIK 5+",
+      eb2Title: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch",
+      eb2Sub: "7 chuyên đề tin tức, bình luận thực tế · 47 trang · 70 từ vựng cốt lõi · 28 bài dịch kèm bản dịch mẫu",
+      eb2Note: "Giá ra mắt",
+      eb2Cta: "Nhận ngay — $19.99",
+      eb2Aria: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch — chỉ dành cho TOPIK 5+, 47 trang, $19.99 (gốc $29.99) trên Payhip"
     }
   };
 
