@@ -247,6 +247,46 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
   }
+  /* $7 digital pack card — K-Pop Fan Korean 50 (deep forest #183B32 + gold #C9A255) */
+  .pack-card{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
+    margin-top:12px;padding:22px 24px 22px;border-radius:20px;
+    background:radial-gradient(360px 180px at 100% 0%,rgba(201,162,85,.24) 0%,rgba(201,162,85,0) 70%),linear-gradient(145deg,#1B4136 0%,#183B32 52%,#102B23 100%);
+    border:1px solid rgba(201,162,85,.62);color:#F7F5EE;
+    box-shadow:0 22px 44px -26px rgba(24,59,50,.62),0 4px 10px rgba(20,24,22,.05);
+    transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+  }
+  .pack-card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,85,.2);border-radius:14px;pointer-events:none}
+  .pack-card:hover{border-color:rgba(201,162,85,.9);box-shadow:0 26px 50px -24px rgba(24,59,50,.72)}
+  .pack-card:active{transform:scale(.992)}
+  .pack-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+  .pack-badge{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;
+    background:rgba(201,162,85,.18);border:1px solid rgba(201,162,85,.6);
+    font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;color:#E4C98F;
+  }
+  .pack-badge::before{content:"";flex:0 0 auto;width:5px;height:5px;transform:rotate(45deg);border:1px solid #C9A255;background:rgba(201,162,85,.3)}
+  .pack-go{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;font-size:9.5px;font-weight:500;letter-spacing:.03em;line-height:1;color:rgba(244,239,228,.58)}
+  .pack-go .icon{width:12px;height:12px;stroke-width:1.9;color:#D8BE8A;transition:transform .2s ease}
+  .pack-card:hover .pack-go .icon{transform:translate(1.5px,-1.5px)}
+  .pack-title{margin-top:12px;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.015em;color:#F7F5EE}
+  .pack-sub{margin-top:6px;font-size:12.5px;font-weight:400;line-height:1.55;color:rgba(244,239,228,.76)}
+  .pack-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;
+    background:#C9A255;color:#12261F;border-radius:999px;padding:12px 20px;min-height:42px;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;
+    transition:background-color .2s ease;
+  }
+  .pack-cta .icon{width:14px;height:14px;stroke-width:2}
+  .pack-card:hover .pack-cta{background:#D8B369}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .pack-badge,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .pack-cta{letter-spacing:.05em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .pack-go{letter-spacing:.01em}
+  @media (max-width:359px){
+    .pack-card{padding:18px 16px 18px}
+    .pack-title{font-size:20px}
+  }
+
 </style>
 </head>
 <body>
@@ -294,6 +334,18 @@
         <span data-i18n="siteCta">Visit Official Site</span>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </span>
+    </a>
+
+    <!-- $7 DIGITAL PACK: K-Pop Fan Korean 50 (Payhip) -->
+    <a class="pack-card" id="pack-card" href="https://payhip.com/b/oO5we" target="_blank" rel="noopener"
+       data-i18n-aria="packAria" aria-label="K-Pop Fan Korean 50 — $7 digital pack (PDF + 5 MP3s) on Payhip">
+      <span class="pack-top">
+        <span class="pack-badge" data-i18n="packBadge">$7 DIGITAL PACK</span>
+        <span class="pack-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+      <span class="pack-title" data-i18n="packTitle">K-Pop Fan Korean 50</span>
+      <span class="pack-sub" data-i18n="packSub">PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies &amp; concerts</span>
+      <span class="pack-cta"><span data-i18n="packCta">Get it for $7</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
     </a>
 
     <!-- 5 SNS CHANNELS -->
@@ -413,7 +465,12 @@
       diagTitle: "Free Learning Diagnostic",
       diagDesc: "10-question learning-type test · quick level check · free result card",
       diagAria: "Free Korean learning diagnostic — withmatekorean.com/test/",
-      diagHref: "https://withmatekorean.com/test/?lang=en"
+      diagHref: "https://withmatekorean.com/test/?lang=en",
+      packBadge: "$7 DIGITAL PACK",
+      packTitle: "K-Pop Fan Korean 50",
+      packSub: "PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies & concerts",
+      packCta: "Get it for $7",
+      packAria: "K-Pop Fan Korean 50 — $7 digital pack (PDF + 5 MP3s) on Payhip"
     },
     zh: {
       htmlLang: "zh-Hant",
@@ -435,7 +492,12 @@
       diagTitle: "免費韓文學習診斷",
       diagDesc: "10 題學習人格測驗・5 大領域實力快測・免費結果卡",
       diagAria: "免費韓文學習診斷 — withmatekorean.com/test/",
-      diagHref: "https://withmatekorean.com/test/?lang=zh-Hant"
+      diagHref: "https://withmatekorean.com/test/?lang=zh-Hant",
+      packBadge: "$7 數位下載包",
+      packTitle: "K-Pop 粉絲韓語 50",
+      packSub: "PDF + 5 段 MP3 — 視訊通話、簽售、Bubble 回覆、演唱會必備 50 句",
+      packCta: "以 $7 取得",
+      packAria: "K-Pop 粉絲韓語 50 — $7 數位下載包（PDF + 5 段 MP3）・Payhip"
     },
     ko: {
       htmlLang: "ko",
@@ -457,7 +519,12 @@
       diagTitle: "무료 학습 진단",
       diagDesc: "10문항 학습 성향 테스트 · 5개 영역 실력 진단 · 무료 결과 카드",
       diagAria: "무료 한국어 학습 진단 — withmatekorean.com/test/",
-      diagHref: "https://withmatekorean.com/test/?lang=ko"
+      diagHref: "https://withmatekorean.com/test/?lang=ko",
+      packBadge: "$7 디지털 팩",
+      packTitle: "K-Pop 팬 한국어 50",
+      packSub: "PDF + 원어민 MP3 5트랙 — 팬사인회·버블 답장·콘서트 필수 표현 50",
+      packCta: "$7에 받기",
+      packAria: "K-Pop 팬 한국어 50 — $7 디지털 팩 (PDF + MP3 5트랙) · Payhip"
     },
     vi: {
       htmlLang: "vi",
@@ -479,7 +546,12 @@
       diagTitle: "Đánh giá trình độ miễn phí",
       diagDesc: "Trắc nghiệm 10 câu · kiểm tra nhanh trình độ · thẻ kết quả miễn phí",
       diagAria: "Đánh giá trình độ học tiếng Hàn miễn phí — withmatekorean.com/test/",
-      diagHref: "https://withmatekorean.com/test/?lang=vi"
+      diagHref: "https://withmatekorean.com/test/?lang=vi",
+      packBadge: "$7 GÓI TẢI SỐ",
+      packTitle: "K-Pop Fan Korean 50",
+      packSub: "PDF + 5 MP3 — 50 câu cho fancall, fansign, trả lời Bubble và concert",
+      packCta: "Nhận ngay — $7",
+      packAria: "K-Pop Fan Korean 50 — gói kỹ thuật số $7 (PDF + 5 MP3) trên Payhip"
     }
   };
 
