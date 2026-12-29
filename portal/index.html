@@ -319,6 +319,107 @@
   .note-review:hover{color:var(--forest);text-decoration:underline}
   .note-review .star{color:var(--gold);font-size:13px;line-height:1}
 
+  /* ── Lessons (AT style) + classroom CTA ──────────────────── */
+  .ls-card{display:flex;align-items:stretch;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px 14px 12px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;margin-bottom:10px;font:inherit;color:inherit}
+  .ls-card:hover{border-color:var(--line-strong);box-shadow:0 16px 34px -28px rgba(14,43,35,.55);transform:translateY(-1px)}
+  .ls-card.is-live{border-color:rgba(22,63,51,.5);background:linear-gradient(180deg,#EEF5F1,#fff)}
+  .ls-date{flex:none;width:58px;padding-right:12px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ls-date .m{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  .ls-date .d{font-family:var(--serif);font-size:26px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ink);margin:2px 0}
+  .ls-date .w{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .ls-date.is-today .d{color:var(--forest)}
+  .ls-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+  .ls-time{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+  .ls-time em{font-style:normal;font-weight:600;color:var(--muted);font-size:12px;margin-left:5px;text-transform:lowercase}
+  .ls-who{margin-top:3px;font-size:12.5px;font-weight:600;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ls-course{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ls-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px}
+  .ls-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);background:var(--stone);color:var(--muted);white-space:nowrap}
+  .ls-chip.upcoming{border-color:rgba(22,63,51,.3);background:var(--sage);color:var(--forest)}
+  .ls-chip.open{border-color:var(--forest);background:var(--forest);color:#F7F5F0}
+  .ls-chip.review{border-color:rgba(184,151,88,.7);background:#FBF6EA;color:var(--gold-ink)}
+  .ls-chip.reviewed{border-color:rgba(22,63,51,.35);background:#fff;color:var(--forest)}
+  .ls-ava{width:34px;height:34px;border-radius:999px;background:var(--forest);color:#F7F5F0;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:700;flex:none;box-shadow:inset 0 0 0 1px rgba(184,151,88,.5)}
+  .ls-sec-label{display:flex;align-items:center;gap:8px;margin:18px 0 9px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .ls-sec-label:first-child{margin-top:0}
+  .ls-sec-label::before{content:"";width:15px;height:1px;background:var(--gold);flex:none}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .ls-sec-label{letter-spacing:.1em}
+
+  /* Lesson detail sheet (AT style) */
+  .ls-modal,.rv-modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+  .ls-backdrop,.rv-backdrop{position:absolute;inset:0;background:rgba(14,43,35,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .ls-sheet{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border-radius:10px;box-shadow:0 40px 90px -40px rgba(14,43,35,.65);border:1px solid var(--line)}
+  .ls-sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .ls-iconbtn{appearance:none;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--forest);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+  .ls-iconbtn:hover{background:var(--stone)}
+  .ls-iconbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ls-sheet-body{padding:18px 24px 24px}
+  .ls-longdate{font-size:13px;font-weight:600;color:var(--muted)}
+  .ls-bigtime{font-family:var(--serif);font-size:33px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin:4px 0 12px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .ls-bigtime{letter-spacing:-.005em}
+  .ls-desc{margin:0 0 14px;font-size:12.8px;line-height:1.65;color:var(--muted)}
+  .ls-cta-row{display:flex;gap:10px;align-items:stretch}
+  .ls-cta{flex:1.35;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:4px;border:1px solid transparent;font-size:14px;font-weight:700;letter-spacing:.01em;cursor:pointer;text-decoration:none;text-align:center;line-height:1.3;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+  .ls-cta.is-soon,.ls-cta.is-cancelled,.ls-cta.is-nolink{background:#E6E3DC;color:#8B8F8B;cursor:default;pointer-events:none}
+  .ls-cta.is-open{background:var(--forest);color:#F7F5F0;box-shadow:0 14px 30px -18px rgba(14,43,35,.8)}
+  .ls-cta.is-open:hover{background:var(--forest-hover)}
+  .ls-cta.is-review{background:linear-gradient(150deg,#1B4C3E 0%,#163F33 55%,#0E2B23 100%);color:#F7F5F0;box-shadow:0 14px 30px -18px rgba(14,43,35,.8),inset 0 0 0 1px rgba(184,151,88,.55)}
+  .ls-cta.is-review:hover{filter:brightness(1.08)}
+  .ls-cta.is-reviewed{background:#FBF6EA;color:var(--forest);border-color:rgba(184,151,88,.65);cursor:default;pointer-events:none}
+  .ls-cta .star{color:var(--gold-soft);font-size:15px;line-height:1}
+  .ls-cta.is-reviewed .star{color:var(--gold)}
+  .ls-alt{flex:1;min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding:13px 12px;border:1px solid rgba(180,69,47,.55);border-radius:4px;background:#fff;color:var(--alert);font-size:13.5px;font-weight:700;text-decoration:none;text-align:center;line-height:1.3;cursor:pointer;transition:background .15s}
+  .ls-alt:hover{background:#FDF4F1}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .ls-cta,html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .ls-alt{letter-spacing:0}
+  .ls-cta-hint{min-height:20px;margin:9px 2px 0;font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+  .ls-cta-hint.is-live{color:var(--forest);font-weight:600}
+  .ls-cta-hint b{font-family:var(--mono);font-weight:600;letter-spacing:.01em}
+  .ls-divider{height:1px;background:var(--line);margin:18px 0 16px}
+  .ls-person{display:flex;align-items:center;gap:12px}
+  .ls-person .ls-ava{width:42px;height:42px;font-size:16px}
+  .ls-person b{display:block;font-size:14px;color:var(--ink)}
+  .ls-person span{display:block;margin-top:1px;font-size:11.5px;color:var(--muted)}
+  .ls-rows{margin-top:14px;padding-top:4px;display:flex;flex-direction:column}
+  .ls-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .ls-row:first-child{border-top:0}
+  .ls-row b{font-size:13px;font-weight:700;color:var(--ink)}
+  .ls-row .val{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);text-align:right}
+  .ls-badge{display:inline-flex;align-items:center;padding:4px 11px;border:1px solid rgba(22,63,51,.4);border-radius:4px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--forest)}
+  .ls-badge.voov{border-color:rgba(184,151,88,.7);color:var(--gold-ink)}
+  .ls-fb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ls-fb-head b{font-size:13px;font-weight:700;color:var(--ink)}
+  .ls-fb-more{appearance:none;border:0;background:none;padding:0;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+  .ls-fb-more:hover{color:var(--forest)}
+  .ls-fb-card{margin-top:9px;border:1px solid rgba(184,151,88,.45);border-radius:6px;background:linear-gradient(180deg,#FBF8F0 0%,#fff 70%);padding:13px 15px 12px}
+  .ls-fb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+  .ls-fb-top b{font-size:11.5px;font-weight:600;color:var(--forest)}
+  .ls-fb-title{margin-top:4px;font-size:13px;font-weight:700;color:var(--ink)}
+  .ls-fb-comment{margin-top:6px;font-family:var(--serif);font-style:normal;font-size:15.5px;line-height:1.45;color:var(--forest);overflow-wrap:anywhere}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .ls-fb-comment{font-family:var(--sans);font-size:12.5px;line-height:1.65}
+  .ls-fb-empty{margin-top:9px;padding:14px 14px;border:1px dashed var(--line);border-radius:6px;font-size:12px;color:var(--muted)}
+
+  /* Review modal */
+  .rv-card{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border-radius:10px;padding:24px 24px 22px;box-shadow:0 40px 90px -40px rgba(14,43,35,.65);border:1px solid var(--line)}
+  .rv-close{position:absolute;top:12px;right:12px}
+  .rv-title{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:-.01em;margin:0 26px 4px 0;color:var(--ink)}
+  .rv-sub{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+  .rv-lesson{font-size:12px;font-weight:600;color:var(--gold-ink);margin-bottom:10px}
+  .rv-stars{display:flex;gap:6px;margin:2px 0 14px}
+  .rv-stars button{appearance:none;border:0;background:none;padding:2px;font-size:30px;line-height:1;color:#DAD6CB;cursor:pointer;transition:transform .1s,color .1s}
+  .rv-stars button.on{color:var(--gold)}
+  .rv-stars button:hover{transform:scale(1.08)}
+  .rv-field{width:100%;border:1px solid var(--line-strong);border-radius:3px;padding:11px 12px;font-size:13.5px;color:var(--ink);background:#fff;outline:none;margin-bottom:10px}
+  .rv-field:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(22,63,51,.12)}
+  textarea.rv-field{resize:vertical;min-height:84px;line-height:1.55}
+  .rv-check{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--muted);margin:2px 0 12px;cursor:pointer;line-height:1.5}
+  .rv-check input{margin-top:2px;accent-color:var(--forest)}
+  .rv-msg{min-height:18px;margin:0 0 8px;font-size:12px;font-weight:600}
+  .rv-msg.err{color:var(--alert)}
+  .rv-msg.ok{color:var(--forest)}
+  .rv-submit{width:100%;border:0;border-radius:3px;padding:14px;background:var(--forest);color:#F7F5F0;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer}
+  .rv-submit:hover{background:var(--forest-hover)}
+  .rv-submit:disabled{opacity:.55;cursor:default}
+
   /* ── Responsive ──────────────────────────────────────────── */
   @media (max-width:1120px){
     .shell{grid-template-columns:300px minmax(0,1fr);gap:18px;padding:20px 18px 14px}
@@ -353,6 +454,16 @@
     .attach{min-width:0}
     .composer-hint span:last-child{display:none}
     .foot{padding:4px 14px 18px}
+    .ls-modal,.rv-modal{padding:0;align-items:flex-end}
+    .ls-sheet,.rv-card{max-width:none;border-radius:14px 14px 0 0;max-height:92vh}
+    .ls-sheet-body{padding:14px 16px 22px}
+    .ls-bigtime{font-size:27px}
+    .ls-cta{font-size:13px;padding:12px 10px}
+    .ls-alt{font-size:12.5px;padding:12px 10px}
+    .ls-card{padding:12px 12px 12px 10px;gap:11px}
+    .ls-date{width:50px;padding-right:9px}
+    .ls-date .d{font-size:23px}
+    .ls-right .ls-ava{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
@@ -441,6 +552,11 @@
         <span data-i18n="tab.chat">1:1 Messages</span>
         <span id="chatBadge"></span>
       </button>
+      <button type="button" class="tab" data-tab="lessons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        <span data-i18n="tab.lessons">My Lessons</span>
+        <span class="count" id="lessonsCount">0</span>
+      </button>
       <button type="button" class="tab" data-tab="notes">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span data-i18n="tab.notes">Lesson Notes</span>
@@ -511,6 +627,17 @@
       </div>
     </div>
 
+    <!-- ── LESSONS ── -->
+    <div class="view" id="view-lessons">
+      <div class="view-head">
+        <div>
+          <h2 class="view-title" data-i18n="ls.title">My Lessons</h2>
+          <p class="view-sub" data-i18n="ls.sub">Tap a lesson to open the classroom — the Zoom button opens 10 minutes before class starts.</p>
+        </div>
+      </div>
+      <div class="view-body" id="lessonsBody"></div>
+    </div>
+
     <!-- ── NOTES ── -->
     <div class="view" id="view-notes">
       <div class="view-head">
@@ -539,6 +666,68 @@
   <span data-i18n="foot.demo">Prototype v1 · Demo data stays in this browser</span>
   <span><span data-i18n="foot.rights">© 2026 Withmate Edu · withmatekorean.com</span> · <button type="button" class="linkbtn" id="signOutBtn" hidden data-i18n="auth.signout">Sign out</button></span>
 </footer>
+
+
+<!-- ══════════ Lesson detail (AT style) ══════════ -->
+<div class="ls-modal" id="lessonModal" hidden>
+  <div class="ls-backdrop" data-ls-close></div>
+  <div class="ls-sheet" role="dialog" aria-modal="true" aria-labelledby="lsBigTime">
+    <div class="ls-sheet-head">
+      <button type="button" class="ls-iconbtn" data-ls-close data-i18n-aria="ls.back" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="ls-iconbtn" data-ls-close data-i18n-aria="ls.close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="ls-sheet-body">
+      <div class="ls-longdate" id="lsLongDate"></div>
+      <h2 class="ls-bigtime" id="lsBigTime"></h2>
+      <p class="ls-desc" data-i18n="ls.desc"></p>
+      <div class="ls-cta-row">
+        <a class="ls-cta is-soon" id="lsMainCta" href="#" role="button" aria-disabled="true"></a>
+        <a class="ls-alt" id="lsChangeLink" href="#" target="_blank" rel="noopener"><span data-i18n="ls.change">Reschedule / Cancel</span></a>
+      </div>
+      <div class="ls-cta-hint" id="lsCtaHint" aria-live="polite"></div>
+      <div class="ls-divider"></div>
+      <div class="ls-person">
+        <span class="ls-ava" aria-hidden="true">준</span>
+        <div><b>Jun · WITHMATE KOREAN</b><span data-i18n="ls.teacherRole">Your Korean teacher</span></div>
+      </div>
+      <div class="ls-rows">
+        <div class="ls-row"><b data-i18n="ls.courseLabel">Course</b><span class="val" id="lsCourseVal"></span></div>
+        <div class="ls-row"><b data-i18n="ls.courseStatus">Course status</b><span class="val" id="lsStatusVal"></span></div>
+        <div class="ls-row"><b data-i18n="ls.classroom">Classroom</b><span class="val"><span class="ls-badge" id="lsClassroomBadge">zoom</span></span></div>
+      </div>
+      <div class="ls-fb-head">
+        <b data-i18n="ls.feedback">Past lesson feedback</b>
+        <button type="button" class="ls-fb-more" id="lsAllFeedback"><span data-i18n="ls.allFeedback">All feedback</span> <span aria-hidden="true">›</span></button>
+      </div>
+      <div id="lsFeedback"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ Lesson review modal ══════════ -->
+<div class="rv-modal" id="reviewModal" hidden>
+  <div class="rv-backdrop" data-rv-close></div>
+  <form class="rv-card" id="reviewForm" role="dialog" aria-modal="true" aria-labelledby="rvTitle" novalidate>
+    <button type="button" class="ls-iconbtn rv-close" data-rv-close data-i18n-aria="ls.close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <h3 class="rv-title" id="rvTitle" data-i18n="ls.reviewTitle">How was your class?</h3>
+    <p class="rv-sub" data-i18n="ls.reviewSub">Leave a quick review — it takes less than a minute and helps other students.</p>
+    <div class="rv-lesson" id="rvLesson"></div>
+    <div class="rv-stars" id="rvStars" role="group" data-i18n-aria="ls.reviewRating" aria-label="Rating">
+      <button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button>
+    </div>
+    <textarea class="rv-field" id="rvComment" maxlength="500" data-i18n-placeholder="ls.reviewCommentPh" placeholder="What did you like most about the lesson?"></textarea>
+    <input class="rv-field" id="rvNickname" maxlength="30" autocomplete="off" data-i18n-placeholder="ls.reviewNicknamePh" placeholder="Display name (optional) — e.g. Mina">
+    <label class="rv-check"><input type="checkbox" id="rvAllowSns"><span data-i18n="ls.reviewAllow">It's okay to share my review anonymously on social media.</span></label>
+    <p class="rv-msg" id="rvMsg" role="alert"></p>
+    <button type="submit" class="rv-submit" id="rvSubmit"><span data-i18n="ls.reviewSubmit">Post review</span></button>
+  </form>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -615,7 +804,23 @@ const I18N = {
     'auth.google':'Continue with Google', 'auth.stay':'Stay signed in automatically after you sign in once.', 'auth.or':'or use your email',
     'auth.notLinked':'No student record is linked to this Google account. Please sign in with the email you booked with.',
     'notes.eval':'Lesson evaluation', 'eval.speaking':'Speaking', 'eval.vocab':'Vocabulary', 'eval.pronunciation':'Pronunciation', 'eval.grammar':'Grammar',
-    'hw.mark':'Mark homework as done', 'hw.done':'Homework done', 'notes.review':'Leave a lesson review'
+    'hw.mark':'Mark homework as done', 'hw.done':'Homework done', 'notes.review':'Leave a lesson review',
+    'tab.lessons':'My Lessons', 'ls.title':'My Lessons',
+    'ls.sub':'Tap a lesson to open the classroom — the Zoom button opens 10 minutes before class starts.',
+    'ls.upcoming':'Upcoming', 'ls.past':'Past Lessons', 'ls.empty':'No lessons booked yet.',
+    'ls.soon':'Class starts soon', 'ls.enter':'Enter Classroom ({platform})', 'ls.noLink':'Zoom link not set yet — connecting soon',
+    'ls.review':'Leave a Review ⭐', 'ls.reviewed':'Review posted ✓', 'ls.cancelled':'Class cancelled',
+    'ls.change':'Reschedule / Cancel', 'ls.desc':'This class is held on Zoom. The button changes from “Class starts soon” to “Enter Classroom” 10 minutes before the lesson starts. We recommend joining early — it works on PC, tablet and mobile.',
+    'ls.hintDays':'D-{n} · opens 10 min before start', 'ls.hintOpen':'Opens 10 minutes before class · in {time}',
+    'ls.hintLive':'You can join now · ends in {time}', 'ls.hintEnded':'Class is over. How was it today?', 'ls.hintReviewed':'Thank you for sharing your review!', 'ls.hintCancelled':'This lesson has been cancelled.', 'ls.hintNoLink':'The Zoom link is not set yet. It will open here as soon as it is ready.',
+    'ls.u.h':'h', 'ls.u.m':'m', 'ls.u.s':'s',
+    'ls.chip.join':'Join now', 'ls.chip.review':'Leave a review', 'ls.chip.reviewed':'Reviewed', 'ls.chip.upcoming':'Upcoming', 'ls.chip.past':'Completed', 'ls.chip.cancelled':'Cancelled',
+    'ls.courseLabel':'Course', 'ls.courseName':'1:1 Korean Lesson', 'ls.courseStatus':'Course status', 'ls.statusActive':'In progress', 'ls.remaining':'Lessons left {left} / {total}', 'ls.classroom':'Classroom', 'ls.feedback':'Past lesson feedback', 'ls.allFeedback':'All feedback', 'ls.noFeedback':'Feedback from your last class will appear here.',
+    'ls.teacherRole':'Your Korean teacher', 'ls.back':'Back', 'ls.close':'Close',
+    'ls.reviewTitle':'How was your class?', 'ls.reviewSub':'Leave a quick review — it takes less than a minute and helps other students.',
+    'ls.reviewRating':'Rating', 'ls.reviewCommentPh':'What did you like most about the lesson?', 'ls.reviewNicknamePh':'Display name (optional) — e.g. Mina', 'ls.reviewAllow':'It’s okay to share my review anonymously on social media.',
+    'ls.reviewSubmit':'Post review', 'ls.reviewSubmitting':'Posting…', 'ls.reviewThanks':'Thank you so much for your review! ⭐', 'ls.reviewInvalid':'Please choose a star rating and write a short review.', 'ls.reviewFailed':'Couldn’t post your review. Please try again shortly.',
+    'ls.reviewLesson':'Lesson · {name}', 'ls.min':'{n} min'
   },
   'zh-Hant': {
     'doc.title':'我的專區 — WITHMATE KOREAN',
@@ -646,7 +851,23 @@ const I18N = {
     'auth.google':'使用 Google 繼續', 'auth.stay':'登入一次後會自動保持登入。', 'auth.or':'或使用電子郵件',
     'auth.notLinked':'這個 Google 帳號尚未連結學生資料。請用預約時使用的電子郵件登入。',
     'notes.eval':'課程評量', 'eval.speaking':'口說', 'eval.vocab':'單字', 'eval.pronunciation':'發音', 'eval.grammar':'文法',
-    'hw.mark':'標記為已完成', 'hw.done':'已完成', 'notes.review':'留下課程評價'
+    'hw.mark':'標記為已完成', 'hw.done':'已完成', 'notes.review':'留下課程評價',
+    'tab.lessons':'我的課程', 'ls.title':'我的課程',
+    'ls.sub':'點選課程即可進入教室 — 開始前 10 分鐘會自動開啟 Zoom 按鈕。',
+    'ls.upcoming':'即將到來', 'ls.past':'已上課程', 'ls.empty':'尚未預約課程。',
+    'ls.soon':'課程即將開始', 'ls.enter':'進入教室（{platform}）', 'ls.noLink':'Zoom 連結尚未設定 — 即將開通',
+    'ls.review':'留下課後評價 ⭐', 'ls.reviewed':'已填寫評價 ✓', 'ls.cancelled':'課程已取消',
+    'ls.change':'更改・取消預約', 'ls.desc':'本課程透過 Zoom 進行視訊教學。開始前 10 分鐘，按鈕會由「課程即將開始」變成「進入教室」。建議提早入場，電腦、平板、手機皆可參加。',
+    'ls.hintDays':'D-{n} · 開始 10 分鐘前開放', 'ls.hintOpen':'開始 10 分鐘前開放 · 還有 {time}',
+    'ls.hintLive':'現在可以進入 · 距離下課 {time}', 'ls.hintEnded':'課程已結束。今天的課上得如何？', 'ls.hintReviewed':'謝謝你留下評價！', 'ls.hintCancelled':'這堂課已取消。', 'ls.hintNoLink':'Zoom 連結尚未設定，設定完成後就會在這裡開放。',
+    'ls.u.h':'小時', 'ls.u.m':'分', 'ls.u.s':'秒',
+    'ls.chip.join':'立即進入', 'ls.chip.review':'寫評價', 'ls.chip.reviewed':'已評價', 'ls.chip.upcoming':'即將到來', 'ls.chip.past':'已完成', 'ls.chip.cancelled':'已取消',
+    'ls.courseLabel':'課程', 'ls.courseName':'韓語 1:1 課程', 'ls.courseStatus':'課程狀態', 'ls.statusActive':'進行中', 'ls.remaining':'剩餘 {left} / {total} 堂', 'ls.classroom':'教室', 'ls.feedback':'上堂課的回饋', 'ls.allFeedback':'所有回饋', 'ls.noFeedback':'上一堂課的回饋會顯示在這裡。',
+    'ls.teacherRole':'你的韓語老師', 'ls.back':'返回', 'ls.close':'關閉',
+    'ls.reviewTitle':'今天的課上得如何？', 'ls.reviewSub':'花一分鐘留下評價，也能幫助其他學生。',
+    'ls.reviewRating':'評分', 'ls.reviewCommentPh':'這堂課你最喜歡的是什麼？', 'ls.reviewNicknamePh':'顯示名稱（選填）— 例：Mina', 'ls.reviewAllow':'同意以匿名方式在社群媒體分享我的評價。',
+    'ls.reviewSubmit':'送出評價', 'ls.reviewSubmitting':'送出中…', 'ls.reviewThanks':'謝謝你的評價！⭐', 'ls.reviewInvalid':'請選擇星等並寫下一句評價。', 'ls.reviewFailed':'評價送出失敗，請稍後再試。',
+    'ls.reviewLesson':'課程 · {name}', 'ls.min':'{n} 分鐘'
   },
   'zh-Hans': {
     'doc.title':'我的专区 — WITHMATE KOREAN',
@@ -677,7 +898,23 @@ const I18N = {
     'auth.google':'使用 Google 继续', 'auth.stay':'登录一次后会自动保持登录。', 'auth.or':'或使用邮箱',
     'auth.notLinked':'此 Google 账号尚未关联学生资料。请用预约时使用的邮箱登录。',
     'notes.eval':'课程评估', 'eval.speaking':'口语', 'eval.vocab':'词汇', 'eval.pronunciation':'发音', 'eval.grammar':'语法',
-    'hw.mark':'标记为已完成', 'hw.done':'已完成', 'notes.review':'留下课程评价'
+    'hw.mark':'标记为已完成', 'hw.done':'已完成', 'notes.review':'留下课程评价',
+    'tab.lessons':'我的课程', 'ls.title':'我的课程',
+    'ls.sub':'点击课程即可进入教室 — 开始前 10 分钟会自动开启 Zoom 按钮。',
+    'ls.upcoming':'即将到来', 'ls.past':'已上课程', 'ls.empty':'还没有预约课程。',
+    'ls.soon':'课程即将开始', 'ls.enter':'进入教室（{platform}）', 'ls.noLink':'Zoom 链接尚未设置 — 即将开通',
+    'ls.review':'留下课后评价 ⭐', 'ls.reviewed':'已填写评价 ✓', 'ls.cancelled':'课程已取消',
+    'ls.change':'更改・取消预约', 'ls.desc':'本课程通过 Zoom 进行视频教学。开始前 10 分钟，按钮会由「课程即将开始」变成「进入教室」。建议提前入场，电脑、平板、手机都可参加。',
+    'ls.hintDays':'D-{n} · 开始 10 分钟前开放', 'ls.hintOpen':'开始 10 分钟前开放 · 还有 {time}',
+    'ls.hintLive':'现在可以进入 · 距离下课 {time}', 'ls.hintEnded':'课程已结束。今天的课怎么样？', 'ls.hintReviewed':'谢谢你留下评价！', 'ls.hintCancelled':'这节课已取消。', 'ls.hintNoLink':'Zoom 链接尚未设置，设置好后就会在这里开放。',
+    'ls.u.h':'小时', 'ls.u.m':'分', 'ls.u.s':'秒',
+    'ls.chip.join':'立即进入', 'ls.chip.review':'写评价', 'ls.chip.reviewed':'已评价', 'ls.chip.upcoming':'即将到来', 'ls.chip.past':'已完成', 'ls.chip.cancelled':'已取消',
+    'ls.courseLabel':'课程', 'ls.courseName':'韩语 1:1 课程', 'ls.courseStatus':'课程状态', 'ls.statusActive':'进行中', 'ls.remaining':'剩余 {left} / {total} 节', 'ls.classroom':'教室', 'ls.feedback':'上节课的反馈', 'ls.allFeedback':'所有反馈', 'ls.noFeedback':'上一节课的反馈会显示在这里。',
+    'ls.teacherRole':'你的韩语老师', 'ls.back':'返回', 'ls.close':'关闭',
+    'ls.reviewTitle':'今天的课怎么样？', 'ls.reviewSub':'花一分钟留下评价，也能帮助其他学生。',
+    'ls.reviewRating':'评分', 'ls.reviewCommentPh':'这节课你最喜欢的是什么？', 'ls.reviewNicknamePh':'显示名称（选填）— 例：Mina', 'ls.reviewAllow':'同意以匿名方式在社交媒体分享我的评价。',
+    'ls.reviewSubmit':'发送评价', 'ls.reviewSubmitting':'发送中…', 'ls.reviewThanks':'谢谢你的评价！⭐', 'ls.reviewInvalid':'请选择星等并写下一句评价。', 'ls.reviewFailed':'评价发送失败，请稍后再试。',
+    'ls.reviewLesson':'课程 · {name}', 'ls.min':'{n} 分钟'
   },
   vi: {
     'doc.title':'Trang học viên — WITHMATE KOREAN',
@@ -708,7 +945,23 @@ const I18N = {
     'auth.google':'Tiếp tục với Google', 'auth.stay':'Tự động duy trì đăng nhập sau khi đăng nhập một lần.', 'auth.or':'hoặc dùng email',
     'auth.notLinked':'Tài khoản Google này chưa liên kết với hồ sơ học viên. Hãy đăng nhập bằng email bạn đã dùng khi đặt lịch.',
     'notes.eval':'Đánh giá buổi học', 'eval.speaking':'Nói', 'eval.vocab':'Từ vựng', 'eval.pronunciation':'Phát âm', 'eval.grammar':'Ngữ pháp',
-    'hw.mark':'Đánh dấu đã hoàn thành', 'hw.done':'Đã hoàn thành', 'notes.review':'Viết đánh giá buổi học'
+    'hw.mark':'Đánh dấu đã hoàn thành', 'hw.done':'Đã hoàn thành', 'notes.review':'Viết đánh giá buổi học',
+    'tab.lessons':'Buổi học', 'ls.title':'Buổi học của tôi',
+    'ls.sub':'Chạm vào buổi học để vào lớp — nút Zoom tự mở trước giờ học 10 phút.',
+    'ls.upcoming':'Sắp tới', 'ls.past':'Đã học', 'ls.empty':'Chưa có buổi học nào.',
+    'ls.soon':'Sắp vào lớp', 'ls.enter':'Vào lớp ({platform})', 'ls.noLink':'Chưa có liên kết Zoom — sẽ sớm kết nối',
+    'ls.review':'Viết đánh giá ⭐', 'ls.reviewed':'Đã gửi đánh giá ✓', 'ls.cancelled':'Buổi học đã hủy',
+    'ls.change':'Đổi / Hủy lịch', 'ls.desc':'Buổi học diễn ra qua Zoom. 10 phút trước giờ bắt đầu, nút sẽ đổi từ “Sắp vào lớp” thành “Vào lớp”. Nên vào sớm — dùng được trên máy tính, máy tính bảng và điện thoại.',
+    'ls.hintDays':'D-{n} · mở trước 10 phút', 'ls.hintOpen':'Mở trước giờ học 10 phút · còn {time}',
+    'ls.hintLive':'Có thể vào ngay · kết thúc sau {time}', 'ls.hintEnded':'Buổi học đã kết thúc. Hôm nay thế nào?', 'ls.hintReviewed':'Cảm ơn bạn đã chia sẻ đánh giá!', 'ls.hintCancelled':'Buổi học này đã bị hủy.', 'ls.hintNoLink':'Chưa có liên kết Zoom. Liên kết sẽ mở tại đây ngay khi sẵn sàng.',
+    'ls.u.h':' giờ', 'ls.u.m':' phút', 'ls.u.s':' giây',
+    'ls.chip.join':'Vào ngay', 'ls.chip.review':'Đánh giá', 'ls.chip.reviewed':'Đã đánh giá', 'ls.chip.upcoming':'Sắp tới', 'ls.chip.past':'Hoàn tất', 'ls.chip.cancelled':'Đã hủy',
+    'ls.courseLabel':'Khóa học', 'ls.courseName':'Tiếng Hàn 1:1', 'ls.courseStatus':'Trạng thái khóa học', 'ls.statusActive':'Đang học', 'ls.remaining':'Còn {left} / {total} buổi', 'ls.classroom':'Phòng học', 'ls.feedback':'Phản hồi buổi trước', 'ls.allFeedback':'Tất cả phản hồi', 'ls.noFeedback':'Phản hồi buổi gần nhất sẽ hiện ở đây.',
+    'ls.teacherRole':'Giáo viên tiếng Hàn của bạn', 'ls.back':'Quay lại', 'ls.close':'Đóng',
+    'ls.reviewTitle':'Buổi học hôm nay thế nào?', 'ls.reviewSub':'Viết vài dòng đánh giá — chưa đến một phút và giúp được các học viên khác.',
+    'ls.reviewRating':'Đánh giá', 'ls.reviewCommentPh':'Bạn thích điều gì nhất ở buổi học?', 'ls.reviewNicknamePh':'Tên hiển thị (không bắt buộc) — VD: Mina', 'ls.reviewAllow':'Tôi đồng ý để đánh giá được chia sẻ ẩn danh trên mạng xã hội.',
+    'ls.reviewSubmit':'Gửi đánh giá', 'ls.reviewSubmitting':'Đang gửi…', 'ls.reviewThanks':'Cảm ơn bạn rất nhiều! ⭐', 'ls.reviewInvalid':'Hãy chọn số sao và viết một dòng đánh giá.', 'ls.reviewFailed':'Không gửi được đánh giá. Vui lòng thử lại sau.',
+    'ls.reviewLesson':'Buổi học · {name}', 'ls.min':'{n} phút'
   },
   ja: {
     'doc.title':'マイページ — WITHMATE KOREAN',
@@ -739,7 +992,23 @@ const I18N = {
     'auth.google':'Google で続ける', 'auth.stay':'一度ログインすると自動でログインが維持されます。', 'auth.or':'またはメールアドレスで',
     'auth.notLinked':'この Google アカウントには受講生情報が登録されていません。予約に使ったメールアドレスでログインしてください。',
     'notes.eval':'レッスン評価', 'eval.speaking':'話す', 'eval.vocab':'語彙', 'eval.pronunciation':'発音', 'eval.grammar':'文法',
-    'hw.mark':'完了にする', 'hw.done':'完了済み', 'notes.review':'レッスンの感想を書く'
+    'hw.mark':'完了にする', 'hw.done':'完了済み', 'notes.review':'レッスンの感想を書く',
+    'tab.lessons':'レッスン', 'ls.title':'レッスン',
+    'ls.sub':'レッスンをタップして教室へ — 開始10分前にZoomボタンが自動で開きます。',
+    'ls.upcoming':'予定', 'ls.past':'受講済み', 'ls.empty':'まだ予約がありません。',
+    'ls.soon':'まもなく開始', 'ls.enter':'教室に入る（{platform}）', 'ls.noLink':'Zoomリンク未設定 — まもなく接続',
+    'ls.review':'授業の感想を書く ⭐', 'ls.reviewed':'感想を投稿済み ✓', 'ls.cancelled':'キャンセル済み',
+    'ls.change':'予約変更・キャンセル', 'ls.desc':'このレッスンはZoomで行われます。開始10分前にボタンが「まもなく開始」から「教室に入る」に変わります。早めの入室をおすすめします。PC・タブレット・スマホで参加できます。',
+    'ls.hintDays':'D-{n} · 開始10分前に開放', 'ls.hintOpen':'開始10分前に開放 · あと{time}',
+    'ls.hintLive':'今すぐ入室できます · 終了まで{time}', 'ls.hintEnded':'授業が終わりました。今日はどうでしたか？', 'ls.hintReviewed':'感想をありがとうございます！', 'ls.hintCancelled':'このレッスンはキャンセルされました。', 'ls.hintNoLink':'Zoomリンクはまだ未設定です。準備ができ次第ここに表示されます。',
+    'ls.u.h':'時間', 'ls.u.m':'分', 'ls.u.s':'秒',
+    'ls.chip.join':'入室可', 'ls.chip.review':'感想を書く', 'ls.chip.reviewed':'投稿済み', 'ls.chip.upcoming':'予定', 'ls.chip.past':'受講済み', 'ls.chip.cancelled':'キャンセル',
+    'ls.courseLabel':'コース', 'ls.courseName':'韓国語 1:1 レッスン', 'ls.courseStatus':'コース状況', 'ls.statusActive':'受講中', 'ls.remaining':'残り {left} / {total} 回', 'ls.classroom':'教室', 'ls.feedback':'前回のフィードバック', 'ls.allFeedback':'すべてのフィードバック', 'ls.noFeedback':'前回のフィードバックがここに表示されます。',
+    'ls.teacherRole':'あなたの韓国語の先生', 'ls.back':'戻る', 'ls.close':'閉じる',
+    'ls.reviewTitle':'今日の授業はどうでしたか？', 'ls.reviewSub':'1分ほどの感想が、他の受講生の助けになります。',
+    'ls.reviewRating':'評価', 'ls.reviewCommentPh':'授業で一番よかったところは？', 'ls.reviewNicknamePh':'表示名（任意）— 例：Mina', 'ls.reviewAllow':'匿名でSNSに感想を掲載されることに同意します。',
+    'ls.reviewSubmit':'感想を投稿', 'ls.reviewSubmitting':'投稿中…', 'ls.reviewThanks':'感想をありがとうございます！⭐', 'ls.reviewInvalid':'星の評価と短い感想を入力してください。', 'ls.reviewFailed':'投稿できませんでした。しばらくしてからもう一度お試しください。',
+    'ls.reviewLesson':'レッスン · {name}', 'ls.min':'{n}分'
   },
   ko: {
     'doc.title':'내 수업 공간 — WITHMATE KOREAN',
@@ -770,7 +1039,23 @@ const I18N = {
     'auth.google':'Google로 계속하기', 'auth.stay':'한 번 로그인하면 자동으로 유지돼요.', 'auth.or':'또는 이메일로',
     'auth.notLinked':'이 Google 계정에는 등록된 학생 정보가 없어요. 예약할 때 쓴 이메일로 로그인해 주세요.',
     'notes.eval':'수업 평가', 'eval.speaking':'말하기', 'eval.vocab':'어휘', 'eval.pronunciation':'발음', 'eval.grammar':'문법',
-    'hw.mark':'완료 / 확인했어요', 'hw.done':'완료됨', 'notes.review':'수업 후기 남기기'
+    'hw.mark':'완료 / 확인했어요', 'hw.done':'완료됨', 'notes.review':'수업 후기 남기기',
+    'tab.lessons':'수업 일정', 'ls.title':'내 수업 일정',
+    'ls.sub':'수업을 누르면 교실로 들어갈 수 있어요 — 시작 10분 전에 Zoom 버튼이 자동으로 열려요.',
+    'ls.upcoming':'예정된 수업', 'ls.past':'지난 수업', 'ls.empty':'아직 예약된 수업이 없어요.',
+    'ls.soon':'수업 곧 시작합니다', 'ls.enter':'교실로 들어가기 ({platform})', 'ls.noLink':'Zoom 링크 설정 대기 중 — 곧 연결됩니다',
+    'ls.review':'수업 후기 남기기 ⭐', 'ls.reviewed':'후기 작성 완료 ✓', 'ls.cancelled':'취소된 수업',
+    'ls.change':'예약 취소 / 변경', 'ls.desc':'수업은 Zoom을 통해 화상으로 진행됩니다. 수업 시작 10분 전에는 ‘수업 곧 시작합니다’가 ‘교실로 들어가기’로 바뀝니다. 원활한 수업을 위해 미리 입장하는 것을 권장합니다. PC, 태블릿, 모바일 모두 참여 가능합니다.',
+    'ls.hintDays':'D-{n} · 10분 전 오픈', 'ls.hintOpen':'수업 시작 10분 전에 열립니다 · {time} 후',
+    'ls.hintLive':'지금 입장할 수 있어요 · 종료까지 {time}', 'ls.hintEnded':'수업이 끝났어요. 오늘 수업은 어떠셨나요?', 'ls.hintReviewed':'후기를 남겨 주셔서 감사해요!', 'ls.hintCancelled':'이 수업은 취소되었어요.', 'ls.hintNoLink':'Zoom 링크가 아직 설정되지 않았어요. 준비되는 대로 여기에서 바로 열립니다.',
+    'ls.u.h':'시간', 'ls.u.m':'분', 'ls.u.s':'초',
+    'ls.chip.join':'지금 입장 가능', 'ls.chip.review':'후기 남기기', 'ls.chip.reviewed':'후기 완료', 'ls.chip.upcoming':'예정', 'ls.chip.past':'수업 완료', 'ls.chip.cancelled':'취소',
+    'ls.courseLabel':'과정명', 'ls.courseName':'한국어 1:1 정규 수업', 'ls.courseStatus':'과정 상태', 'ls.statusActive':'수강 중', 'ls.remaining':'남은 수업 {left} / {total}회', 'ls.classroom':'교실', 'ls.feedback':'지난 수업의 피드백', 'ls.allFeedback':'모든 피드백', 'ls.noFeedback':'지난 수업의 피드백이 여기에 표시돼요.',
+    'ls.teacherRole':'나의 한국어 선생님', 'ls.back':'뒤로', 'ls.close':'닫기',
+    'ls.reviewTitle':'오늘 수업은 어떠셨나요?', 'ls.reviewSub':'1분이면 충분해요. 남겨 주신 후기는 다른 학생에게 큰 도움이 돼요.',
+    'ls.reviewRating':'별점', 'ls.reviewCommentPh':'이번 수업에서 좋았던 점을 알려 주세요', 'ls.reviewNicknamePh':'표시 이름 (선택) — 예: Mina', 'ls.reviewAllow':'익명으로 SNS에 후기를 공유해도 좋아요.',
+    'ls.reviewSubmit':'후기 등록하기', 'ls.reviewSubmitting':'등록 중…', 'ls.reviewThanks':'후기를 남겨 주셔서 감사해요! ⭐', 'ls.reviewInvalid':'별점을 고르고 짧은 후기를 적어 주세요.', 'ls.reviewFailed':'후기를 등록하지 못했어요. 잠시 후 다시 시도해 주세요.',
+    'ls.reviewLesson':'수업 · {name}', 'ls.min':'{n}분'
   }
 };
 
@@ -778,7 +1063,10 @@ const I18N = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state = { lang: 'en', tab: 'chat', pending: null, data: null, live: false, user: null, channel: null };
+const state = { lang: 'en', tab: 'chat', pending: null, data: null, live: false, user: null, channel: null,
+  lsOpenId: null, rvLessonId: null, rvRating: 5, rvBusy: false, lsPhaseSig: '' };
+const REVIEW_API = 'https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec';
+const DEMO_ZOOM_URL = 'https://us05web.zoom.us/j/4409363587?pwd=Q2c1L2dLSW81aDVubXVtME8xNTh2dz09';
 
 function t(key, vars) {
   const dict = I18N[state.lang] || I18N.en;
@@ -873,10 +1161,18 @@ function buildDemoData() {
     { id: 'f5', name: 'Hangul_in_10_Minutes.pdf', size: 1258291, by: 'teacher', at: kstDate(-9, 12, 0), path: 'demo/Hangul_in_10_Minutes.pdf' }
   ];
 
+  const nowMs = Date.now();
+  const lessons = [
+    { id: 'dl-live', eventId: 'demo-live', source: 'withmate', title: 'Withmate Edu | Chloe Lin', start: new Date(nowMs - 4 * 60000), end: new Date(nowMs + 46 * 60000), status: 'upcoming', meetingUrl: '', meetingLabel: '', durationMin: 50 },
+    { id: 'dl-next', eventId: 'demo-next', source: 'withmate', title: 'Withmate Edu | Chloe Lin', start: kstDate(2, 22, 0), end: kstDate(2, 22, 50), status: 'upcoming', meetingUrl: '', meetingLabel: '', durationMin: 50 },
+    { id: 'dl-past', eventId: 'demo-past', source: 'withmate', title: 'Withmate Edu | Chloe Lin', start: kstDate(-1, 22, 0), end: kstDate(-1, 22, 50), status: 'completed', meetingUrl: '', meetingLabel: '', durationMin: 50 }
+  ];
+
   return {
-    student: { id: 's-demo', name: 'Chloe Lin', email: 'chloe.lin@example.com', lang: 'zh-Hant', remaining: 7, total: 10, code: 'WM-7K4Q-92XD' },
+    student: { id: 's-demo', name: 'Chloe Lin', email: 'chloe.lin@example.com', lang: 'zh-Hant', remaining: 7, total: 10, code: 'WM-7K4Q-92XD', meetingUrl: '', meetingLabel: '' },
     thread: { id: 't-demo' },
-    nextLesson: { at: next, duration: 50, no: 4, platform: 'Zoom / VooV' },
+    nextLesson: { at: lessons[0].start, duration: 50, no: 4, platform: 'Zoom / VooV' },
+    lessons, defaultZoomUrl: DEMO_ZOOM_URL, reviews: [],
     messages, notes, files
   };
 }
@@ -961,6 +1257,8 @@ function renderTabs() {
   hb.textContent = pending > 0 ? pending : '';
   hb.hidden = pending <= 0;
   $('#filesCount').textContent = state.data.files.length;
+  const lc = $('#lessonsCount');
+  if (lc) lc.textContent = (state.data.lessons || []).filter(l => l.status !== 'cancelled' && l.end.getTime() >= Date.now()).length;
 }
 
 /* ── render: chat ─────────────────────────────────────────────────────────── */
@@ -1113,6 +1411,270 @@ function renderNotes() {
   body.innerHTML = html;
 }
 
+
+/* ── lessons (AT-style) + 10-minute auto classroom entry + review CTA ─────── */
+function nameMatch(a, b) {
+  const x = String(a || '').trim().toLowerCase(), y = String(b || '').trim().toLowerCase();
+  if (!x || !y) return false;
+  return x === y || x.includes(y) || y.includes(x);
+}
+function detectPlatform(url) { return /voov|tencent|meeting\.qq/i.test(String(url || '')) ? 'VooV' : 'Zoom'; }
+function lessonPhase(l, nowMs) {
+  if (!l) return 'none';
+  if (l.status === 'cancelled') return 'cancelled';
+  const t = nowMs == null ? Date.now() : nowMs;
+  const openAt = l.start.getTime() - 10 * 60000;
+  if (t < openAt) return 'soon';
+  if (t <= l.end.getTime()) return 'open';
+  return 'ended';
+}
+function lessonResolvedUrl(l) {
+  if (l && l.meetingUrl) return { url: l.meetingUrl, label: l.meetingLabel || detectPlatform(l.meetingUrl) };
+  const st = (state.data && state.data.student) || {};
+  if (st.meetingUrl) return { url: st.meetingUrl, label: st.meetingLabel || detectPlatform(st.meetingUrl) };
+  const d = state.data && state.data.defaultZoomUrl;
+  if (d) return { url: d, label: 'Zoom' };
+  return { url: '', label: 'Zoom' };
+}
+function lessonReviewed(l) {
+  if (!state.data || !state.data.reviews) return null;
+  return state.data.reviews.find(r => (r.lessonId && r.lessonId === l.id) || (r.eventId && l.eventId && r.eventId === l.eventId)) || null;
+}
+function kstDayDiff(start, nowMs) {
+  const a = kstKey(start).split('-').map(Number), b = kstKey(new Date(nowMs)).split('-').map(Number);
+  return Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(b[0], b[1] - 1, b[2])) / 86400000);
+}
+function fmtSpan(ms) {
+  const total = Math.max(0, Math.round(ms / 1000));
+  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+  const parts = [];
+  if (h) parts.push(h + t('ls.u.h'));
+  if (h || m) parts.push(m + t('ls.u.m'));
+  if (!h) parts.push(s + t('ls.u.s'));
+  return parts.join(' ');
+}
+function lessonTimeRange(l) { return fmtTime(l.start) + ' - ' + fmtTime(l.end); }
+function lessonCourseName(l) {
+  const notes = (state.data && state.data.notes) || [];
+  const k = kstKey(l.start);
+  const note = notes.find(n => kstKey(n.date) === k);
+  return note ? note.title : t('ls.courseName');
+}
+function lessonChipHtml(l, now) {
+  const ph = lessonPhase(l, now);
+  if (ph === 'cancelled') return '<span class="ls-chip" data-ls-chip="' + esc(l.id) + '">' + esc(t('ls.chip.cancelled')) + '</span>';
+  if (ph === 'open') return '<span class="ls-chip open" data-ls-chip="' + esc(l.id) + '">' + esc(t('ls.chip.join')) + '</span>';
+  if (ph === 'soon') return '<span class="ls-chip upcoming" data-ls-chip="' + esc(l.id) + '">' + esc(t('ls.chip.upcoming')) + '</span>';
+  if (lessonReviewed(l)) return '<span class="ls-chip reviewed" data-ls-chip="' + esc(l.id) + '">' + esc(t('ls.chip.reviewed')) + '</span>';
+  return '<span class="ls-chip review" data-ls-chip="' + esc(l.id) + '">' + esc(t('ls.chip.review')) + '</span>';
+}
+function lessonCardHtml(l, now) {
+  const d = l.start;
+  const month = new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, month: 'short' }).format(d);
+  const day = new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, day: '2-digit' }).format(d);
+  const wd = new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, weekday: 'short' }).format(d);
+  const isToday = kstKey(d) === kstKey(new Date(now));
+  const ph = lessonPhase(l, now);
+  const plat = lessonResolvedUrl(l).label;
+  return '<button type="button" class="ls-card' + (ph === 'open' ? ' is-live' : '') + '" data-lesson="' + esc(l.id) + '">' +
+    '<span class="ls-date' + (isToday ? ' is-today' : '') + '"><span class="m">' + esc(month) + '</span><span class="d">' + esc(day) + '</span><span class="w">' + esc(wd) + '</span></span>' +
+    '<span class="ls-main"><span class="ls-time">' + esc(lessonTimeRange(l)) + '<em>' + esc(plat) + '</em></span>' +
+    '<span class="ls-who">Jun · WITHMATE KOREAN</span>' +
+    '<span class="ls-course">' + esc(lessonCourseName(l)) + '</span></span>' +
+    '<span class="ls-right">' + lessonChipHtml(l, now) + '<span class="ls-ava" aria-hidden="true">준</span></span>' +
+  '</button>';
+}
+function renderLessons() {
+  const body = $('#lessonsBody'); if (!body || !state.data) return;
+  const now = Date.now();
+  const list = (state.data.lessons || []).slice().sort((a, b) => a.start - b.start);
+  state.lsPhaseSig = list.map(l => lessonPhase(l, now) + (lessonReviewed(l) ? 'r' : '')).join('|');
+  if (!list.length) { body.innerHTML = '<div class="empty">' + esc(t('ls.empty')) + '</div>'; return; }
+  const upcoming = list.filter(l => l.status !== 'cancelled' && l.end.getTime() >= now);
+  const past = list.filter(l => l.status === 'cancelled' || l.end.getTime() < now).sort((a, b) => b.start - a.start);
+  let html = '';
+  if (upcoming.length) html += '<div class="ls-sec-label">' + esc(t('ls.upcoming')) + '</div>' + upcoming.map(l => lessonCardHtml(l, now)).join('');
+  if (past.length) html += '<div class="ls-sec-label">' + esc(t('ls.past')) + '</div>' + past.map(l => lessonCardHtml(l, now)).join('');
+  body.innerHTML = html;
+}
+
+function renderLessonFeedback() {
+  const el = $('#lsFeedback'); if (!el) return;
+  const pastNotes = ((state.data && state.data.notes) || []).filter(n => n.date.getTime() < Date.now()).sort((a, b) => b.date - a.date);
+  const note = pastNotes[0];
+  if (!note) { el.innerHTML = '<div class="ls-fb-empty">' + esc(t('ls.noFeedback')) + '</div>'; return; }
+  const ev = note.eval || {};
+  const comment = ev.comment ? ev.comment : (note.summary || '');
+  const dateStr = kstKey(note.date).replace(/-/g, '/');
+  el.innerHTML = '<div class="ls-fb-card">' +
+    '<div class="ls-fb-top"><b>' + esc(t('ls.teacherRole')) + '</b><span>' + esc(dateStr) + '</span></div>' +
+    '<div class="ls-fb-title">' + esc(note.title) + '</div>' +
+    (comment ? '<div class="ls-fb-comment">' + esc(comment.length > 240 ? comment.slice(0, 240) + '…' : comment) + '</div>' : '') +
+  '</div>';
+}
+
+function openLesson(id, keepScroll) {
+  const l = ((state.data && state.data.lessons) || []).find(x => x.id === id); if (!l) return;
+  state.lsOpenId = id;
+  const longDate = new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(l.start);
+  $('#lsLongDate').textContent = longDate;
+  $('#lsBigTime').textContent = lessonTimeRange(l) + ' · ' + t('ls.min', { n: l.durationMin || 50 });
+  $('#lsCourseVal').textContent = lessonCourseName(l);
+  const st = state.data.student;
+  $('#lsStatusVal').textContent = t('ls.statusActive') + ' · ' + t('ls.remaining', { left: st.remaining, total: st.total });
+  const res = lessonResolvedUrl(l);
+  const badge = $('#lsClassroomBadge');
+  badge.textContent = res.label;
+  badge.className = 'ls-badge' + (res.label.toLowerCase() === 'voov' ? ' voov' : '');
+  $('#lsChangeLink').href = bookUrl() + '#policy';
+  renderLessonFeedback();
+  renderLessonModal();
+  if (!keepScroll) {
+    $('#lessonModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function renderLessonModal() {
+  const l = ((state.data && state.data.lessons) || []).find(x => x.id === state.lsOpenId); if (!l) return;
+  const now = Date.now();
+  const ph = lessonPhase(l, now);
+  const res = lessonResolvedUrl(l);
+  const cta = $('#lsMainCta'), hint = $('#lsCtaHint');
+  cta.classList.remove('is-soon', 'is-open', 'is-review', 'is-reviewed', 'is-cancelled', 'is-nolink');
+  cta.removeAttribute('href'); cta.removeAttribute('target'); cta.removeAttribute('rel');
+  cta.setAttribute('aria-disabled', 'true');
+  delete cta.dataset.action;
+  hint.classList.remove('is-live');
+  let hintHtml = '';
+  if (ph === 'cancelled') {
+    cta.classList.add('is-cancelled'); cta.textContent = t('ls.cancelled');
+    hintHtml = esc(t('ls.hintCancelled'));
+  } else if (ph === 'soon') {
+    cta.classList.add('is-soon'); cta.textContent = t('ls.soon');
+    const openAt = l.start.getTime() - 10 * 60000;
+    const diff = openAt - now;
+    const dayDiff = kstDayDiff(l.start, now);
+    if (dayDiff >= 1 && diff >= 86400000) hintHtml = esc(t('ls.hintDays', { n: dayDiff }));
+    else hintHtml = esc(t('ls.hintOpen', { time: '__T__' })).replace('__T__', '<b>' + esc(fmtSpan(diff)) + '</b>');
+  } else if (ph === 'open') {
+    if (!res.url) {
+      cta.classList.add('is-nolink'); cta.textContent = t('ls.noLink');
+      hintHtml = esc(t('ls.hintNoLink'));
+    } else {
+      cta.classList.add('is-open'); cta.textContent = t('ls.enter', { platform: res.label });
+      cta.setAttribute('href', res.url); cta.setAttribute('target', '_blank'); cta.setAttribute('rel', 'noopener');
+      cta.setAttribute('aria-disabled', 'false');
+      hint.classList.add('is-live');
+      hintHtml = esc(t('ls.hintLive', { time: '__T__' })).replace('__T__', '<b>' + esc(fmtSpan(l.end.getTime() - now)) + '</b>');
+    }
+  } else {
+    const rv = lessonReviewed(l);
+    if (rv) {
+      cta.classList.add('is-reviewed'); cta.innerHTML = '<span class="star" aria-hidden="true">✓</span>' + esc(t('ls.reviewed'));
+      hintHtml = esc(t('ls.hintReviewed'));
+    } else {
+      cta.classList.add('is-review'); cta.innerHTML = esc(t('ls.review'));
+      cta.setAttribute('aria-disabled', 'false'); cta.dataset.action = 'review';
+      hint.classList.add('is-live'); hintHtml = esc(t('ls.hintEnded'));
+    }
+  }
+  hint.innerHTML = hintHtml;
+}
+
+function closeLessonModal() {
+  $('#lessonModal').hidden = true;
+  state.lsOpenId = null;
+  if ($('#reviewModal').hidden) document.body.style.overflow = '';
+}
+
+/* ── review modal (posts to the same public review endpoint as /book/#reviews) ── */
+function reviewSiteLang() { return state.lang === 'zh-Hant' ? 'zh' : state.lang; }
+async function postReviewToSite(payload) {
+  try {
+    const res = await fetch(REVIEW_API, { method: 'POST', cache: 'no-store', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'review' }, payload)) });
+    const text = await res.text(); let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+    return data || { ok: false };
+  } catch (e) { console.warn('[portal] review api failed:', e); return { ok: false }; }
+}
+function paintStars() {
+  $$('#rvStars button').forEach(b => b.classList.toggle('on', Number(b.dataset.v) <= state.rvRating));
+}
+function reviewLessonLabel(l) {
+  const longDate = new Intl.DateTimeFormat(LOCALE[state.lang], { timeZone: TZ, month: 'long', day: 'numeric', weekday: 'short' }).format(l.start);
+  return t('ls.reviewLesson', { name: longDate + ' · ' + lessonTimeRange(l) });
+}
+function openReview(lessonId) {
+  const l = ((state.data && state.data.lessons) || []).find(x => x.id === lessonId); if (!l) return;
+  state.rvLessonId = lessonId; state.rvRating = 5; state.rvBusy = false;
+  $('#rvLesson').textContent = reviewLessonLabel(l);
+  $('#rvComment').value = ''; $('#rvNickname').value = ''; $('#rvAllowSns').checked = false;
+  const msg = $('#rvMsg'); msg.textContent = ''; msg.className = 'rv-msg';
+  paintStars();
+  $('#reviewModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => { try { $('#rvComment').focus(); } catch (e) {} }, 60);
+}
+function closeReview() {
+  $('#reviewModal').hidden = true;
+  state.rvLessonId = null;
+  if ($('#lessonModal').hidden) document.body.style.overflow = '';
+}
+async function submitReview(ev) {
+  if (ev) ev.preventDefault();
+  if (state.rvBusy) return;
+  const l = ((state.data && state.data.lessons) || []).find(x => x.id === state.rvLessonId); if (!l) return;
+  const comment = $('#rvComment').value.trim();
+  const nickname = $('#rvNickname').value.trim();
+  const allowSns = $('#rvAllowSns').checked;
+  const msg = $('#rvMsg');
+  if (!state.rvRating || state.rvRating < 1 || !comment) {
+    msg.className = 'rv-msg err'; msg.textContent = t('ls.reviewInvalid'); return;
+  }
+  state.rvBusy = true; $('#rvSubmit').disabled = true;
+  const span = $('#rvSubmit span'), oldLabel = span.textContent;
+  span.textContent = t('ls.reviewSubmitting');
+  try {
+    const apiRes = await postReviewToSite({ nickname, rating: state.rvRating, comment, allow_sns: allowSns, lang: reviewSiteLang() });
+    let rec = { id: 'lr-' + Date.now(), lessonId: l.id, eventId: l.eventId || '', rating: state.rvRating, comment };
+    if (state.live && sb && state.data.student && state.data.student.id) {
+      const row = { student_id: state.data.student.id, lesson_id: l.id, calendar_event_id: l.eventId || null,
+        lesson_name: l.title || lessonCourseName(l), lesson_start: l.start.toISOString(),
+        rating: state.rvRating, comment, nickname: nickname || null, lang: state.lang };
+      const { data: ins, error } = await sb.from('lesson_reviews').insert(row).select().single();
+      if (error) {
+        console.warn('[portal] lesson_reviews insert failed:', error);
+        if (!apiRes || !apiRes.ok) throw error;
+      } else if (ins) {
+        rec = { id: ins.id, lessonId: l.id, eventId: l.eventId || '', rating: ins.rating, comment: ins.comment };
+      }
+    } else if (apiRes && apiRes.ok === false && apiRes.error && /rating|review|comment/i.test(String(apiRes.error))) {
+      throw new Error(apiRes.error);
+    }
+    state.data.reviews = (state.data.reviews || []).filter(r => r.lessonId !== l.id);
+    state.data.reviews.push(rec);
+    closeReview();
+    renderLessons(); renderTabs();
+    if (state.lsOpenId) renderLessonModal();
+    showToast(t('ls.reviewThanks'));
+  } catch (e) {
+    console.warn('[portal] review failed:', e);
+    msg.className = 'rv-msg err'; msg.textContent = t('ls.reviewFailed');
+  } finally {
+    state.rvBusy = false; $('#rvSubmit').disabled = false; span.textContent = oldLabel;
+  }
+}
+
+function tickLessons() {
+  if (document.hidden || !state.data || !state.data.lessons) return;
+  const now = Date.now();
+  const sig = state.data.lessons.map(l => lessonPhase(l, now) + (lessonReviewed(l) ? 'r' : '')).join('|');
+  if (sig !== state.lsPhaseSig) { renderLessons(); renderTabs(); }
+  if (state.lsOpenId && !$('#lessonModal').hidden) renderLessonModal();
+}
+
 /* ── render: files ────────────────────────────────────────────────────────── */
 function isNewFile(f) { return f.by === 'teacher' && (Date.now() - f.at.getTime()) < 36 * 3600000; }
 
@@ -1157,7 +1719,8 @@ function pickFile(onPick) {
 function renderAll(scroll) {
   $('#modePill').textContent = t(state.live ? 'mode.live' : 'mode.demo');
   const fd = $('[data-i18n="foot.demo"]'); if (fd) fd.hidden = state.live;
-  renderPass(); renderTabs(); renderChat(scroll); renderNotes(); renderFiles();
+  renderPass(); renderTabs(); renderChat(scroll); renderNotes(); renderFiles(); renderLessons();
+  if (state.lsOpenId && !$('#lessonModal').hidden) openLesson(state.lsOpenId, true);
 }
 
 /* ── i18n apply ───────────────────────────────────────────────────────────── */
@@ -1280,7 +1843,7 @@ function mapLiveNote(n) {
 }
 
 async function loadLiveData() {
-  const { data: rows, error } = await sb.from('students').select('*').limit(1);
+  const { data: rows, error } = await sb.from('students').select('*').order('created_at', { ascending: true }).limit(1);
   if (error) throw error;
   const st = rows && rows[0];
   if (!st) throw new Error('No student record is linked to this email yet.');
@@ -1292,10 +1855,51 @@ async function loadLiveData() {
   const checkedIds = new Set((checks || []).map(c => c.note_id));
   const { data: files } = await sb.from('shared_files').select('*').eq('student_id', st.id).order('created_at', { ascending: false });
 
+  let settings = null;
+  try {
+    const r = await sb.from('app_settings').select('default_zoom_url').eq('id', 1).maybeSingle();
+    if (!r.error) settings = r.data;
+  } catch (e) { console.warn('[portal] app_settings load failed:', e); }
+
+  let lessons = [];
+  try {
+    const { data: lsRows, error: lsErr } = await sb.from('lessons')
+      .select('id,calendar_event_id,source,student_name,student_email,start_at,end_at,status,title,meeting_url,meeting_label')
+      .order('start_at', { ascending: true });
+    if (lsErr) console.warn('[portal] lessons load failed:', lsErr); else lessons = lsRows || [];
+  } catch (e) { console.warn('[portal] lessons load failed:', e); }
+
+  let reviews = [];
+  try {
+    const { data: rvRows, error: rvErr } = await sb.from('lesson_reviews')
+      .select('id,lesson_id,calendar_event_id,rating,comment,created_at').eq('student_id', st.id);
+    if (rvErr) console.warn('[portal] lesson_reviews load failed:', rvErr);
+    else reviews = (rvRows || []).map(r => ({ id: r.id, lessonId: r.lesson_id, eventId: r.calendar_event_id || '', rating: r.rating, comment: r.comment, at: new Date(r.created_at) }));
+  } catch (e) { console.warn('[portal] lesson_reviews load failed:', e); }
+
+  const stuEmail = String(st.email || '').toLowerCase();
+  const stuName = String(st.name || '');
+  const seenStart = new Set();
+  const myLessons = lessons
+    .filter(l => l.source === 'withmate' && ((l.student_email && String(l.student_email).toLowerCase() === stuEmail) || nameMatch(l.student_name, stuName)))
+    .map(l => {
+      const s = new Date(l.start_at), e = new Date(l.end_at);
+      return { id: l.id, eventId: l.calendar_event_id || '', source: l.source, title: l.title || '',
+        start: s, end: e, status: l.status === 'cancelled' ? 'cancelled' : (e.getTime() < Date.now() ? 'completed' : 'upcoming'),
+        meetingUrl: l.meeting_url || '', meetingLabel: l.meeting_label || '',
+        durationMin: Math.max(1, Math.round((e.getTime() - s.getTime()) / 60000)) };
+    })
+    .sort((a, b) => a.start - b.start)
+    .filter(l => { const k = l.start.getTime(); if (seenStart.has(k)) return false; seenStart.add(k); return true; });
+  const nextUp = myLessons.find(l => l.status !== 'cancelled' && l.end.getTime() >= Date.now()) || null;
+
   state.data = {
-    student: { id: st.id, name: st.name, email: st.email, lang: st.language, remaining: st.remaining_credits, total: st.total_credits, code: st.booking_code || ('ID ' + String(st.id).slice(0, 8).toUpperCase()) },
+    student: { id: st.id, name: st.name, email: st.email, lang: st.language, remaining: st.remaining_credits, total: st.total_credits, code: st.booking_code || ('ID ' + String(st.id).slice(0, 8).toUpperCase()), meetingUrl: st.meeting_url || '', meetingLabel: st.meeting_label || '' },
     thread: { id: thread.id },
-    nextLesson: null,
+    nextLesson: nextUp ? { at: nextUp.start, duration: nextUp.durationMin, no: null, platform: nextUp.meetingUrl ? (nextUp.meetingLabel || detectPlatform(nextUp.meetingUrl)) : 'Zoom / VooV' } : null,
+    lessons: myLessons,
+    defaultZoomUrl: (settings && settings.default_zoom_url) || '',
+    reviews,
     messages: (msgs || []).map(mapLiveMessage),
     notes: (notes || []).map(n => Object.assign(mapLiveNote(n), { checked: checkedIds.has(n.id) })),
     files: (files || []).map(f => ({ id: f.id, name: f.file_name, size: f.file_size, by: f.uploaded_by, at: new Date(f.created_at), path: f.storage_path }))
@@ -1415,7 +2019,8 @@ async function boot() {
   const saved = safeGet('wm_lang');
   state.lang = (q && I18N[q]) ? q : ((saved && I18N[saved]) ? saved : 'en');
 
-  if (liveConfigured()) {
+  const demoPreview = new URLSearchParams(location.search).get('demo') === '1';
+  if (liveConfigured() && !demoPreview) {
     sb = window.supabase.createClient(WM_CONFIG.SUPABASE_URL, WM_CONFIG.SUPABASE_ANON_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
@@ -1463,6 +2068,19 @@ $('#attachBtn').addEventListener('click', () => pickFile(setPending));
 $('#attachRemove').addEventListener('click', clearPending);
 
 document.addEventListener('click', (e) => {
+  const lsCard = e.target.closest('[data-lesson]');
+  if (lsCard) { openLesson(lsCard.dataset.lesson); return; }
+  const mainCta = e.target.closest('#lsMainCta');
+  if (mainCta) {
+    if (mainCta.dataset.action === 'review') { e.preventDefault(); openReview(state.lsOpenId); return; }
+    if (!mainCta.getAttribute('href') || mainCta.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+    return;
+  }
+  if (e.target.closest('[data-ls-close]')) { closeLessonModal(); return; }
+  if (e.target.closest('[data-rv-close]')) { closeReview(); return; }
+  if (e.target.closest('#lsAllFeedback')) { closeLessonModal(); setTab('notes'); return; }
+  const star = e.target.closest('#rvStars button[data-v]');
+  if (star) { state.rvRating = Number(star.dataset.v); paintStars(); return; }
   const hwBtn = e.target.closest('[data-hw]');
   if (hwBtn) { toggleHomework(hwBtn.dataset.hw, hwBtn); return; }
   const dl = e.target.closest('[data-dl]');
@@ -1471,6 +2089,14 @@ document.addEventListener('click', (e) => {
   if (dz) { pickFile(uploadStudyFile); return; }
 });
 $('#signOutBtn').addEventListener('click', async () => { try { await sb.auth.signOut(); } catch {} location.reload(); });
+$('#reviewForm').addEventListener('submit', submitReview);
+$('#rvComment').addEventListener('input', () => { const m = $('#rvMsg'); if (m && m.textContent) { m.textContent = ''; m.className = 'rv-msg'; } });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (!$('#reviewModal').hidden) { closeReview(); return; }
+  if (!$('#lessonModal').hidden) closeLessonModal();
+});
+setInterval(tickLessons, 1000);
 
 window.addEventListener('withmate:ready', () => {});
 boot();
