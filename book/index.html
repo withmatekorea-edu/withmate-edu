@@ -2104,7 +2104,9 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
 
   function probeWriteTransport() {
     return apiPost({ action: "ping" }).then(function (data) {
-      writeTransport = (data && data.ok) ? "post" : "jsonp";
+      // Deployed Apps Script may not know the "ping" probe (ok:false, "Unknown action.") yet
+      // still accepts POST for book/trial/review — keep POST in that case instead of JSONP.
+      writeTransport = (data && (data.ok || data.error === "Unknown action.")) ? "post" : "jsonp";
     }).catch(function () {
       writeTransport = "jsonp";
     });
