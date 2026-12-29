@@ -1571,7 +1571,7 @@ function renderLessonModal() {
   } else {
     const rv = lessonReviewed(l);
     if (rv) {
-      cta.classList.add('is-reviewed'); cta.innerHTML = '<span class="star" aria-hidden="true">✓</span>' + esc(t('ls.reviewed'));
+      cta.classList.add('is-reviewed'); cta.innerHTML = '<span class="star" aria-hidden="true">★</span>' + esc(t('ls.reviewed'));
       hintHtml = esc(t('ls.hintReviewed'));
     } else {
       cta.classList.add('is-review'); cta.innerHTML = esc(t('ls.review'));
