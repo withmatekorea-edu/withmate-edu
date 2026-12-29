@@ -1483,6 +1483,36 @@
     .sw-lb-title{font-size:15px}
     .sw-lb-x{top:10px;right:10px}
   }
+  /* ---------- 2026-12-29 #guides — K-Pop Fan Korean 50 ($7 FULL DIGITAL EDITION) 추천 배너 ---------- */
+  .paid-banner{
+    position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px 36px;flex-wrap:wrap;
+    margin-top:22px;padding:28px 32px 28px 34px;border-radius:26px;overflow:hidden;text-decoration:none;
+    background:radial-gradient(520px 260px at 100% 0%,rgba(201,162,85,.22) 0%,rgba(201,162,85,0) 70%),linear-gradient(140deg,#1B4136 0%,#183B32 48%,#0F2A22 100%);
+    border:1px solid rgba(201,162,85,.55);color:#F7F5EE;
+    box-shadow:0 30px 56px -30px rgba(15,42,34,.62),0 2px 8px rgba(20,24,22,.06);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .paid-banner::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,85,.24);border-radius:19px;pointer-events:none}
+  .paid-banner:hover{transform:translateY(-4px);border-color:rgba(201,162,85,.85);box-shadow:0 36px 64px -30px rgba(15,42,34,.7)}
+  .paid-banner:focus-visible{outline:2px solid #C9A255;outline-offset:3px}
+  .paid-copy{position:relative;flex:1 1 420px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+  .paid-badge{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border-radius:999px;background:rgba(201,162,85,.16);border:1px solid rgba(201,162,85,.55);color:#E4C98F;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.3}
+  .paid-badge::before{content:"";width:6px;height:6px;transform:rotate(45deg);border:1px solid #C9A255;background:rgba(201,162,85,.3);flex:0 0 auto}
+  .paid-title{margin-top:14px;font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:#F7F5EE}
+  .paid-desc{margin-top:9px;max-width:640px;font-size:14.5px;line-height:1.7;color:rgba(247,245,238,.78)}
+  .paid-cta{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:16px 26px;border-radius:999px;background:#C9A255;color:#12261F;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;transition:background-color .2s ease}
+  .paid-cta .icon{width:16px;height:16px;transition:transform .2s ease}
+  .paid-banner:hover .paid-cta{background:#D8B369}
+  .paid-banner:hover .paid-cta .icon{transform:translate(2px,-2px)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-badge{letter-spacing:.06em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-cta{letter-spacing:.04em}
+  @media (max-width:640px){
+    .paid-banner{padding:22px 20px 20px;gap:18px;border-radius:22px}
+    .paid-banner::before{inset:5px;border-radius:17px}
+    .paid-title{font-size:23px}
+    .paid-desc{font-size:13.5px;line-height:1.66}
+    .paid-cta{width:100%;padding:15px 20px;font-size:12px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -2484,6 +2514,17 @@
       </a>
     </div>
 
+    <!-- 2026-12-29 $7 FULL DIGITAL EDITION — K-Pop Fan Korean 50 (Payhip) -->
+    <a class="paid-banner reveal" id="paid-edition" href="https://payhip.com/b/oO5we" target="_blank" rel="noopener"
+       data-i18n-aria="gd.paidAria" aria-label="K-Pop Fan Korean 50 — Full Digital Edition, $7 on Payhip (PDF + 5 MP3s)">
+      <span class="paid-copy">
+        <span class="paid-badge" data-i18n="gd.paidBadge">FULL DIGITAL EDITION · $7</span>
+        <span class="paid-title" data-i18n="gd.paidTitle">K-Pop Fan Korean 50</span>
+        <span class="paid-desc" data-i18n="gd.paidDesc">50 expressions for fancalls, fansigns, Bubble replies and concerts — a 15-page PDF, 5 native MP3 tracks and a phone cheat sheet. Instant download on Payhip.</span>
+      </span>
+      <span class="paid-cta"><span data-i18n="gd.paidCta">Get the pack — $7</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+
     <div class="guide-strip reveal">
       <div>
         <p class="guide-strip-title" data-i18n="gd.stripTitle">Want TOPIK &amp; News Korean PDFs?</p>
@@ -3375,7 +3416,11 @@
         open: "Open PDF",
         stripTitle: "Want TOPIK & News Korean PDFs?",
         stripSub: "Follow @withmate__korean and DM “SAMPLE” for a free preview — full packs are included with 1:1 classes.",
-        stripCta: "DM “SAMPLE” on Instagram"
+        stripCta: "DM “SAMPLE” on Instagram",
+        paidBadge: "FULL DIGITAL EDITION · $7", paidTitle: "K-Pop Fan Korean 50",
+        paidDesc: "50 expressions for fancalls, fansigns, Bubble replies and concerts — a 15-page PDF, 5 native MP3 tracks and a phone cheat sheet. Instant download on Payhip.",
+        paidCta: "Get the pack — $7",
+        paidAria: "K-Pop Fan Korean 50 — Full Digital Edition, $7 on Payhip (PDF + 5 MP3s)"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · Local Concierge",
@@ -3623,7 +3668,11 @@
         open: "開啟 PDF",
         stripTitle: "想要 TOPIK 與新聞韓語 PDF？",
         stripSub: "追蹤 @withmate__korean 並私訊「SAMPLE」即可免費索取試讀版；完整講義隨 1:1 課程附贈。",
-        stripCta: "到 Instagram 私訊「SAMPLE」"
+        stripCta: "到 Instagram 私訊「SAMPLE」",
+        paidBadge: "完整數位版 · $7", paidTitle: "K-Pop 粉絲韓語 50",
+        paidDesc: "視訊通話、簽售、Bubble 回覆、演唱會都用得到的 50 句 — 15 頁 PDF、5 段母語者 MP3 與手機速查卡，Payhip 立即下載。",
+        paidCta: "取得 $7 教材包",
+        paidAria: "K-Pop 粉絲韓語 50 — 完整數位版 $7（PDF + 5 段 MP3）・Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 韓國在地服務",
@@ -3872,7 +3921,11 @@
         open: "打开 PDF",
         stripTitle: "想要 TOPIK 与新闻韩语 PDF？",
         stripSub: "关注 @withmate__korean 并私信“SAMPLE”即可免费领取试读版；完整讲义随 1:1 课程赠送。",
-        stripCta: "到 Instagram 私信“SAMPLE”"
+        stripCta: "到 Instagram 私信“SAMPLE”",
+        paidBadge: "完整数字版 · $7", paidTitle: "K-Pop 粉丝韩语 50",
+        paidDesc: "视频通话、签售、Bubble 回复、演唱会都用得上的 50 句 — 15 页 PDF、5 段母语者 MP3 与手机速查卡，Payhip 立即下载。",
+        paidCta: "获取 $7 资料包",
+        paidAria: "K-Pop 粉丝韩语 50 — 完整数字版 $7（PDF + 5 段 MP3）· Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 韩国在地服务",
@@ -4121,7 +4174,11 @@
         open: "Mở PDF",
         stripTitle: "Cần PDF TOPIK & tin tức tiếng Hàn?",
         stripSub: "Theo dõi @withmate__korean và nhắn “SAMPLE” để nhận bản xem trước miễn phí — bộ đầy đủ được tặng kèm lớp 1:1.",
-        stripCta: "Nhắn “SAMPLE” trên Instagram"
+        stripCta: "Nhắn “SAMPLE” trên Instagram",
+        paidBadge: "BẢN KỸ THUẬT SỐ ĐẦY ĐỦ · $7", paidTitle: "K-Pop Fan Korean 50",
+        paidDesc: "50 câu dùng cho fancall, fansign, trả lời Bubble và concert — PDF 15 trang, 5 track MP3 giọng bản xứ và thẻ tra cứu cho điện thoại. Tải ngay trên Payhip.",
+        paidCta: "Nhận gói — $7",
+        paidAria: "K-Pop Fan Korean 50 — bản kỹ thuật số đầy đủ, $7 trên Payhip (PDF + 5 MP3)"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · Hỗ trợ địa phương",
@@ -4370,7 +4427,11 @@
         open: "PDFを開く",
         stripTitle: "TOPIKやニュース韓国語のPDFも欲しい方へ",
         stripSub: "@withmate__korean をフォローして「SAMPLE」とDMすると、無料の試読版をお送りします。完全版は1対1レッスンに付属します。",
-        stripCta: "Instagramで「SAMPLE」とDMする"
+        stripCta: "Instagramで「SAMPLE」とDMする",
+        paidBadge: "フルデジタル版 · $7", paidTitle: "K-Popファン韓国語 50",
+        paidDesc: "ファンコール・サイン会・Bubbleの返信・コンサートで使える50フレーズ — 15ページPDF、ネイティブMP3 5トラック、スマホ用チートシート付き。Payhipで今すぐダウンロード。",
+        paidCta: "$7のパックを入手",
+        paidAria: "K-Popファン韓国語 50 — フルデジタル版 $7（PDF + MP3 5曲）・Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 現地サポート",
@@ -4619,7 +4680,11 @@
         open: "PDF 열기",
         stripTitle: "TOPIK·뉴스 한국어 PDF도 필요하세요?",
         stripSub: "@withmate__korean을 팔로우하고 \"SAMPLE\"을 DM하면 무료 미리보기를 보내드립니다. 전체 자료집은 1:1 수업에 포함됩니다.",
-        stripCta: "Instagram에서 \"SAMPLE\" DM 보내기"
+        stripCta: "Instagram에서 \"SAMPLE\" DM 보내기",
+        paidBadge: "풀 디지털 에디션 · $7", paidTitle: "K-Pop 팬 한국어 50",
+        paidDesc: "팬사인회·버블 답장·영상통화·콘서트에서 바로 쓰는 50표현 — 15쪽 PDF, 원어민 MP3 5트랙, 휴대폰 치트시트 포함. Payhip에서 바로 다운로드.",
+        paidCta: "$7 팩 받기",
+        paidAria: "K-Pop 팬 한국어 50 — 풀 디지털 에디션 $7 (PDF + MP3 5트랙) · Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 로컬 컨시어지",
