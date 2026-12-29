@@ -1513,6 +1513,53 @@
     .paid-desc{font-size:13.5px;line-height:1.66}
     .paid-cta{width:100%;padding:15px 20px;font-size:12px}
   }
+
+  /* ---------- 2026-12-30 #guides — NEW direct-sale ebooks (2 flagship titles, Payhip) ---------- */
+  .paid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+  .paid-card{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;text-decoration:none;
+    padding:26px 26px 24px;border-radius:26px;
+    background:radial-gradient(460px 230px at 100% 0%,rgba(201,162,85,.22) 0%,rgba(201,162,85,0) 70%),linear-gradient(140deg,#1B4136 0%,#183B32 48%,#0F2A22 100%);
+    border:1px solid rgba(201,162,85,.55);color:#F7F5EE;
+    box-shadow:0 26px 52px -30px rgba(15,42,34,.58),0 2px 8px rgba(20,24,22,.06);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .paid-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,85,.22);border-radius:20px;pointer-events:none}
+  .paid-card:hover{transform:translateY(-4px);border-color:rgba(201,162,85,.85);box-shadow:0 34px 60px -30px rgba(15,42,34,.68)}
+  .paid-card:focus-visible{outline:2px solid #C9A255;outline-offset:3px}
+  .paid-card.is-adv{border-color:rgba(201,162,85,.82)}
+  .paid-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+  .paid-card-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(201,162,85,.16);border:1px solid rgba(201,162,85,.55);color:#E4C98F;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
+  .paid-card-badge::before{content:"";width:6px;height:6px;transform:rotate(45deg);border:1px solid #C9A255;background:rgba(201,162,85,.3);flex:0 0 auto}
+  .paid-card.is-adv .paid-card-badge{background:#C9A255;border-color:#C9A255;color:#12261F}
+  .paid-card.is-adv .paid-card-badge::before{border-color:#12261F;background:rgba(18,38,31,.25)}
+  .paid-card-go{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;font-size:10px;font-weight:500;letter-spacing:.03em;line-height:1;color:rgba(244,239,228,.55)}
+  .paid-card-go .icon{width:12px;height:12px;color:#D8BE8A;transition:transform .2s ease}
+  .paid-card:hover .paid-card-go .icon{transform:translate(1.5px,-1.5px)}
+  .paid-card-title{display:block;margin-top:16px;font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#F7F5EE}
+  .paid-card-desc{display:block;margin-top:8px;font-size:14px;line-height:1.68;color:rgba(247,245,238,.78)}
+  .paid-card-price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+  .pc-now{font-family:var(--serif);font-size:34px;font-weight:800;line-height:1;letter-spacing:-.01em;color:#F7F5EE}
+  .pc-was{font-size:15px;font-weight:500;color:rgba(244,239,228,.5);text-decoration:line-through}
+  .pc-note{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(201,162,85,.16);border:1px solid rgba(201,162,85,.42);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;color:#E4C98F;white-space:nowrap}
+  .paid-card-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;min-height:50px;padding:15px 22px;border-radius:999px;background:#C9A255;color:#12261F;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;transition:background-color .2s ease}
+  .paid-card-cta .icon{width:16px;height:16px}
+  .paid-card:hover .paid-card-cta{background:#D8B369}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card-badge,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pc-note{letter-spacing:.05em}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card-cta{letter-spacing:.04em}
+  @media (max-width:960px){
+    .paid-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .paid-grid{gap:14px;margin-top:18px}
+    .paid-card{padding:22px 20px 20px;border-radius:22px}
+    .paid-card::before{inset:5px;border-radius:17px}
+    .paid-card-title{font-size:22px}
+    .paid-card-desc{font-size:13.5px;line-height:1.66}
+    .pc-now{font-size:30px}
+    .paid-card-cta{padding:15px 20px;font-size:12px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -2514,6 +2561,41 @@
       </a>
     </div>
 
+    <!-- 2026-12-30 NEW DIRECT-SALE EBOOKS — 2 flagship titles (Payhip) -->
+    <div class="paid-grid">
+      <a class="paid-card reveal" id="ebook-starter" href="https://payhip.com/b/87mFd" target="_blank" rel="noopener"
+         data-i18n-aria="gd.eb1Aria" aria-label="All-in-One 韓語入門全能自學包 — 英文＋繁中 2 本合購，120 頁，$7.99（原價 $12.99）・Payhip">
+        <span class="paid-card-top">
+          <span class="paid-card-badge" data-i18n="gd.eb1Badge">新書上架 · 英文＋繁中 2 本合購</span>
+          <span class="paid-card-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+        </span>
+        <span class="paid-card-title" data-i18n="gd.eb1Title">All-in-One 韓語入門全能自學包</span>
+        <span class="paid-card-desc" data-i18n="gd.eb1Desc">英文＋繁體中文 2 本合購 — 120 頁、180+ 必備內容，從零基礎直達 TOPIK 3 級。</span>
+        <span class="paid-card-price">
+          <span class="pc-now">$7.99</span>
+          <s class="pc-was">$12.99</s>
+          <span class="pc-note" data-i18n="gd.eb1Note">開幕特價</span>
+        </span>
+        <span class="paid-card-cta"><span data-i18n="gd.eb1Cta">以 $7.99 取得</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="paid-card is-adv reveal" id="ebook-advanced" style="--d:90ms" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener"
+         data-i18n-aria="gd.eb2Aria" aria-label="高級韓語｜時事・新聞・口筆譯實戰包 — 僅限 TOPIK 5 級以上，47 頁，$19.99（原價 $29.99）・Payhip">
+        <span class="paid-card-top">
+          <span class="paid-card-badge" data-i18n="gd.eb2Badge">僅限 TOPIK 5 級以上</span>
+          <span class="paid-card-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+        </span>
+        <span class="paid-card-title" data-i18n="gd.eb2Title">高級韓語｜時事・新聞・口筆譯實戰包</span>
+        <span class="paid-card-desc" data-i18n="gd.eb2Desc">7 大真實新聞・社論主題 · 47 頁 · 70 核心詞彙 · 28 題翻譯演練與 1:1 模範譯文。僅限 TOPIK 5 級以上。</span>
+        <span class="paid-card-price">
+          <span class="pc-now">$19.99</span>
+          <s class="pc-was">$29.99</s>
+          <span class="pc-note" data-i18n="gd.eb2Note">開幕特價</span>
+        </span>
+        <span class="paid-card-cta"><span data-i18n="gd.eb2Cta">以 $19.99 取得</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      </a>
+    </div>
+
     <!-- 2026-12-29 $7 FULL DIGITAL EDITION — K-Pop Fan Korean 50 (Payhip) -->
     <a class="paid-banner reveal" id="paid-edition" href="https://payhip.com/b/oO5we" target="_blank" rel="noopener"
        data-i18n-aria="gd.paidAria" aria-label="K-Pop 粉絲韓語 50 — 完整數位版 $7（PDF + 5 段 MP3）・Payhip">
@@ -3420,7 +3502,19 @@
         paidBadge: "FULL DIGITAL EDITION · $7", paidTitle: "K-Pop Fan Korean 50",
         paidDesc: "50 expressions for fancalls, fansigns, Bubble replies and concerts — a 15-page PDF, 5 native MP3 tracks and a phone cheat sheet. Instant download on Payhip.",
         paidCta: "Get the pack — $7",
-        paidAria: "K-Pop Fan Korean 50 — Full Digital Edition, $7 on Payhip (PDF + 5 MP3s)"
+        paidAria: "K-Pop Fan Korean 50 — Full Digital Edition, $7 on Payhip (PDF + 5 MP3s)",
+        eb1Badge: "NEW EBOOK · EN + 繁體中文 2 BOOKS",
+        eb1Title: "All-in-One Natural Korean Starter Pack",
+        eb1Desc: "Two books in one bundle — English + Traditional Chinese editions, 120 pages and 180+ essentials, from absolute basics to TOPIK 3.",
+        eb1Note: "Launch price",
+        eb1Cta: "Get the bundle — $7.99",
+        eb1Aria: "All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (regular $12.99) on Payhip",
+        eb2Badge: "TOPIK 5+ ONLY",
+        eb2Title: "Advanced Korean: News & Translation Pack",
+        eb2Desc: "7 real news and editorial units · 47 pages · 70 core words · 28 translation drills with model answers. For TOPIK Level 5 and above.",
+        eb2Note: "Launch price",
+        eb2Cta: "Get the pack — $19.99",
+        eb2Aria: "Advanced Korean: News & Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (regular $29.99) on Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · Local Concierge",
@@ -3672,7 +3766,19 @@
         paidBadge: "完整數位版 · $7", paidTitle: "K-Pop 粉絲韓語 50",
         paidDesc: "視訊通話、簽售、Bubble 回覆、演唱會都用得到的 50 句 — 15 頁 PDF、5 段母語者 MP3 與手機速查卡，Payhip 立即下載。",
         paidCta: "取得 $7 教材包",
-        paidAria: "K-Pop 粉絲韓語 50 — 完整數位版 $7（PDF + 5 段 MP3）・Payhip"
+        paidAria: "K-Pop 粉絲韓語 50 — 完整數位版 $7（PDF + 5 段 MP3）・Payhip",
+        eb1Badge: "新書上架 · 英文＋繁中 2 本合購",
+        eb1Title: "All-in-One 韓語入門全能自學包",
+        eb1Desc: "英文＋繁體中文 2 本合購 — 120 頁、180+ 必備內容，從零基礎直達 TOPIK 3 級。",
+        eb1Note: "開幕特價",
+        eb1Cta: "以 $7.99 取得",
+        eb1Aria: "All-in-One 韓語入門全能自學包 — 英文＋繁中 2 本合購，120 頁，$7.99（原價 $12.99）・Payhip",
+        eb2Badge: "僅限 TOPIK 5 級以上",
+        eb2Title: "高級韓語｜時事・新聞・口筆譯實戰包",
+        eb2Desc: "7 大真實新聞・社論主題 · 47 頁 · 70 核心詞彙 · 28 題翻譯演練與 1:1 模範譯文。僅限 TOPIK 5 級以上。",
+        eb2Note: "開幕特價",
+        eb2Cta: "以 $19.99 取得",
+        eb2Aria: "高級韓語｜時事・新聞・口筆譯實戰包 — 僅限 TOPIK 5 級以上，47 頁，$19.99（原價 $29.99）・Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 韓國在地服務",
@@ -3925,7 +4031,19 @@
         paidBadge: "完整数字版 · $7", paidTitle: "K-Pop 粉丝韩语 50",
         paidDesc: "视频通话、签售、Bubble 回复、演唱会都用得上的 50 句 — 15 页 PDF、5 段母语者 MP3 与手机速查卡，Payhip 立即下载。",
         paidCta: "获取 $7 资料包",
-        paidAria: "K-Pop 粉丝韩语 50 — 完整数字版 $7（PDF + 5 段 MP3）· Payhip"
+        paidAria: "K-Pop 粉丝韩语 50 — 完整数字版 $7（PDF + 5 段 MP3）· Payhip",
+        eb1Badge: "新书上架 · 英文＋繁体 2 本合购",
+        eb1Title: "All-in-One 韩语入门全能自学包",
+        eb1Desc: "英文＋繁体中文 2 本合购 — 120 页、180+ 必备内容，从零基础最短路径直达 TOPIK 3 级。",
+        eb1Note: "开幕特价",
+        eb1Cta: "以 $7.99 获取",
+        eb1Aria: "All-in-One 韩语入门全能自学包 — 英文＋繁体 2 本合购，120 页，$7.99（原价 $12.99）· Payhip",
+        eb2Badge: "仅限 TOPIK 5 级以上",
+        eb2Title: "高级韩语｜时事・新闻・口笔译实战包",
+        eb2Desc: "7 大真实新闻・社论主题 · 47 页 · 70 核心词汇 · 28 题翻译练习与 1:1 模范译文。仅限 TOPIK 5 级以上。",
+        eb2Note: "开幕特价",
+        eb2Cta: "以 $19.99 获取",
+        eb2Aria: "高级韩语｜时事・新闻・口笔译实战包 — 仅限 TOPIK 5 级以上，47 页，$19.99（原价 $29.99）· Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 韩国在地服务",
@@ -4178,7 +4296,19 @@
         paidBadge: "BẢN KỸ THUẬT SỐ ĐẦY ĐỦ · $7", paidTitle: "K-Pop Fan Korean 50",
         paidDesc: "50 câu dùng cho fancall, fansign, trả lời Bubble và concert — PDF 15 trang, 5 track MP3 giọng bản xứ và thẻ tra cứu cho điện thoại. Tải ngay trên Payhip.",
         paidCta: "Nhận gói — $7",
-        paidAria: "K-Pop Fan Korean 50 — bản kỹ thuật số đầy đủ, $7 trên Payhip (PDF + 5 MP3)"
+        paidAria: "K-Pop Fan Korean 50 — bản kỹ thuật số đầy đủ, $7 trên Payhip (PDF + 5 MP3)",
+        eb1Badge: "SÁCH MỚI · 2 CUỐN (EN + 繁體中文)",
+        eb1Title: "All-in-One Natural Korean Starter Pack",
+        eb1Desc: "Trọn bộ 2 cuốn — bản tiếng Anh + bản 繁體中文: 120 trang, 180+ nội dung thiết yếu, từ con số 0 đến TOPIK 3.",
+        eb1Note: "Giá ra mắt",
+        eb1Cta: "Nhận trọn bộ — $7.99",
+        eb1Aria: "All-in-One Natural Korean Starter Pack — 2 cuốn (EN + 繁體中文), 120 trang, $7.99 (gốc $12.99) trên Payhip",
+        eb2Badge: "CHỈ DÀNH CHO TOPIK 5+",
+        eb2Title: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch",
+        eb2Desc: "7 chuyên đề tin tức, bình luận thực tế · 47 trang · 70 từ vựng cốt lõi · 28 bài dịch kèm bản dịch mẫu. Dành cho TOPIK 5 trở lên.",
+        eb2Note: "Giá ra mắt",
+        eb2Cta: "Nhận gói — $19.99",
+        eb2Aria: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch — chỉ dành cho TOPIK 5+, 47 trang, $19.99 (gốc $29.99) trên Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · Hỗ trợ địa phương",
@@ -4431,7 +4561,19 @@
         paidBadge: "フルデジタル版 · $7", paidTitle: "K-Popファン韓国語 50",
         paidDesc: "ファンコール・サイン会・Bubbleの返信・コンサートで使える50フレーズ — 15ページPDF、ネイティブMP3 5トラック、スマホ用チートシート付き。Payhipで今すぐダウンロード。",
         paidCta: "$7のパックを入手",
-        paidAria: "K-Popファン韓国語 50 — フルデジタル版 $7（PDF + MP3 5曲）・Payhip"
+        paidAria: "K-Popファン韓国語 50 — フルデジタル版 $7（PDF + MP3 5曲）・Payhip",
+        eb1Badge: "新刊 · 英語＋繁体中文 2冊セット",
+        eb1Title: "All-in-One Natural Korean Starter Pack",
+        eb1Desc: "英語版＋繁体中文版の2冊セット — 120ページ・180以上の必須項目。ゼロから最短でTOPIK 3級へ。",
+        eb1Note: "発売記念価格",
+        eb1Cta: "$7.99で入手",
+        eb1Aria: "All-in-One Natural Korean Starter Pack — 英語＋繁体中文 2冊セット、120ページ、$7.99（通常 $12.99）・Payhip",
+        eb2Badge: "TOPIK 5級以上限定",
+        eb2Title: "上級韓国語｜時事・ニュース・通訳翻訳実戦パック",
+        eb2Desc: "実際のニュース・社説7テーマ · 47ページ · 核心語彙70 · 翻訳練習28題と模範訳付き。TOPIK 5級以上限定。",
+        eb2Note: "発売記念価格",
+        eb2Cta: "$19.99で入手",
+        eb2Aria: "上級韓国語｜時事・ニュース・通訳翻訳実戦パック — TOPIK 5級以上限定、47ページ、$19.99（通常 $29.99）・Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 現地サポート",
@@ -4684,7 +4826,19 @@
         paidBadge: "풀 디지털 에디션 · $7", paidTitle: "K-Pop 팬 한국어 50",
         paidDesc: "팬사인회·버블 답장·영상통화·콘서트에서 바로 쓰는 50표현 — 15쪽 PDF, 원어민 MP3 5트랙, 휴대폰 치트시트 포함. Payhip에서 바로 다운로드.",
         paidCta: "$7 팩 받기",
-        paidAria: "K-Pop 팬 한국어 50 — 풀 디지털 에디션 $7 (PDF + MP3 5트랙) · Payhip"
+        paidAria: "K-Pop 팬 한국어 50 — 풀 디지털 에디션 $7 (PDF + MP3 5트랙) · Payhip",
+        eb1Badge: "신간 · 영문 + 번체 2권 합본",
+        eb1Title: "All-in-One Natural Korean Starter Pack",
+        eb1Desc: "영문판 + 번체중국어판 2권 동봉 — 120쪽, 180+ 필수 항목. 기초부터 TOPIK 3급까지 최단 압축.",
+        eb1Note: "오픈 특가",
+        eb1Cta: "$7.99에 받기",
+        eb1Aria: "All-in-One Natural Korean Starter Pack — 영문 + 번체 2권 동봉, 120쪽, $7.99 (정가 $12.99) · Payhip",
+        eb2Badge: "TOPIK 5급 이상 전용",
+        eb2Title: "고급 한국어 | 시사·뉴스·구술번역 실전팩",
+        eb2Desc: "실제 뉴스·사설 7개 유닛 · 47쪽 · 핵심 어휘 70 · 번역 연습 28문항 + 1:1 모범 답안.",
+        eb2Note: "오픈 특가",
+        eb2Cta: "$19.99에 받기",
+        eb2Aria: "고급 한국어 | 시사·뉴스·구술번역 실전팩 — TOPIK 5급 이상 전용, 47쪽, $19.99 (정가 $29.99) · Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 로컬 컨시어지",
