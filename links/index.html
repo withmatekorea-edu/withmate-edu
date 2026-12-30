@@ -271,6 +271,9 @@
   .pack-card:hover .pack-go .icon{transform:translate(1.5px,-1.5px)}
   .pack-title{margin-top:12px;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.015em;color:#F7F5EE}
   .pack-sub{margin-top:6px;font-size:12.5px;font-weight:400;line-height:1.55;color:rgba(244,239,228,.76)}
+  .pack-prices{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .pack-price{display:inline-flex;align-items:center;padding:5px 9px;border-radius:8px;background:rgba(247,245,238,.07);border:1px solid rgba(201,162,85,.42);font-size:10.5px;font-weight:700;line-height:1.2;color:#F1E4C4;white-space:nowrap}
+  .pack-price.is-bundle{background:rgba(201,162,85,.2);border-color:rgba(201,162,85,.72);color:#EBD3A0}
   .pack-cta{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;
     background:#C9A255;color:#12261F;border-radius:999px;padding:12px 20px;min-height:42px;
@@ -386,16 +389,21 @@
       </span>
     </a>
 
-    <!-- $7 DIGITAL PACK: K-Pop Fan Korean 50 (Payhip) -->
+    <!-- $7 DIGITAL PACK: K-Pop Fan Korean 50 (English Edition / 繁體中文版 / Bundle, Payhip) -->
     <a class="pack-card" id="pack-card" href="https://payhip.com/b/oO5we" target="_blank" rel="noopener"
-       data-i18n-aria="packAria" aria-label="K-Pop Fan Korean 50 — $7 digital pack (PDF + 5 MP3s) on Payhip">
+       data-i18n-aria="packAria" aria-label="K-Pop Fan Korean 50 on Payhip — English Edition $7, 繁體中文版 $7, or English + 繁體中文 Bundle $10 (PDF + 5 MP3s)">
       <span class="pack-top">
-        <span class="pack-badge" data-i18n="packBadge">$7 DIGITAL PACK</span>
+        <span class="pack-badge" data-i18n="packBadge">ENGLISH / 繁體中文版 · FROM $7</span>
         <span class="pack-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
       </span>
       <span class="pack-title" data-i18n="packTitle">K-Pop Fan Korean 50</span>
-      <span class="pack-sub" data-i18n="packSub">PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies &amp; concerts</span>
-      <span class="pack-cta"><span data-i18n="packCta">Get it for $7</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      <span class="pack-sub" data-i18n="packSub">PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies &amp; concerts. Choose English Edition or 繁體中文版 at checkout.</span>
+      <span class="pack-prices">
+        <span class="pack-price" data-i18n="packOptEn">English Edition · $7</span>
+        <span class="pack-price" data-i18n="packOptZh">繁體中文版 · $7</span>
+        <span class="pack-price is-bundle" data-i18n="packOptBundle">English + 繁體中文 Bundle · $10</span>
+      </span>
+      <span class="pack-cta"><span data-i18n="packCta">Choose your edition — from $7</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
     </a>
 
     <!-- 5 SNS CHANNELS -->
@@ -516,11 +524,14 @@
       diagDesc: "10-question learning-type test · quick level check · free result card",
       diagAria: "Free Korean learning diagnostic — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=en",
-      packBadge: "$7 DIGITAL PACK",
+      packBadge: "ENGLISH / 繁體中文版 · FROM $7",
       packTitle: "K-Pop Fan Korean 50",
-      packSub: "PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies & concerts",
-      packCta: "Get it for $7",
-      packAria: "K-Pop Fan Korean 50 — $7 digital pack (PDF + 5 MP3s) on Payhip",
+      packSub: "PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies & concerts. Choose English Edition or 繁體中文版 at checkout.",
+      packOptEn: "English Edition · $7",
+      packOptZh: "繁體中文版 · $7",
+      packOptBundle: "English + 繁體中文 Bundle · $10",
+      packCta: "Choose your edition — from $7",
+      packAria: "K-Pop Fan Korean 50 on Payhip — English Edition $7, 繁體中文版 $7, or English + 繁體中文 Bundle $10 (PDF + 5 MP3s)",
       eb1Badge: "NEW EBOOK · EN + 繁體中文 2 BOOKS",
       eb1Title: "All-in-One Natural Korean Starter Pack",
       eb1Sub: "English + 繁體中文 2-book bundle · 120 pages · 180+ essentials · from absolute basics to TOPIK 3",
@@ -555,11 +566,14 @@
       diagDesc: "10 題學習人格測驗・5 大領域實力快測・免費結果卡",
       diagAria: "免費韓文學習診斷 — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=zh-Hant",
-      packBadge: "$7 數位下載包",
+      packBadge: "英文版 / 繁體中文版 · $7 起",
       packTitle: "K-Pop 粉絲韓語 50",
-      packSub: "PDF + 5 段 MP3 — 視訊通話、簽售、Bubble 回覆、演唱會必備 50 句",
-      packCta: "以 $7 取得",
-      packAria: "K-Pop 粉絲韓語 50 — $7 數位下載包（PDF + 5 段 MP3）・Payhip",
+      packSub: "PDF + 5 段 MP3 — 視訊通話、簽售、Bubble 回覆、演唱會必備 50 句。英文版或繁體中文版，結帳時選擇。",
+      packOptEn: "英文版 · $7",
+      packOptZh: "繁體中文版 · $7",
+      packOptBundle: "中英合購 · $10",
+      packCta: "選擇版本 — $7 起",
+      packAria: "K-Pop 粉絲韓語 50 — Payhip：英文版 $7、繁體中文版 $7、中英合購 $10（PDF + 5 段 MP3）",
       eb1Badge: "新書上架 · 英文＋繁中 2 本合購",
       eb1Title: "All-in-One 韓語入門全能自學包",
       eb1Sub: "英文＋繁體中文 2 本合購 · 120 頁 · 180+ 必備內容 · 從零基礎直達 TOPIK 3 級",
@@ -594,11 +608,14 @@
       diagDesc: "10문항 학습 성향 테스트 · 5개 영역 실력 진단 · 무료 결과 카드",
       diagAria: "무료 한국어 학습 진단 — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=ko",
-      packBadge: "$7 디지털 팩",
+      packBadge: "영어판 / 번체 중국어판 · $7부터",
       packTitle: "K-Pop 팬 한국어 50",
-      packSub: "PDF + 원어민 MP3 5트랙 — 팬사인회·버블 답장·콘서트 필수 표현 50",
-      packCta: "$7에 받기",
-      packAria: "K-Pop 팬 한국어 50 — $7 디지털 팩 (PDF + MP3 5트랙) · Payhip",
+      packSub: "PDF + 원어민 MP3 5트랙 — 팬사인회·버블 답장·콘서트 필수 표현 50. 영어판 또는 번체 중국어판, 결제 시 선택.",
+      packOptEn: "영어판 · $7",
+      packOptZh: "번체 중국어판 · $7",
+      packOptBundle: "합본 · $10",
+      packCta: "버전 선택 — $7부터",
+      packAria: "K-Pop 팬 한국어 50 — Payhip: 영어판 $7, 번체 중국어판 $7, 합본 $10 (PDF + MP3 5트랙)",
       eb1Badge: "신간 · 영문 + 번체 2권 합본",
       eb1Title: "All-in-One Natural Korean Starter Pack",
       eb1Sub: "영문 + 繁體中文 2권 동봉 · 120쪽 · 180+ 필수 항목 · 기초부터 TOPIK 3급까지",
@@ -633,11 +650,14 @@
       diagDesc: "Trắc nghiệm 10 câu · kiểm tra nhanh trình độ · thẻ kết quả miễn phí",
       diagAria: "Đánh giá trình độ học tiếng Hàn miễn phí — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=vi",
-      packBadge: "$7 GÓI TẢI SỐ",
+      packBadge: "BẢN TIẾNG ANH / 繁體中文版 · TỪ $7",
       packTitle: "K-Pop Fan Korean 50",
-      packSub: "PDF + 5 MP3 — 50 câu cho fancall, fansign, trả lời Bubble và concert",
-      packCta: "Nhận ngay — $7",
-      packAria: "K-Pop Fan Korean 50 — gói kỹ thuật số $7 (PDF + 5 MP3) trên Payhip",
+      packSub: "PDF + 5 MP3 — 50 câu cho fancall, fansign, trả lời Bubble và concert. Bản tiếng Anh hoặc 繁體中文版 — chọn khi thanh toán.",
+      packOptEn: "Bản tiếng Anh · $7",
+      packOptZh: "繁體中文版 · $7",
+      packOptBundle: "Combo 2 bản · $10",
+      packCta: "Chọn phiên bản — từ $7",
+      packAria: "K-Pop Fan Korean 50 trên Payhip — Bản tiếng Anh $7, 繁體中文版 $7, hoặc Combo 2 bản $10 (PDF + 5 MP3)",
       eb1Badge: "SÁCH MỚI · 2 CUỐN (EN + 繁體中文)",
       eb1Title: "All-in-One Natural Korean Starter Pack",
       eb1Sub: "Bản tiếng Anh + 繁體中文 — trọn bộ 2 cuốn · 120 trang · 180+ mục thiết yếu · từ con số 0 đến TOPIK 3",
