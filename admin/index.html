@@ -328,6 +328,45 @@
   .les-linkbtn{appearance:none;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:10px;font-weight:700;padding:3px 9px;cursor:pointer;margin-left:4px}
   .les-linkbtn.has{border-color:rgba(184,151,88,.7);color:var(--gold-ink);background:#FBF8F0}
 
+
+  /* ── Upcoming lessons (AT-style list, top of /admin/) ──────── */
+  .up-view{max-width:900px}
+  .up-card{overflow:visible}
+  .up-head{align-items:flex-end}
+  .up-head-right{display:flex;align-items:center;gap:8px}
+  .up-count{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .up-refresh{appearance:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--forest);font-size:11px;font-weight:600;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+  .up-refresh:hover{background:var(--sage);border-color:var(--line-strong)}
+  .up-refresh svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .up-sub{margin:0 22px 14px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .up-list{padding:0 16px 4px;display:flex;flex-direction:column;gap:10px}
+  .up-item{display:flex;align-items:stretch;gap:14px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px 14px 12px 12px;box-shadow:0 14px 30px -26px rgba(14,43,35,.5)}
+  .up-item.is-now{border-color:rgba(22,63,51,.45);background:linear-gradient(180deg,#EEF5F1,#fff)}
+  .up-date{flex:none;width:62px;padding-right:10px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .up-date .m{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .up-date .d{font-family:var(--serif);font-size:28px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ink);margin:2px 0}
+  .up-date .w{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .up-date.is-today .d{color:var(--forest)}
+  .up-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+  .up-time{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+  .up-time em{font-style:normal;font-weight:600;color:var(--muted);font-size:12.5px;text-transform:lowercase}
+  .up-flag{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
+  .up-flag.now{background:var(--forest);color:#F7F5F0}
+  .up-flag.today{border:1px solid rgba(22,63,51,.3);background:var(--sage);color:var(--forest)}
+  .up-name{margin-top:4px;font-size:13px;font-weight:600;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .up-course{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .up-right{flex:none;display:flex;align-items:center;gap:12px}
+  .up-ava{width:42px;height:42px;border-radius:999px;background:#F5C9C6;color:#7E2E26;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1;flex:none;overflow:hidden;white-space:nowrap}
+  .up-zoom{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 14px;border-radius:999px;background:var(--forest);color:#F7F5F0;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s}
+  .up-zoom:hover{background:var(--forest-hover)}
+  .up-zoom.is-off{background:var(--stone);color:var(--muted);pointer-events:none}
+  .up-more-wrap{display:flex;justify-content:center;padding:6px 16px 18px}
+  .up-more{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--forest);font-size:12px;font-weight:700;padding:9px 20px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s}
+  .up-more:hover{background:var(--sage);border-color:var(--line-strong)}
+  .up-more .dot{width:6px;height:6px;border-radius:999px;background:var(--alert)}
+  .up-empty{padding:34px 16px 40px;text-align:center;color:var(--muted);font-size:12.5px}
+  .up-empty button{margin-left:8px;appearance:none;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:600;color:var(--forest);cursor:pointer}
+
   /* ── Toast / gate ─────────────────────────────────────────── */
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:var(--forest-deep);color:#F7F5F0;padding:11px 18px;border-radius:3px;font-size:12.5px;box-shadow:0 18px 44px -18px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:min(92vw,560px);text-align:center;border:1px solid rgba(184,151,88,.42)}
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -394,6 +433,14 @@
     .cal-day-list{padding:12px 10px 14px}
     .lesson-time{font-size:19px}
     .lesson-avatar{width:40px;height:40px;font-size:14px}
+    .up-item{gap:10px;padding:11px 11px 11px 10px}
+    .up-date{width:50px;padding-right:8px}
+    .up-date .d{font-size:24px}
+    .up-ava{display:none}
+    .up-time{font-size:14px}
+    .up-zoom{padding:8px 10px;font-size:11px}
+    .up-sub{margin:0 14px 10px}
+    .up-list{padding:0 10px 2px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
@@ -413,7 +460,8 @@
     <span class="brand-div" aria-hidden="true"></span>
     <span class="desk-tag">Teacher Desk</span>
     <div class="view-tabs" role="tablist" aria-label="화면 전환">
-      <button type="button" class="view-tab" role="tab" id="tabChat" data-view="chat" aria-selected="true">대화 · 노트</button>
+      <button type="button" class="view-tab" role="tab" id="tabUpcoming" data-view="upcoming" aria-selected="true">다가오는 수업</button>
+      <button type="button" class="view-tab" role="tab" id="tabChat" data-view="chat" aria-selected="false">대화 · 노트</button>
       <button type="button" class="view-tab" role="tab" id="tabCalendar" data-view="calendar" aria-selected="false">일정표</button>
       <button type="button" class="view-tab" role="tab" id="tabSettings" data-view="settings" aria-selected="false">교실 설정</button>
     </div>
@@ -431,8 +479,32 @@
   </div>
 </header>
 
+<!-- ══════════ UPCOMING LESSONS (AT-style) ══════════ -->
+<main class="cal-view up-view" id="upcomingView">
+  <section class="card up-card" aria-label="다가오는 수업 목록">
+    <div class="cal-head up-head">
+      <div>
+        <div class="card-eyebrow">Upcoming</div>
+        <h1 class="cal-title">다가오는 수업</h1>
+      </div>
+      <div class="up-head-right">
+        <span class="up-count" id="upCount">—</span>
+        <button type="button" class="up-refresh" id="upRefreshBtn" aria-label="새로고침">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+          <span>새로고침</span>
+        </button>
+      </div>
+    </div>
+    <p class="up-sub">홈페이지 예약과 AmazingTalker 예약을 모두 모은 다가오는 수업이에요. 날짜순으로 표시되며, 예외 링크(VooV 등)가 있으면 그 링크로 입장합니다.</p>
+    <div class="up-list" id="upList" aria-live="polite"></div>
+    <div class="up-more-wrap" id="upMoreWrap" hidden>
+      <button type="button" class="up-more" id="upMoreBtn" aria-expanded="false">모두 보기</button>
+    </div>
+  </section>
+</main>
+
 <!-- ══════════ DESK ══════════ -->
-<main class="desk" id="deskView">
+<main class="desk" id="deskView" hidden>
 
   <!-- ── LEFT: students ── -->
   <section class="card list-card" aria-label="학생 목록">
@@ -743,9 +815,9 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&a
 
 const state = { currentId: null, filter: 'all', search: '', students: [], live: false, pending: null, channel: null,
   evalDraft: { speaking: null, vocab: null, pronunciation: null, grammar: null }, draft: null,
-  view: 'chat', lessons: [], lessonsLoaded: false, lessonsLoading: false, lessonsError: false,
-  calY: 0, calM: 0, calSelDate: null,
-  settings: { defaultZoomUrl: '' }, lesEditId: null };
+  view: 'upcoming', lessons: [], lessonsLoaded: false, lessonsLoading: false, lessonsError: false,
+  calY: 0, calM: 0, calSelDate: null, upExpanded: false,
+  settings: { defaultZoomUrl: '' }, settingsLoaded: false, settingsLoading: false, lesEditId: null };
 
 /* ── date / size helpers (KST) ────────────────────────────────────────────── */
 function kstKey(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); }
@@ -1118,8 +1190,8 @@ const CAL_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 function demoLessons() {
   return [
-    { id: 'd1', source: 'withmate', student_name: 'THAN THI NHU QUYNH', start_at: kstDate(0, 22, 0).toISOString(), end_at: kstDate(0, 22, 50).toISOString(), status: 'upcoming' },
-    { id: 'd2', source: 'amazingtalker', student_name: '小八', start_at: kstDate(-1, 23, 0).toISOString(), end_at: kstDate(-1, 23, 50).toISOString(), status: 'completed' }
+    { id: 'd1', source: 'withmate', student_name: 'Demo Student', start_at: kstDate(0, 22, 0).toISOString(), end_at: kstDate(0, 22, 50).toISOString(), status: 'upcoming' },
+    { id: 'd2', source: 'amazingtalker', student_name: 'Sample Student', start_at: kstDate(-1, 23, 0).toISOString(), end_at: kstDate(-1, 23, 50).toISOString(), status: 'completed' }
   ];
 }
 
@@ -1257,6 +1329,7 @@ async function loadLessons() {
   state.lessonsLoading = true;
   state.lessonsError = false;
   renderCalendarView();
+  renderUpcomingView();
   try {
     if (state.live && sb) {
       const { data, error } = await sb.from('lessons')
@@ -1275,6 +1348,100 @@ async function loadLessons() {
   state.lessonsLoading = false;
   state.lessonsLoaded = true;
   renderCalendarView();
+  renderUpcomingView();
+}
+
+
+/* ── Upcoming lessons (AT-style list at the top of /admin/) ───────────────── */
+const UP_LIMIT = 5;
+function upNormName(s) { return String(s || '').trim().toLowerCase(); }
+function upNameMatch(lessonName, studentName) {
+  const a = upNormName(lessonName), b = upNormName(studentName);
+  if (!a || !b) return false;
+  if (a === b || a.includes(b) || b.includes(a)) return true;
+  const base = b.replace(/\(.*?\)/g, '').trim();
+  const inParen = (b.match(/\((.*?)\)/) || [])[1] || '';
+  return (!!base && (a === base || a.includes(base))) || (!!inParen && (a === inParen || a.includes(inParen)));
+}
+function upResolveClassroom(l) {
+  if (l.meeting_url) return { url: l.meeting_url, label: String(l.meeting_label || detectLab(l.meeting_url)).toLowerCase() };
+  const stu = (state.students || []).find(x => x.meetingUrl && upNameMatch(l.student_name, x.name));
+  if (stu) return { url: stu.meetingUrl, label: String(stu.meetingLabel || detectLab(stu.meetingUrl)).toLowerCase() };
+  const d = state.settings.defaultZoomUrl;
+  if (d) return { url: d, label: 'zoom' };
+  return { url: '', label: 'zoom' };
+}
+function upCourseName(l) {
+  const t = String(l.title || '').trim();
+  if (l.source === 'amazingtalker') {
+    if (!t || t === l.student_name || t === 'AT' || t.startsWith('AT |')) return 'AmazingTalker';
+    return t;
+  }
+  if (l.source === 'withmate') return (t && t !== l.student_name) ? t : 'Withmate Edu';
+  return t || '수업';
+}
+function upcomingList() {
+  const now = Date.now();
+  return (state.lessons || [])
+    .filter(l => l.status !== 'cancelled' && l.status !== 'completed' && new Date(l.end_at).getTime() >= now)
+    .sort((a, b) => new Date(a.start_at) - new Date(b.start_at));
+}
+function upcomingCardHtml(l) {
+  const start = new Date(l.start_at), end = new Date(l.end_at), now = Date.now();
+  const k = kstKey(start).split('-');
+  const monthLabel = Number(k[1]) + '월';
+  const wdObj = new Date(Date.UTC(Number(k[0]), Number(k[1]) - 1, Number(k[2]), 3));
+  const wd = new Intl.DateTimeFormat('ko-KR', { timeZone: TZ, weekday: 'short' }).format(wdObj);
+  const isToday = kstKey(start) === todayISO();
+  const isNow = start.getTime() <= now && now <= end.getTime();
+  const res = upResolveClassroom(l);
+  const action = res.url
+    ? '<a class="up-zoom" href="' + esc(res.url) + '" target="_blank" rel="noopener">' + esc(res.label === 'voov' ? 'VooV 입장' : 'Zoom 입장') + '</a>'
+    : '<span class="up-zoom is-off">링크 없음</span>';
+  const flag = isNow ? '<span class="up-flag now">진행 중</span>' : (isToday ? '<span class="up-flag today">오늘</span>' : '');
+  return '<article class="up-item' + (isNow ? ' is-now' : '') + '" data-lesson="' + esc(l.id) + '">' +
+    '<div class="up-date' + (isToday ? ' is-today' : '') + '"><span class="m">' + esc(monthLabel) + '</span><span class="d">' + esc(k[2]) + '</span><span class="w">' + esc(wd) + '</span></div>' +
+    '<div class="up-main">' +
+      '<div class="up-time">' + esc(fmtTime(start) + ' - ' + fmtTime(end)) + ', <em>' + esc(res.label) + '</em>' + flag + '</div>' +
+      '<div class="up-name">' + esc(l.student_name) + '</div>' +
+      '<div class="up-course">' + esc(upCourseName(l)) + '</div>' +
+    '</div>' +
+    '<div class="up-right"><span class="up-ava" aria-hidden="true">' + esc(initials(l.student_name)) + '</span>' + action + '</div>' +
+  '</article>';
+}
+function renderUpcomingView() {
+  const listEl = $('#upList'); if (!listEl) return;
+  const countEl = $('#upCount'), moreWrap = $('#upMoreWrap'), moreBtn = $('#upMoreBtn');
+  if (state.lessonsLoading) {
+    countEl.textContent = '…';
+    listEl.innerHTML = '<div class="up-empty">일정을 불러오는 중…</div>';
+    if (moreWrap) moreWrap.hidden = true;
+    return;
+  }
+  if (state.lessonsError) {
+    countEl.textContent = '—';
+    listEl.innerHTML = '<div class="up-empty">일정을 불러오지 못했어요. <button type="button" id="upRetryBtn">다시 시도</button></div>';
+    const rb = $('#upRetryBtn'); if (rb) rb.addEventListener('click', loadLessons);
+    if (moreWrap) moreWrap.hidden = true;
+    return;
+  }
+  const all = upcomingList();
+  countEl.textContent = all.length + '건';
+  if (!all.length) {
+    listEl.innerHTML = '<div class="up-empty">예약된 다가오는 수업이 없어요.</div>';
+    if (moreWrap) moreWrap.hidden = true;
+    return;
+  }
+  const expanded = state.upExpanded === true;
+  const shown = expanded ? all : all.slice(0, UP_LIMIT);
+  listEl.innerHTML = shown.map(upcomingCardHtml).join('');
+  if (all.length > UP_LIMIT) {
+    moreWrap.hidden = false;
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+    moreBtn.innerHTML = expanded ? '접기' : ('모두 보기 (' + all.length + ') <span class="dot" aria-hidden="true"></span>');
+  } else {
+    moreWrap.hidden = true;
+  }
 }
 
 function shiftCalendarMonth(delta) {
@@ -1293,14 +1460,20 @@ function shiftCalendarMonth(delta) {
 }
 
 function setView(view) {
-  if (view !== 'calendar' && view !== 'settings') view = 'chat';
+  if (view !== 'upcoming' && view !== 'calendar' && view !== 'settings') view = 'chat';
   state.view = view;
   if (view !== 'calendar') state.lesEditId = null;
-  const desk = $('#deskView'), cal = $('#calendarView'), set = $('#settingsView');
+  const desk = $('#deskView'), cal = $('#calendarView'), set = $('#settingsView'), up = $('#upcomingView');
   if (desk) desk.hidden = view !== 'chat';
   if (cal) cal.hidden = view !== 'calendar';
   if (set) set.hidden = view !== 'settings';
+  if (up) up.hidden = view !== 'upcoming';
   $$('.view-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
+  if (view === 'upcoming') {
+    if (!state.lessonsLoaded && !state.lessonsLoading) loadLessons();
+    else renderUpcomingView();
+    if (!state.settingsLoaded && !state.settingsLoading) loadSettings();
+  }
   if (view === 'calendar') {
     initCalendarMonth();
     if (!state.lessonsLoaded && !state.lessonsLoading) loadLessons();
@@ -1311,13 +1484,17 @@ function setView(view) {
 
 /* ── classroom settings (default Zoom link + per-student override) ─────────── */
 async function loadSettings() {
-  if (!(state.live && sb)) { renderSettings(); return; }
+  if (!(state.live && sb)) { state.settingsLoaded = true; renderSettings(); renderUpcomingView(); return; }
+  state.settingsLoading = true;
   try {
     const { data, error } = await sb.from('app_settings').select('default_zoom_url').eq('id', 1).maybeSingle();
     if (error) console.warn('[admin] app_settings load failed:', error);
     state.settings.defaultZoomUrl = (data && data.default_zoom_url) || '';
   } catch (e) { console.warn('[admin] app_settings load failed:', e); }
+  state.settingsLoading = false;
+  state.settingsLoaded = true;
   renderSettings();
+  renderUpcomingView();
 }
 
 function renderSettings() {
@@ -1357,6 +1534,7 @@ async function saveDefaultZoom() {
     }
     state.settings.defaultZoomUrl = url;
     renderSettings();
+    renderUpcomingView();
     showToast(url ? '기본 Zoom 링크를 저장했어요 — 모든 예약 수업에 자동 적용됩니다.' : '기본 Zoom 링크를 비웠어요.');
   } catch (e) {
     console.warn(e); showToast('저장 실패: ' + String(e.message || e));
@@ -1376,6 +1554,7 @@ async function saveStudentMeeting(stuId, url) {
   }
   st.meetingUrl = url; st.meetingLabel = label;
   renderSettings();
+  renderUpcomingView();
   showToast(url ? st.name + '님은 ' + label + ' 링크로 입장합니다.' : st.name + '님은 기본 Zoom 링크를 사용합니다.');
 }
 
@@ -1393,6 +1572,7 @@ async function saveLessonMeeting(lessonId, url) {
   l.meeting_url = url || null; l.meeting_label = label || null;
   state.lesEditId = null;
   renderCalendarView();
+  renderUpcomingView();
   showToast(url ? '이 수업은 ' + label + ' 링크로 입장합니다.' : '이 수업은 기본 Zoom 링크를 사용합니다.');
 }
 
@@ -1706,6 +1886,7 @@ async function boot() {
       await loadLiveAdmin();
       selectStudent(state.currentId, { keepForm: false });
       subscribeLive();
+      setView('upcoming');
       return;
     } catch (e) {
       console.warn('[admin] live mode failed — falling back to demo:', e);
@@ -1714,6 +1895,7 @@ async function boot() {
   }
   state.students = buildDemo();
   selectStudent(state.students[0].id, { keepForm: false });
+  setView('upcoming');
 }
 
 /* ── events ───────────────────────────────────────────────────────────────── */
@@ -1761,6 +1943,8 @@ $('#dropZone').addEventListener('click', () => pickFile(shareFile));
 ['dragleave', 'drop'].forEach(ev => $('#dropZone').addEventListener(ev, (e) => { e.preventDefault(); $('#dropZone').classList.remove('drag'); }));
 $('#dropZone').addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) shareFile(f); });
 $$('.view-tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+$('#upMoreBtn').addEventListener('click', () => { state.upExpanded = !state.upExpanded; renderUpcomingView(); });
+$('#upRefreshBtn').addEventListener('click', () => { loadSettings(); loadLessons(); });
 $('#calPrevM').addEventListener('click', () => shiftCalendarMonth(-1));
 $('#calNextM').addEventListener('click', () => shiftCalendarMonth(1));
 $('#calTodayBtn').addEventListener('click', () => {
