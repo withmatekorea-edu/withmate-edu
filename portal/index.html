@@ -339,7 +339,7 @@
   .ls-chip.open{border-color:var(--forest);background:var(--forest);color:#F7F5F0}
   .ls-chip.review{border-color:rgba(184,151,88,.7);background:#FBF6EA;color:var(--gold-ink)}
   .ls-chip.reviewed{border-color:rgba(22,63,51,.35);background:#fff;color:var(--forest)}
-  .ls-ava{width:34px;height:34px;border-radius:999px;background:var(--forest);color:#F7F5F0;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:700;flex:none;box-shadow:inset 0 0 0 1px rgba(184,151,88,.5)}
+  .ls-ava{width:34px;height:34px;border-radius:999px;background:var(--forest);color:#F7F5F0;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:700;line-height:1;flex:none;box-shadow:inset 0 0 0 1px rgba(184,151,88,.5)}
   .ls-sec-label{display:flex;align-items:center;gap:8px;margin:18px 0 9px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .ls-sec-label:first-child{margin-top:0}
   .ls-sec-label::before{content:"";width:15px;height:1px;background:var(--gold);flex:none}
@@ -376,7 +376,7 @@
   .ls-cta-hint b{font-family:var(--mono);font-weight:600;letter-spacing:.01em}
   .ls-divider{height:1px;background:var(--line);margin:18px 0 16px}
   .ls-person{display:flex;align-items:center;gap:12px}
-  .ls-person .ls-ava{width:42px;height:42px;font-size:16px}
+  .ls-person span.ls-ava{display:inline-flex;align-items:center;justify-content:center;margin-top:0;width:42px;height:42px;font-size:16px;line-height:1;color:#F7F5F0}
   .ls-person b{display:block;font-size:14px;color:var(--ink)}
   .ls-person span{display:block;margin-top:1px;font-size:11.5px;color:var(--muted)}
   .ls-rows{margin-top:14px;padding-top:4px;display:flex;flex-direction:column}
@@ -810,7 +810,7 @@ const I18N = {
     'ls.upcoming':'Upcoming', 'ls.past':'Past Lessons', 'ls.empty':'No lessons booked yet.',
     'ls.soon':'Class starts soon', 'ls.enter':'Enter Classroom ({platform})', 'ls.noLink':'Zoom link not set yet — connecting soon',
     'ls.review':'Leave a Review ⭐', 'ls.reviewed':'Review posted ✓', 'ls.cancelled':'Class cancelled',
-    'ls.change':'Reschedule / Cancel', 'ls.desc':'This class is held on Zoom. The button changes from “Class starts soon” to “Enter Classroom” 10 minutes before the lesson starts. We recommend joining early — it works on PC, tablet and mobile.',
+    'ls.change':'Cancel', 'ls.desc':'This class is held on Zoom. The button changes from “Class starts soon” to “Enter Classroom” 10 minutes before the lesson starts. You can cancel up to 1 hour before the lesson starts — the Cancel button disappears after that. We recommend joining early — it works on PC, tablet and mobile.',
     'ls.hintDays':'D-{n} · opens 10 min before start', 'ls.hintOpen':'Opens 10 minutes before class · in {time}',
     'ls.hintLive':'You can join now · ends in {time}', 'ls.hintEnded':'Class is over. How was it today?', 'ls.hintReviewed':'Thank you for sharing your review!', 'ls.hintCancelled':'This lesson has been cancelled.', 'ls.hintNoLink':'The Zoom link is not set yet. It will open here as soon as it is ready.',
     'ls.u.h':'h', 'ls.u.m':'m', 'ls.u.s':'s',
@@ -857,7 +857,7 @@ const I18N = {
     'ls.upcoming':'即將到來', 'ls.past':'已上課程', 'ls.empty':'尚未預約課程。',
     'ls.soon':'課程即將開始', 'ls.enter':'進入教室（{platform}）', 'ls.noLink':'Zoom 連結尚未設定 — 即將開通',
     'ls.review':'留下課後評價 ⭐', 'ls.reviewed':'已填寫評價 ✓', 'ls.cancelled':'課程已取消',
-    'ls.change':'更改・取消預約', 'ls.desc':'本課程透過 Zoom 進行視訊教學。開始前 10 分鐘，按鈕會由「課程即將開始」變成「進入教室」。建議提早入場，電腦、平板、手機皆可參加。',
+    'ls.change':'取消', 'ls.desc':'本課程透過 Zoom 進行視訊教學。開始前 10 分鐘，按鈕會由「課程即將開始」變成「進入教室」。開始前 1 小時內可取消；距離開始不足 1 小時後，「取消」按鈕會自動隱藏。建議提早入場，電腦、平板、手機皆可參加。',
     'ls.hintDays':'D-{n} · 開始 10 分鐘前開放', 'ls.hintOpen':'開始 10 分鐘前開放 · 還有 {time}',
     'ls.hintLive':'現在可以進入 · 距離下課 {time}', 'ls.hintEnded':'課程已結束。今天的課上得如何？', 'ls.hintReviewed':'謝謝你留下評價！', 'ls.hintCancelled':'這堂課已取消。', 'ls.hintNoLink':'Zoom 連結尚未設定，設定完成後就會在這裡開放。',
     'ls.u.h':'小時', 'ls.u.m':'分', 'ls.u.s':'秒',
@@ -904,7 +904,7 @@ const I18N = {
     'ls.upcoming':'即将到来', 'ls.past':'已上课程', 'ls.empty':'还没有预约课程。',
     'ls.soon':'课程即将开始', 'ls.enter':'进入教室（{platform}）', 'ls.noLink':'Zoom 链接尚未设置 — 即将开通',
     'ls.review':'留下课后评价 ⭐', 'ls.reviewed':'已填写评价 ✓', 'ls.cancelled':'课程已取消',
-    'ls.change':'更改・取消预约', 'ls.desc':'本课程通过 Zoom 进行视频教学。开始前 10 分钟，按钮会由「课程即将开始」变成「进入教室」。建议提前入场，电脑、平板、手机都可参加。',
+    'ls.change':'取消', 'ls.desc':'本课程通过 Zoom 进行视频教学。开始前 10 分钟，按钮会由「课程即将开始」变成「进入教室」。开始前 1 小时可取消；距开始不足 1 小时后，「取消」按钮会自动隐藏。建议提前入场，电脑、平板、手机都可参加。',
     'ls.hintDays':'D-{n} · 开始 10 分钟前开放', 'ls.hintOpen':'开始 10 分钟前开放 · 还有 {time}',
     'ls.hintLive':'现在可以进入 · 距离下课 {time}', 'ls.hintEnded':'课程已结束。今天的课怎么样？', 'ls.hintReviewed':'谢谢你留下评价！', 'ls.hintCancelled':'这节课已取消。', 'ls.hintNoLink':'Zoom 链接尚未设置，设置好后就会在这里开放。',
     'ls.u.h':'小时', 'ls.u.m':'分', 'ls.u.s':'秒',
@@ -951,7 +951,7 @@ const I18N = {
     'ls.upcoming':'Sắp tới', 'ls.past':'Đã học', 'ls.empty':'Chưa có buổi học nào.',
     'ls.soon':'Sắp vào lớp', 'ls.enter':'Vào lớp ({platform})', 'ls.noLink':'Chưa có liên kết Zoom — sẽ sớm kết nối',
     'ls.review':'Viết đánh giá ⭐', 'ls.reviewed':'Đã gửi đánh giá ✓', 'ls.cancelled':'Buổi học đã hủy',
-    'ls.change':'Đổi / Hủy lịch', 'ls.desc':'Buổi học diễn ra qua Zoom. 10 phút trước giờ bắt đầu, nút sẽ đổi từ “Sắp vào lớp” thành “Vào lớp”. Nên vào sớm — dùng được trên máy tính, máy tính bảng và điện thoại.',
+    'ls.change':'Hủy', 'ls.desc':'Buổi học diễn ra qua Zoom. 10 phút trước giờ bắt đầu, nút sẽ đổi từ “Sắp vào lớp” thành “Vào lớp”. Bạn có thể hủy trước giờ học 1 tiếng — sau đó nút Hủy sẽ tự động ẩn. Nên vào sớm — dùng được trên máy tính, máy tính bảng và điện thoại.',
     'ls.hintDays':'D-{n} · mở trước 10 phút', 'ls.hintOpen':'Mở trước giờ học 10 phút · còn {time}',
     'ls.hintLive':'Có thể vào ngay · kết thúc sau {time}', 'ls.hintEnded':'Buổi học đã kết thúc. Hôm nay thế nào?', 'ls.hintReviewed':'Cảm ơn bạn đã chia sẻ đánh giá!', 'ls.hintCancelled':'Buổi học này đã bị hủy.', 'ls.hintNoLink':'Chưa có liên kết Zoom. Liên kết sẽ mở tại đây ngay khi sẵn sàng.',
     'ls.u.h':' giờ', 'ls.u.m':' phút', 'ls.u.s':' giây',
@@ -998,7 +998,7 @@ const I18N = {
     'ls.upcoming':'予定', 'ls.past':'受講済み', 'ls.empty':'まだ予約がありません。',
     'ls.soon':'まもなく開始', 'ls.enter':'教室に入る（{platform}）', 'ls.noLink':'Zoomリンク未設定 — まもなく接続',
     'ls.review':'授業の感想を書く ⭐', 'ls.reviewed':'感想を投稿済み ✓', 'ls.cancelled':'キャンセル済み',
-    'ls.change':'予約変更・キャンセル', 'ls.desc':'このレッスンはZoomで行われます。開始10分前にボタンが「まもなく開始」から「教室に入る」に変わります。早めの入室をおすすめします。PC・タブレット・スマホで参加できます。',
+    'ls.change':'キャンセル', 'ls.desc':'このレッスンはZoomで行われます。開始10分前にボタンが「まもなく開始」から「教室に入る」に変わります。レッスン開始1時間前までキャンセルでき、1時間を切るとキャンセルボタンは自動で非表示になります。早めの入室をおすすめします。PC・タブレット・スマホで参加できます。',
     'ls.hintDays':'D-{n} · 開始10分前に開放', 'ls.hintOpen':'開始10分前に開放 · あと{time}',
     'ls.hintLive':'今すぐ入室できます · 終了まで{time}', 'ls.hintEnded':'授業が終わりました。今日はどうでしたか？', 'ls.hintReviewed':'感想をありがとうございます！', 'ls.hintCancelled':'このレッスンはキャンセルされました。', 'ls.hintNoLink':'Zoomリンクはまだ未設定です。準備ができ次第ここに表示されます。',
     'ls.u.h':'時間', 'ls.u.m':'分', 'ls.u.s':'秒',
@@ -1045,7 +1045,7 @@ const I18N = {
     'ls.upcoming':'예정된 수업', 'ls.past':'지난 수업', 'ls.empty':'아직 예약된 수업이 없어요.',
     'ls.soon':'수업 곧 시작합니다', 'ls.enter':'교실로 들어가기 ({platform})', 'ls.noLink':'Zoom 링크 설정 대기 중 — 곧 연결됩니다',
     'ls.review':'수업 후기 남기기 ⭐', 'ls.reviewed':'후기 작성 완료 ✓', 'ls.cancelled':'취소된 수업',
-    'ls.change':'예약 취소 / 변경', 'ls.desc':'수업은 Zoom을 통해 화상으로 진행됩니다. 수업 시작 10분 전에는 ‘수업 곧 시작합니다’가 ‘교실로 들어가기’로 바뀝니다. 원활한 수업을 위해 미리 입장하는 것을 권장합니다. PC, 태블릿, 모바일 모두 참여 가능합니다.',
+    'ls.change':'취소', 'ls.desc':'수업은 Zoom을 통해 화상으로 진행됩니다. 수업 시작 10분 전에는 ‘수업 곧 시작합니다’가 ‘교실로 들어가기’로 바뀝니다. 취소는 수업 시작 1시간 전까지 가능하며, 1시간 전이 지나면 취소 버튼이 자동으로 숨겨집니다. 원활한 수업을 위해 미리 입장하는 것을 권장합니다. PC, 태블릿, 모바일 모두 참여 가능합니다.',
     'ls.hintDays':'D-{n} · 10분 전 오픈', 'ls.hintOpen':'수업 시작 10분 전에 열립니다 · {time} 후',
     'ls.hintLive':'지금 입장할 수 있어요 · 종료까지 {time}', 'ls.hintEnded':'수업이 끝났어요. 오늘 수업은 어떠셨나요?', 'ls.hintReviewed':'후기를 남겨 주셔서 감사해요!', 'ls.hintCancelled':'이 수업은 취소되었어요.', 'ls.hintNoLink':'Zoom 링크가 아직 설정되지 않았어요. 준비되는 대로 여기에서 바로 열립니다.',
     'ls.u.h':'시간', 'ls.u.m':'분', 'ls.u.s':'초',
@@ -1066,7 +1066,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&a
 const state = { lang: 'en', tab: 'chat', pending: null, data: null, live: false, user: null, channel: null,
   lsOpenId: null, rvLessonId: null, rvRating: 5, rvBusy: false, lsPhaseSig: '' };
 const REVIEW_API = 'https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec';
-const DEMO_ZOOM_URL = 'https://us05web.zoom.us/j/4409363587?pwd=Q2c1L2dLSW81aDVubXVtME8xNTh2dz09';
+const DEMO_ZOOM_URL = 'https://zoom.us/j/0000000000'; // demo placeholder only — never a real classroom link
 
 function t(key, vars) {
   const dict = I18N[state.lang] || I18N.en;
@@ -1428,6 +1428,12 @@ function lessonPhase(l, nowMs) {
   if (t <= l.end.getTime()) return 'open';
   return 'ended';
 }
+function lessonCancelable(l, nowMs) {
+  // Cancel button is shown until 1 hour before the lesson starts (3-step policy: free 24h+ / one-time adjustment until 1h / 1h within & no-show deducts).
+  if (!l || l.status === 'cancelled') return false;
+  const t = nowMs == null ? Date.now() : nowMs;
+  return (l.start.getTime() - t) >= 60 * 60000;
+}
 function lessonResolvedUrl(l) {
   if (l && l.meetingUrl) return { url: l.meetingUrl, label: l.meetingLabel || detectPlatform(l.meetingUrl) };
   const st = (state.data && state.data.student) || {};
@@ -1488,7 +1494,7 @@ function renderLessons() {
   const body = $('#lessonsBody'); if (!body || !state.data) return;
   const now = Date.now();
   const list = (state.data.lessons || []).slice().sort((a, b) => a.start - b.start);
-  state.lsPhaseSig = list.map(l => lessonPhase(l, now) + (lessonReviewed(l) ? 'r' : '')).join('|');
+  state.lsPhaseSig = list.map(l => lessonPhase(l, now) + (lessonReviewed(l) ? 'r' : '') + (lessonCancelable(l, now) ? 'c' : '')).join('|');
   if (!list.length) { body.innerHTML = '<div class="empty">' + esc(t('ls.empty')) + '</div>'; return; }
   const upcoming = list.filter(l => l.status !== 'cancelled' && l.end.getTime() >= now);
   const past = list.filter(l => l.status === 'cancelled' || l.end.getTime() < now).sort((a, b) => b.start - a.start);
@@ -1541,6 +1547,8 @@ function renderLessonModal() {
   const ph = lessonPhase(l, now);
   const res = lessonResolvedUrl(l);
   const cta = $('#lsMainCta'), hint = $('#lsCtaHint');
+  const changeLink = $('#lsChangeLink');
+  if (changeLink) changeLink.hidden = !lessonCancelable(l, now); // hidden within 1 hour of start / after class / cancelled
   cta.classList.remove('is-soon', 'is-open', 'is-review', 'is-reviewed', 'is-cancelled', 'is-nolink');
   cta.removeAttribute('href'); cta.removeAttribute('target'); cta.removeAttribute('rel');
   cta.setAttribute('aria-disabled', 'true');
@@ -1670,7 +1678,7 @@ async function submitReview(ev) {
 function tickLessons() {
   if (document.hidden || !state.data || !state.data.lessons) return;
   const now = Date.now();
-  const sig = state.data.lessons.map(l => lessonPhase(l, now) + (lessonReviewed(l) ? 'r' : '')).join('|');
+  const sig = state.data.lessons.map(l => lessonPhase(l, now) + (lessonReviewed(l) ? 'r' : '') + (lessonCancelable(l, now) ? 'c' : '')).join('|');
   if (sig !== state.lsPhaseSig) { renderLessons(); renderTabs(); }
   if (state.lsOpenId && !$('#lessonModal').hidden) renderLessonModal();
 }
@@ -1843,7 +1851,11 @@ function mapLiveNote(n) {
 }
 
 async function loadLiveData() {
-  const { data: rows, error } = await sb.from('students').select('*').order('created_at', { ascending: true }).limit(1);
+  // Own record only. RLS ("students read own or teacher") limits rows, and the query
+  // itself filters by the signed-in email so it never asks for another student's row.
+  const meEmail = String((state.user && state.user.email) || '').trim().toLowerCase();
+  if (!meEmail) throw new Error('No student record is linked to this email yet.');
+  const { data: rows, error } = await sb.from('students').select('*').eq('email', meEmail).limit(1);
   if (error) throw error;
   const st = rows && rows[0];
   if (!st) throw new Error('No student record is linked to this email yet.');
@@ -1855,19 +1867,15 @@ async function loadLiveData() {
   const checkedIds = new Set((checks || []).map(c => c.note_id));
   const { data: files } = await sb.from('shared_files').select('*').eq('student_id', st.id).order('created_at', { ascending: false });
 
-  let settings = null;
-  try {
-    const r = await sb.from('app_settings').select('default_zoom_url').eq('id', 1).maybeSingle();
-    if (!r.error) settings = r.data;
-  } catch (e) { console.warn('[portal] app_settings load failed:', e); }
-
+  // Lessons come ONLY from the server-side RPC portal_my_lessons(): it filters to the
+  // caller's own lessons (signed-in email / exact own name) and resolves the classroom
+  // link for those rows only — lesson override, then student override, then default Zoom.
+  // The global default Zoom link (app_settings) is not readable by anon or students.
   let lessons = [];
   try {
-    const { data: lsRows, error: lsErr } = await sb.from('lessons')
-      .select('id,calendar_event_id,source,student_name,student_email,start_at,end_at,status,title,meeting_url,meeting_label')
-      .order('start_at', { ascending: true });
-    if (lsErr) console.warn('[portal] lessons load failed:', lsErr); else lessons = lsRows || [];
-  } catch (e) { console.warn('[portal] lessons load failed:', e); }
+    const { data: lsRows, error: lsErr } = await sb.rpc('portal_my_lessons');
+    if (lsErr) console.warn('[portal] my lessons load failed:', lsErr); else lessons = lsRows || [];
+  } catch (e) { console.warn('[portal] my lessons load failed:', e); }
 
   let reviews = [];
   try {
@@ -1898,7 +1906,7 @@ async function loadLiveData() {
     thread: { id: thread.id },
     nextLesson: nextUp ? { at: nextUp.start, duration: nextUp.durationMin, no: null, platform: nextUp.meetingUrl ? (nextUp.meetingLabel || detectPlatform(nextUp.meetingUrl)) : 'Zoom / VooV' } : null,
     lessons: myLessons,
-    defaultZoomUrl: (settings && settings.default_zoom_url) || '',
+    defaultZoomUrl: '',
     reviews,
     messages: (msgs || []).map(mapLiveMessage),
     notes: (notes || []).map(n => Object.assign(mapLiveNote(n), { checked: checkedIds.has(n.id) })),
