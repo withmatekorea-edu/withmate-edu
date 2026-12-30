@@ -1401,6 +1401,26 @@
     .inq-title{font-size:19px}
   }
 
+  /* ---------- 2026-12-31 referral benefit card (friends referral) ---------- */
+  .pkg-ref{position:relative;overflow:hidden;margin-top:26px;padding:26px 28px 24px;border-radius:22px;background:var(--grad-forest);color:#F7F5EF;border:1px solid rgba(184,151,88,.4);box-shadow:0 28px 54px -30px rgba(22,63,51,.6)}
+  .pkg-ref::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(184,151,88,.3) 0%,rgba(184,151,88,0) 70%);pointer-events:none}
+  .pkg-ref-head{position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pkg-ref-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(184,151,88,.16);border:1px solid rgba(184,151,88,.48);color:var(--gold-soft);flex:0 0 auto}
+  .pkg-ref-icon svg{width:18px;height:18px}
+  .pkg-ref-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:var(--grad-gold);color:#12261F;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.6}
+  .pkg-ref-title{position:relative;z-index:1;margin-top:12px;font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.34;letter-spacing:-.02em;color:#FFFDF8;word-break:keep-all;overflow-wrap:anywhere}
+  .pkg-ref-body{position:relative;z-index:1;margin-top:10px;max-width:780px;font-size:14.5px;line-height:1.78;color:rgba(247,245,239,.86);word-break:keep-all;overflow-wrap:anywhere}
+  .pkg-ref-body strong{color:var(--gold-soft);font-weight:800}
+  .pkg-ref-note{position:relative;z-index:1;margin-top:14px;max-width:780px;padding-top:12px;border-top:1px solid rgba(247,245,239,.16);font-size:12px;line-height:1.68;color:rgba(247,245,239,.66);overflow-wrap:anywhere}
+  .pkg-ref-note a{color:var(--gold-soft);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pkg-ref-badge{letter-spacing:.06em}
+  @media (max-width:640px){
+    .pkg-ref{padding:22px 18px 20px;border-radius:20px;margin-top:22px}
+    .pkg-ref-title{font-size:19px}
+    .pkg-ref-body{font-size:13.5px;line-height:1.72}
+    .pkg-ref-note{font-size:11.5px}
+  }
+
   /* ---------- 2026-12-28 real 1:1 lesson gallery (tutor camera + screen share · no students shown) ---------- */
   .rc-badge svg{width:14px;height:14px;color:var(--gold)}
   .rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -2416,6 +2436,16 @@
       </a>
     </div>
 
+    <div class="pkg-ref reveal">
+      <div class="pkg-ref-head">
+        <span class="pkg-ref-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+        <span class="pkg-ref-badge" data-i18n="pkg.refBadge">REFERRAL BENEFIT</span>
+      </div>
+      <h3 class="pkg-ref-title" data-i18n="pkg.refTitle">Refer a friend — you both get rewarded</h3>
+      <p class="pkg-ref-body" data-i18n-html="pkg.refBody">When your friend buys a regular lesson pass of <strong>5 lessons or more</strong>, you get <strong>1 free 1:1 lesson</strong>, and your friend gets <strong>1 bonus writing correction (or a custom study pack)</strong>.</p>
+      <p class="pkg-ref-note" data-i18n-html="pkg.refNote">Leave your friend's name in the payment note, or tell us on LINE (<a href="https://line.me/R/ti/p/@601ywdof" target="_blank" rel="noopener">@601ywdof</a>) or by <a href="mailto:withmate.korea@gmail.com">email</a> and we'll apply it. (Whether it can be combined with other discounts is confirmed on request.)</p>
+    </div>
+
     <div class="pkg-notes reveal">
       <p class="pkg-trial" data-i18n-html="pkg.trial">New student? Start with a <a href="https://withmatekorean.com/book/?type=trial&lang=en" data-book="trial">25-minute free trial</a> — no pass code needed.</p>
       <p class="fx">
@@ -3387,7 +3417,11 @@
         trial: "New student? Start with a <a href=\"https://withmatekorean.com/book/?type=trial&lang=en\" data-book=\"trial\">25-minute free trial</a> — no pass code needed.",
         studentSub: "Already have a lesson pass? Enter your code to book a regular class.",
         studentCta: "Existing student booking (enter code)",
-        fine: "Rates in KRW and TWD are converted for reference only; payment is charged in USD via PayPal. Group classes (3–6 students) are ₩15,000 per lesson per person — online, or in person at a separately quoted fee. See Group Classes."
+        fine: "Rates in KRW and TWD are converted for reference only; payment is charged in USD via PayPal. Group classes (3–6 students) are ₩15,000 per lesson per person — online, or in person at a separately quoted fee. See Group Classes.",
+        refBadge: "REFERRAL BENEFIT",
+        refTitle: "Refer a friend — you both get rewarded",
+        refBody: "When your friend buys a regular lesson pass of <strong>5 lessons or more</strong>, you get <strong>1 free 1:1 lesson</strong>, and your friend gets <strong>1 bonus writing correction (or a custom study pack)</strong>.",
+        refNote: "Leave your friend's name in the payment note, or tell us on LINE (<a href=\"https://line.me/R/ti/p/@601ywdof\" target=\"_blank\" rel=\"noopener\">@601ywdof</a>) or by <a href=\"mailto:withmate.korea@gmail.com\">email</a> and we'll apply it. (Whether it can be combined with other discounts is confirmed on request.)",
       },
       inq: {
         kicker: "PACKAGE INQUIRY",
@@ -3653,7 +3687,11 @@
         trial: "新生的話，不用課程代碼，直接從 <a href=\"https://withmatekorean.com/book/?type=trial&lang=zh-Hant\" data-book=\"trial\">25 分鐘免費體驗</a> 開始。",
         studentSub: "已持有課程方案？輸入課程代碼即可預約正式課程。",
         studentCta: "舊生預約課程（輸入課程代碼）",
-        fine: "韓元與新台幣價格僅供參考，實際付款透過 PayPal 以美元（USD）結算。3–6 人團體課程每人每堂 ₩15,000，線上或實體皆可（實體學費另行報價）。詳見團體課程頁。"
+        fine: "韓元與新台幣價格僅供參考，實際付款透過 PayPal 以美元（USD）結算。3–6 人團體課程每人每堂 ₩15,000，線上或實體皆可（實體學費另行報價）。詳見團體課程頁。",
+        refBadge: "好友推薦回饋",
+        refTitle: "推薦朋友一起學，雙方都有回饋",
+        refBody: "朋友購買 <strong>5 堂以上正式課程包</strong>，推薦人即可獲贈 <strong>1 堂免費 1 對 1 課程</strong>；被推薦的朋友可獲得 <strong>1 次寫作批改加贈（或專屬學習教材）</strong>。",
+        refNote: "付款後於備註留下推薦人名字，或私訊 LINE（<a href=\"https://line.me/R/ti/p/@601ywdof\" target=\"_blank\" rel=\"noopener\">@601ywdof</a>）即可領取。（是否可與其他優惠併用，請於詢問時確認。）",
       },
       inq: {
         kicker: "課程購買諮詢",
@@ -3920,7 +3958,11 @@
         trial: "新生的话，无需课程代码，直接从 <a href=\"https://withmatekorean.com/book/?type=trial&lang=zh-Hans\" data-book=\"trial\">25 分钟免费体验</a> 开始。",
         studentSub: "已持有课程套餐？输入课程代码即可预约正式课程。",
         studentCta: "老学员预约课程（输入课程代码）",
-        fine: "韩元与新台币价格仅供参考，实际付款通过 PayPal 以美元（USD）结算。3–6 人团体课程每人每节 ₩15,000，线上或线下皆可（线下学费另行报价）。详见团体课程页。"
+        fine: "韩元与新台币价格仅供参考，实际付款通过 PayPal 以美元（USD）结算。3–6 人团体课程每人每节 ₩15,000，线上或线下皆可（线下学费另行报价）。详见团体课程页。",
+        refBadge: "好友推荐回馈",
+        refTitle: "推荐朋友一起学，双方都有回馈",
+        refBody: "朋友购买 <strong>5 堂以上正式课程包</strong>，推荐人即可获赠 <strong>1 堂免费 1 对 1 课程</strong>；被推荐的朋友可获得 <strong>1 次写作批改加赠（或专属学习教材）</strong>。",
+        refNote: "付款后于备注留下推荐人名字，或私信 LINE（<a href=\"https://line.me/R/ti/p/@601ywdof\" target=\"_blank\" rel=\"noopener\">@601ywdof</a>）即可领取。（是否可与其他优惠并用，请于咨询时确认。）",
       },
       inq: {
         kicker: "课程购买咨询",
@@ -4187,7 +4229,11 @@
         trial: "Học viên mới? Không cần mã — bắt đầu với <a href=\"https://withmatekorean.com/book/?type=trial&lang=vi\" data-book=\"trial\">buổi học thử miễn phí 25 phút</a>.",
         studentSub: "Đã có mã khóa học? Nhập mã để đặt buổi học chính thức.",
         studentCta: "Đặt lịch cho học viên hiện tại (nhập mã)",
-        fine: "Giá KRW và TWD chỉ để tham khảo; thanh toán bằng USD qua PayPal. Lớp nhóm (3–6 học viên) là ₩15.000 mỗi buổi mỗi người — học online, hoặc trực tiếp với học phí báo riêng. Xem Lớp nhóm."
+        fine: "Giá KRW và TWD chỉ để tham khảo; thanh toán bằng USD qua PayPal. Lớp nhóm (3–6 học viên) là ₩15.000 mỗi buổi mỗi người — học online, hoặc trực tiếp với học phí báo riêng. Xem Lớp nhóm.",
+        refBadge: "ƯU ĐÃI GIỚI THIỆU BẠN BÈ",
+        refTitle: "Giới thiệu bạn bè cùng học — cả hai đều nhận ưu đãi",
+        refBody: "Khi bạn của bạn mua gói học chính thức <strong>từ 5 buổi trở lên</strong>, người giới thiệu nhận <strong>1 buổi học 1:1 miễn phí</strong>; bạn được giới thiệu nhận <strong>thêm 1 lần sửa bài viết (hoặc tài liệu học tập riêng)</strong>.",
+        refNote: "Ghi tên người giới thiệu vào phần ghi chú khi thanh toán, hoặc nhắn LINE (<a href=\"https://line.me/R/ti/p/@601ywdof\" target=\"_blank\" rel=\"noopener\">@601ywdof</a>) / <a href=\"mailto:withmate.korea@gmail.com\">email</a> để được áp dụng. (Việc cộng dồn với ưu đãi khác sẽ được tư vấn khi bạn liên hệ.)",
       },
       inq: {
         kicker: "HỎI MUA GÓI HỌC",
@@ -4454,7 +4500,11 @@
         trial: "新規の方はパスコード不要。<a href=\"https://withmatekorean.com/book/?type=trial&lang=ja\" data-book=\"trial\">25分無料体験</a>から始められます。",
         studentSub: "パックをお持ちの方は、コードを入力して正規レッスンを予約してください。",
         studentCta: "既存の生徒：レッスン予約（コード入力）",
-        fine: "KRW・TWD表示は参考換算で、お支払いはPayPalにてUSDで行われます。3–6名のグループレッスンは1回1名 ₩15,000（オンライン、または対面は別途お見積り）。詳しくはグループレッスンへ。"
+        fine: "KRW・TWD表示は参考換算で、お支払いはPayPalにてUSDで行われます。3–6名のグループレッスンは1回1名 ₩15,000（オンライン、または対面は別途お見積り）。詳しくはグループレッスンへ。",
+        refBadge: "友達紹介特典",
+        refTitle: "友だちを紹介すると、おふたりに特典",
+        refBody: "お友だちが<strong>5回以上の通常レッスンパック</strong>を購入すると、紹介者さまに<strong>1対1レッスン1回分無料</strong>、紹介されたお友だちには<strong>ライティング添削1回（またはカスタム教材）</strong>をプレゼント。",
+        refNote: "決済時に備考欄へお友だちのお名前をご記入いただくか、LINE（<a href=\"https://line.me/R/ti/p/@601ywdof\" target=\"_blank\" rel=\"noopener\">@601ywdof</a>）・<a href=\"mailto:withmate.korea@gmail.com\">メール</a>でお知らせください。他の割引との併用可否はお問い合わせ時にご案内します。",
       },
       inq: {
         kicker: "パック購入の問い合わせ",
@@ -4721,7 +4771,11 @@
         trial: "신규 학생이라면 수강권 없이 <a href=\"https://withmatekorean.com/book/?type=trial&lang=ko\" data-book=\"trial\">25분 무료 체험 문의</a>부터 시작해 보세요.",
         studentSub: "이미 수강권을 보유하셨나요? 코드를 입력해 정규 수업을 예약하세요.",
         studentCta: "기존 수강생 수업 예약 (코드 입력)",
-        fine: "KRW·TWD 표시는 참고용 환산이며, 실제 결제는 PayPal에서 USD로 진행됩니다. 단체 수업(3~6명)은 회당 1인 ₩15,000 — 온라인 또는 대면(별도 문의)으로 가능합니다. 단체 수업 안내를 참고하세요."
+        fine: "KRW·TWD 표시는 참고용 환산이며, 실제 결제는 PayPal에서 USD로 진행됩니다. 단체 수업(3~6명)은 회당 1인 ₩15,000 — 온라인 또는 대면(별도 문의)으로 가능합니다. 단체 수업 안내를 참고하세요.",
+        refBadge: "REFERRAL BENEFIT",
+        refTitle: "친구를 소개하면, 두 분 모두 혜택을 드려요",
+        refBody: "친구가 <strong>5회 이상 정규 수강권</strong>을 결제하면 소개해 주신 분께 <strong>1:1 수업 1회 무료</strong>, 소개받으신 친구분께는 <strong>첫 추가 쓰기 첨삭 1회(또는 맞춤 학습 자료)</strong>를 드립니다.",
+        refNote: "결제 시 친구 이름을 남겨 주시거나 LINE(<a href=\"https://line.me/R/ti/p/@601ywdof\" target=\"_blank\" rel=\"noopener\">@601ywdof</a>)·<a href=\"mailto:withmate.korea@gmail.com\">이메일</a>로 알려 주시면 적용됩니다. (기존 타 할인과 중복 적용 여부 등은 문의 시 안내.)",
       },
       inq: {
         kicker: "수강권 구매 문의",
