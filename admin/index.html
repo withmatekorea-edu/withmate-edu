@@ -447,6 +447,57 @@
     .up-list{padding:0 10px 2px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+  /* ── Private analytics (방문 · 클릭 통계) ─────────────────── */
+  .stats-range{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:#fff}
+  .stats-range-btn{appearance:none;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.02em;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+  .stats-range-btn:hover{color:var(--forest)}
+  .stats-range-btn[aria-pressed="true"]{background:var(--forest);color:#F7F5F0}
+  .stats-body{padding:0 22px 20px;display:flex;flex-direction:column;gap:14px}
+  .stats-note{font-size:10.5px;color:var(--muted);font-family:var(--mono)}
+  .stats-empty{padding:28px 16px;border:1px dashed var(--line-strong);border-radius:8px;text-align:center;color:var(--muted);font-size:12.5px;background:var(--sage)}
+  .stats-error{padding:14px 16px;border:1px solid rgba(180,69,47,.28);border-radius:8px;color:var(--alert);font-size:12.5px;background:#FBEFEC}
+  .stats-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stats-site{border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px 14px 12px;box-shadow:0 14px 30px -28px rgba(14,43,35,.5)}
+  .stats-site.is-korea{background:linear-gradient(180deg,#F6F3EC,#fff)}
+  .stats-site-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .stats-site-name{font-size:12px;font-weight:700;color:var(--forest);letter-spacing:.01em}
+  .stats-site.is-korea .stats-site-name{color:var(--gold-ink)}
+  .stats-site-host{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .stats-site-main{display:flex;align-items:baseline;gap:8px}
+  .stats-site-pv{font-family:var(--serif);font-size:40px;font-weight:800;line-height:1;color:var(--ink);letter-spacing:-.02em}
+  .stats-site-unit{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .stats-site-meta{display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+  .stats-site-meta b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+  .stats-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .stats-kpi{border:1px solid var(--line);border-radius:8px;background:var(--sage);padding:11px 12px;min-width:0}
+  .stats-kpi .k{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--gold-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stats-kpi .v{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--ink);line-height:1.2;margin-top:3px}
+  .stats-kpi .s{font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stats-panel{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;min-width:0}
+  .stats-panel h3{margin:0;padding:11px 13px 9px;font-size:11.5px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .stats-panel h3 span{font-family:var(--mono);font-size:9.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+  .stats-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;border-bottom:1px solid var(--line);font-size:12px}
+  .stats-row:last-child{border-bottom:0}
+  .stats-row .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+  .stats-row .lbl small{color:var(--muted);font-family:var(--mono);font-size:10px;margin-left:5px}
+  .stats-row .num{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--forest);white-space:nowrap}
+  .stats-row .num small{font-weight:500;color:var(--muted);font-size:9.5px;margin-left:3px}
+  .stats-none{padding:14px 13px;font-size:11.5px;color:var(--muted)}
+  .stats-bars{display:flex;flex-direction:column;gap:6px;padding:11px 13px 13px}
+  .stats-bar-row{display:flex;align-items:center;gap:8px;font-size:10.5px}
+  .stats-bar-row .d{flex:none;width:38px;font-family:var(--mono);color:var(--muted)}
+  .stats-bar-row .bar{flex:1;height:9px;border-radius:999px;background:var(--stone);overflow:hidden;display:flex}
+  .stats-bar-row .bar i{display:block;height:100%;background:var(--forest)}
+  .stats-bar-row .bar i.k2{background:var(--gold)}
+  .stats-bar-row .num{flex:none;width:58px;text-align:right;font-family:var(--mono);color:var(--ink)}
+  @media (max-width:760px){
+    .stats-body{padding:0 14px 16px}
+    .stats-cards,.stats-grid{grid-template-columns:1fr}
+    .stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats-site-pv{font-size:34px}
+  }
 </style>
 </head>
 <body>
@@ -468,6 +519,7 @@
       <button type="button" class="view-tab" role="tab" id="tabChat" data-view="chat" aria-selected="false">대화 · 노트</button>
       <button type="button" class="view-tab" role="tab" id="tabCalendar" data-view="calendar" aria-selected="false">일정표</button>
       <button type="button" class="view-tab" role="tab" id="tabSettings" data-view="settings" aria-selected="false">교실 설정</button>
+      <button type="button" class="view-tab" role="tab" id="tabStats" data-view="stats" aria-selected="false">방문 통계</button>
     </div>
     <div class="topbar-right">
       <span class="mode-pill" id="modePill">DEMO</span>
@@ -772,6 +824,31 @@
   </section>
 </main>
 
+<!-- ══════════ 방문 · 클릭 통계 (private analytics — teacher only) ══════════ -->
+<main class="cal-view stats-view" id="statsView" hidden>
+  <section class="card up-card" aria-label="비공개 방문 통계">
+    <div class="cal-head up-head">
+      <div>
+        <div class="card-eyebrow">Private Analytics</div>
+        <h1 class="cal-title">방문 · 클릭 통계</h1>
+      </div>
+      <div class="up-head-right">
+        <div class="stats-range" role="group" aria-label="기간 선택">
+          <button type="button" class="stats-range-btn" data-range="today" aria-pressed="true">오늘</button>
+          <button type="button" class="stats-range-btn" data-range="7d" aria-pressed="false">7일</button>
+          <button type="button" class="stats-range-btn" data-range="all" aria-pressed="false">전체</button>
+        </div>
+        <button type="button" class="up-refresh" id="statsRefreshBtn" aria-label="통계 새로고침">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+          <span>새로고침</span>
+        </button>
+      </div>
+    </div>
+    <p class="up-sub">방문자에게는 보이지 않는 비공개 통계예요. 쿠키·IP·이메일은 저장하지 않으며, 선생님 계정으로 로그인한 이 화면에서만 볼 수 있습니다.</p>
+    <div class="stats-body" id="statsBody" aria-live="polite"></div>
+  </section>
+</main>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Teacher sign-in gate (only when Supabase is configured and there is no session) -->
@@ -821,6 +898,7 @@ const state = { currentId: null, filter: 'all', search: '', students: [], live: 
   evalDraft: { speaking: null, vocab: null, pronunciation: null, grammar: null }, draft: null,
   view: 'upcoming', lessons: [], lessonsLoaded: false, lessonsLoading: false, lessonsError: false,
   calY: 0, calM: 0, calSelDate: null, upExpanded: false,
+  statsRange: 'today', statsData: null, statsLoaded: false, statsLoading: false, statsError: null,
   settings: { defaultZoomUrl: '' }, settingsLoaded: false, settingsLoading: false, lesEditId: null };
 
 /* ── date / size helpers (KST) ────────────────────────────────────────────── */
@@ -1496,14 +1574,15 @@ function shiftCalendarMonth(delta) {
 }
 
 function setView(view) {
-  if (view !== 'upcoming' && view !== 'calendar' && view !== 'settings') view = 'chat';
+  if (view !== 'upcoming' && view !== 'calendar' && view !== 'settings' && view !== 'stats') view = 'chat';
   state.view = view;
   if (view !== 'calendar') state.lesEditId = null;
-  const desk = $('#deskView'), cal = $('#calendarView'), set = $('#settingsView'), up = $('#upcomingView');
+  const desk = $('#deskView'), cal = $('#calendarView'), set = $('#settingsView'), up = $('#upcomingView'), stt = $('#statsView');
   if (desk) desk.hidden = view !== 'chat';
   if (cal) cal.hidden = view !== 'calendar';
   if (set) set.hidden = view !== 'settings';
   if (up) up.hidden = view !== 'upcoming';
+  if (stt) stt.hidden = view !== 'stats';
   $$('.view-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
   if (view === 'upcoming') {
     if (!state.lessonsLoaded && !state.lessonsLoading) loadLessons();
@@ -1516,6 +1595,7 @@ function setView(view) {
     else renderCalendarView();
   }
   if (view === 'settings') renderSettings();
+  if (view === 'stats') loadStats();
 }
 
 /* ── classroom settings (default Zoom link + per-student override) ─────────── */
@@ -1934,6 +2014,142 @@ async function boot() {
   setView('upcoming');
 }
 
+/* ── private analytics (방문 · 클릭 통계) — teacher-only RPC admin_site_stats ───── */
+const STATS_CLICKS = [
+  ['korean_to_korea', '코리안 → 코리아', '사이트 이동'],
+  ['korea_to_korean', '코리아 → 코리안', '사이트 이동'],
+  ['payhip_click', 'Payhip', '전자책 클릭'],
+  ['paypal_click', 'PayPal', '1:1 수업 패스'],
+  ['book_click', '/book/', '예약 페이지'],
+  ['line_click', 'LINE', '상담 클릭'],
+  ['korea_inquiry_click', 'KOREA 문의', 'IG·메일·전화·폼']
+];
+const STATS_LABEL_KO = {};
+STATS_CLICKS.forEach(c => { STATS_LABEL_KO[c[0]] = c[1]; });
+
+function statsSinceISO(range) {
+  if (range === 'all') return null;
+  const p = todayISO().split('-').map(Number); // KST 오늘
+  const daysAgo = range === '7d' ? 6 : 0;
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2] - daysAgo, 0, 0, 0) - 9 * 3600 * 1000).toISOString();
+}
+
+async function loadStats() {
+  state.statsLoading = true; state.statsError = null;
+  renderStats();
+  try {
+    if (!(state.live && sb)) throw new Error('선생님 계정으로 로그인(LIVE)해야 통계를 볼 수 있어요.');
+    const since = statsSinceISO(state.statsRange);
+    const req = since ? sb.rpc('admin_site_stats', { p_since: since }) : sb.rpc('admin_site_stats');
+    const { data, error } = await req;
+    if (error) throw error;
+    state.statsData = data || null;
+    state.statsLoaded = true;
+  } catch (e) {
+    state.statsError = String((e && e.message) || e);
+    state.statsData = null;
+  }
+  state.statsLoading = false;
+  renderStats();
+}
+
+function statsRows(items, fmt) {
+  if (!items.length) return '<div class="stats-none">아직 데이터가 없어요.</div>';
+  return items.map(fmt).join('');
+}
+
+function renderStats() {
+  const body = $('#statsBody'); if (!body) return;
+  const d = state.statsData;
+  if (state.statsError) {
+    body.innerHTML = '<div class="stats-error">통계를 불러오지 못했어요: ' + esc(state.statsError) + '</div>';
+    return;
+  }
+  if (!d) { body.innerHTML = '<div class="stats-empty">통계를 불러오는 중…</div>'; return; }
+
+  const totals = d.totals || {};
+  const K = totals.korean || { pv: 0, sessions: 0, clicks: 0 };
+  const A = totals.korea || { pv: 0, sessions: 0, clicks: 0 };
+  const paths = d.paths || [];
+  const clicks = d.clicks || [];
+  const referrers = d.referrers || [];
+  const utms = d.utms || [];
+  const daily = d.daily || [];
+
+  const byLabel = {};
+  clicks.forEach(c => { byLabel[c.label] = (byLabel[c.label] || 0) + Number(c.n || 0); });
+
+  const siteCard = (cls, name, host, t) =>
+    '<div class="stats-site ' + cls + '">' +
+      '<div class="stats-site-head"><span class="stats-site-name">' + name + '</span><span class="stats-site-host">' + host + '</span></div>' +
+      '<div class="stats-site-main"><span class="stats-site-pv">' + Number(t.pv || 0).toLocaleString() + '</span><span class="stats-site-unit">페이지뷰</span></div>' +
+      '<div class="stats-site-meta"><span>방문 세션 <b>' + Number(t.sessions || 0).toLocaleString() + '</b></span>' +
+      '<span>링크 클릭 <b>' + Number(t.clicks || 0).toLocaleString() + '</b></span></div>' +
+    '</div>';
+
+  let html = '';
+  html += '<div class="stats-cards">' +
+    siteCard('is-korean', 'WITHMATE KOREAN', 'withmatekorean.com', K) +
+    siteCard('is-korea', 'WITHMATE KOREA', 'withmatekorea.com', A) +
+  '</div>';
+
+  html += '<div class="stats-kpis">' + STATS_CLICKS.map(c => {
+    const n = byLabel[c[0]] || 0;
+    return '<div class="stats-kpi"><div class="k">' + esc(c[1]) + '</div><div class="v">' + n.toLocaleString() + '</div><div class="s">' + esc(c[2]) + '</div></div>';
+  }).join('') + '</div>';
+
+  const pathPanel = (title, site) => {
+    const rows = paths.filter(p => p.site === site).slice(0, 8);
+    return '<div class="stats-panel"><h3>' + title + '<span>페이지뷰 · 세션</span></h3>' +
+      (rows.length ? rows.map(p =>
+        '<div class="stats-row"><span class="lbl">' + esc(p.path || '/') + '</span>' +
+        '<span class="num">' + Number(p.pv).toLocaleString() + '<small>· ' + Number(p.sessions).toLocaleString() + ' 세션</small></span></div>'
+      ).join('') : '<div class="stats-none">아직 방문이 없어요.</div>') + '</div>';
+  };
+
+  html += '<div class="stats-grid">' +
+    pathPanel('withmatekorean.com 페이지', 'korean') +
+    pathPanel('withmatekorea.com 페이지', 'korea') +
+    '<div class="stats-panel"><h3>유입 출처 · Referrer<span>페이지뷰</span></h3>' +
+      statsRows(referrers, r => '<div class="stats-row"><span class="lbl">' + esc(r.host) + '</span><span class="num">' + Number(r.n).toLocaleString() + '</span></div>') +
+    '</div>' +
+    '<div class="stats-panel"><h3>유입 캠페인 · UTM<span>페이지뷰</span></h3>' +
+      statsRows(utms, u => {
+        const extra = [u.medium, u.campaign].filter(Boolean).map(esc).join(' · ');
+        return '<div class="stats-row"><span class="lbl">' + esc(u.source) + (extra ? '<small> · ' + extra + '</small>' : '') + '</span><span class="num">' + Number(u.n).toLocaleString() + '</span></div>';
+      }) +
+    '</div>' +
+    '<div class="stats-panel"><h3>클릭 상세<span>사이트 · 항목</span></h3>' +
+      statsRows(clicks.slice(0, 16), c => {
+        const siteName = c.site === 'korea' ? 'KOREA' : 'KOREAN';
+        const label = STATS_LABEL_KO[c.label] || c.label;
+        const detail = c.detail ? '<small>' + esc(c.detail) + '</small>' : '';
+        return '<div class="stats-row"><span class="lbl">' + esc(label) + detail + '<small>' + siteName + '</small></span><span class="num">' + Number(c.n).toLocaleString() + '</span></div>';
+      }) +
+    '</div>' +
+    '<div class="stats-panel"><h3>일별 페이지뷰<span>KOREAN · KOREA</span></h3>' +
+      (daily.length ? (() => {
+        const days = daily.slice(-14);
+        const max = Math.max(1, ...days.map(x => Number(x.korean || 0) + Number(x.korea || 0)));
+        return '<div class="stats-bars">' + days.map(x => {
+          const kv = Number(x.korean || 0), av = Number(x.korea || 0), tot = kv + av;
+          const w1 = Math.round(kv / max * 100), w2 = Math.round(av / max * 100);
+          return '<div class="stats-bar-row"><span class="d">' + esc(String(x.d).slice(5).replace('-', '/')) + '</span>' +
+            '<span class="bar"><i style="width:' + w1 + '%"></i><i class="k2" style="width:' + w2 + '%"></i></span>' +
+            '<span class="num">' + kv + ' · ' + av + '</span></div>';
+        }).join('') + '</div>';
+      })() : '<div class="stats-none">아직 방문이 없어요.</div>') +
+    '</div>' +
+  '</div>';
+
+  const rangeTxt = state.statsRange === 'today' ? '오늘 (KST 00:00~)' : (state.statsRange === '7d' ? '최근 7일' : '전체 기간');
+  html += '<p class="stats-note">범위: ' + rangeTxt + ' · 기준 시간대 Asia/Seoul · 집계 시각 ' +
+    esc(String(d.generated_at || '').replace('T', ' ').slice(0, 16)) + ' UTC · 표시 행 ' + Number(d.total || 0).toLocaleString() + '건' +
+    (state.statsLoading ? ' · 갱신 중…' : '') + '</p>';
+
+  body.innerHTML = html;
+}
+
 /* ── events ───────────────────────────────────────────────────────────────── */
 $('#stuList').addEventListener('click', (e) => {
   const el = e.target.closest('.stu'); if (!el) return;
@@ -1979,6 +2195,12 @@ $('#dropZone').addEventListener('click', () => pickFile(shareFile));
 ['dragleave', 'drop'].forEach(ev => $('#dropZone').addEventListener(ev, (e) => { e.preventDefault(); $('#dropZone').classList.remove('drag'); }));
 $('#dropZone').addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) shareFile(f); });
 $$('.view-tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+$('#statsRefreshBtn').addEventListener('click', () => loadStats());
+$$('.stats-range-btn').forEach(b => b.addEventListener('click', () => {
+  state.statsRange = b.dataset.range;
+  $$('.stats-range-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  loadStats();
+}));
 $('#upMoreBtn').addEventListener('click', () => { state.upExpanded = !state.upExpanded; renderUpcomingView(); });
 $('#upRefreshBtn').addEventListener('click', () => { loadSettings(); loadLessons(); });
 $('#calPrevM').addEventListener('click', () => shiftCalendarMonth(-1));
