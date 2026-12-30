@@ -1372,12 +1372,14 @@ function upResolveClassroom(l) {
   return { url: '', label: 'zoom' };
 }
 function upCourseName(l) {
-  const t = String(l.title || '').trim();
+  let t = String(l.title || '').trim();
+  const nm = String(l.student_name || '').trim();
+  if (nm && t.toLowerCase().endsWith('| ' + nm.toLowerCase())) t = t.slice(0, t.length - nm.length - 2).trim();
   if (l.source === 'amazingtalker') {
-    if (!t || t === l.student_name || t === 'AT' || t.startsWith('AT |')) return 'AmazingTalker';
+    if (!t || t === nm || t === 'AT' || t.startsWith('AT |')) return 'AmazingTalker';
     return t;
   }
-  if (l.source === 'withmate') return (t && t !== l.student_name) ? t : 'Withmate Edu';
+  if (l.source === 'withmate') return (t && t !== nm) ? t : 'Withmate Edu';
   return t || '수업';
 }
 function upcomingList() {
