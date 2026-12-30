@@ -291,6 +291,7 @@
   .lesson-student{font-size:13px;font-weight:600;color:var(--ink)}
   .lesson-badge{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2.5px 7px;border-radius:999px;border:1px solid rgba(184,151,88,.65);color:var(--gold-ink);background:#FBF8F0}
   .lesson-badge.is-wm{border-color:rgba(22,63,51,.3);color:var(--forest);background:var(--sage)}
+  .lesson-badge.is-trial{border-color:rgba(184,151,88,.85);color:var(--gold-ink);background:#FBF8F0}
   .lesson-avatar{width:46px;height:46px;border-radius:999px;background:var(--stone);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--forest);flex:none;align-self:center;margin-left:12px;overflow:hidden;white-space:nowrap}
   .cal-empty{padding:34px 16px 38px;text-align:center;color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:12px}
   .cal-empty svg{width:64px;height:64px;fill:none;stroke:#C5CAC5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -353,7 +354,10 @@
   .up-flag{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
   .up-flag.now{background:var(--forest);color:#F7F5F0}
   .up-flag.today{border:1px solid rgba(22,63,51,.3);background:var(--sage);color:var(--forest)}
-  .up-name{margin-top:4px;font-size:13px;font-weight:600;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .up-flag.trial{border:1px solid rgba(184,151,88,.75);background:#FBF8F0;color:var(--gold-ink);letter-spacing:.02em}
+  .up-name{margin-top:4px;display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:600;color:var(--forest)}
+  .up-name .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .up-name .up-flag{margin-left:0;flex:none}
   .up-course{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .up-right{flex:none;display:flex;align-items:center;gap:12px}
   .up-ava{width:42px;height:42px;border-radius:999px;background:#F5C9C6;color:#7E2E26;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1;flex:none;overflow:hidden;white-space:nowrap}
@@ -1234,6 +1238,8 @@ function lessonEditHtml(l) {
 function lessonCardHtml(l) {
   const done = l.status === 'completed';
   const src = calSrcLabel(l.source);
+  const nm = upDisplayName(l);
+  const tr = upTrialInfo(l);
   const start = new Date(l.start_at), end = new Date(l.end_at);
   const hasOv = !!l.meeting_url;
   const ovBtn = '<button type="button" class="les-linkbtn' + (hasOv ? ' has' : '') + '" data-les-edit="' + esc(l.id) + '" title="이 수업만 예외 링크 설정">' +
@@ -1247,11 +1253,11 @@ function lessonCardHtml(l) {
       '</div>' +
       '<div class="lesson-time">' + esc(fmtTime(start)) + ' – ' + esc(fmtTime(end)) + '</div>' +
       '<div class="lesson-meta">' +
-        '<span class="lesson-student">' + esc(l.student_name) + '</span>' +
-        '<span class="lesson-badge ' + src.cls + '">' + esc(src.label) + '</span>' + ovBtn +
+        '<span class="lesson-student">' + esc(nm) + '</span>' +
+        '<span class="lesson-badge ' + src.cls + '">' + esc(src.label) + '</span>' + (tr ? '<span class="lesson-badge is-trial">체험(' + esc(tr.minutes) + '분)</span>' : '') + ovBtn +
       '</div>' +
     '</div>' +
-    '<span class="lesson-avatar" aria-hidden="true">' + esc(initials(l.student_name)) + '</span>' +
+    '<span class="lesson-avatar" aria-hidden="true">' + esc(initials(nm)) + '</span>' +
   '</article>';
   return '<div class="lesson-wrap">' + card + (state.lesEditId === l.id ? lessonEditHtml(l) : '') + '</div>';
 }
@@ -1365,16 +1371,41 @@ function upNameMatch(lessonName, studentName) {
 }
 function upResolveClassroom(l) {
   if (l.meeting_url) return { url: l.meeting_url, label: String(l.meeting_label || detectLab(l.meeting_url)).toLowerCase() };
-  const stu = (state.students || []).find(x => x.meetingUrl && upNameMatch(l.student_name, x.name));
+  const stu = (state.students || []).find(x => x.meetingUrl && upNameMatch(upDisplayName(l), x.name));
   if (stu) return { url: stu.meetingUrl, label: String(stu.meetingLabel || detectLab(stu.meetingUrl)).toLowerCase() };
   const d = state.settings.defaultZoomUrl;
   if (d) return { url: d, label: 'zoom' };
   return { url: '', label: 'zoom' };
 }
+/* Trial(체험) lessons: calendar summary is `Withmate Edu | Trial | <이름>` (or `체험`).
+   The student's own name is the last part; the trial label stays in `title`. */
+function upIsTrialPart(s) {
+  const t = String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  return /^(trial|free trial|체험|체험 ?수업|體驗|体验)/.test(t);
+}
+function upTrialInfo(l) {
+  const parts = String(l.title || '').split('|').map(s => s.trim()).filter(Boolean);
+  let trial = false;
+  for (let i = 0; i < parts.length - 1; i++) { if (upIsTrialPart(parts[i])) { trial = true; break; } }
+  if (!trial && upIsTrialPart(String(l.student_name || '').split('|')[0])) trial = true;
+  if (!trial) return null;
+  const mins = Math.round((new Date(l.end_at).getTime() - new Date(l.start_at).getTime()) / 60000);
+  return { minutes: mins > 0 ? mins : 25 };
+}
+function upDisplayName(l) {
+  let nm = String(l.student_name || '').trim();
+  while (upIsTrialPart(nm.split('|')[0]) && nm.indexOf('|') > -1) nm = nm.slice(nm.indexOf('|') + 1).trim();
+  return nm;
+}
 function upCourseName(l) {
   let t = String(l.title || '').trim();
   const nm = String(l.student_name || '').trim();
   if (nm && t.toLowerCase().endsWith('| ' + nm.toLowerCase())) t = t.slice(0, t.length - nm.length - 2).trim();
+  const tr = upTrialInfo(l);
+  if (tr) {
+    const brand = t.split('|')[0].trim() || (l.source === 'amazingtalker' ? 'AmazingTalker' : (l.source === 'withmate' ? 'Withmate Edu' : ''));
+    return brand ? brand + ' · Trial' : '체험 수업 (Trial)';
+  }
   if (l.source === 'amazingtalker') {
     if (!t || t === nm || t === 'AT' || t.startsWith('AT |')) return 'AmazingTalker';
     return t;
@@ -1401,14 +1432,17 @@ function upcomingCardHtml(l) {
     ? '<a class="up-zoom" href="' + esc(res.url) + '" target="_blank" rel="noopener">' + esc(res.label === 'voov' ? 'VooV 입장' : 'Zoom 입장') + '</a>'
     : '<span class="up-zoom is-off">링크 없음</span>';
   const flag = isNow ? '<span class="up-flag now">진행 중</span>' : (isToday ? '<span class="up-flag today">오늘</span>' : '');
-  return '<article class="up-item' + (isNow ? ' is-now' : '') + '" data-lesson="' + esc(l.id) + '">' +
+  const tr = upTrialInfo(l);
+  const nm = upDisplayName(l);
+  const trialFlag = tr ? '<span class="up-flag trial" title="체험 수업 (Trial) · ' + esc(tr.minutes) + '분">체험(' + esc(tr.minutes) + '분)</span>' : '';
+  return '<article class="up-item' + (isNow ? ' is-now' : '') + (tr ? ' is-trial' : '') + '" data-lesson="' + esc(l.id) + '">' +
     '<div class="up-date' + (isToday ? ' is-today' : '') + '"><span class="m">' + esc(monthLabel) + '</span><span class="d">' + esc(k[2]) + '</span><span class="w">' + esc(wd) + '</span></div>' +
     '<div class="up-main">' +
       '<div class="up-time">' + esc(fmtTime(start) + ' - ' + fmtTime(end)) + ', <em>' + esc(res.label) + '</em>' + flag + '</div>' +
-      '<div class="up-name">' + esc(l.student_name) + '</div>' +
+      '<div class="up-name"><span class="nm">' + esc(nm) + '</span>' + trialFlag + '</div>' +
       '<div class="up-course">' + esc(upCourseName(l)) + '</div>' +
     '</div>' +
-    '<div class="up-right"><span class="up-ava" aria-hidden="true">' + esc(initials(l.student_name)) + '</span>' + action + '</div>' +
+    '<div class="up-right"><span class="up-ava" aria-hidden="true">' + esc(initials(nm)) + '</span>' + action + '</div>' +
   '</article>';
 }
 function renderUpcomingView() {
