@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Official site, 1:1 Korean classes, free consultation, free study PDFs, and social channels — all in one place.">
+<meta name="description" content="Official site, 1:1 Korean classes, ebooks, free guides and social channels — all in one place.">
 <link rel="canonical" href="https://withmatekorean.com/links/">
-<meta name="theme-color" content="#163F33">
+<meta name="theme-color" content="#16362C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WITHMATE KOREAN">
 <meta property="og:title" content="WITHMATE KOREAN · Official Links">
-<meta property="og:description" content="Official site · Book 1:1 classes · Free consultation · Free study PDFs inside">
+<meta property="og:description" content="Official site · 1:1 classes · ebooks · free guides">
 <meta property="og:url" content="https://withmatekorean.com/links/">
 <meta property="og:image" content="https://withmatekorean.com/links/logo.png">
 <meta name="twitter:card" content="summary">
@@ -26,286 +26,180 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F7F5F0;
+    --bg:#F7F5EE;
     --surface:#FFFFFF;
-    --forest:#163F33;
-    --forest-deep:#0E2B23;
-    --forest-hover:#0F3026;
-    --ink:#141816;
-    --muted:#5C6560;
-    --gold:#B89758;
-    --gold-soft:#D9C08D;
-    --line:rgba(20,24,22,.08);
-    --line-strong:rgba(22,63,51,.28);
-    --serif:'Pretendard Variable',Pretendard,'Noto Sans KR','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --forest:#16362C;
+    --forest-deep:#0F2A22;
+    --forest-hover:#1B4235;
+    --ink:#16201B;
+    --muted:#66726C;
+    --gold:#C5A25D;
+    --gold-soft:#DFC48F;
+    --line:rgba(22,54,44,.10);
     --sans:'Pretendard Variable',Pretendard,'Noto Sans KR','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;min-height:100vh;color:var(--ink);
-    font-family:var(--sans);font-size:16px;line-height:1.6;
+    font-family:var(--sans);font-size:16px;line-height:1.5;
     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-    background:
-      radial-gradient(90% 42% at 50% 0%, rgba(230,239,234,.9) 0%, rgba(230,239,234,0) 70%),
-      var(--bg);
+    background:var(--bg);
+    background-image:radial-gradient(90% 36% at 50% 0%, rgba(223,196,143,.16) 0%, rgba(223,196,143,0) 72%);
     background-repeat:no-repeat;
   }
   a{color:inherit;text-decoration:none}
   h1,p{margin:0}
-  ::selection{background:rgba(184,151,88,.28)}
+  ::selection{background:rgba(197,162,93,.3)}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   .icon{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-  .wrap{max-width:460px;margin:0 auto;padding:16px 20px 36px}
+  .wrap{max-width:420px;margin:0 auto;padding:16px 20px 30px}
 
-  /* top bar: language */
-  .topbar{display:flex;justify-content:flex-end;align-items:center;min-height:36px}
-  .lang{
-    display:inline-flex;align-items:center;gap:2px;padding:3px;
-    background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;
-  }
+  /* header: brand + language */
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px}
+  .brand{display:inline-flex;align-items:center;gap:8px;min-width:0}
+  .brand-mark{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid rgba(197,162,93,.55);object-fit:contain;padding:3px;flex:0 0 auto}
+  .brand-name{font-size:13.5px;font-weight:800;letter-spacing:.085em;line-height:1;color:var(--forest);white-space:nowrap}
+  .lang{display:inline-flex;align-items:center;gap:1px;padding:2px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;flex:0 0 auto}
   .lang button{
     appearance:none;border:0;background:transparent;cursor:pointer;
-    font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1;
-    color:var(--muted);padding:8px 12px;border-radius:999px;white-space:nowrap;
+    font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.01em;line-height:1;
+    color:var(--muted);padding:6px 7px;border-radius:999px;white-space:nowrap;
     transition:background-color .2s ease,color .2s ease;
   }
-  .lang button:hover{color:var(--ink)}
   .lang button[aria-pressed="true"]{background:var(--forest);color:#fff}
+  .tagline{margin-top:12px;font-size:13px;font-weight:400;line-height:1.5;color:var(--muted)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .tagline{word-break:keep-all}
 
-  /* profile */
-  .profile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 0 22px}
-  .avatar{
-    width:84px;height:84px;border-radius:50%;overflow:hidden;display:block;
-    background:var(--surface);border:1px solid var(--line);
-    box-shadow:0 0 0 1px rgba(184,151,88,.42), 0 16px 34px -20px rgba(22,63,51,.45);
-  }
-  .avatar img{width:100%;height:100%;object-fit:contain;display:block;padding:6px}
-  .brand{
-    margin-top:16px;
-    font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.05;letter-spacing:.055em;
-    text-transform:uppercase;color:var(--forest);
-  }
-  .handle{margin-top:8px;font-size:11.5px;font-weight:500;letter-spacing:.08em;color:var(--muted)}
-
-  /* main site card: deep forest + gold hairline */
-  .site-card{
+  /* hero: official site (top priority) */
+  .hero{
     position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
-    margin-top:12px;
-    background:var(--forest);color:#F7F5EE;border-radius:20px;padding:26px 26px 24px;
-    border:1px solid rgba(184,151,88,.5);
-    box-shadow:0 36px 64px -38px rgba(22,63,51,.62),0 2px 8px rgba(20,24,22,.05);
-    transition:background-color .2s ease,box-shadow .2s ease,transform .15s ease;
+    margin-top:14px;padding:20px 20px 18px;border-radius:22px;
+    background:radial-gradient(120% 110% at 100% 0%, #24503F 0%, #16362C 58%, #102A22 100%);
+    color:#F7F5EE;border:1px solid rgba(197,162,93,.5);
+    box-shadow:0 26px 44px -30px rgba(22,54,44,.72),0 2px 6px rgba(20,24,22,.05);
+    transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease;
   }
-  .site-card::before{
-    content:"";position:absolute;inset:7px;border:1px solid rgba(184,151,88,.26);border-radius:14px;pointer-events:none;
+  .hero:hover{box-shadow:0 30px 50px -30px rgba(22,54,44,.8)}
+  .hero:active{transform:scale(.992)}
+  .hero-kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;line-height:1.2;color:var(--gold-soft);
   }
-  .site-card:hover{background:var(--forest-hover);box-shadow:0 40px 70px -38px rgba(22,63,51,.7),0 2px 8px rgba(20,24,22,.05)}
-  .site-card:active{transform:scale(.992)}
-  .site-kicker{
-    font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);
-    display:inline-flex;align-items:center;gap:10px;
-  }
-  .site-kicker::before{content:"";width:22px;height:1px;background:rgba(217,192,141,.7);flex:0 0 auto}
-  .site-domain{
-    margin-top:10px;
-    font-family:var(--serif);font-weight:700;font-size:clamp(20px,7vw,34px);line-height:1.05;letter-spacing:-.02em;color:#F7F5F0;
+  .hero-kicker::before{content:"";width:16px;height:1px;background:rgba(223,196,143,.75);flex:0 0 auto}
+  .hero-domain{
+    margin-top:8px;font-size:clamp(23px,7.4vw,30px);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:#F7F5F0;
     white-space:nowrap;
   }
-  .site-desc{
-    margin-top:12px;max-width:320px;font-size:14.5px;line-height:1.68;color:rgba(247,245,238,.82);font-weight:400;
+  .hero-sub{margin-top:7px;font-size:13px;font-weight:400;line-height:1.5;color:rgba(247,245,238,.76)}
+  .hero-cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:15px;
+    background:linear-gradient(180deg,#E3CA97 0%,#C9A860 100%);color:#13271F;
+    border-radius:999px;padding:13px 18px;min-height:46px;
+    font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1;
+    transition:filter .2s ease;
   }
-  .site-cta{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    margin-top:20px;background:var(--gold-soft);color:var(--forest-deep);
-    border-radius:999px;padding:14px 24px;min-height:46px;
-    font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1;
-    transition:background-color .2s ease;
-  }
-  .site-cta .icon{width:15px;height:15px;stroke-width:1.8}
-  .site-card:hover .site-cta{background:#E6D0A3}
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .site-cta,html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .site-kicker{letter-spacing:.1em}
-
-  /* free diagnostic test card */
-  .diag-card{
-    display:flex;align-items:center;gap:14px;
-    margin-top:0;padding:16px 18px;
-    background:var(--surface);border:1px solid rgba(184,151,88,.5);border-radius:20px;
-    box-shadow:0 10px 26px -22px rgba(22,63,51,.45),0 2px 6px rgba(20,24,22,.04);
-    transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
-  }
-  .diag-card:hover{border-color:var(--gold);box-shadow:0 16px 30px -20px rgba(22,63,51,.4)}
-  .diag-card:active{transform:scale(.992)}
-  .diag-icon{
-    flex:0 0 auto;width:42px;height:42px;border-radius:50%;
-    display:inline-flex;align-items:center;justify-content:center;
-    background:linear-gradient(160deg,#F8F1E1,#EFE2C6);color:var(--forest);border:1px solid rgba(184,151,88,.35);
-  }
-  .diag-icon .icon{width:20px;height:20px;stroke-width:1.7}
-  .diag-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-align:left}
-  .diag-kicker{font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);line-height:1.2}
-  .diag-title{margin-top:4px;font-size:15px;font-weight:700;line-height:1.25;letter-spacing:.005em;color:var(--ink)}
-  .diag-desc{margin-top:3px;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted)}
-  .diag-arrow{flex:0 0 auto;width:18px;height:18px;color:#9BA39E;stroke-width:1.8;transition:color .2s ease,transform .2s ease}
-  .diag-card:hover .diag-arrow{color:var(--forest);transform:translateX(2px)}
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .diag-kicker{letter-spacing:.1em}
+  .hero:hover .hero-cta{filter:brightness(1.04)}
+  .hero-cta .icon{width:15px;height:15px;stroke-width:1.9}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .hero-kicker,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .hero-cta{letter-spacing:.08em}
 
   /* section label */
-  .section-label{
-    display:flex;align-items:center;gap:12px;margin:24px 2px 12px;
-    font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  .label{
+    display:flex;align-items:center;gap:9px;margin:20px 2px 8px;
+    font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.2;color:var(--muted);
   }
-  .section-label::after{content:"";height:1px;flex:1 1 auto;background:var(--line)}
-  .section-label::before{content:"";width:22px;height:1px;background:rgba(184,151,88,.6);flex:0 0 auto}
+  .label::after{content:"";height:1px;flex:1 1 auto;background:var(--line)}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .label{letter-spacing:.12em}
 
-  /* social buttons */
-  .social{display:flex;flex-direction:column;gap:10px}
-  .sns{
-    display:flex;align-items:center;gap:14px;min-height:68px;padding:13px 16px 13px 13px;
-    background:var(--surface);border:1px solid var(--line);border-radius:16px;
-    box-shadow:0 3px 10px rgba(22,63,51,.04);
-    transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease,background-color .2s ease;
+  /* ebooks: one slim list group */
+  .list{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 10px 24px -22px rgba(22,54,44,.4);
   }
-  .sns:hover{border-color:rgba(184,151,88,.7);box-shadow:0 10px 24px -14px rgba(22,63,51,.28)}
-  .sns:active{transform:scale(.992)}
-  .sns-icon{
-    flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-    background:#EDF2EE;color:var(--forest);border:1px solid rgba(20,24,22,.05);
+  .row{
+    display:flex;align-items:center;gap:10px;padding:12px 13px 12px 15px;
+    transition:background-color .2s ease;
   }
-  .sns-icon .icon{width:19px;height:19px;stroke-width:1.6}
-  .sns-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-align:left}
-  .sns-name{font-size:15px;font-weight:600;line-height:1.25;letter-spacing:.005em;color:var(--ink)}
-  .sns-handle{margin-top:2px;font-size:12.5px;font-weight:400;line-height:1.3;color:var(--muted);letter-spacing:.01em}
-  .sns-arrow{flex:0 0 auto;width:18px;height:18px;color:#9BA39E;stroke-width:1.8;transition:color .2s ease,transform .2s ease}
-  .sns:hover .sns-arrow{color:var(--forest);transform:translateX(2px)}
+  .row + .row{border-top:1px solid var(--line)}
+  .row:hover{background:#FBFAF5}
+  .row:active{background:#F4F1E7}
+  .row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-align:left}
+  .row-title{font-size:14.5px;font-weight:700;line-height:1.3;letter-spacing:-.005em;color:var(--ink);overflow-wrap:anywhere}
+  .row-sub{margin-top:2px;font-size:11.5px;font-weight:400;line-height:1.35;color:var(--muted)}
+  .row-end{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px}
+  .price{
+    display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+    padding:5px 9px;border-radius:8px;background:rgba(197,162,93,.14);border:1px solid rgba(197,162,93,.5);
+    font-size:12px;font-weight:800;line-height:1.1;letter-spacing:-.01em;color:var(--forest);white-space:nowrap;
+  }
+  .row-arrow{width:15px;height:15px;color:#9AA69F;stroke-width:1.9;flex:0 0 auto;transition:color .2s ease,transform .2s ease}
+  .row:hover .row-arrow{color:var(--forest);transform:translateX(2px)}
 
-  /* WITHMATE KOREA concierge card — sister service, visually distinct from KOREAN (charcoal + champagne gold) */
-  .korea-divider{display:flex;align-items:center;gap:12px;margin:22px 4px 12px}
-  .korea-divider::before,.korea-divider::after{
-    content:"";height:1px;flex:1 1 auto;min-width:0;
-    background:linear-gradient(90deg,rgba(201,169,110,0),rgba(201,169,110,.55));
+  /* slim diagnostic row */
+  .diag{
+    display:flex;align-items:center;gap:11px;margin-top:10px;padding:11px 13px 11px 15px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 8px 20px -20px rgba(22,54,44,.4);
+    transition:border-color .2s ease,background-color .2s ease,transform .15s ease;
   }
-  .korea-divider::after{transform:scaleX(-1)}
-  .korea-divider i{
-    display:block;flex:0 0 auto;width:6px;height:6px;transform:rotate(45deg);
-    border:1px solid rgba(201,169,110,.9);background:rgba(201,169,110,.2);
-  }
-  .korea-card{
-    position:relative;display:block;overflow:hidden;
-    padding:13px 16px 14px;border-radius:16px;
-    background:linear-gradient(155deg,#1A212C 0%,#0F141C 100%);
-    border:1px solid rgba(201,169,110,.45);color:#F4EFE4;
-    box-shadow:0 16px 32px -24px rgba(11,13,16,.7),0 2px 6px rgba(20,24,22,.05);
-    transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
-  }
-  .korea-card::before{
-    content:"";position:absolute;inset:4px;border:1px solid rgba(201,169,110,.16);border-radius:12px;pointer-events:none;
-  }
-  .korea-card:hover{border-color:rgba(201,169,110,.82);box-shadow:0 20px 36px -22px rgba(11,13,16,.78),0 2px 6px rgba(20,24,22,.05)}
-  .korea-card:active{transform:scale(.992)}
-  .korea-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .korea-kicker{
-    display:inline-flex;align-items:center;gap:8px;min-width:0;
-    font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;color:#D8BE8A;
-  }
-  .korea-kicker::before{
-    content:"";flex:0 0 auto;width:5px;height:5px;transform:rotate(45deg);
-    border:1px solid #C9A96E;background:rgba(201,169,110,.25);
-  }
-  .korea-linkgo{
-    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;
-    font-size:9.5px;font-weight:500;letter-spacing:.03em;line-height:1;color:rgba(244,239,228,.55);
-  }
-  .korea-linkgo .icon{width:12px;height:12px;stroke-width:1.9;color:#D8BE8A;transition:transform .2s ease}
-  .korea-card:hover .korea-linkgo .icon{transform:translate(1.5px,-1.5px)}
-  .korea-title{margin-top:6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;line-height:1.25}
-  .korea-name{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#D8BE8A}
-  .korea-dot{font-size:12px;font-weight:500;color:rgba(216,190,138,.55)}
-  .korea-role{font-size:15px;font-weight:700;letter-spacing:.01em;color:#F7F3EA}
-  .korea-desc{margin-top:4px;font-size:11.5px;font-weight:400;line-height:1.5;letter-spacing:.01em;color:rgba(244,239,228,.68)}
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .korea-kicker{letter-spacing:.1em}
-  html[lang="vi"] .korea-kicker{letter-spacing:0;gap:7px}
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .korea-desc{word-break:keep-all;overflow-wrap:anywhere}
+  .diag:hover{border-color:rgba(197,162,93,.7);background:#FBFAF5}
+  .diag:active{transform:scale(.992)}
+  .diag-ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(197,162,93,.16);color:var(--forest);border:1px solid rgba(197,162,93,.4)}
+  .diag-ico .icon{width:15px;height:15px;stroke-width:1.8}
+  .diag-title{flex:1 1 auto;min-width:0;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink);text-align:left}
+  .diag-arrow{flex:0 0 auto;width:15px;height:15px;color:#9AA69F;stroke-width:1.9;transition:color .2s ease,transform .2s ease}
+  .diag:hover .diag-arrow{color:var(--forest);transform:translateX(2px)}
 
-  footer{margin-top:18px;text-align:center;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8A928D}
+  /* SNS chips */
+  .chips{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+  .chip{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--surface);border:1px solid var(--line);color:var(--forest);
+    box-shadow:0 4px 10px -8px rgba(22,54,44,.4);
+    transition:border-color .2s ease,color .2s ease,transform .15s ease;
+  }
+  .chip:hover{border-color:rgba(197,162,93,.75)}
+  .chip:active{transform:scale(.95)}
+  .chip .icon{width:18px;height:18px;stroke-width:1.6}
 
+  /* WITHMATE KOREA — slim sister-brand row */
+  .korea{
+    display:flex;align-items:center;gap:10px;margin-top:16px;padding:11px 13px 11px 15px;
+    background:#F1ECE0;border:1px solid rgba(197,162,93,.42);border-radius:14px;
+    transition:border-color .2s ease,background-color .2s ease,transform .15s ease;
+  }
+  .korea:hover{border-color:rgba(197,162,93,.85);background:#F4F0E6}
+  .korea:active{transform:scale(.992)}
+  .korea-l{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-align:left}
+  .korea-name{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.14em;line-height:1.2;color:#8A6A2C;text-transform:uppercase}
+  .korea-name::before{content:"";flex:0 0 auto;width:5px;height:5px;transform:rotate(45deg);background:var(--gold);border-radius:1px}
+  .korea-role{font-weight:600;letter-spacing:.06em;color:#74633F}
+  .korea-role::before{content:"·";margin-right:4px;color:var(--gold)}
+  .korea-desc{margin-top:3px;font-size:11.5px;font-weight:500;line-height:1.35;color:#4A544E}
+  .korea-arrow{flex:0 0 auto;width:15px;height:15px;color:#8A6A2C;stroke-width:1.9}
+
+  footer{margin-top:18px;text-align:center;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8F9993}
+
+  @media (max-width:374px){
+    .brand-name{font-size:12px;letter-spacing:.04em}
+    .lang button{padding:6px 5px;font-size:10px}
+  }
   @media (max-width:359px){
     .wrap{padding-left:14px;padding-right:14px}
-    .brand{font-size:26px}
-    .site-card{padding:24px 20px 20px}
-    .sns{padding:12px 13px 12px 11px;gap:11px}
-    .korea-card{padding:13px 14px 14px}
-    .korea-top{gap:8px}
-    .korea-kicker{font-size:9px;letter-spacing:.1em;gap:7px}
-    .korea-linkgo{font-size:9px;letter-spacing:.01em;gap:3px}
-    html[lang="vi"] .korea-kicker{letter-spacing:0;gap:6px}
+    .brand-name{font-size:11.5px;letter-spacing:.03em}
+    .lang button{padding:6px 4px;font-size:9.5px}
+    .hero{padding:18px 17px 16px}
+    .chips{gap:5px}
+    .chip{width:42px;height:42px}
+    .row{padding-left:13px;padding-right:11px}
   }
   @media (min-width:640px){
-    .wrap{padding-top:20px}
+    .wrap{padding-top:26px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
-  }
-  /* $7 digital pack card — K-Pop Fan Korean 50 (deep forest #183B32 + gold #C9A255) */
-  .pack-card{
-    position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
-    margin-top:12px;padding:22px 24px 22px;border-radius:20px;
-    background:radial-gradient(360px 180px at 100% 0%,rgba(201,162,85,.24) 0%,rgba(201,162,85,0) 70%),linear-gradient(145deg,#1B4136 0%,#183B32 52%,#102B23 100%);
-    border:1px solid rgba(201,162,85,.62);color:#F7F5EE;
-    box-shadow:0 22px 44px -26px rgba(24,59,50,.62),0 4px 10px rgba(20,24,22,.05);
-    transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
-  }
-  .pack-card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,85,.2);border-radius:14px;pointer-events:none}
-  .pack-card:hover{border-color:rgba(201,162,85,.9);box-shadow:0 26px 50px -24px rgba(24,59,50,.72)}
-  .pack-card:active{transform:scale(.992)}
-  .pack-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-  .pack-badge{
-    display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;
-    background:rgba(201,162,85,.18);border:1px solid rgba(201,162,85,.6);
-    font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;color:#E4C98F;
-  }
-  .pack-badge::before{content:"";flex:0 0 auto;width:5px;height:5px;transform:rotate(45deg);border:1px solid #C9A255;background:rgba(201,162,85,.3)}
-  .pack-go{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;font-size:9.5px;font-weight:500;letter-spacing:.03em;line-height:1;color:rgba(244,239,228,.58)}
-  .pack-go .icon{width:12px;height:12px;stroke-width:1.9;color:#D8BE8A;transition:transform .2s ease}
-  .pack-card:hover .pack-go .icon{transform:translate(1.5px,-1.5px)}
-  .pack-title{margin-top:12px;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.015em;color:#F7F5EE}
-  .pack-sub{margin-top:6px;font-size:12.5px;font-weight:400;line-height:1.55;color:rgba(244,239,228,.76)}
-  .pack-prices{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-  .pack-price{display:inline-flex;align-items:center;padding:5px 9px;border-radius:8px;background:rgba(247,245,238,.07);border:1px solid rgba(201,162,85,.42);font-size:10.5px;font-weight:700;line-height:1.2;color:#F1E4C4;white-space:nowrap}
-  .pack-price.is-bundle{background:rgba(201,162,85,.2);border-color:rgba(201,162,85,.72);color:#EBD3A0}
-  .pack-cta{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;
-    background:#C9A255;color:#12261F;border-radius:999px;padding:12px 20px;min-height:42px;
-    font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;
-    transition:background-color .2s ease;
-  }
-  .pack-cta .icon{width:14px;height:14px;stroke-width:2}
-  .pack-card:hover .pack-cta{background:#D8B369}
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .pack-badge,
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .pack-cta{letter-spacing:.05em}
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .pack-go{letter-spacing:.01em}
-  @media (max-width:359px){
-    .pack-card{padding:18px 16px 18px}
-    .pack-title{font-size:20px}
-  }
-
-  /* 2026-12-30 NEW direct-sale ebooks (Payhip) — 2 flagship titles */
-  .pack-card.ebook{margin-top:10px}
-  .pack-card.ebook + .pack-card.ebook{margin-top:10px}
-  .pack-card.ebook .pack-title{font-size:21px}
-  .ebook-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:13px}
-  .ebook-now{font-family:var(--serif);font-size:27px;font-weight:800;line-height:1;letter-spacing:-.01em;color:#F7F5EE}
-  .ebook-was{font-size:13px;font-weight:500;color:rgba(244,239,228,.52);text-decoration:line-through}
-  .ebook-note{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:rgba(201,162,85,.16);border:1px solid rgba(201,162,85,.42);font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;color:#E4C98F;white-space:nowrap}
-  .pack-card.ebook .pack-cta{width:100%;justify-content:center;margin-top:13px;min-height:46px;font-size:12px}
-  .pack-card.is-adv{border-color:rgba(201,162,85,.82)}
-  .pack-card.is-adv .pack-badge{background:#C9A255;border-color:#C9A255;color:#12261F}
-  .pack-card.is-adv .pack-badge::before{border-color:#12261F;background:rgba(18,38,31,.25)}
-  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .ebook-note{letter-spacing:.05em}
-  @media (max-width:359px){
-    .pack-card.ebook .pack-title{font-size:19px}
-    .ebook-now{font-size:24px}
   }
 </style>
 <script src="/analytics.js?v=1" defer></script>
@@ -313,188 +207,115 @@
 <body>
 <div class="wrap">
 
-  <div class="topbar">
-    <div class="lang" role="group" aria-label="Language / 語言 / 언어 / Ngôn ngữ">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="zh" aria-pressed="false">繁體</button>
-      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+  <header>
+    <div class="head-row">
+      <a class="brand" href="https://withmatekorean.com/" target="_blank" rel="noopener" aria-label="WITHMATE KOREAN">
+        <img class="brand-mark" src="./logo.png" alt="" width="30" height="30">
+        <span class="brand-name" translate="no">WITHMATE KOREAN</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language / 語言 / 언어 / Ngôn ngữ">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">繁體</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
     </div>
-  </div>
-
-  <header class="profile">
-    <a class="avatar" href="https://withmatekorean.com/" target="_blank" rel="noopener" aria-label="withmatekorean.com">
-      <img src="./logo.png" alt="WITHMATE KOREAN logo" width="84" height="84">
-    </a>
-    <h1 class="brand">WITHMATE KOREAN</h1>
-    <p class="handle">@withmate__korean</p>
+    <p class="tagline" data-i18n="tagline">1:1 Korean lessons, ebooks &amp; free guides — in one place.</p>
   </header>
 
   <main>
-    <!-- 2026-12-30 NEW DIRECT-SALE EBOOKS — 2 flagship titles (Payhip) -->
-    <a class="pack-card ebook" id="ebook-starter" href="https://payhip.com/b/87mFd" target="_blank" rel="noopener"
-       data-i18n-aria="eb1Aria" aria-label="All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (was $12.99) on Payhip">
-      <span class="pack-top">
-        <span class="pack-badge" data-i18n="eb1Badge">NEW EBOOK · EN + 繁體中文 2 BOOKS</span>
-        <span class="pack-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
-      </span>
-      <span class="pack-title" data-i18n="eb1Title">All-in-One Natural Korean Starter Pack</span>
-      <span class="pack-sub" data-i18n="eb1Sub">English + 繁體中文 2-book bundle · 120 pages · 180+ essentials · from absolute basics to TOPIK 3</span>
-      <span class="ebook-price">
-        <span class="ebook-now">$7.99</span>
-        <s class="ebook-was">$12.99</s>
-        <span class="ebook-note" data-i18n="eb1Note">Launch price</span>
-      </span>
-      <span class="pack-cta"><span data-i18n="eb1Cta">Get it — $7.99</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-    </a>
-
-    <a class="pack-card ebook is-adv" id="ebook-advanced" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener"
-       data-i18n-aria="eb2Aria" aria-label="Advanced Korean: News &amp; Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (was $29.99) on Payhip">
-      <span class="pack-top">
-        <span class="pack-badge" data-i18n="eb2Badge">TOPIK 5+ ONLY</span>
-        <span class="pack-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
-      </span>
-      <span class="pack-title" data-i18n="eb2Title">Advanced Korean: News &amp; Translation Pack</span>
-      <span class="pack-sub" data-i18n="eb2Sub">7 real news &amp; editorial units · 47 pages · 70 core words · 28 translation drills with model answers</span>
-      <span class="ebook-price">
-        <span class="ebook-now">$19.99</span>
-        <s class="ebook-was">$29.99</s>
-        <span class="ebook-note" data-i18n="eb2Note">Launch price</span>
-      </span>
-      <span class="pack-cta"><span data-i18n="eb2Cta">Get it — $19.99</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-    </a>
-
-    <!-- 1st PRIORITY: FREE DIAGNOSTIC TEST -->
-    <a class="diag-card" id="diag-card" href="https://withmatekorean.com/test/?lang=en"
-       data-i18n-aria="diagAria" aria-label="Free Korean learning diagnostic — withmatekorean.com/test/">
-      <span class="diag-icon" aria-hidden="true">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 14l2 2l4 -4"/></svg>
-      </span>
-      <span class="diag-text">
-        <span class="diag-kicker" data-i18n="diagKicker">FREE DIAGNOSTIC</span>
-        <span class="diag-title" data-i18n="diagTitle">Free Learning Diagnostic</span>
-        <span class="diag-desc" data-i18n="diagDesc">10-question learning-type test · quick level check · free result card</span>
-      </span>
-      <svg class="icon diag-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-    </a>
-
-    <!-- MAIN CARD: official site -->
-    <a class="site-card" id="site-card" href="https://withmatekorean.com/" target="_blank" rel="noopener"
+    <!-- #1 PRIORITY: official site -->
+    <a class="hero" id="site-card" href="https://withmatekorean.com/" target="_blank" rel="noopener"
        data-i18n-aria="siteAria" aria-label="Visit the official WITHMATE KOREAN site — withmatekorean.com">
-      <span class="site-kicker" data-i18n="siteKicker">OFFICIAL SITE</span>
-      <span class="site-domain">withmatekorean.com</span>
-      <span class="site-desc" data-i18n="siteDesc">Book 1:1 classes · Free consultation · Free study PDFs inside</span>
-      <span class="site-cta">
+      <span class="hero-kicker" data-i18n="siteKicker">OFFICIAL SITE</span>
+      <span class="hero-domain">withmatekorean.com</span>
+      <span class="hero-sub" data-i18n="siteSub">1:1 Classes · /shop/ · Free Guides</span>
+      <span class="hero-cta">
         <span data-i18n="siteCta">Visit Official Site</span>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </span>
     </a>
 
-    <!-- $7 DIGITAL PACK: K-Pop Fan Korean 50 (English Edition / 繁體中文版 / Bundle, Payhip) -->
-    <a class="pack-card" id="pack-card" href="https://payhip.com/b/oO5we" target="_blank" rel="noopener"
-       data-i18n-aria="packAria" aria-label="K-Pop Fan Korean 50 on Payhip — English Edition $7, 繁體中文版 $7, or English + 繁體中文 Bundle $10 (PDF + 5 MP3s)">
-      <span class="pack-top">
-        <span class="pack-badge" data-i18n="packBadge">ENGLISH / 繁體中文版 · FROM $7</span>
-        <span class="pack-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+    <!-- EBOOKS: one slim list group -->
+    <p class="label" data-i18n="ebooksLabel">EBOOKS</p>
+    <div class="list">
+      <a class="row" id="pack-card" href="https://payhip.com/b/oO5we" target="_blank" rel="noopener"
+         data-i18n-aria="kpopAria" aria-label="K-Pop Fan Korean 50 on Payhip — English Edition $7, 繁體中文版 $7, or bundle $10">
+        <span class="row-main">
+          <span class="row-title" data-i18n="kpopTitle">K-Pop Fan Korean 50</span>
+          <span class="row-sub" data-i18n="kpopSub">50 K-pop expressions · EN / 繁中</span>
+        </span>
+        <span class="row-end">
+          <span class="price">$7</span>
+          <svg class="icon row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="row" id="ebook-starter" href="https://payhip.com/b/87mFd" target="_blank" rel="noopener"
+         data-i18n-aria="starterAria" aria-label="All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (was $12.99) on Payhip">
+        <span class="row-main">
+          <span class="row-title" data-i18n="starterTitle">Natural Korean Starter Pack</span>
+          <span class="row-sub" data-i18n="starterSub">All-in-One · 120 pages · EN / 繁中</span>
+        </span>
+        <span class="row-end">
+          <span class="price">$7.99</span>
+          <svg class="icon row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="row" id="ebook-advanced" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener"
+         data-i18n-aria="advAria" aria-label="Advanced Korean: News &amp; Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (was $29.99) on Payhip">
+        <span class="row-main">
+          <span class="row-title" data-i18n="advTitle">News &amp; Translation Pack</span>
+          <span class="row-sub" data-i18n="advSub">Advanced Korean · TOPIK 5+ · EN / 繁中</span>
+        </span>
+        <span class="row-end">
+          <span class="price">$19.99</span>
+          <svg class="icon row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- secondary: free level diagnostic -->
+    <a class="diag" id="diag-card" href="https://withmatekorean.com/test/?lang=en"
+       data-i18n-aria="diagAria" aria-label="Free Korean learning diagnostic — withmatekorean.com/test/">
+      <span class="diag-ico" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 14l2 2l4 -4"/></svg>
       </span>
-      <span class="pack-title" data-i18n="packTitle">K-Pop Fan Korean 50</span>
-      <span class="pack-sub" data-i18n="packSub">PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies &amp; concerts. Choose English Edition or 繁體中文版 at checkout.</span>
-      <span class="pack-prices">
-        <span class="pack-price" data-i18n="packOptEn">English Edition · $7</span>
-        <span class="pack-price" data-i18n="packOptZh">繁體中文版 · $7</span>
-        <span class="pack-price is-bundle" data-i18n="packOptBundle">English + 繁體中文 Bundle · $10</span>
-      </span>
-      <span class="pack-cta"><span data-i18n="packCta">Choose your edition — from $7</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      <span class="diag-title" data-i18n="diagTitle">Free Level Diagnostic</span>
+      <svg class="icon diag-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
     </a>
 
-    <!-- 5 SNS CHANNELS -->
-    <p class="section-label" data-i18n="followLabel">FOLLOW</p>
-    <nav class="social" aria-label="Social channels / 社群平台 / SNS" data-i18n-aria="socialAria">
-      <a class="sns" href="https://line.me/R/ti/p/@601ywdof" target="_blank" rel="noopener"
-         aria-label="LINE · @601ywdof">
-        <span class="sns-icon" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3c5.5 0 10 3.4 10 7.7s-4.5 7.7 -10 7.7c-.9 0 -1.8 -.1 -2.6 -.2L5 21l.8 -3.8C3.5 15.7 2 13.3 2 10.7 2 6.4 6.5 3 12 3z"/><path d="M8 10.5v.01"/><path d="M12 10.5v.01"/><path d="M16 10.5v.01"/></svg>
-        </span>
-        <span class="sns-text">
-          <span class="sns-name" translate="no">LINE</span>
-          <span class="sns-handle" translate="no">@601ywdof</span>
-        </span>
-        <svg class="icon sns-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    <!-- social chips -->
+    <nav class="chips" aria-label="Social channels" data-i18n-aria="socialAria">
+      <a class="chip" href="https://line.me/R/ti/p/@601ywdof" target="_blank" rel="noopener" aria-label="LINE · @601ywdof">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.5 0 10 3.4 10 7.7s-4.5 7.7 -10 7.7c-.9 0 -1.8 -.1 -2.6 -.2L5 21l.8 -3.8C3.5 15.7 2 13.3 2 10.7 2 6.4 6.5 3 12 3z"/><path d="M8 10.5v.01"/><path d="M12 10.5v.01"/><path d="M16 10.5v.01"/></svg>
       </a>
-
-      <a class="sns" href="https://www.instagram.com/withmate__korean/" target="_blank" rel="noopener"
-         aria-label="Instagram · @withmate__korean">
-        <span class="sns-icon" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></svg>
-        </span>
-        <span class="sns-text">
-          <span class="sns-name">Instagram</span>
-          <span class="sns-handle">@withmate__korean</span>
-        </span>
-        <svg class="icon sns-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <a class="chip" href="https://www.instagram.com/withmate__korean/" target="_blank" rel="noopener" aria-label="Instagram · @withmate__korean">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></svg>
       </a>
-
-      <a class="sns" href="https://www.tiktok.com/@withmate_korean" target="_blank" rel="noopener"
-         aria-label="TikTok · @withmate_korean">
-        <span class="sns-icon" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917"/></svg>
-        </span>
-        <span class="sns-text">
-          <span class="sns-name">TikTok</span>
-          <span class="sns-handle">@withmate_korean</span>
-        </span>
-        <svg class="icon sns-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <a class="chip" href="https://www.tiktok.com/@withmate_korean" target="_blank" rel="noopener" aria-label="TikTok · @withmate_korean">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917"/></svg>
       </a>
-
-      <a class="sns" href="https://www.threads.com/@withmate__korean" target="_blank" rel="noopener"
-         aria-label="Threads · @withmate__korean">
-        <span class="sns-icon" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M19 7.5c-1.333 -3 -3.667 -4.5 -7 -4.5c-5 0 -8 2.5 -8 9s3.5 9 8 9s7 -3 7 -5s-1 -5 -7 -5c-2.5 0 -3 1.25 -3 2.5c0 1.5 1 2.5 2.5 2.5c2.5 0 3.5 -1.5 3.5 -5s-2 -4 -3 -4s-1.833 .333 -2.5 1"/></svg>
-        </span>
-        <span class="sns-text">
-          <span class="sns-name">Threads</span>
-          <span class="sns-handle">@withmate__korean</span>
-        </span>
-        <svg class="icon sns-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <a class="chip" href="https://www.threads.com/@withmate__korean" target="_blank" rel="noopener" aria-label="Threads · @withmate__korean">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7.5c-1.333 -3 -3.667 -4.5 -7 -4.5c-5 0 -8 2.5 -8 9s3.5 9 8 9s7 -3 7 -5s-1 -5 -7 -5c-2.5 0 -3 1.25 -3 2.5c0 1.5 1 2.5 2.5 2.5c2.5 0 3.5 -1.5 3.5 -5s-2 -4 -3 -4s-1.833 .333 -2.5 1"/></svg>
       </a>
-
-      <a class="sns" href="https://www.facebook.com/profile.php?id=61595311811297" target="_blank" rel="noopener"
-         aria-label="Facebook · Withmate Korean">
-        <span class="sns-icon" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/></svg>
-        </span>
-        <span class="sns-text">
-          <span class="sns-name">Facebook</span>
-          <span class="sns-handle">Withmate Korean</span>
-        </span>
-        <svg class="icon sns-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <a class="chip" href="https://www.facebook.com/profile.php?id=61595311811297" target="_blank" rel="noopener" aria-label="Facebook · Withmate Korean">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/></svg>
       </a>
-
-      <a class="sns" href="https://www.youtube.com/@withmatekorean" target="_blank" rel="noopener"
-         aria-label="YouTube · @withmatekorean">
-        <span class="sns-icon" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"/><path d="M10 9l5 3l-5 3z"/></svg>
-        </span>
-        <span class="sns-text">
-          <span class="sns-name">YouTube</span>
-          <span class="sns-handle">@withmatekorean</span>
-        </span>
-        <svg class="icon sns-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <a class="chip" href="https://www.youtube.com/@withmatekorean" target="_blank" rel="noopener" aria-label="YouTube · @withmatekorean">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"/><path d="M10 9l5 3l-5 3z"/></svg>
       </a>
     </nav>
 
-    <!-- WITHMATE KOREA — sister concierge service (separate brand from WITHMATE KOREAN) -->
-    <div class="korea-divider" aria-hidden="true"><i></i></div>
-    <a class="korea-card" id="korea-card" href="https://withmatekorea.com/?lang=en&utm_source=withmatekorean" target="_blank" rel="noopener"
+    <!-- sister brand: WITHMATE KOREA -->
+    <a class="korea" id="korea-card" href="https://withmatekorea.com/?lang=en&utm_source=withmatekorean" target="_blank" rel="noopener"
        data-i18n-aria="koreaAria" aria-label="WITHMATE KOREA — concierge help in Korea · withmatekorea.com">
-      <span class="korea-top">
-        <span class="korea-kicker" data-i18n="koreaKicker">NEED HELP IN KOREA?</span>
-        <span class="korea-linkgo" aria-hidden="true">withmatekorea.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      <span class="korea-l">
+        <span class="korea-name" translate="no">WITHMATE KOREA <span class="korea-role" data-i18n="koreaRole">Concierge</span></span>
+        <span class="korea-desc" data-i18n="koreaDesc">Lost items · Bookings · Hospital · Delivery</span>
       </span>
-      <span class="korea-title">
-        <span class="korea-name">WITHMATE KOREA</span> <span class="korea-dot" aria-hidden="true">·</span> <span class="korea-role" data-i18n="koreaRole">Concierge</span>
-      </span>
-      <span class="korea-desc" data-i18n="koreaDesc">Lost items · Bookings · Hospital · Delivery</span>
+      <svg class="icon korea-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
     </a>
   </main>
 
@@ -507,174 +328,121 @@
     en: {
       htmlLang: "en",
       pageTitle: "WITHMATE KOREAN · Official Links",
-      pageDesc: "Official site, 1:1 Korean classes, free consultation, free study PDFs, and social channels — all in one place.",
+      pageDesc: "Official site, 1:1 Korean classes, ebooks, free guides and social channels — all in one place.",
+      tagline: "1:1 Korean lessons, ebooks & free guides — in one place.",
       siteKicker: "OFFICIAL SITE",
-      siteDesc: "Book 1:1 classes · Free consultation · Free study PDFs inside",
+      siteSub: "1:1 Classes · /shop/ · Free Guides",
       siteCta: "Visit Official Site",
       siteAria: "Visit the official WITHMATE KOREAN site — withmatekorean.com",
-      followLabel: "FOLLOW",
-      socialAria: "Social channels",
-      koreaAria: "WITHMATE KOREA — concierge help in Korea · withmatekorea.com",
-      koreaKicker: "NEED HELP IN KOREA?",
-      koreaRole: "Concierge",
-      koreaDesc: "Lost items · Bookings · Hospital · Delivery",
-      koreaHref: "https://withmatekorea.com/?lang=en&utm_source=withmatekorean",
       siteHref: "https://withmatekorean.com/",
-      diagKicker: "FREE DIAGNOSTIC",
-      diagTitle: "Free Learning Diagnostic",
-      diagDesc: "10-question learning-type test · quick level check · free result card",
+      ebooksLabel: "EBOOKS",
+      kpopTitle: "K-Pop Fan Korean 50",
+      kpopSub: "50 K-pop expressions · EN / 繁中",
+      kpopAria: "K-Pop Fan Korean 50 on Payhip — English Edition $7, 繁體中文版 $7, or English + 繁體中文 bundle $10 (PDF + 5 MP3s)",
+      starterTitle: "Natural Korean Starter Pack",
+      starterSub: "All-in-One · 120 pages · EN / 繁中",
+      starterAria: "All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (was $12.99) on Payhip",
+      advTitle: "News & Translation Pack",
+      advSub: "Advanced Korean · TOPIK 5+ · EN / 繁中",
+      advAria: "Advanced Korean: News & Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (was $29.99) on Payhip",
+      diagTitle: "Free Level Diagnostic",
       diagAria: "Free Korean learning diagnostic — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=en",
-      packBadge: "ENGLISH / 繁體中文版 · FROM $7",
-      packTitle: "K-Pop Fan Korean 50",
-      packSub: "PDF + 5 MP3s — 50 expressions for fancalls, fansigns, Bubble replies & concerts. Choose English Edition or 繁體中文版 at checkout.",
-      packOptEn: "English Edition · $7",
-      packOptZh: "繁體中文版 · $7",
-      packOptBundle: "English + 繁體中文 Bundle · $10",
-      packCta: "Choose your edition — from $7",
-      packAria: "K-Pop Fan Korean 50 on Payhip — English Edition $7, 繁體中文版 $7, or English + 繁體中文 Bundle $10 (PDF + 5 MP3s)",
-      eb1Badge: "NEW EBOOK · EN + 繁體中文 2 BOOKS",
-      eb1Title: "All-in-One Natural Korean Starter Pack",
-      eb1Sub: "English + 繁體中文 2-book bundle · 120 pages · 180+ essentials · from absolute basics to TOPIK 3",
-      eb1Note: "Launch price",
-      eb1Cta: "Get it — $7.99",
-      eb1Aria: "All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (was $12.99) on Payhip",
-      eb2Badge: "TOPIK 5+ ONLY",
-      eb2Title: "Advanced Korean: News & Translation Pack",
-      eb2Sub: "7 real news & editorial units · 47 pages · 70 core words · 28 translation drills with model answers",
-      eb2Note: "Launch price",
-      eb2Cta: "Get it — $19.99",
-      eb2Aria: "Advanced Korean: News & Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (was $29.99) on Payhip"
+      socialAria: "Social channels",
+      koreaRole: "Concierge",
+      koreaDesc: "Lost items · Bookings · Hospital · Delivery",
+      koreaAria: "WITHMATE KOREA — concierge help in Korea · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=en&utm_source=withmatekorean"
     },
     zh: {
       htmlLang: "zh-Hant",
       pageTitle: "WITHMATE KOREAN｜官方連結",
-      pageDesc: "官方網站、一對一韓語課程、免費諮詢、免費學習 PDF 與社群平台，一次看。",
+      pageDesc: "官方網站、一對一韓語課程、電子書、免費學習資源與社群平台，一次看。",
+      tagline: "一對一韓語課程、電子書與免費學習資源，都在這裡。",
       siteKicker: "官方網站",
-      siteDesc: "預約 1:1 韓語課・免費諮詢・免費下載學習 PDF",
+      siteSub: "1:1 課程 · /shop/ · 免費學習指南",
       siteCta: "前往官方網站",
       siteAria: "前往 WITHMATE KOREAN 官方網站 — withmatekorean.com",
-      followLabel: "追蹤",
-      socialAria: "社群平台",
-      koreaAria: "WITHMATE KOREA — 韓國禮賓服務 · withmatekorea.com",
-      koreaKicker: "需要韓國在地協助？",
-      koreaRole: "韓國禮賓",
-      koreaDesc: "失物協尋 · 預約代訂 · 陪同翻譯 · 國際寄送",
-      koreaHref: "https://withmatekorea.com/?lang=zh-Hant&utm_source=withmatekorean",
       siteHref: "https://withmatekorean.com/?lang=zh",
-      diagKicker: "免費測驗",
-      diagTitle: "免費韓文學習診斷",
-      diagDesc: "10 題學習人格測驗・5 大領域實力快測・免費結果卡",
+      ebooksLabel: "電子書",
+      kpopTitle: "K-Pop 粉絲韓語 50",
+      kpopSub: "50 句 K-Pop 必備表達 · 英文 / 繁中",
+      kpopAria: "K-Pop 粉絲韓語 50 — Payhip：英文版 $7、繁體中文版 $7、中英合購 $10（PDF + 5 段 MP3）",
+      starterTitle: "All-in-One 韓語入門全能自學包",
+      starterSub: "2 本合購 · 120 頁 · 英文 / 繁中",
+      starterAria: "All-in-One 韓語入門全能自學包 — 英文＋繁中 2 本合購，120 頁，$7.99（原價 $12.99）・Payhip",
+      advTitle: "高級韓語｜新聞・翻譯實戰包",
+      advSub: "TOPIK 5 級以上 · 英文 / 繁中",
+      advAria: "高級韓語｜時事・新聞・口筆譯實戰包 — 僅限 TOPIK 5 級以上，47 頁，$19.99（原價 $29.99）・Payhip",
+      diagTitle: "免費韓文程度測驗",
       diagAria: "免費韓文學習診斷 — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=zh-Hant",
-      packBadge: "英文版 / 繁體中文版 · $7 起",
-      packTitle: "K-Pop 粉絲韓語 50",
-      packSub: "PDF + 5 段 MP3 — 視訊通話、簽售、Bubble 回覆、演唱會必備 50 句。英文版或繁體中文版，結帳時選擇。",
-      packOptEn: "英文版 · $7",
-      packOptZh: "繁體中文版 · $7",
-      packOptBundle: "中英合購 · $10",
-      packCta: "選擇版本 — $7 起",
-      packAria: "K-Pop 粉絲韓語 50 — Payhip：英文版 $7、繁體中文版 $7、中英合購 $10（PDF + 5 段 MP3）",
-      eb1Badge: "新書上架 · 英文＋繁中 2 本合購",
-      eb1Title: "All-in-One 韓語入門全能自學包",
-      eb1Sub: "英文＋繁體中文 2 本合購 · 120 頁 · 180+ 必備內容 · 從零基礎直達 TOPIK 3 級",
-      eb1Note: "開幕特價",
-      eb1Cta: "以 $7.99 取得",
-      eb1Aria: "All-in-One 韓語入門全能自學包 — 英文＋繁中 2 本合購，120 頁，$7.99（原價 $12.99）・Payhip",
-      eb2Badge: "僅限 TOPIK 5 級以上",
-      eb2Title: "高級韓語｜時事・新聞・口筆譯實戰包",
-      eb2Sub: "7 大真實新聞・社論主題 · 47 頁 · 70 核心詞彙 · 28 題翻譯演練與 1:1 模範譯文",
-      eb2Note: "開幕特價",
-      eb2Cta: "以 $19.99 取得",
-      eb2Aria: "高級韓語｜時事・新聞・口筆譯實戰包 — 僅限 TOPIK 5 級以上，47 頁，$19.99（原價 $29.99）・Payhip"
+      socialAria: "社群平台",
+      koreaRole: "韓國禮賓",
+      koreaDesc: "失物協尋 · 預約代訂 · 陪同翻譯 · 國際寄送",
+      koreaAria: "WITHMATE KOREA — 韓國禮賓服務 · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=zh-Hant&utm_source=withmatekorean"
     },
     ko: {
       htmlLang: "ko",
       pageTitle: "WITHMATE KOREAN · 공식 링크",
-      pageDesc: "공식 사이트, 1:1 한국어 수업, 무료 상담, 무료 학습 PDF, SNS 채널을 한곳에서.",
+      pageDesc: "공식 사이트, 1:1 한국어 수업, 전자책, 무료 학습 자료, SNS 채널을 한곳에서.",
+      tagline: "1:1 한국어 수업·전자책·무료 학습 자료를 한곳에.",
       siteKicker: "공식 사이트",
-      siteDesc: "1:1 수업 예약 · 무료 상담 · 무료 학습 PDF 받기",
+      siteSub: "1:1 수업 · /shop/ · 무료 가이드",
       siteCta: "공식 사이트 방문",
       siteAria: "WITHMATE KOREAN 공식 사이트 — withmatekorean.com",
-      followLabel: "팔로우",
-      socialAria: "SNS 채널",
-      koreaAria: "WITHMATE KOREA — 한국 생활·여행 컨시어지 · withmatekorea.com",
-      koreaKicker: "한국 생활·여행 문제 해결",
-      koreaRole: "컨시어지",
-      koreaDesc: "분실물 · 예약 대행 · 병원 동행 · 국제 발송",
-      koreaHref: "https://withmatekorea.com/?lang=ko&utm_source=withmatekorean",
       siteHref: "https://withmatekorean.com/?lang=ko",
-      diagKicker: "무료 진단 테스트",
-      diagTitle: "무료 학습 진단",
-      diagDesc: "10문항 학습 성향 테스트 · 5개 영역 실력 진단 · 무료 결과 카드",
+      ebooksLabel: "전자책",
+      kpopTitle: "K-Pop 팬 한국어 50",
+      kpopSub: "K-Pop 필수 표현 50 · 영어 / 번체",
+      kpopAria: "K-Pop 팬 한국어 50 — Payhip: 영어판 $7, 번체 중국어판 $7, 합본 $10 (PDF + MP3 5트랙)",
+      starterTitle: "Natural Korean Starter Pack",
+      starterSub: "All-in-One · 120쪽 · 영어 / 번체",
+      starterAria: "All-in-One Natural Korean Starter Pack — 영문 + 번체 2권 동봉, 120쪽, $7.99 (정가 $12.99) · Payhip",
+      advTitle: "고급 한국어 | 시사·번역 실전팩",
+      advSub: "TOPIK 5급 이상 · 영어 / 번체",
+      advAria: "고급 한국어 | 시사·뉴스·구술번역 실전팩 — TOPIK 5급 이상 전용, 47쪽, $19.99 (정가 $29.99) · Payhip",
+      diagTitle: "무료 레벨 진단",
       diagAria: "무료 한국어 학습 진단 — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=ko",
-      packBadge: "영어판 / 번체 중국어판 · $7부터",
-      packTitle: "K-Pop 팬 한국어 50",
-      packSub: "PDF + 원어민 MP3 5트랙 — 팬사인회·버블 답장·콘서트 필수 표현 50. 영어판 또는 번체 중국어판, 결제 시 선택.",
-      packOptEn: "영어판 · $7",
-      packOptZh: "번체 중국어판 · $7",
-      packOptBundle: "합본 · $10",
-      packCta: "버전 선택 — $7부터",
-      packAria: "K-Pop 팬 한국어 50 — Payhip: 영어판 $7, 번체 중국어판 $7, 합본 $10 (PDF + MP3 5트랙)",
-      eb1Badge: "신간 · 영문 + 번체 2권 합본",
-      eb1Title: "All-in-One Natural Korean Starter Pack",
-      eb1Sub: "영문 + 繁體中文 2권 동봉 · 120쪽 · 180+ 필수 항목 · 기초부터 TOPIK 3급까지",
-      eb1Note: "오픈 특가",
-      eb1Cta: "$7.99에 받기",
-      eb1Aria: "All-in-One Natural Korean Starter Pack — 영문 + 번체 2권 동봉, 120쪽, $7.99 (정가 $12.99) · Payhip",
-      eb2Badge: "TOPIK 5급 이상 전용",
-      eb2Title: "고급 한국어 | 시사·뉴스·구술번역 실전팩",
-      eb2Sub: "실제 뉴스·사설 7개 유닛 · 47쪽 · 핵심 어휘 70 · 번역 연습 28문항 + 1:1 모범 답안",
-      eb2Note: "오픈 특가",
-      eb2Cta: "$19.99에 받기",
-      eb2Aria: "고급 한국어 | 시사·뉴스·구술번역 실전팩 — TOPIK 5급 이상 전용, 47쪽, $19.99 (정가 $29.99) · Payhip"
+      socialAria: "SNS 채널",
+      koreaRole: "컨시어지",
+      koreaDesc: "분실물 · 예약 대행 · 병원 동행 · 국제 발송",
+      koreaAria: "WITHMATE KOREA — 한국 생활·여행 컨시어지 · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=ko&utm_source=withmatekorean"
     },
     vi: {
       htmlLang: "vi",
       pageTitle: "WITHMATE KOREAN · Liên kết chính thức",
-      pageDesc: "Trang chính thức, lớp tiếng Hàn 1:1, tư vấn miễn phí, tài liệu học PDF miễn phí và các kênh mạng xã hội — tất cả trong một.",
+      pageDesc: "Trang chính thức, lớp tiếng Hàn 1:1, sách điện tử, tài liệu miễn phí và các kênh mạng xã hội — tất cả trong một.",
+      tagline: "Lớp tiếng Hàn 1:1, sách điện tử & tài liệu miễn phí.",
       siteKicker: "TRANG CHÍNH THỨC",
-      siteDesc: "Đặt lớp học 1:1 · Tư vấn miễn phí · Tải PDF học miễn phí",
+      siteSub: "Lớp 1:1 · /shop/ · Hướng dẫn miễn phí",
       siteCta: "Ghé thăm trang chính thức",
       siteAria: "Ghé thăm trang chính thức của WITHMATE KOREAN — withmatekorean.com",
-      followLabel: "THEO DÕI",
-      socialAria: "Các kênh mạng xã hội",
-      koreaAria: "WITHMATE KOREA — dịch vụ hỗ trợ tại Hàn Quốc · withmatekorea.com",
-      koreaKicker: "CẦN HỖ TRỢ TẠI HÀN QUỐC?",
-      koreaRole: "Dịch vụ hỗ trợ",
-      koreaDesc: "Đồ thất lạc · Đặt chỗ · Bệnh viện · Gửi hàng",
-      koreaHref: "https://withmatekorea.com/?lang=vi&utm_source=withmatekorean",
       siteHref: "https://withmatekorean.com/?lang=vi",
-      diagKicker: "KIỂM TRA MIỄN PHÍ",
-      diagTitle: "Đánh giá trình độ miễn phí",
-      diagDesc: "Trắc nghiệm 10 câu · kiểm tra nhanh trình độ · thẻ kết quả miễn phí",
+      ebooksLabel: "SÁCH ĐIỆN TỬ",
+      kpopTitle: "K-Pop Fan Korean 50",
+      kpopSub: "50 mẫu câu K-Pop · EN / 繁體中文",
+      kpopAria: "K-Pop Fan Korean 50 trên Payhip — Bản tiếng Anh $7, 繁體中文版 $7, hoặc Combo 2 bản $10 (PDF + 5 MP3)",
+      starterTitle: "Natural Korean Starter Pack",
+      starterSub: "All-in-One · 120 trang · EN / 繁體中文",
+      starterAria: "All-in-One Natural Korean Starter Pack — 2 cuốn (EN + 繁體中文), 120 trang, $7.99 (gốc $12.99) trên Payhip",
+      advTitle: "Tiếng Hàn Nâng Cao: Biên Dịch",
+      advSub: "TOPIK 5+ · EN / 繁體中文",
+      advAria: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch — chỉ dành cho TOPIK 5+, 47 trang, $19.99 (gốc $29.99) trên Payhip",
+      diagTitle: "Kiểm tra trình độ miễn phí",
       diagAria: "Đánh giá trình độ học tiếng Hàn miễn phí — withmatekorean.com/test/",
       diagHref: "https://withmatekorean.com/test/?lang=vi",
-      packBadge: "BẢN TIẾNG ANH / 繁體中文版 · TỪ $7",
-      packTitle: "K-Pop Fan Korean 50",
-      packSub: "PDF + 5 MP3 — 50 câu cho fancall, fansign, trả lời Bubble và concert. Bản tiếng Anh hoặc 繁體中文版 — chọn khi thanh toán.",
-      packOptEn: "Bản tiếng Anh · $7",
-      packOptZh: "繁體中文版 · $7",
-      packOptBundle: "Combo 2 bản · $10",
-      packCta: "Chọn phiên bản — từ $7",
-      packAria: "K-Pop Fan Korean 50 trên Payhip — Bản tiếng Anh $7, 繁體中文版 $7, hoặc Combo 2 bản $10 (PDF + 5 MP3)",
-      eb1Badge: "SÁCH MỚI · 2 CUỐN (EN + 繁體中文)",
-      eb1Title: "All-in-One Natural Korean Starter Pack",
-      eb1Sub: "Bản tiếng Anh + 繁體中文 — trọn bộ 2 cuốn · 120 trang · 180+ mục thiết yếu · từ con số 0 đến TOPIK 3",
-      eb1Note: "Giá ra mắt",
-      eb1Cta: "Nhận ngay — $7.99",
-      eb1Aria: "All-in-One Natural Korean Starter Pack — 2 cuốn (EN + 繁體中文), 120 trang, $7.99 (gốc $12.99) trên Payhip",
-      eb2Badge: "CHỈ DÀNH CHO TOPIK 5+",
-      eb2Title: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch",
-      eb2Sub: "7 chuyên đề tin tức, bình luận thực tế · 47 trang · 70 từ vựng cốt lõi · 28 bài dịch kèm bản dịch mẫu",
-      eb2Note: "Giá ra mắt",
-      eb2Cta: "Nhận ngay — $19.99",
-      eb2Aria: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch — chỉ dành cho TOPIK 5+, 47 trang, $19.99 (gốc $29.99) trên Payhip"
+      socialAria: "Các kênh mạng xã hội",
+      koreaRole: "Dịch vụ hỗ trợ",
+      koreaDesc: "Đồ thất lạc · Đặt chỗ · Bệnh viện · Gửi hàng",
+      koreaAria: "WITHMATE KOREA — dịch vụ hỗ trợ tại Hàn Quốc · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=vi&utm_source=withmatekorean"
     }
   };
 
-  var current = "en";
   var descMeta = document.querySelector('meta[name="description"]');
   var ogDesc = document.querySelector('meta[property="og:description"]');
   var ogTitle = document.querySelector('meta[property="og:title"]');
@@ -686,7 +454,6 @@
 
   function apply(lang){
     if(!I18N[lang]) lang = "en";
-    current = lang;
     var t = I18N[lang];
     document.documentElement.lang = t.htmlLang;
     document.title = t.pageTitle;
@@ -741,10 +508,10 @@
   }
   apply(initial || "en");
 
-  // keep the domain title inside the card content box on any width / font scale
+  // keep the domain title inside the hero card on any width / font scale
   function fitDomain(){
     if(!siteCard) return;
-    var dom = siteCard.querySelector(".site-domain");
+    var dom = siteCard.querySelector(".hero-domain");
     if(!dom) return;
     dom.style.fontSize = "";
     var cs = getComputedStyle(siteCard);
