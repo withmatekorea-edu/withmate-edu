@@ -61,7 +61,7 @@
     <div class="rail-foot">
       <b data-i18n="rail.title">1:1 老師批改你的寫作</b>
       <p data-i18n="rail.desc">53、54 題逐句改到好，可用中文上課。</p>
-      <a href="https://withmatekorean.com/book/" target="_blank" rel="noopener"><span data-i18n="up2.cta">預約 1:1 課程 →</span></a>
+      <a href="https://withmatekorean.com/book/?lang=zh-Hant" target="_blank" rel="noopener" data-book-link><span data-i18n="up2.cta">預約 1:1 課程 →</span></a>
     </div>
   </aside>
 
@@ -556,6 +556,20 @@
             <span class="pill pill-soft" data-i18n="upsell.kicker">下一步 NEXT STEP</span>
             <h2 data-i18n="upsell.h2">想更快拿到 5 級？搭配這兩個一起用</h2>
           </div>
+          <article class="teacher-card" id="teacherCard">
+            <div class="teacher-top">
+              <span class="teacher-badge" data-i18n="sheet.plan3Badge">PRO · 老師親批</span>
+              <span class="teacher-price">$12.99</span>
+            </div>
+            <h3 data-i18n="teacher.title">老師親自精批</h3>
+            <ul class="teacher-list">
+              <li data-i18n="teacher.b1">邏輯・結構全面檢查</li>
+              <li data-i18n="teacher.b2">母語老師的自然表達</li>
+              <li data-i18n="teacher.b3">24 小時內回覆・可接 1:1 課程</li>
+            </ul>
+            <a class="btn btn-block teacher-cta" href="https://withmatekorean.com/book/?lang=zh-Hant" target="_blank" rel="noopener" data-book-link><span data-i18n="teacher.cta">預約老師親批 $12.99 →</span></a>
+            <p class="teacher-note" data-i18n="teacher.note">Beta：付款尚未開放。按下按鈕會帶你到預約頁，由老師直接確認。</p>
+          </article>
           <div class="upsell-grid">
             <article class="upsell">
               <span class="tag" data-i18n="up1.tag">TOPIK 5 級以上</span>
@@ -567,7 +581,7 @@
               <span class="tag tag-blue" data-i18n="up2.tag">1:1 老師</span>
               <h3 data-i18n="up2.title">還是卡關？讓老師 1:1 批改你的寫作</h3>
               <p data-i18n="up2.desc">WITHMATE KOREAN 1:1 韓語課：老師直接看你的 53、54 題，逐句改到好，可用中文上課。</p>
-              <a class="btn btn-dark" href="https://withmatekorean.com/book/" target="_blank" rel="noopener"><span data-i18n="up2.cta">預約 1:1 課程 →</span></a>
+              <a class="btn btn-dark" href="https://withmatekorean.com/book/?lang=zh-Hant" target="_blank" rel="noopener" data-book-link><span data-i18n="up2.cta">預約 1:1 課程 →</span></a>
             </article>
           </div>
         </section>
@@ -709,6 +723,16 @@
           <span class="plan-meta" data-i18n="sheet.plan2Meta">平均 $0.33／次・不會自動續訂</span>
         </span>
       </button>
+
+      <button type="button" class="plan plan-teacher" id="planTeacher" aria-pressed="false">
+        <span class="plan-radio" aria-hidden="true"></span>
+        <span class="plan-main">
+          <span class="plan-pro-tag" data-i18n="sheet.plan3Badge">PRO · 老師親批</span>
+          <span class="plan-top"><b data-i18n="sheet.plan3Name">老師親自精批</b><span class="plan-price">$12.99</span></span>
+          <span class="plan-desc" data-i18n="sheet.plan3Desc">現職韓語老師親自檢查邏輯、不自然的表達，並附上模範答案（可選 1:1 Zoom 回饋）。</span>
+          <span class="plan-meta" data-i18n="sheet.plan3Meta">1 篇 · 24 小時內回覆 · Beta 尚未開放付款</span>
+        </span>
+      </button>
     </div>
 
     <p class="sheet-noauto">
@@ -717,6 +741,7 @@
     </p>
 
     <button type="button" class="btn btn-primary btn-lg btn-block" id="sheetFree" data-i18n="sheet.freeCta">Beta 期間・填 Email 免費解鎖 1 次</button>
+    <a class="btn btn-primary btn-lg btn-block" id="sheetTeacherGo" href="https://withmatekorean.com/book/?lang=zh-Hant" target="_blank" rel="noopener" data-book-link hidden><span data-i18n="sheet.teacherCta">預約老師親批・前往預約頁 →</span></a>
     <button type="button" class="btn btn-ghost btn-block" id="sheetDemo" data-i18n="sheet.demoCta">示範用：預覽解鎖後</button>
     <p class="sheet-fine" data-i18n="sheet.fine">Beta 期間尚未開放付款。本頁分數與批改為示範資料，不是即時 AI 評分。</p>
   </div>

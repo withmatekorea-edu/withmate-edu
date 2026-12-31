@@ -126,7 +126,7 @@
       'exp53.exLabel': '例句',
       'exp53.note': '免費參考資料，與分數、批改結果無關。例句皆為自製示例，非考古題。',
       'upsell.kicker': '下一步 NEXT STEP',
-      'upsell.h2': '想更快拿到 5 級？搭配這兩個一起用',
+      'upsell.h2': '想更快拿到 5 級？搭配這些一起用',
       'up1.tag': 'TOPIK 5 級以上',
       'up1.title': '高級韓語｜時事・新聞・口筆譯實戰包',
       'up1.desc': '用真實新聞與時事文章練高級詞彙、翻譯與寫作，把 54 題的論述深度補起來。（$19.99）',
@@ -257,7 +257,7 @@
       'exp53.exLabel': 'Ví dụ',
       'exp53.note': 'Tài liệu tham khảo miễn phí, không liên quan đến điểm số hay kết quả chấm. Ví dụ tự biên soạn, không phải đề thi thật.',
       'upsell.kicker': 'BƯỚC TIẾP THEO',
-      'upsell.h2': 'Muốn nhanh đạt cấp 5? Dùng kèm hai thứ này',
+      'upsell.h2': 'Muốn nhanh đạt cấp 5? Dùng kèm những thứ này',
       'up1.tag': 'TOPIK cấp 5 trở lên',
       'up1.title': 'Tiếng Hàn cao cấp｜Gói thực chiến thời sự・báo chí・biên phiên dịch',
       'up1.desc': 'Luyện từ vựng cao cấp, dịch và viết bằng bài báo thời sự thật, bù chiều sâu cho câu 54. ($19.99)',
@@ -519,7 +519,7 @@
       'exp53.exLabel': '例文',
       'exp53.note': '無料の参考資料で、点数や添削結果とは関係ありません。例文はすべて自作で、過去問ではありません。',
       'upsell.kicker': '次のステップ',
-      'upsell.h2': '5 級を早く取りたいなら、この 2 つを併用',
+      'upsell.h2': '5 級を早く取りたいなら、これらを併用',
       'up1.tag': 'TOPIK 5 級以上',
       'up1.title': '高級韓国語｜時事・ニュース・通訳翻訳 実戦パック',
       'up1.desc': '実際のニュース記事で上級語彙・翻訳・作文を練習し、54 問の論述を深める。（$19.99）',
@@ -650,7 +650,7 @@
       'exp53.exLabel': '예문',
       'exp53.note': '무료 참고 자료이며 점수·첨삭 결과와는 관계없습니다. 예문은 모두 자체 제작 예시이며 기출이 아닙니다.',
       'upsell.kicker': '다음 단계',
-      'upsell.h2': '5급을 더 빨리 받고 싶다면, 이 둘을 함께',
+      'upsell.h2': '5급을 더 빨리 받고 싶다면, 이것들을 함께',
       'up1.tag': 'TOPIK 5급 이상',
       'up1.title': '高級韓語｜時事・新聞・口筆譯 실전팩',
       'up1.desc': '실제 뉴스와 시사 기사로 고급 어휘·번역·쓰기를 연습해 54번 논술의 깊이를 채웁니다. ($19.99)',
@@ -1094,7 +1094,18 @@
       'g54.askLabel': '寫的時候問自己', 'g54.ask1': '為什麼', 'g54.ask2': '比如說', 'g54.ask3': '所以呢',
       'g54.connLabel': '接續詞替換', 'g54.foot': '骨架卡免費公開，與分數、批改結果無關。',
       'rail.title': '1:1 老師批改你的寫作', 'rail.desc': '53、54 題逐句改到好，可用中文上課。',
-      'up2.cta': '預約 1:1 課程 →'
+      'up2.cta': '預約 1:1 課程 →',
+      'sheet.plan3Badge': 'PRO · 老師親批',
+      'sheet.plan3Name': '老師親自精批',
+      'sheet.plan3Desc': '現職韓語老師親自檢查邏輯、不自然的表達，並附上模範答案（可選 1:1 Zoom 回饋）。',
+      'sheet.plan3Meta': '1 篇 · 24 小時內回覆 · Beta 尚未開放付款',
+      'sheet.teacherCta': '預約老師親批・前往預約頁 →',
+      'teacher.title': '老師親自精批',
+      'teacher.b1': '邏輯・結構全面檢查',
+      'teacher.b2': '母語老師的自然表達',
+      'teacher.b3': '24 小時內回覆・可接 1:1 課程',
+      'teacher.cta': '預約老師親批 $12.99 →',
+      'teacher.note': 'Beta：付款尚未開放。按下按鈕會帶你到預約頁，由老師直接確認。'
     },
 
     'vi': {
@@ -1152,7 +1163,18 @@
       'g54.askLabel': 'Tự hỏi khi viết', 'g54.ask1': 'Vì sao?', 'g54.ask2': 'Ví dụ?', 'g54.ask3': 'Rồi sao?',
       'g54.connLabel': 'Thay từ nối', 'g54.foot': 'Khung này miễn phí, không liên quan đến điểm hay kết quả chấm.',
       'rail.title': 'Giáo viên chấm bài 1:1', 'rail.desc': 'Sửa từng câu câu 53, 54 — học bằng tiếng Trung được.',
-      'up2.cta': 'Đặt lớp 1:1 →'
+      'up2.cta': 'Đặt lớp 1:1 →',
+      'sheet.plan3Badge': 'PRO · GIÁO VIÊN 1:1',
+      'sheet.plan3Name': 'Giáo viên chấm kỹ trực tiếp',
+      'sheet.plan3Desc': 'Giáo viên tiếng Hàn hiện tại trực tiếp xem logic, cách diễn đạt thiếu tự nhiên và gửi bài mẫu (+ chọn nhận xét qua Zoom 1:1).',
+      'sheet.plan3Meta': '1 bài · phản hồi trong 24 giờ · Beta: chưa mở thanh toán',
+      'sheet.teacherCta': 'Đặt giáo viên chấm bài →',
+      'teacher.title': 'Giáo viên chấm kỹ trực tiếp',
+      'teacher.b1': 'Kiểm tra logic & bố cục',
+      'teacher.b2': 'Cách diễn đạt tự nhiên như người bản xứ',
+      'teacher.b3': 'Phản hồi trong 24 giờ · kết nối lớp 1:1',
+      'teacher.cta': 'Đặt giáo viên chấm $12.99 →',
+      'teacher.note': 'Beta: chưa mở thanh toán. Nút này đưa bạn đến trang đặt lịch để giáo viên xác nhận trực tiếp.'
     },
 
     'en': {
@@ -1210,7 +1232,18 @@
       'g54.askLabel': 'Ask yourself as you write', 'g54.ask1': 'Why?', 'g54.ask2': 'For example?', 'g54.ask3': 'So what?',
       'g54.connLabel': 'Swap your connectors', 'g54.foot': 'This outline is free and not linked to your score or feedback.',
       'rail.title': '1:1 writing feedback', 'rail.desc': 'Q53 and Q54 fixed sentence by sentence. Classes in Chinese available.',
-      'up2.cta': 'Book a 1:1 lesson →'
+      'up2.cta': 'Book a 1:1 lesson →',
+      'sheet.plan3Badge': 'PRO · TEACHER REVIEW',
+      'sheet.plan3Name': 'Teacher precision review',
+      'sheet.plan3Desc': 'A Korean teacher checks your logic and awkward phrasing and gives a model answer (+ optional 1:1 Zoom feedback).',
+      'sheet.plan3Meta': '1 essay · reply within 24h · Beta: payments not open yet',
+      'sheet.teacherCta': 'Book a teacher review →',
+      'teacher.title': 'Teacher precision review',
+      'teacher.b1': 'Logic & structure check',
+      'teacher.b2': 'Natural native phrasing',
+      'teacher.b3': 'Reply within 24h · 1:1 lesson available',
+      'teacher.cta': 'Book teacher review $12.99 →',
+      'teacher.note': 'Beta: payments are not open yet. The button takes you to the booking page so the teacher can confirm directly.'
     },
 
     'ja': {
@@ -1268,7 +1301,18 @@
       'g54.askLabel': '書くときに自問する', 'g54.ask1': 'なぜ？', 'g54.ask2': '例えば？', 'g54.ask3': 'だから？',
       'g54.connLabel': '接続詞の言い換え', 'g54.foot': 'この骨組みカードは無料で、点数や添削結果とは関係ありません。',
       'rail.title': '1:1 で作文を添削', 'rail.desc': '53・54 問を一文ずつ添削。中国語での受講も可能。',
-      'up2.cta': '1:1 レッスンを予約 →'
+      'up2.cta': '1:1 レッスンを予約 →',
+      'sheet.plan3Badge': 'PRO · 先生が直接添削',
+      'sheet.plan3Name': '先生による直接添削',
+      'sheet.plan3Desc': '現役の韓国語講師が論理・不自然な表現・模範解答まで直接添削します（1:1 Zoom フィードバック選択可）。',
+      'sheet.plan3Meta': '1 本・24 時間以内に返信・Beta：支払い未開放',
+      'sheet.teacherCta': '先生の添削を予約する →',
+      'teacher.title': '先生による直接添削',
+      'teacher.b1': '論理・構成をチェック',
+      'teacher.b2': 'ネイティブらしい自然な表現',
+      'teacher.b3': '24 時間以内に返信・1:1 レッスン相談可',
+      'teacher.cta': '先生の添削を予約 $12.99 →',
+      'teacher.note': 'Beta：支払いはまだ未開放です。ボタンを押すと予約ページに移動し、先生が直接確認します。'
     },
 
     'ko': {
@@ -1326,7 +1370,18 @@
       'g54.askLabel': '쓰면서 스스로 묻기', 'g54.ask1': '왜?', 'g54.ask2': '예를 들면?', 'g54.ask3': '그래서?',
       'g54.connLabel': '접속어 바꿔 쓰기', 'g54.foot': '뼈대 카드는 무료이며 점수·첨삭 결과와 무관해요.',
       'rail.title': '1:1 선생님 쓰기 첨삭', 'rail.desc': '53·54번을 한 문장씩 고쳐 드려요. 중국어 수업 가능.',
-      'up2.cta': '1:1 수업 예약 →'
+      'up2.cta': '1:1 수업 예약 →',
+      'sheet.plan3Badge': 'PRO · 1:1 선생님',
+      'sheet.plan3Name': '선생님 직접 정밀 첨삭',
+      'sheet.plan3Desc': '현직 한국어 강사가 논리·어색한 표현·모범 답안까지 직접 첨삭합니다 (+ 선택 시 1:1 Zoom 피드백).',
+      'sheet.plan3Meta': '1회 · 24시간 내 회신 · Beta 결제 미오픈',
+      'sheet.teacherCta': '선생님 첨삭 예약하기 →',
+      'teacher.title': '선생님 직접 정밀 첨삭',
+      'teacher.b1': '논리·구조 점검',
+      'teacher.b2': '원어민 자연스러운 표현',
+      'teacher.b3': '24시간 내 회신 · 1:1 수업 연결',
+      'teacher.cta': '선생님 첨삭 예약 $12.99 →',
+      'teacher.note': 'Beta: 아직 결제 전이에요. 버튼을 누르면 예약 페이지로 이동해 선생님이 직접 확인합니다.'
     }
   };
 
@@ -1486,6 +1541,15 @@
   /* =========================================================
      Language
      ========================================================= */
+  var BOOK_LANG = { 'zh-TW': 'zh-Hant', 'vi': 'vi', 'en': 'en', 'ja': 'ja', 'ko': 'ko' };
+  function bookUrl() {
+    return 'https://withmatekorean.com/book/?lang=' + (BOOK_LANG[lang] || 'zh-Hant');
+  }
+  function syncBookLinks() {
+    var u = bookUrl();
+    $$('[data-book-link]').forEach(function (a) { a.setAttribute('href', u); });
+  }
+
   function applyLang(next) {
     lang = next;
     document.documentElement.lang = HTML_LANG[lang] || 'zh-Hant';
@@ -1496,6 +1560,7 @@
     $('uploadImg').alt = t('editor.uploadTitle');
     $('langSelect').value = lang;
     $('sheetClose').setAttribute('aria-label', t('sheet.close'));
+    syncBookLinks();
     updateQMeta();
     updateHint();
     renderMission();
@@ -2123,6 +2188,7 @@
   var sheetLastFocus = null;
   function openSheet() {
     if (!reportQ) return;
+    setTeacherSelected(false);
     var b = $('sheetBackdrop');
     if (!b.hidden) return;
     sheetLastFocus = document.activeElement;
@@ -2159,6 +2225,22 @@
     setTimeout(function () {
       try { $('bEmail').focus({ preventScroll: true }); } catch (e) {}
     }, 520);
+  }
+
+  /* =========================================================
+     Teacher precision review tier (3rd plan)
+     ========================================================= */
+  var teacherSelected = false;
+  function setTeacherSelected(on) {
+    teacherSelected = !!on;
+    var card = $('planTeacher');
+    if (card) {
+      card.classList.toggle('is-selected', teacherSelected);
+      card.setAttribute('aria-pressed', teacherSelected ? 'true' : 'false');
+    }
+    $('sheetFree').hidden = teacherSelected;
+    $('sheetDemo').hidden = teacherSelected;
+    $('sheetTeacherGo').hidden = !teacherSelected;
   }
 
   /* =========================================================
@@ -2313,6 +2395,9 @@
     closeSheet();
     showToast(t('toast.beta'));
     goBeta();
+  });
+  $('planTeacher').addEventListener('click', function () {
+    setTeacherSelected(!teacherSelected);
   });
   $('sheetFree').addEventListener('click', function () {
     closeSheet();
