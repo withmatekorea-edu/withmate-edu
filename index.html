@@ -188,6 +188,9 @@
     .lang-btn{padding:0 8px 0 9px}
     .header-cta{padding:10px 13px;font-size:10.5px}
   }
+  @media (min-width:1441px){
+    .header-inner{gap:14px}
+  }
   .header-controls{display:flex;align-items:center;gap:10px;flex:0 0 auto}
   .seg{display:inline-flex;align-items:center;padding:2px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55)}
   .seg button{
@@ -244,7 +247,7 @@
     padding:15px 0;border-bottom:1px solid var(--line);
   }
   .mobile-nav a svg{width:18px;height:18px;color:var(--gold)}
-  .mobile-nav a.mobile-nav-shop{color:var(--forest)}
+  .mobile-nav a.mobile-nav-shop,.mobile-nav a.mobile-nav-pass{color:var(--forest)}
   .mobile-label{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .seg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:16px}
   .seg-grid button{padding:11px 6px;font-size:12.5px;border-radius:13px;letter-spacing:0}
@@ -859,23 +862,25 @@
   .header-inner{height:70px}
 
   /* ---------- 2027-01-01 Top navigation: 4 clean categories ---------- */
-  .cat-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;min-width:0}
+  .cat-bar{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 auto;min-width:0}
   .cat-pill{
-    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
-    padding:8px 14px;border-radius:999px;background:#fff;
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    padding:8px 9px;border-radius:999px;background:#fff;
     border:1px solid rgba(20,24,22,.09);color:var(--ink);
-    font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.2;
+    font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1.2;
     text-decoration:none;white-space:nowrap;cursor:pointer;
     box-shadow:var(--shadow-xs);
     transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
   }
   .cat-pill:hover{border-color:rgba(22,63,51,.4);color:var(--forest)}
-  .cat-pill .chev{width:12px;height:12px;flex:0 0 auto;color:var(--muted);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+  .cat-pill .chev{width:11px;height:11px;flex:0 0 auto;color:var(--muted);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
   .cat-pill[aria-expanded="true"]{border-color:var(--forest);color:var(--forest);box-shadow:0 12px 22px -14px rgba(22,63,51,.5)}
   .cat-pill[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--forest)}
   .cat-bar .cat-pill.cat-hot-item{background:var(--grad-forest);color:#fff;border-color:var(--forest);box-shadow:0 12px 22px -14px rgba(22,63,51,.7)}
   .cat-bar .cat-pill.cat-hot-item:hover{color:#fff;border-color:var(--forest)}
-  .cat-hot{font-style:normal;background:#F3A33B;color:#3A1F00;font-size:9px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:999px;line-height:1.3}
+  .cat-hot{font-style:normal;background:#F3A33B;color:#3A1F00;font-size:8px;font-weight:800;letter-spacing:.05em;padding:1.5px 4px;border-radius:999px;line-height:1.3}
+  .cat-bar .cat-pill.cat-pass-item{background:linear-gradient(180deg,#FFFCF5 0%,#FBF2DF 100%);border-color:rgba(184,151,88,.72);color:#7A5A1E;box-shadow:0 10px 20px -14px rgba(184,151,88,.85)}
+  .cat-bar .cat-pill.cat-pass-item:hover{background:var(--grad-gold);border-color:rgba(184,151,88,.85);color:#12261F}
   .cat-lbl-short{display:none}
   .cat-dd{position:relative;flex:0 0 auto}
   .cat-menu{
@@ -1638,14 +1643,22 @@
     section[id]{scroll-margin-top:134px}
     .track[id]{scroll-margin-top:152px}
   }
+  @media (max-width:760px){
+    .cat-bar{gap:6px}
+    .cat-pill{padding:7px 10px;font-size:12px;gap:4px}
+    .cat-pill .chev{width:11px;height:11px}
+    .cat-hot{font-size:8px;padding:1.5px 4px}
+    .cat-lbl-full{display:none}
+    .cat-lbl-short{display:inline}
+  }
   @media (max-width:640px){
     .header-inner{padding:0 12px 8px}
     .header-inner > .brand{height:60px}
     .header-controls{height:60px}
-    .cat-bar{gap:6px}
-    .cat-pill{padding:7px 10px;font-size:12px;gap:4px}
-    .cat-pill .chev{width:11px;height:11px}
-    .cat-hot{font-size:8.5px;padding:2px 5px}
+    .cat-bar{gap:5px}
+    .cat-pill{padding:7px 9px;font-size:11.5px;gap:3px}
+    .cat-pill .chev{width:10px;height:10px}
+    .cat-hot{font-size:8px;padding:1.5px 4px}
     .cat-lbl-full{display:none}
     .cat-lbl-short{display:inline}
     .cat-menu{left:12px;top:calc(100% + 6px);width:calc(100vw - 24px);padding:7px;border-radius:18px}
@@ -1657,9 +1670,19 @@
     section[id]{scroll-margin-top:124px}
     .track[id]{scroll-margin-top:142px}
   }
-  @media (max-width:389px){
-    .cat-bar{gap:5px}
-    .cat-pill{padding:7px 8px;font-size:11.5px}
+  @media (max-width:420px){
+    .cat-bar{gap:4px}
+    .cat-pill{padding:6px 8px;font-size:11px;gap:3px}
+    .cat-pill .chev{width:9px;height:9px}
+    .cat-hot{display:none}
+  }
+  @media (max-width:375px){
+    .cat-bar{gap:3px}
+    .cat-pill{padding:6px 6px}
+  }
+  @media (max-width:340px){
+    .cat-bar{gap:2px}
+    .cat-pill{padding:5px 5px;font-size:10px}
   }
 </style>
 <script type="application/ld+json">
@@ -2555,10 +2578,6 @@
             <span class="cm-d" data-i18n="cat.bizd">Meetings, emails, calls and office etiquette</span>
           </a>
           <div class="cm-sep" role="separator"></div>
-          <a role="menuitem" class="cm-em" href="/shop/?lang=en#passes" data-lang-href="shoppass">
-            <span class="cm-t" data-i18n="cat.passT">Lesson passes · packages</span>
-            <span class="cm-d" data-i18n="cat.passD">1, 5, 10, 20 lessons — save up to 23%</span>
-          </a>
           <a role="menuitem" class="cm-em" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="pass">
             <span class="cm-t" data-i18n="cat.codeT">Existing student booking (pass code)</span>
             <span class="cm-d" data-i18n="cat.codeD">Have a pass? Pick your class time at /book/</span>
@@ -2571,6 +2590,9 @@
       </a>
       <a class="cat-pill" href="#career">
         <span class="cat-lbl-full" data-i18n="cat.career">Career Prep</span><span class="cat-lbl-short" data-i18n="cat.careerShort">Career</span>
+      </a>
+      <a class="cat-pill cat-pass-item" href="/shop/?lang=en#passes" data-lang-href="shoppass">
+        <span class="cat-lbl-full" data-i18n="cat.pass">Class Passes</span><span class="cat-lbl-short" data-i18n="cat.passShort">Passes</span>
       </a>
       <div class="cat-dd" id="catDDRes">
         <button type="button" class="cat-pill cat-dd-btn" id="catBtnRes" aria-haspopup="true" aria-expanded="false" aria-controls="catMenuRes">
@@ -2643,6 +2665,7 @@
 <div class="mobile-panel" id="mobilePanel" hidden>
   <nav class="mobile-nav" aria-label="Mobile">
     <a class="mobile-nav-shop" href="/shop/?lang=en" data-lang-href="shop"><span data-i18n="nav.shop">Shop</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a class="mobile-nav-pass" href="/shop/?lang=en#passes" data-lang-href="shoppass"><span data-i18n="cat.pass">Class Passes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     <a href="#classes"><span data-i18n="nav.classes">Classes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     <a href="./group/"><span data-i18n="nav.group">Group Classes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     <a href="#career"><span data-i18n="nav.career">Career</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
@@ -4295,6 +4318,8 @@
         groupShort: "Group",
         career: "Career Prep",
         careerShort: "Career",
+        pass: "Class Passes",
+        passShort: "Passes",
         materials: "Books · Resources",
         materialsShort: "Books",
         shopT: "Ebook · Book store",
@@ -4608,7 +4633,9 @@
         group: "團體課",
         groupShort: "團體課",
         career: "求職準備班",
-        careerShort: "求職準備班",
+        careerShort: "求職班",
+        pass: "課程套票",
+        passShort: "課程套票",
         materials: "教材 · 資料",
         materialsShort: "教材·資料",
         shopT: "電子書 · 教材商店",
@@ -4923,7 +4950,9 @@
         group: "团体课",
         groupShort: "团体课",
         career: "求职准备班",
-        careerShort: "求职准备班",
+        careerShort: "求职班",
+        pass: "课程套票",
+        passShort: "课程套票",
         materials: "教材 · 资料",
         materialsShort: "教材·资料",
         shopT: "电子书 · 教材商店",
@@ -5239,8 +5268,10 @@
         groupShort: "Nhóm",
         career: "Chuẩn bị việc làm",
         careerShort: "Việc làm",
+        pass: "Gói bài học",
+        passShort: "Gói học",
         materials: "Giáo trình · Tài liệu",
-        materialsShort: "Giáo trình",
+        materialsShort: "Sách",
         shopT: "Cửa hàng ebook · giáo trình",
         shopD: "Ebook K-Pop, nhập môn và dịch tin tức",
         guidesT: "Tài liệu học miễn phí",
@@ -5554,6 +5585,8 @@
         groupShort: "グループ",
         career: "就職準備",
         careerShort: "就職準備",
+        pass: "レッスンパス",
+        passShort: "パス",
         materials: "教材・資料",
         materialsShort: "教材・資料",
         shopT: "電子書籍・教材ストア",
@@ -5868,7 +5901,9 @@
         group: "그룹 수업",
         groupShort: "그룹 수업",
         career: "취업 준비반",
-        careerShort: "취업 준비반",
+        careerShort: "취업반",
+        pass: "수강권",
+        passShort: "수강권",
         materials: "교재 · 자료",
         materialsShort: "교재·자료",
         shopT: "전자책 · 교재 스토어",
