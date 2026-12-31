@@ -16,6 +16,7 @@
 - Booking: https://withmatekorean.com/book/
 - Student portal: https://withmatekorean.com/portal/
 - Free Korean diagnostic test: https://withmatekorean.com/test/
+- TopikLight — free TOPIK II Writing 51–54 diagnosis (Beta, 5 languages): https://withmatekorean.com/topik/
 - Small-group classes: https://withmatekorean.com/group/
 - Store (Payhip): https://payhip.com/withmatekorean
 - Shop — ebooks (Payhip) & 1:1 lesson passes (PayPal / Apple Pay / card), 6 languages: https://withmatekorean.com/shop/
