@@ -1,0 +1,20 @@
+{
+  "name": "TopikLight — TOPIK II 寫作診斷",
+  "short_name": "TopikLight",
+  "description": "TOPIK II 쓰기 51–54 무료 진단 — 예상 등급과 고칠 문장을 1분 만에. TopikLight by WITHMATE KOREAN.",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F8FC",
+  "theme_color": "#4F46E5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

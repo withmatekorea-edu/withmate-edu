@@ -5,126 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TopikLight｜TOPIK II 寫作 51～54 免費寫作診斷（Beta）</title>
 <meta name="description" content="貼上 TOPIK II 寫作 51～54 題作答，1 分鐘免費看預估級數與可修正的句子；完整批改、母語講解與範文解鎖後再看。TopikLight by WITHMATE KOREAN.">
-<meta name="theme-color" content="#0F1B3D">
+<meta name="theme-color" content="#F7F8FC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TopikLight">
 <link rel="canonical" href="https://withmatekorean.com/topik/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TopikLight｜TOPIK II 寫作 51～54 免費寫作診斷（Beta）">
 <meta property="og:description" content="貼上 TOPIK II 寫作 51～54 題作答，1 分鐘免費看預估級數與可修正的句子；完整批改、母語講解與範文解鎖後再看。TopikLight by WITHMATE KOREAN.">
 <meta property="og:url" content="https://withmatekorean.com/topik/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="logo" href="#top" aria-label="TopikLight">
-      <img src="favicon.svg" alt="" width="34" height="34">
-      <span class="logo-txt">
-        <span>TopikLight</span>
-        <small>BY WITHMATE KOREAN</small>
-      </span>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span></div>
+
+<div class="app-shell" id="appShell">
+
+  <!-- ============ NAV RAIL (desktop sidebar / mobile bottom tab bar) ============ -->
+  <aside class="app-rail">
+    <a class="rail-brand" href="https://withmatekorean.com/" aria-label="TopikLight by WITHMATE KOREAN">
+      <img src="favicon.svg" alt="" width="36" height="36">
+      <span class="rail-brand-txt"><b>TopikLight</b><small>BY WITHMATE KOREAN</small></span>
     </a>
-    <select id="langSelect" class="lang-select" aria-label="Language">
-      <option value="zh-TW">繁體中文</option>
-      <option value="vi">Tiếng Việt</option>
-      <option value="en">English</option>
-      <option value="ja">日本語</option>
-      <option value="ko">한국어</option>
-    </select>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <span class="hero-badge"><i></i><span data-i18n="hero.badge">免費寫作診斷 ・ TOPIK II 寫作 51–54</span></span>
-        <h1 data-i18n-html="hero.title">寫完 TOPIK 寫作 51～54 題，<br><em>1 分鐘</em>免費看懂<br>預估級數與失分點</h1>
-        <p class="hero-sub" data-i18n="hero.sub">不用註冊、不用付費。貼上或上傳你的作答，馬上看到預估級數、可修正的句子與高分詞彙預覽；完整批改、母語講解與範文解鎖後就能看。</p>
-
-        <div class="hero-chips">
-          <span class="hero-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>
-            <span data-i18n="hero.b1">5 種語言介面與母語講解</span>
-          </span>
-          <span class="hero-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M12 4v16M16 4v16"/></svg>
-            <span data-i18n="hero.b2">原稿紙字數自動計算</span>
-          </span>
-          <span class="hero-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>
-            <span data-i18n="hero.b3">免註冊・免費看預估級數</span>
-          </span>
-        </div>
-
-        <div class="hero-ctas">
-          <a href="#demo" class="btn btn-primary btn-lg" data-i18n="hero.cta1">免費寫作診斷</a>
-          <a href="#beta" class="btn btn-ghost btn-lg" data-i18n="hero.cta2">領取免費 1 次解鎖</a>
-        </div>
-        <p class="hero-note" data-i18n="hero.note">Beta 原型：本頁的分數與批改為示範資料。</p>
-      </div>
-
-      <div class="hero-card" aria-hidden="true">
-        <div class="hero-card-top">
-          <span>TOPIK II · 54</span>
-          <span class="demo-badge" data-i18n="report.demoBadge">示範結果 DEMO</span>
-        </div>
-        <div class="hero-card-score"><b>??</b><span>/ 50</span></div>
-        <div class="hero-card-band" data-i18n="hero.cardBand">預估 TOPIK 4 級水準 · 5 級還差一點點</div>
-        <div class="hero-card-sum" data-i18n="hero.cardSum">發現 12 句可修正 · 7 個高分詞彙！</div>
-        <div class="hero-card-diff">
-          스마트폰만 보면 <span class="del">뇌가 게을러진다</span> <span class="ins">사고력이 둔해질 수 있다</span>.
-        </div>
-        <div class="hero-card-teaser">
-          <div class="hero-card-blur">또한 검색 결과를 그대로 믿으면 스스로 생각하는 능력이 줄어든다. 기억력도 나빠져서 전화번호를 하나도 외우지 못한다.</div>
-          <span class="hero-lock-chip" data-i18n="hero.cardLock">解鎖看完整批改</span>
-        </div>
-      </div>
+    <nav class="tabbar" role="tablist" aria-label="TopikLight">
+      <button type="button" class="tab-btn is-active" role="tab" id="nav-home" data-view="home" aria-selected="true" aria-controls="view-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span data-i18n="nav.home">首頁</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="nav-write" data-view="write" aria-selected="false" aria-controls="view-write">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 7.5l3 3"/></svg>
+        <span data-i18n="nav.write">寫作</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="nav-phrases" data-view="phrases" aria-selected="false" aria-controls="view-phrases">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12.5h5"/></svg>
+        <span data-i18n="nav.phrases">表達</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="nav-report" data-view="report" aria-selected="false" aria-controls="view-report">
+        <span class="tab-ico-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13l2 2 4-4"/></svg>
+          <i class="tab-dot" id="tabDot" hidden></i>
+        </span>
+        <span data-i18n="nav.report">報告</span>
+      </button>
+    </nav>
+    <div class="rail-foot">
+      <b data-i18n="rail.title">1:1 老師批改你的寫作</b>
+      <p data-i18n="rail.desc">53、54 題逐句改到好，可用中文上課。</p>
+      <a href="https://withmatekorean.com/book/" target="_blank" rel="noopener"><span data-i18n="up2.cta">預約 1:1 課程 →</span></a>
     </div>
-  </section>
+  </aside>
 
-  <!-- ================= DEMO ================= -->
-  <section class="section" id="demo">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="kicker" data-i18n="demo.kicker">免費寫作診斷 DEMO</span>
-        <h2 data-i18n="demo.h2">選一題，馬上免費試試看</h2>
-        <p class="lead" data-i18n="demo.sub">先按「填入範例答案」→「看我的預估級數」，30 秒看懂免費摘要和鎖住的完整批改長什麼樣子。</p>
+  <div class="app-main">
+    <!-- ============ APP BAR ============ -->
+    <header class="app-bar">
+      <a class="brand" href="https://withmatekorean.com/" aria-label="TopikLight by WITHMATE KOREAN">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span class="brand-txt"><b>TopikLight</b><small>BY WITHMATE KOREAN</small></span>
+      </a>
+      <div class="app-bar-right">
+        <span class="beta-chip">BETA</span>
+        <label class="lang-pill" aria-label="Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>
+          <select id="langSelect" class="lang-select">
+            <option value="zh-TW">繁體中文</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </label>
       </div>
+    </header>
 
-      <div class="tabs" role="tablist" aria-label="TOPIK II Writing 51-54">
-        <button class="tab" role="tab" id="tab-51" aria-controls="panel-51" aria-selected="true" data-q="51">
-          51<small data-i18n="tab.s51">實用文</small>
-        </button>
-        <button class="tab" role="tab" id="tab-52" aria-controls="panel-52" aria-selected="false" data-q="52">
-          52<small data-i18n="tab.s52">說明文</small>
-        </button>
-        <button class="tab" role="tab" id="tab-53" aria-controls="panel-53" aria-selected="false" data-q="53">
-          53<small data-i18n="tab.s53">圖表描述</small>
-        </button>
-        <button class="tab" role="tab" id="tab-54" aria-controls="panel-54" aria-selected="false" data-q="54">
-          54<small data-i18n="tab.s54">論述文</small>
-        </button>
-      </div>
+    <main class="views">
 
-      <div class="demo-grid">
-        <!-- ------- LEFT: problem + editor ------- -->
-        <div>
-          <div class="card" id="problemCard">
+      <!-- ================= HOME ================= -->
+      <section class="view is-active" id="view-home" data-view="home" role="tabpanel" aria-labelledby="nav-home">
+        <div class="home-top">
+        <div class="hero-card">
+          <span class="pill pill-glass" data-i18n="home.kicker">TOPIK II 寫作 51–54</span>
+          <h1 class="hero-title" data-i18n-html="home.title">寫完一篇，<em>1 分鐘</em>看懂你的預估級數</h1>
+          <p class="hero-sub" data-i18n="home.sub">不用註冊、不用付費。輸入或上傳你的韓文作答，馬上看到預估級數、可修正的句子與高分詞彙。</p>
+          <button type="button" class="btn btn-white btn-lg hero-cta" id="homeStart">
+            <span data-i18n="home.start">免費開始診斷</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="hero-feats">
+            <span class="hero-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="home.f1">5 種語言介面</span></span>
+            <span class="hero-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="home.f2">20 格原稿紙即時預覽</span></span>
+            <span class="hero-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="home.f3">免費看預估級數</span></span>
+          </div>
+        </div>
+
+        <div class="home-side">
+        <!-- progress / streak widget -->
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-ico ico-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 3-1 4.5-1 7a3 3 0 0 0 6 0c0-1 .3-2 .3-2 1.7 1.6 2.7 3.6 2.7 5.5A8 8 0 0 1 4 13.5C4 9 7.5 6.5 9 3c.6 1.6 2 1.8 3 0z"/></svg></span>
+              <span data-i18n="home.streakLabel">連續練習</span>
+            </div>
+            <div class="stat-val"><b id="statStreak">0</b><span data-i18n="home.streakUnit">天</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-ico ico-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 7.5l3 3"/></svg></span>
+              <span data-i18n="home.countLabel">累計診斷</span>
+            </div>
+            <div class="stat-val"><b id="statCount">0</b><span data-i18n="home.countUnit">次</span></div>
+          </div>
+        </div>
+        <p class="tiny-note" data-i18n="home.localNote">練習紀錄只保存在這臺裝置。</p>
+
+        <!-- today's mission -->
+        <div class="mission-card" id="missionCard">
+          <div class="mission-head">
+            <span class="mission-kicker"><i></i><span data-i18n="home.missionKicker">今日推薦寫作</span></span>
+            <span class="mission-day" id="missionBadge">53</span>
+          </div>
+          <h2 class="mission-title" id="missionTitle">53번 圖表描述</h2>
+          <p class="mission-desc" id="missionDesc"></p>
+          <div class="mission-foot">
+            <span class="mission-meta" id="missionMeta">第 53 題 · 30 分</span>
+            <button type="button" class="btn btn-primary" id="missionStart">
+              <span data-i18n="home.missionCta">開始寫作</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        </div>
+        </div>
+
+        <!-- quick jump -->
+        <div class="block-head">
+          <h2 data-i18n="home.quickTitle">直接選題練習</h2>
+          <p data-i18n="home.quickSub">四題皆為自製範例題（非考古題）</p>
+        </div>
+        <div class="quick-grid">
+          <button type="button" class="quick-card quick-51" data-q="51">
+            <span class="quick-num">51</span>
+            <span class="quick-body"><b data-i18n="tab.s51">實用文</b><small data-i18n="qmeta.51">第 51 題 · 10 分</small></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="quick-card quick-52" data-q="52">
+            <span class="quick-num">52</span>
+            <span class="quick-body"><b data-i18n="tab.s52">說明文</b><small data-i18n="qmeta.52">第 52 題 · 10 分</small></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="quick-card quick-53" data-q="53">
+            <span class="quick-num">53</span>
+            <span class="quick-body"><b data-i18n="tab.s53">圖表描述</b><small data-i18n="qmeta.53">第 53 題 · 30 分</small></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="quick-card quick-54" data-q="54">
+            <span class="quick-num">54</span>
+            <span class="quick-body"><b data-i18n="tab.s54">論述文</b><small data-i18n="qmeta.54">第 54 題 · 50 分</small></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= WRITE ================= -->
+      <section class="view" id="view-write" data-view="write" role="tabpanel" aria-labelledby="nav-write" hidden>
+        <div class="steps-row" aria-hidden="true">
+          <span class="step-pill is-on" data-step-pill="1"><b>1</b><span data-i18n="write.step1">選題目</span></span>
+          <span class="step-pill is-on" data-step-pill="2"><b>2</b><span data-i18n="write.step2">寫答案</span></span>
+          <span class="step-pill" data-step-pill="3"><b>3</b><span data-i18n="write.step3">看報告</span></span>
+        </div>
+
+        <div class="q-carousel" role="tablist" aria-label="TOPIK II Writing 51-54">
+          <button type="button" class="q-card tab is-active" role="tab" id="tab-51" aria-controls="panel-51" aria-selected="true" data-q="51">
+            <b>51</b><span class="q-card-name" data-i18n="qshort.51">實用文</span><small data-i18n="qpts.51">10 分</small>
+          </button>
+          <button type="button" class="q-card tab" role="tab" id="tab-52" aria-controls="panel-52" aria-selected="false" data-q="52">
+            <b>52</b><span class="q-card-name" data-i18n="qshort.52">說明文</span><small data-i18n="qpts.52">10 分</small>
+          </button>
+          <button type="button" class="q-card tab" role="tab" id="tab-53" aria-controls="panel-53" aria-selected="false" data-q="53">
+            <b>53</b><span class="q-card-name" data-i18n="qshort.53">圖表描述</span><small data-i18n="qpts.53">30 分</small>
+          </button>
+          <button type="button" class="q-card tab" role="tab" id="tab-54" aria-controls="panel-54" aria-selected="false" data-q="54">
+            <b>54</b><span class="q-card-name" data-i18n="qshort.54">論述文</span><small data-i18n="qpts.54">50 分</small>
+          </button>
+        </div>
+
+        <div class="write-grid">
+        <div class="write-left">
+        <article class="card problem-card" id="problemCard">
+          <div class="problem-head">
             <div class="qchips">
               <span class="chip" data-i18n="chip.own">自製範例題（非考古題）</span>
-              <span class="chip chip-navy" id="qMeta">第 51 題 · 10 分</span>
+              <span class="chip chip-brand" id="qMeta">第 51 題 · 10 分</span>
             </div>
-
-            <!-- 51 -->
+          </div>
+<!-- 51 -->
             <div class="tabpanel" id="panel-51" role="tabpanel" aria-labelledby="tab-51">
               <div class="prompt">
                 <p class="instr">다음을 읽고 ㉠, ㉡에 들어갈 말을 각각 한 문장으로 쓰시오. (각 5점)</p>
@@ -202,300 +285,442 @@
                 </div>
               </div>
             </div>
+        </article>
+
+        <div class="hint-row">
+          <button type="button" class="hint-link" id="hintLink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.8 5.3.7-3.9 3.6 1 5.2L12 14.8 7.4 17.3l1-5.2L4.5 8.5l5.3-.7z"/></svg>
+            <span id="hintLinkText">看 53 題核心句型</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        </div><!-- /write-left -->
+
+        <div class="write-right">
+        <article class="card editor-card">
+          <div class="editor-head">
+            <h3 data-i18n="editor.label">你的答案</h3>
+            <div class="editor-tools">
+              <button type="button" class="tool-btn tool-fill" id="btnFill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+                <span data-i18n="editor.fill">填入範例答案</span>
+              </button>
+              <button type="button" class="tool-btn" id="btnClear">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+                <span data-i18n="editor.clear">清除</span>
+              </button>
+            </div>
           </div>
 
-          <!-- 53번 핵심 표현 (53번 탭에서만 표시) — 무료 참고 -->
-          <div class="card exp53" id="exp53Card" hidden>
-            <div class="exp53-head">
-              <div>
-                <span class="kicker exp53-kicker" data-i18n="exp53.kicker">53 題必備表達</span>
-                <h3 class="exp53-title" data-i18n="exp53.title">圖表描述核心句型（53 題）</h3>
-              </div>
-              <span class="exp53-free" data-i18n="exp53.free">免費參考</span>
-            </div>
-            <p class="exp53-lead" data-i18n="exp53.lead">寫 53 題時可以直接套用的句型。點「複製」就能貼到你的答案裡。</p>
-            <div class="exp53-groups" id="exp53Groups"></div>
-            <p class="exp53-note" data-i18n="exp53.note">免費參考資料，與分數、批改結果無關。例句皆為自製示例，非考古題。</p>
+          <label for="answer" class="sr-only" data-i18n="editor.label">你的答案</label>
+          <textarea id="answer" class="answer" spellcheck="false" data-i18n-placeholder="editor.placeholder" placeholder="在這裡貼上或輸入你的韓文作答…"></textarea>
+
+          <div class="counter-row">
+            <span class="count-chip"><span data-i18n="editor.withSpace">含空格</span> <b id="countAll">0</b> <span data-i18n="editor.unit">字</span></span>
+            <span class="count-chip"><span data-i18n="editor.noSpace">不含空格</span> <b id="countNoSpace">0</b> <span data-i18n="editor.unit">字</span></span>
           </div>
 
-          <!-- Editor -->
-          <div class="card editor" style="margin-top:16px">
-            <div class="editor-head">
-              <h3 data-i18n="editor.label">你的答案</h3>
-              <button type="button" class="btn btn-soft btn-sm" id="btnFill" data-i18n="editor.fill">填入範例答案</button>
+          <div class="gauge-wrap" id="gaugeWrap" hidden>
+            <div class="gauge" id="gauge">
+              <div class="gauge-zone" id="gaugeZone"></div>
+              <div class="gauge-fill" id="gaugeFill"></div>
             </div>
-            <label for="answer" class="sr-only" data-i18n="editor.label">你的答案</label>
-            <textarea id="answer" class="answer" spellcheck="false" data-i18n-placeholder="editor.placeholder" placeholder="在這裡貼上或輸入你的韓文作答…"></textarea>
+            <span class="range-note" id="rangeNote"></span>
+          </div>
 
-            <div class="counter">
-              <span><span data-i18n="editor.withSpace">含空格</span> <b id="countAll">0</b> <span data-i18n="editor.unit">字</span></span>
-              <span><span data-i18n="editor.noSpace">不含空格</span> <b id="countNoSpace">0</b> <span data-i18n="editor.unit">字</span></span>
-              <div class="gauge" id="gauge" hidden>
-                <div class="gauge-zone" id="gaugeZone"></div>
-                <div class="gauge-fill" id="gaugeFill"></div>
-              </div>
-              <span class="range-note" id="rangeNote" hidden></span>
-            </div>
-
-            <details class="ms" id="msDetails">
-              <summary data-i18n="editor.gridToggle">原稿紙格線預覽（每行 20 格）</summary>
-              <div class="ms-body">
-                <div class="manuscript" id="manuscript"></div>
-                <p class="ms-empty" id="msEmpty" data-i18n="editor.gridEmpty">開始輸入答案後，這裡會即時顯示原稿紙格線。</p>
-              </div>
-            </details>
-
-            <label class="upload" id="uploadZone" for="photoInput">
+          <div class="editor-actions-row">
+            <label class="photo-btn" id="uploadZone" for="photoInput">
               <input type="file" id="photoInput" accept="image/*">
-              <div class="upload-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-7 7"/></svg>
-              </div>
-              <div class="upload-title" data-i18n="editor.uploadTitle">上傳作答照片</div>
-              <div class="upload-hint" data-i18n="editor.uploadHint">拖曳照片到這裡，或點一下選擇檔案</div>
-              <div class="upload-note" data-i18n="editor.uploadNote">Beta：照片 OCR 與 AI 批改將在下一階段串接。</div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-7 7"/></svg>
+              <span data-i18n="write.photo">上傳照片</span>
             </label>
-            <div class="upload-preview" id="uploadPreview">
-              <img id="uploadImg" alt="">
-              <div class="meta">
-                <b id="uploadName"></b>
-                <span data-i18n="editor.uploadReady">照片已載入（僅本機預覽，不會上傳）</span>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btnRemovePhoto" data-i18n="editor.removePhoto">移除</button>
-            </div>
-
-            <div class="editor-buttons">
-              <button type="button" class="btn btn-navy btn-lg" id="btnReport" data-i18n="editor.submit">看我的預估級數與批改</button>
-              <button type="button" class="btn btn-outline btn-lg" id="btnClear" data-i18n="editor.clear">清除</button>
-            </div>
+            <button type="button" class="photo-btn" id="btnToggleGrid" aria-expanded="false" aria-controls="msPanel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M12 4v16M16 4v16"/></svg>
+              <span data-i18n="write.gridBtn">原稿紙</span>
+            </button>
           </div>
+          <p class="upload-note" data-i18n="editor.uploadNote">Beta：照片 OCR 與 AI 批改將在下一階段串接（目前只在本機預覽）。</p>
+
+          <div class="upload-preview" id="uploadPreview">
+            <img id="uploadImg" alt="">
+            <div class="meta">
+              <b id="uploadName"></b>
+              <span data-i18n="editor.uploadReady">照片已載入（僅本機預覽，不會上傳）</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnRemovePhoto" data-i18n="editor.removePhoto">移除</button>
+          </div>
+
+          <div class="ms-panel" id="msPanel" hidden>
+            <div class="ms-head">
+              <span class="ms-title" data-i18n="editor.gridToggle">原稿紙格線預覽（每行 20 格）</span>
+              <span class="ms-live"><i></i><span data-i18n="write.live">即時</span></span>
+            </div>
+            <div class="manuscript" id="manuscript"></div>
+            <p class="ms-empty" id="msEmpty" data-i18n="editor.gridEmpty">開始輸入答案後，這裡會即時顯示原稿紙格線。</p>
+          </div>
+        </article>
+
+        <div class="sticky-cta">
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="btnReport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>
+            <span data-i18n="write.submit">免費看我的診斷報告</span>
+          </button>
+        </div>
+        </div><!-- /write-right -->
+        </div><!-- /write-grid -->
+      </section>
+
+      <!-- ================= PHRASES ================= -->
+      <section class="view" id="view-phrases" data-view="phrases" role="tabpanel" aria-labelledby="nav-phrases" hidden>
+        <div class="view-head">
+          <span class="pill pill-brand" data-i18n="phrases.kicker">免費表達庫</span>
+          <h1 data-i18n="phrases.title">核心表達・句型</h1>
+          <p data-i18n="phrases.sub">免費參考資料，與分數無關。點一下就能複製，或直接放進你的答案。</p>
         </div>
 
-        <!-- ------- RIGHT: report ------- -->
-        <div class="report-col">
-          <div class="card report" id="reportPanel">
-            <div class="report-head">
-              <div>
-                <span class="kicker" data-i18n="report.kicker">預估分數（僅供參考）</span>
-                <div class="score-row">
-                  <span class="score-total" id="scoreTotal">–</span>
-                  <span class="score-max" id="scoreMax">/ 50</span>
-                  <span class="score-comment" id="scoreBand"></span>
-                </div>
+        <!-- 54번 4칸 구조 뼈대 -->
+        <article class="card guide54" id="guide54">
+          <div class="guide-head">
+            <span class="pill pill-amber" data-i18n="g54.kicker">54 題高分結構</span>
+            <h2 data-i18n="g54.title">4 格寫作骨架</h2>
+            <p data-i18n="g54.lead">600～700 字論述文，照這 4 格填寫就不會漏掉評分點。</p>
+          </div>
+          <ol class="guide-steps">
+            <li class="guide-step">
+              <div class="gs-num">1</div>
+              <div class="gs-body">
+                <div class="gs-title"><b>서론</b><span data-i18n="g54.s1">開頭</span></div>
+                <p data-i18n="g54.s1d">點出主題與現況，說明為什麼現在要談這個問題。</p>
+                <span class="gs-chip" data-i18n="g54.s1c">主題＋現況＋為什麼</span>
               </div>
+            </li>
+            <li class="guide-step">
+              <div class="gs-num">2</div>
+              <div class="gs-body">
+                <div class="gs-title"><b>본론1</b><span data-i18n="g54.s2">原因</span></div>
+                <p data-i18n="g54.s2d">寫出 1～2 個原因，再用具體例子撐起來。</p>
+                <span class="gs-chip" data-i18n="g54.s2c">原因＋예를 들면（例如）</span>
+              </div>
+            </li>
+            <li class="guide-step">
+              <div class="gs-num">3</div>
+              <div class="gs-body">
+                <div class="gs-title"><b>본론2</b><span data-i18n="g54.s3">影響</span></div>
+                <p data-i18n="g54.s3d">分別寫出正面與負面影響，用對比句型讓立場更清楚。</p>
+                <span class="gs-chip" data-i18n="g54.s3c">肯定影響＋반면에 否定影響</span>
+              </div>
+            </li>
+            <li class="guide-step">
+              <div class="gs-num">4</div>
+              <div class="gs-body">
+                <div class="gs-title"><b>결론</b><span data-i18n="g54.s4">見解</span></div>
+                <p data-i18n="g54.s4d">提出具體的活用方案，並用「나는 ~ 생각한다」明確表態。</p>
+                <span class="gs-chip" data-i18n="g54.s4c">方案＋그래서／따라서＋자신의 견해</span>
+              </div>
+            </li>
+          </ol>
+          <div class="guide-ask">
+            <span class="ask-label" data-i18n="g54.askLabel">寫的時候問自己</span>
+            <div class="ask-chips">
+              <span class="ask-chip"><b>왜?</b><span data-i18n="g54.ask1">為什麼</span></span>
+              <span class="ask-chip"><b>예를 들면?</b><span data-i18n="g54.ask2">比如說</span></span>
+              <span class="ask-chip"><b>그래서?</b><span data-i18n="g54.ask3">所以呢</span></span>
+            </div>
+          </div>
+          <div class="guide-conn">
+            <span class="ask-label" data-i18n="g54.connLabel">接續詞替換</span>
+            <p class="conn-line" lang="ko">그러나 · 반면에 · 따라서 · 또한 · 예를 들어</p>
+          </div>
+          <p class="guide-foot" data-i18n="g54.foot">骨架卡免費公開，與分數、批改結果無關。</p>
+        </article>
+
+        <!-- 53번 표현 -->
+        <div class="section-head-row" id="exp53Section">
+          <div>
+            <span class="pill pill-brand" data-i18n="exp53.kicker">53 題必備表達</span>
+            <h2 data-i18n="exp53.title">圖表描述核心句型（53 題）</h2>
+          </div>
+          <span class="exp53-free" data-i18n="exp53.free">免費參考</span>
+        </div>
+        <p class="lead-sm" data-i18n="phrases.tapLead">點「複製」貼上，或點「放入」直接加進你的答案。</p>
+        <div class="filter-chips" id="filterChips" role="group"></div>
+        <div class="exp-list" id="exp53List"></div>
+        <p class="exp53-note" data-i18n="exp53.note">免費參考資料，與分數、批改結果無關。例句皆為自製示例，非考古題。</p>
+      </section>
+
+      <!-- ================= REPORT ================= -->
+      <section class="view" id="view-report" data-view="report" role="tabpanel" aria-labelledby="nav-report" hidden>
+
+        <div class="empty-report" id="reportEmpty">
+          <div class="empty-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13l2 2 4-4"/></svg>
+          </div>
+          <h2 data-i18n="report.emptyTitle">還沒有診斷報告</h2>
+          <p data-i18n="report.emptyDesc">到「寫作」輸入答案（或按「填入範例答案」），送出後就能看到免費摘要。</p>
+          <button type="button" class="btn btn-primary btn-lg" id="btnEmptyGo" data-i18n="report.emptyCta">開始寫作</button>
+        </div>
+
+        <div class="report-content" id="reportContent" hidden>
+
+          <!-- score hero -->
+          <article class="card score-hero" id="scoreHero">
+            <div class="score-hero-top">
+              <span class="pill pill-soft" data-i18n="report.kicker">預估分數（僅供參考）</span>
               <span class="demo-badge" data-i18n="report.demoBadge">示範結果 DEMO</span>
             </div>
+            <div class="grade-badge" id="gradeBadge"></div>
+            <div class="score-line">
+              <span class="score-label" data-i18n="report.scoreLabel">總分</span>
+              <span class="score-total" id="scoreTotal">??</span>
+              <span class="score-max" id="scoreMax">/ 50</span>
+              <span class="score-comment" id="scoreBand"></span>
+            </div>
+            <div class="summary-badge" id="summaryBadge"></div>
+            <div class="teaser-good">
+              <span class="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <div>
+                <b class="tg-label" data-i18n="report.strengthLabel">做得好的地方</b>
+                <span class="tg-text" id="strengthLine"></span>
+              </div>
+            </div>
+          </article>
 
-            <div class="report-wait" id="reportWait" data-i18n="report.waiting">輸入答案或按「填入範例答案」，再按「看我的預估級數與批改」，就能看到示範結果。</div>
+          <!-- criteria bars (masked until unlocked) -->
+          <article class="card bars-card">
+            <div class="card-title-row">
+              <h3 data-i18n="report.barsTitle">各項評分</h3>
+              <span class="lock-chip" id="barsLockChip" data-i18n="report.lockedPill">解鎖後顯示</span>
+            </div>
+            <div class="bars" id="scoreBars"></div>
+          </article>
 
-            <div class="report-body" id="reportBody">
+          <!-- free diff -->
+          <article class="card diff-card">
+            <div class="card-title-row">
+              <h3 data-i18n="report.diffTitle">原文 vs 修正後</h3>
+              <span class="free-chip" data-i18n="exp53.free">免費參考</span>
+            </div>
+            <div class="diff-box" id="diffFree"></div>
+            <div class="diff-legend">
+              <span><span class="del" data-i18n="report.legendDelShort">刪除</span> <span data-i18n="report.legendDel">紅字刪除線＝刪除的原文</span></span>
+              <span><span class="ins" data-i18n="report.legendInsShort">修正</span> <span data-i18n="report.legendIns">綠字底線＝修正內容</span></span>
+            </div>
+          </article>
 
-              <!-- LOCKED: criteria bars (?? / max) -->
-              <div class="bars" id="scoreBars"></div>
+          <!-- locked zone -->
+          <div class="locked-zone" id="lockedZone">
+            <div class="locked-inner" id="lockedInner">
+              <div class="diff-box locked-diff" id="diffLocked"></div>
+              <div class="report-sub" data-i18n="report.explainTitle">母語講解</div>
+              <div class="explain" id="explainList"></div>
+              <div class="report-sub" data-i18n="report.vocabTitle">高分詞彙・句型</div>
+              <ul class="vocab" id="vocabList"></ul>
+              <div class="model-card">
+                <div class="report-sub" data-i18n="report.modelTitle">範文（韓文原文）</div>
+                <div class="model-body" id="modelBody"></div>
+                <div class="model-count" id="modelCount"></div>
+              </div>
+            </div>
 
-              <!-- FREE teaser -->
-              <div class="teaser" id="teaserCard">
-                <div><span class="grade-badge" id="gradeBadge"></span></div>
-                <div class="summary-badge" id="summaryBadge"></div>
-                <div class="teaser-good">
-                  <span class="tg-ico" aria-hidden="true">✓</span>
-                  <div>
-                    <b class="tg-label" data-i18n="report.strengthLabel">做得好的地方</b>
-                    <span class="tg-text" id="strengthLine"></span>
-                  </div>
+            <div class="unlock-overlay" id="unlockOverlay">
+              <div class="unlock-card">
+                <div class="unlock-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <h3 class="unlock-title" id="unlockTitle">你的預估分數與完整批改已準備好</h3>
+                <p class="unlock-hook" id="unlockHook">解鎖查看 ??/50 與全部修正</p>
+                <p class="unlock-more" id="unlockMore"></p>
+                <button type="button" class="btn btn-primary btn-block btn-lg" id="btnOpenSheet">
+                  <span data-i18n="report.unlockCta">解鎖完整批改報告</span>
+                </button>
+                <p class="unlock-fine" data-i18n="unlock.passNote">期限內最多 30 次・不會自動續訂</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="unlocked-bar" id="unlockedBar" hidden>
+            <span class="unlocked-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="unlock.unlocked">已解鎖（示範預覽）</span></span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnRelock" data-i18n="unlock.relock">重新上鎖</button>
+          </div>
+
+          <div class="demo-toggle-row">
+            <button type="button" class="btn btn-soft btn-sm" id="btnDemoToggle">示範：預覽解鎖後</button>
+          </div>
+
+          <p class="report-note" id="reportNote"></p>
+        </div>
+
+        <!-- upsell -->
+        <section class="upsell-section">
+          <div class="block-head">
+            <span class="pill pill-soft" data-i18n="upsell.kicker">下一步 NEXT STEP</span>
+            <h2 data-i18n="upsell.h2">想更快拿到 5 級？搭配這兩個一起用</h2>
+          </div>
+          <div class="upsell-grid">
+            <article class="upsell">
+              <span class="tag" data-i18n="up1.tag">TOPIK 5 級以上</span>
+              <h3 data-i18n="up1.title">高級韓語｜時事・新聞・口筆譯實戰包</h3>
+              <p data-i18n="up1.desc">用真實新聞與時事文章練高級詞彙、翻譯與寫作，把 54 題的論述深度補起來。（$19.99）</p>
+              <a class="btn btn-primary" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener"><span data-i18n="up1.cta">查看方案 $19.99 →</span></a>
+            </article>
+            <article class="upsell">
+              <span class="tag tag-blue" data-i18n="up2.tag">1:1 老師</span>
+              <h3 data-i18n="up2.title">還是卡關？讓老師 1:1 批改你的寫作</h3>
+              <p data-i18n="up2.desc">WITHMATE KOREAN 1:1 韓語課：老師直接看你的 53、54 題，逐句改到好，可用中文上課。</p>
+              <a class="btn btn-dark" href="https://withmatekorean.com/book/" target="_blank" rel="noopener"><span data-i18n="up2.cta">預約 1:1 課程 →</span></a>
+            </article>
+          </div>
+        </section>
+
+        <!-- beta signup -->
+        <section class="beta-section" id="beta">
+          <div class="block-head">
+            <span class="pill pill-emerald" data-i18n="beta.kicker">BETA 免費解鎖</span>
+            <h2 data-i18n="beta.h2">Beta 期間 · 免費解鎖完整批改 1 次</h2>
+            <p data-i18n="beta.sub">留下信箱與目標級數，Beta 開放時我們會寄給你免費解鎖 1 次的連結。</p>
+          </div>
+          <div class="card beta-card">
+            <form id="betaForm" novalidate>
+              <div class="beta-grid">
+                <div class="field full" id="f-email">
+                  <label for="bEmail" data-i18n="beta.email">電子郵件</label>
+                  <input type="email" id="bEmail" autocomplete="email" placeholder="name@email.com">
+                  <span class="field-error" data-i18n="beta.errEmail">請輸入正確的電子郵件格式。</span>
+                </div>
+                <div class="field" id="f-lang">
+                  <label for="bLang" data-i18n="beta.lang">母語</label>
+                  <select id="bLang">
+                    <option value="zh-TW" data-i18n="beta.optLangTw">繁體中文（臺灣）</option>
+                    <option value="zh-CN" data-i18n="beta.optLangCn">中文（中國大陸）</option>
+                    <option value="vi" data-i18n="beta.optLangVi">越南語</option>
+                    <option value="ja" data-i18n="beta.optLangJa">日語</option>
+                    <option value="en" data-i18n="beta.optLangEn">英語</option>
+                    <option value="ko" data-i18n="beta.optLangKo">韓語</option>
+                    <option value="other" data-i18n="beta.optLangOther">其他</option>
+                  </select>
+                  <span class="field-error" data-i18n="beta.errRequired">請填寫這個欄位。</span>
+                </div>
+                <div class="field" id="f-level">
+                  <label for="bLevel" data-i18n="beta.level">目標級數</label>
+                  <select id="bLevel">
+                    <option value="" data-i18n="beta.optChoose">請選擇</option>
+                    <option value="3">TOPIK II 3</option>
+                    <option value="4">TOPIK II 4</option>
+                    <option value="5">TOPIK II 5</option>
+                    <option value="6">TOPIK II 6</option>
+                  </select>
+                  <span class="field-error" data-i18n="beta.errRequired">請填寫這個欄位。</span>
+                </div>
+                <div class="field full" id="f-qno">
+                  <label for="bQno" data-i18n="beta.qno">想批改的題目</label>
+                  <select id="bQno">
+                    <option value="" data-i18n="beta.optChoose">請選擇</option>
+                    <option value="51" data-i18n="beta.optQ51">第 51 題（實用文）</option>
+                    <option value="52" data-i18n="beta.optQ52">第 52 題（說明文）</option>
+                    <option value="53" data-i18n="beta.optQ53">第 53 題（圖表描述）</option>
+                    <option value="54" data-i18n="beta.optQ54">第 54 題（論述文）</option>
+                  </select>
+                  <span class="field-error" data-i18n="beta.errRequired">請填寫這個欄位。</span>
                 </div>
               </div>
-
-              <!-- FREE diff preview -->
-              <div class="report-sub" data-i18n="report.diffTitle">原文 vs 修正後</div>
-              <div class="diff-box" id="diffFree"></div>
-              <div class="diff-legend">
-                <span><span class="del" data-i18n="report.legendDelShort">刪除</span> <span data-i18n="report.legendDel">紅字刪除線＝刪除的原文</span></span>
-                <span><span class="ins" data-i18n="report.legendInsShort">修正</span> <span data-i18n="report.legendIns">綠字底線＝修正內容</span></span>
+              <div class="beta-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="btnBetaSubmit" data-i18n="beta.submit">送出申請</button>
+                <p class="beta-note" data-i18n="beta.note">送出後資料會安全保存，Beta 開放時我們會寄到你的信箱。</p>
               </div>
+              <p class="beta-err" id="betaError" role="alert" hidden></p>
+            </form>
 
-              <!-- LOCKED ZONE -->
-              <div class="locked-zone" id="lockedZone">
-                <div class="locked-inner" id="lockedInner">
-                  <div class="diff-box locked-diff" id="diffLocked"></div>
-                  <div class="report-sub" data-i18n="report.explainTitle">母語講解</div>
-                  <div class="explain" id="explainList"></div>
-                  <div class="report-sub" data-i18n="report.vocabTitle">高分詞彙・句型</div>
-                  <ul class="vocab" id="vocabList"></ul>
-                  <div class="model-card">
-                    <div class="report-sub" data-i18n="report.modelTitle">範文（韓文原文）</div>
-                    <div class="model-body" id="modelBody"></div>
-                    <div class="model-count" id="modelCount"></div>
-                  </div>
-                </div>
-
-                <div class="unlock-overlay" id="unlockOverlay">
-                  <div class="unlock-card" id="unlockCard">
-                    <div class="unlock-ico" aria-hidden="true">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>
-                    </div>
-                    <h3 class="unlock-title" id="unlockTitle">你的預估分數與完整批改已準備好</h3>
-                    <p class="unlock-hook" id="unlockHook">解鎖查看 ??/50 與全部修正</p>
-                    <p class="unlock-more" id="unlockMore"></p>
-                    <div class="unlock-btns">
-                      <button type="button" class="btn btn-primary btn-block" id="btnUnlockBuy">$1.99 單次完整解鎖</button>
-                      <button type="button" class="btn btn-pass btn-block" id="btnUnlockPass">
-                        <span class="pass-line"><span class="pass-tag" id="passTag">推薦</span><span id="unlockPassText">30 天衝刺通行證 $9.99</span></span>
-                        <small class="pass-note" id="unlockPassNote">期限內最多 30 次・不會自動續訂</small>
-                      </button>
-                    </div>
-                    <button type="button" class="btn-free-link" id="btnUnlockFree">Beta 期間 · 輸入 Email 免費解鎖 1 次</button>
-                    <button type="button" class="unlock-preview-link" id="btnPreviewUnlock">示範用：預覽解鎖後</button>
-                  </div>
-                </div>
+            <div class="success" id="betaSuccess">
+              <div class="tick" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
               </div>
-
-              <div class="unlocked-bar" id="unlockedBar" hidden>
-                <span data-i18n="unlock.unlocked">已解鎖（示範預覽）</span>
-                <button type="button" class="btn btn-outline btn-sm" id="btnRelock" data-i18n="unlock.relock">重新上鎖</button>
-              </div>
-
-              <p class="report-note" id="reportNote"></p>
+              <h3 data-i18n="beta.successTitle">申請完成！</h3>
+              <p data-i18n="beta.successBody">我們已收到你的 Beta 申請。Beta 開放時，會用你填的信箱寄送免費解鎖 1 次的連結。</p>
+              <button type="button" class="btn btn-outline btn-sm" id="btnBetaAgain" data-i18n="beta.again">再填一次</button>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- ================= BETA FORM ================= -->
-  <section class="section" id="beta" style="padding-top:12px">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="kicker" data-i18n="beta.kicker">BETA 免費解鎖</span>
-        <h2 data-i18n="beta.h2">Beta 期間 · 免費解鎖完整批改 1 次</h2>
-        <p class="lead" data-i18n="beta.sub">留下信箱與目標級數，Beta 開放時我們會寄給你免費解鎖 1 次的連結。</p>
-      </div>
-
-      <div class="card beta-card">
-        <form id="betaForm" novalidate>
-          <div class="beta-grid">
-            <div class="field full" id="f-email">
-              <label for="bEmail" data-i18n="beta.email">電子郵件</label>
-              <input type="email" id="bEmail" autocomplete="email" placeholder="name@email.com">
-              <span class="field-error" data-i18n="beta.errEmail">請輸入正確的電子郵件格式。</span>
-            </div>
-            <div class="field" id="f-lang">
-              <label for="bLang" data-i18n="beta.lang">母語</label>
-              <select id="bLang">
-                <option value="zh-TW" data-i18n="beta.optLangTw">繁體中文（臺灣）</option>
-                <option value="zh-CN" data-i18n="beta.optLangCn">中文（中國大陸）</option>
-                <option value="vi" data-i18n="beta.optLangVi">越南語</option>
-                <option value="ja" data-i18n="beta.optLangJa">日語</option>
-                <option value="en" data-i18n="beta.optLangEn">英語</option>
-                <option value="ko" data-i18n="beta.optLangKo">韓語</option>
-                <option value="other" data-i18n="beta.optLangOther">其他</option>
-              </select>
-              <span class="field-error" data-i18n="beta.errRequired">請填寫這個欄位。</span>
-            </div>
-            <div class="field" id="f-level">
-              <label for="bLevel" data-i18n="beta.level">目標級數</label>
-              <select id="bLevel">
-                <option value="" data-i18n="beta.optChoose">請選擇</option>
-                <option value="3">TOPIK II 3</option>
-                <option value="4">TOPIK II 4</option>
-                <option value="5">TOPIK II 5</option>
-                <option value="6">TOPIK II 6</option>
-              </select>
-              <span class="field-error" data-i18n="beta.errRequired">請填寫這個欄位。</span>
-            </div>
-            <div class="field full" id="f-qno">
-              <label for="bQno" data-i18n="beta.qno">想批改的題目</label>
-              <select id="bQno">
-                <option value="" data-i18n="beta.optChoose">請選擇</option>
-                <option value="51" data-i18n="beta.optQ51">第 51 題（實用文）</option>
-                <option value="52" data-i18n="beta.optQ52">第 52 題（說明文）</option>
-                <option value="53" data-i18n="beta.optQ53">第 53 題（圖表描述）</option>
-                <option value="54" data-i18n="beta.optQ54">第 54 題（論述文）</option>
-              </select>
-              <span class="field-error" data-i18n="beta.errRequired">請填寫這個欄位。</span>
-            </div>
+        <footer class="app-footer">
+          <div class="footer-brand">WITHMATE EDU · TopikLight (Beta Prototype)</div>
+          <div class="footer-links">
+            <a href="https://withmatekorean.com/" target="_blank" rel="noopener">withmatekorean.com</a>
+            <a href="https://withmatekorean.com/links/" target="_blank" rel="noopener" data-i18n="footer.links">Link Hub</a>
+            <a href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener">TOPIK 5+ eBook</a>
           </div>
-          <div class="beta-actions">
-            <button type="submit" class="btn btn-primary btn-lg" id="btnBetaSubmit" data-i18n="beta.submit">送出申請</button>
-            <span class="beta-note" data-i18n="beta.note">送出後資料會安全保存，Beta 開放時我們會寄到你的信箱。</span>
-          </div>
-          <p class="beta-err" id="betaError" role="alert" hidden></p>
-        </form>
+          <p class="footer-disc" data-i18n="footer.disc">「預估分數」僅供學習參考，與官方 TOPIK 成績無關。本頁 51～54 題皆為自製範例題，未使用國立國際教育院考古題。</p>
+        </footer>
+      </section>
 
-        <div class="success" id="betaSuccess">
-          <div class="tick" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          </div>
-          <h3 data-i18n="beta.successTitle">申請完成！</h3>
-          <p data-i18n="beta.successBody">我們已收到你的 Beta 申請。Beta 開放時，會用你填的信箱寄送免費解鎖 1 次的連結。</p>
-          <button type="button" class="btn btn-outline btn-sm" id="btnBetaAgain" style="margin-top:14px" data-i18n="beta.again">再填一次</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PRICING (compact note) ================= -->
-  <section class="section" id="pricing" style="padding:8px 0 40px">
-    <div class="section-inner">
-      <div class="plain-note">
-        <span class="kicker" data-i18n="pricing.kicker">完整解鎖方案</span>
-        <h2 data-i18n="pricing.h2">完整批改的解鎖方式</h2>
-        <p class="lead" data-i18n="pricing.sub">沒有訂閱、不會自動扣款。Beta 期間先用 Email 免費解鎖 1 次；正式開放後可單次解鎖或買多次方案。</p>
-        <div class="plain-plans">
-          <div class="plain-plan">
-            <div class="plain-price">$1.99</div>
-            <div class="plain-name" data-i18n="pricing.p1name">單次完整解鎖</div>
-            <p class="plain-desc" data-i18n="pricing.p1desc">解鎖 1 篇的完整批改、母語講解與範文。</p>
-          </div>
-          <div class="plain-plan best">
-            <span class="plain-best" data-i18n="pricing.best">推薦</span>
-            <div class="plain-price">$9.99</div>
-            <div class="plain-name" data-i18n="pricing.p2name">30 天衝刺通行證</div>
-            <p class="plain-desc" data-i18n="pricing.p2desc">30 天內最多 30 次・不會自動續訂。</p>
-          </div>
-        </div>
-        <p class="plain-foot" data-i18n="pricing.soon">Beta 期間尚未開放付款，想先試的人請往上填 Email，申請免費解鎖 1 次。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= UPSELL ================= -->
-  <section class="section" style="padding-top:12px;padding-bottom:36px">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="kicker" data-i18n="upsell.kicker">下一步 NEXT STEP</span>
-        <h2 data-i18n="upsell.h2">想更快拿到 5 級？搭配這兩個一起用</h2>
-      </div>
-      <div class="upsell-grid">
-        <article class="upsell">
-          <span class="tag" data-i18n="up1.tag">TOPIK 5 級以上</span>
-          <h3 data-i18n="up1.title">高級韓語｜時事・新聞・口筆譯實戰包</h3>
-          <p data-i18n="up1.desc">用真實新聞與時事文章練高級詞彙、翻譯與寫作，把 54 題的論述深度補起來。（$19.99）</p>
-          <a class="btn btn-primary" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener" data-i18n="up1.cta">查看方案 $19.99 →</a>
-        </article>
-        <article class="upsell">
-          <span class="tag blue" data-i18n="up2.tag">1:1 老師</span>
-          <h3 data-i18n="up2.title">還是卡關？讓老師 1:1 批改你的寫作</h3>
-          <p data-i18n="up2.desc">WITHMATE KOREAN 1:1 韓語課：老師直接看你的 53、54 題，逐句改到好，可用中文上課。</p>
-          <a class="btn btn-navy" href="https://withmatekorean.com/" target="_blank" rel="noopener" data-i18n="up2.cta">前往 WITHMATE KOREAN →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">WITHMATE EDU · TopikLight (Beta Prototype)</div>
-    <div class="footer-links">
-      <a href="https://withmatekorean.com/" target="_blank" rel="noopener">withmatekorean.com</a>
-      <a href="https://withmatekorean.com/links/" target="_blank" rel="noopener" data-i18n="footer.links">Link Hub</a>
-      <a href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener">TOPIK 5+ eBook</a>
-    </div>
-    <p class="footer-disc" data-i18n="footer.disc">「預估分數」僅供學習參考，與官方 TOPIK 成績無關。本頁 51～54 題皆為自製範例題，未使用國立國際教育院考古題。</p>
+    </main>
   </div>
-</footer>
+</div>
+
+<!-- ============ ANALYSIS OVERLAY ============ -->
+<div class="analysis-overlay" id="analysisOverlay" hidden>
+  <div class="analysis-card" role="status" aria-live="polite">
+    <div class="analysis-orb">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <circle class="ao-track" cx="40" cy="40" r="34"/>
+        <circle class="ao-arc" cx="40" cy="40" r="34"/>
+      </svg>
+      <span class="analysis-pct" id="analysisPct">0%</span>
+    </div>
+    <h3 data-i18n="an.title">正在分析你的作答</h3>
+    <ul class="analysis-steps">
+      <li data-an-step="1"><i></i><span data-i18n="an.1">原稿紙辨識</span></li>
+      <li data-an-step="2"><i></i><span data-i18n="an.2">文法檢查</span></li>
+      <li data-an-step="3"><i></i><span data-i18n="an.3">詞彙分析</span></li>
+      <li data-an-step="4"><i></i><span data-i18n="an.4">預估級數計算</span></li>
+    </ul>
+    <p class="analysis-note" data-i18n="an.note">Beta 示範：分數與批改為示範資料。</p>
+  </div>
+</div>
+
+<!-- ============ PAYWALL BOTTOM SHEET ============ -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="關閉">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="sheet-head">
+      <span class="pill pill-indigo" data-i18n="sheet.pill">完整批改報告</span>
+      <h2 id="sheetTitle" data-i18n="sheet.title">解鎖完整批改報告</h2>
+      <p data-i18n="sheet.sub">一次看懂確切分數、每個失分點、母語講解與範文。</p>
+    </div>
+
+    <div class="plans">
+      <button type="button" class="plan" id="planSingle">
+        <span class="plan-radio" aria-hidden="true"></span>
+        <span class="plan-main">
+          <span class="plan-top"><b data-i18n="sheet.plan1Name">單次完整解鎖</b><span class="plan-price">$1.99</span></span>
+          <span class="plan-desc" data-i18n="sheet.plan1Desc">1 篇完整批改：分數、逐句修正、母語講解與範文。</span>
+          <span class="plan-meta" data-i18n="sheet.plan1Meta">一次使用・不用訂閱</span>
+        </span>
+      </button>
+
+      <button type="button" class="plan plan-best" id="planPass">
+        <span class="plan-best-tag" data-i18n="sheet.best">最划算 BEST</span>
+        <span class="plan-radio" aria-hidden="true"></span>
+        <span class="plan-main">
+          <span class="plan-top"><b data-i18n="sheet.plan2Name">30 天衝刺通行證</b><span class="plan-price">$9.99</span></span>
+          <span class="plan-desc" data-i18n="sheet.plan2Desc">30 天內最多 30 次完整批改，考前衝刺最划算。</span>
+          <span class="plan-meta" data-i18n="sheet.plan2Meta">平均 $0.33／次・不會自動續訂</span>
+        </span>
+      </button>
+    </div>
+
+    <p class="sheet-noauto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <span data-i18n="sheet.noAuto">不會自動扣款・不會自動續訂・沒有隱藏費用</span>
+    </p>
+
+    <button type="button" class="btn btn-primary btn-lg btn-block" id="sheetFree" data-i18n="sheet.freeCta">Beta 期間・填 Email 免費解鎖 1 次</button>
+    <button type="button" class="btn btn-ghost btn-block" id="sheetDemo" data-i18n="sheet.demoCta">示範用：預覽解鎖後</button>
+    <p class="sheet-fine" data-i18n="sheet.fine">Beta 期間尚未開放付款。本頁分數與批改為示範資料，不是即時 AI 評分。</p>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

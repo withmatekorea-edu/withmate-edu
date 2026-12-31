@@ -1036,20 +1036,324 @@
   ];
 
   /* =========================================================
-     State
+     v2 — app-shell interface strings (preferred over I18N when present)
+     ========================================================= */
+  var I18N2 = {
+    'zh-TW': {
+      'nav.home': '首頁', 'nav.write': '寫作', 'nav.phrases': '表達', 'nav.report': '報告',
+      'home.kicker': 'TOPIK II 寫作 51–54',
+      'home.title': '寫完一篇，<em>1 分鐘</em>看懂你的預估級數',
+      'home.sub': '不用註冊、不用付費。輸入或上傳你的韓文作答，馬上看到預估級數、可修正的句子與高分詞彙。',
+      'home.start': '免費開始診斷',
+      'home.streakLabel': '連續練習', 'home.streakUnit': '天',
+      'home.countLabel': '累計診斷', 'home.countUnit': '次',
+      'home.localNote': '練習紀錄只保存在這臺裝置。',
+      'home.missionKicker': '今日推薦寫作', 'home.missionCta': '開始寫作',
+      'home.quickTitle': '直接選題練習', 'home.quickSub': '四題皆為自製範例題（非考古題）',
+      'home.f1': '5 種語言介面', 'home.f2': '20 格原稿紙即時預覽', 'home.f3': '免費看預估級數',
+      'home.mDesc51': '用一句話補上訊息裡的兩個空格，練習敬語與拜託說法。',
+      'home.mDesc52': '讀完說明文，用文章給的線索補上兩個空格。',
+      'home.mDesc53': '用 200～300 字說明表格的變化，附上核心句型。',
+      'home.mDesc54': '600～700 字論述文：原因、正反影響、活用方案與自己的見解。',
+      'qshort.51': '實用文', 'qshort.52': '說明文', 'qshort.53': '圖表描述', 'qshort.54': '論述文',
+      'qpts.51': '10 分', 'qpts.52': '10 分', 'qpts.53': '30 分', 'qpts.54': '50 分',
+      'write.step1': '選題目', 'write.step2': '寫答案', 'write.step3': '看報告',
+      'write.photo': '上傳照片', 'write.gridBtn': '原稿紙',
+      'write.goPhrases': '看 53 題核心句型', 'write.goGuide': '看 54 題 4 格骨架',
+      'write.submit': '免費看我的診斷報告', 'write.empty': '請先輸入答案，或按「填入範例答案」。', 'write.live': '即時',
+      'an.title': '正在分析你的作答',
+      'an.1': '原稿紙辨識', 'an.2': '文法檢查', 'an.3': '詞彙分析', 'an.4': '預估級數計算',
+      'an.note': 'Beta 示範：分數與批改為示範資料。',
+      'report.emptyTitle': '還沒有診斷報告',
+      'report.emptyDesc': '到「寫作」輸入答案（或按「填入範例答案」），送出後就能看到免費摘要。',
+      'report.emptyCta': '開始寫作',
+      'report.barsTitle': '各項評分', 'report.scoreLabel': '總分',
+      'report.unlockCta': '解鎖完整批改報告',
+      'report.demoOn': '示範：已解鎖預覽', 'report.demoOff': '示範：預覽解鎖後',
+      'sheet.pill': '完整批改報告', 'sheet.title': '解鎖完整批改報告',
+      'sheet.sub': '一次看懂確切分數、每個失分點、母語講解與範文。',
+      'sheet.plan1Name': '單次完整解鎖', 'sheet.plan1Desc': '1 篇完整批改：分數、逐句修正、母語講解與範文。', 'sheet.plan1Meta': '一次使用・不用訂閱',
+      'sheet.plan2Name': '30 天衝刺通行證', 'sheet.plan2Desc': '30 天內最多 30 次完整批改，考前衝刺最划算。', 'sheet.plan2Meta': '平均 $0.33／次・不會自動續訂',
+      'sheet.best': '最划算 BEST',
+      'sheet.noAuto': '不會自動扣款・不會自動續訂・沒有隱藏費用',
+      'sheet.freeCta': 'Beta 期間・填 Email 免費解鎖 1 次',
+      'sheet.demoCta': '示範用：預覽解鎖後',
+      'sheet.fine': 'Beta 期間尚未開放付款。本頁分數與批改為示範資料，不是即時 AI 評分。',
+      'sheet.close': '關閉',
+      'phrases.kicker': '免費表達庫', 'phrases.title': '核心表達・句型',
+      'phrases.sub': '免費參考資料，與分數無關。點一下就能複製，或直接放進你的答案。',
+      'phrases.tapLead': '點「複製」貼上，或點「放入」直接加進你的答案。',
+      'phrases.all': '全部', 'phrases.insert': '放入答案', 'phrases.inserted': '已加進 {q} 題的答案',
+      'phrases.copiedToast': '已複製到剪貼簿',
+      'g54.kicker': '54 題高分結構', 'g54.title': '4 格寫作骨架',
+      'g54.lead': '600～700 字論述文，照這 4 格填寫就不會漏掉評分點。',
+      'g54.s1': '開頭', 'g54.s1d': '點出主題與現況，說明為什麼現在要談這個問題。', 'g54.s1c': '主題＋現況＋為什麼',
+      'g54.s2': '原因', 'g54.s2d': '寫出 1～2 個原因，再用具體例子撐起來。', 'g54.s2c': '原因＋예를 들면（例如）',
+      'g54.s3': '影響', 'g54.s3d': '分別寫出正面與負面影響，用對比句型讓立場更清楚。', 'g54.s3c': '肯定影響＋반면에 否定影響',
+      'g54.s4': '見解', 'g54.s4d': '提出具體的活用方案，並用「나는 ~ 생각한다」明確表態。', 'g54.s4c': '方案＋그래서／따라서＋자신의 견해',
+      'g54.askLabel': '寫的時候問自己', 'g54.ask1': '為什麼', 'g54.ask2': '比如說', 'g54.ask3': '所以呢',
+      'g54.connLabel': '接續詞替換', 'g54.foot': '骨架卡免費公開，與分數、批改結果無關。',
+      'rail.title': '1:1 老師批改你的寫作', 'rail.desc': '53、54 題逐句改到好，可用中文上課。',
+      'up2.cta': '預約 1:1 課程 →'
+    },
+
+    'vi': {
+      'nav.home': 'Trang chủ', 'nav.write': 'Viết', 'nav.phrases': 'Mẫu câu', 'nav.report': 'Báo cáo',
+      'home.kicker': 'TOPIK II Viết 51–54',
+      'home.title': 'Viết một bài, xem <em>trình độ dự đoán</em> trong 1 phút',
+      'home.sub': 'Không cần đăng ký, không mất phí. Nhập hoặc tải ảnh bài làm tiếng Hàn để thấy ngay trình độ dự đoán, các câu cần sửa và từ vựng ăn điểm.',
+      'home.start': 'Bắt đầu chẩn đoán miễn phí',
+      'home.streakLabel': 'Chuỗi ngày', 'home.streakUnit': 'ngày',
+      'home.countLabel': 'Lượt chẩn đoán', 'home.countUnit': 'lần',
+      'home.localNote': 'Lịch sử luyện tập chỉ lưu trên thiết bị này.',
+      'home.missionKicker': 'Đề viết gợi ý hôm nay', 'home.missionCta': 'Bắt đầu viết',
+      'home.quickTitle': 'Chọn đề luyện ngay', 'home.quickSub': 'Cả bốn đề đều là đề mẫu tự biên soạn (không phải đề thi thật)',
+      'home.f1': 'Giao diện 5 ngôn ngữ', 'home.f2': 'Xem trước giấy ô vuông 20 ô', 'home.f3': 'Xem trình độ dự đoán miễn phí',
+      'home.mDesc51': 'Điền hai chỗ trống trong tin nhắn, mỗi chỗ một câu — luyện cách nhờ vả lịch sự.',
+      'home.mDesc52': 'Đọc đoạn thuyết minh và điền hai chỗ trống dựa vào gợi ý trong bài.',
+      'home.mDesc53': 'Mô tả bảng số liệu trong 200–300 chữ, kèm mẫu câu chủ lực.',
+      'home.mDesc54': 'Bài nghị luận 600–700 chữ: nguyên nhân, tác động tích cực/tiêu cực, giải pháp và quan điểm.',
+      'qshort.51': 'Thực dụng', 'qshort.52': 'Thuyết minh', 'qshort.53': 'Biểu đồ', 'qshort.54': 'Nghị luận',
+      'qpts.51': '10 điểm', 'qpts.52': '10 điểm', 'qpts.53': '30 điểm', 'qpts.54': '50 điểm',
+      'write.step1': 'Chọn đề', 'write.step2': 'Viết bài', 'write.step3': 'Xem báo cáo',
+      'write.photo': 'Ảnh', 'write.gridBtn': 'Giấy ô',
+      'write.goPhrases': 'Xem mẫu câu câu 53', 'write.goGuide': 'Xem khung 4 ô câu 54',
+      'write.submit': 'Xem báo cáo chẩn đoán miễn phí', 'write.empty': 'Hãy nhập bài làm trước, hoặc bấm «Điền bài mẫu».', 'write.live': 'Trực tiếp',
+      'an.title': 'Đang phân tích bài làm',
+      'an.1': 'Nhận dạng giấy thi', 'an.2': 'Kiểm tra ngữ pháp', 'an.3': 'Phân tích từ vựng', 'an.4': 'Tính trình độ dự đoán',
+      'an.note': 'Bản Beta: điểm và nhận xét là dữ liệu minh họa.',
+      'report.emptyTitle': 'Chưa có báo cáo chẩn đoán',
+      'report.emptyDesc': 'Vào mục Viết, nhập bài làm (hoặc bấm «Điền bài mẫu») rồi gửi để xem phần tóm tắt miễn phí.',
+      'report.emptyCta': 'Bắt đầu viết',
+      'report.barsTitle': 'Điểm từng tiêu chí', 'report.scoreLabel': 'Tổng điểm',
+      'report.unlockCta': 'Mở khóa báo cáo chấm đầy đủ',
+      'report.demoOn': 'Demo: đã mở khóa xem trước', 'report.demoOff': 'Demo: xem trước sau khi mở khóa',
+      'sheet.pill': 'Báo cáo chấm đầy đủ', 'sheet.title': 'Mở khóa báo cáo chấm đầy đủ',
+      'sheet.sub': 'Xem điểm chính xác, từng chỗ mất điểm, giải thích tiếng mẹ đẻ và bài văn mẫu.',
+      'sheet.plan1Name': 'Mở khóa 1 bài', 'sheet.plan1Desc': 'Chấm đầy đủ 1 bài: điểm, sửa từng câu, giải thích tiếng mẹ đẻ và bài mẫu.', 'sheet.plan1Meta': 'Dùng một lần · không đăng ký gói',
+      'sheet.plan2Name': 'Thẻ 30 ngày tăng tốc', 'sheet.plan2Desc': 'Tối đa 30 lần chấm đầy đủ trong 30 ngày — tiết kiệm nhất trước kỳ thi.', 'sheet.plan2Meta': 'Khoảng $0.33/lần · không tự động gia hạn',
+      'sheet.best': 'ĐÁNG NHẤT BEST',
+      'sheet.noAuto': 'Không tự trừ tiền · không tự gia hạn · không phí ẩn',
+      'sheet.freeCta': 'Trong Beta · nhập Email để được mở khóa miễn phí 1 lần',
+      'sheet.demoCta': 'Demo: xem trước sau khi mở khóa',
+      'sheet.fine': 'Giai đoạn Beta chưa mở thanh toán. Điểm và nhận xét trên trang này là dữ liệu minh họa, không phải AI chấm trực tiếp.',
+      'sheet.close': 'Đóng',
+      'phrases.kicker': 'Kho mẫu câu miễn phí', 'phrases.title': 'Mẫu câu & cấu trúc chủ lực',
+      'phrases.sub': 'Tài liệu tham khảo miễn phí, không liên quan đến điểm. Bấm để sao chép hoặc đưa thẳng vào bài làm.',
+      'phrases.tapLead': 'Bấm «Sao chép» để dán, hoặc «Đưa vào bài» để thêm ngay vào bài làm.',
+      'phrases.all': 'Tất cả', 'phrases.insert': 'Đưa vào bài', 'phrases.inserted': 'Đã thêm vào bài câu {q}',
+      'phrases.copiedToast': 'Đã sao chép',
+      'g54.kicker': 'Cấu trúc ăn điểm câu 54', 'g54.title': 'Khung viết 4 ô',
+      'g54.lead': 'Bài nghị luận 600–700 chữ: điền đủ 4 ô này là không bỏ sót tiêu chí nào.',
+      'g54.s1': 'Mở bài', 'g54.s1d': 'Nêu chủ đề và thực trạng, nói vì sao bây giờ phải bàn đến vấn đề này.', 'g54.s1c': 'Chủ đề + thực trạng + vì sao',
+      'g54.s2': 'Nguyên nhân', 'g54.s2d': 'Nêu 1–2 nguyên nhân rồi chống đỡ bằng ví dụ cụ thể.', 'g54.s2c': 'Nguyên nhân + 예를 들면 (ví dụ)',
+      'g54.s3': 'Ảnh hưởng', 'g54.s3d': 'Nêu cả ảnh hưởng tích cực và tiêu cực, dùng câu đối lập để làm rõ lập trường.', 'g54.s3c': 'Tích cực + 반면에 tiêu cực',
+      'g54.s4': 'Quan điểm', 'g54.s4d': 'Đề xuất giải pháp cụ thể và nêu rõ lập trường bằng «나는 ~ 생각한다».', 'g54.s4c': 'Giải pháp + 그래서/따라서 + quan điểm',
+      'g54.askLabel': 'Tự hỏi khi viết', 'g54.ask1': 'Vì sao?', 'g54.ask2': 'Ví dụ?', 'g54.ask3': 'Rồi sao?',
+      'g54.connLabel': 'Thay từ nối', 'g54.foot': 'Khung này miễn phí, không liên quan đến điểm hay kết quả chấm.',
+      'rail.title': 'Giáo viên chấm bài 1:1', 'rail.desc': 'Sửa từng câu câu 53, 54 — học bằng tiếng Trung được.',
+      'up2.cta': 'Đặt lớp 1:1 →'
+    },
+
+    'en': {
+      'nav.home': 'Home', 'nav.write': 'Write', 'nav.phrases': 'Phrases', 'nav.report': 'Report',
+      'home.kicker': 'TOPIK II Writing 51–54',
+      'home.title': 'Write one answer — see your <em>estimated level</em> in 1 minute',
+      'home.sub': 'No sign-up, no payment. Type or upload your Korean answer and instantly see your estimated level, fixable sentences and high-score vocabulary.',
+      'home.start': 'Start free diagnosis',
+      'home.streakLabel': 'Streak', 'home.streakUnit': 'days',
+      'home.countLabel': 'Diagnoses', 'home.countUnit': 'total',
+      'home.localNote': 'Practice history is saved only on this device.',
+      'home.missionKicker': 'Today’s writing prompt', 'home.missionCta': 'Start writing',
+      'home.quickTitle': 'Pick a question', 'home.quickSub': 'All four prompts are original samples (not past exams)',
+      'home.f1': 'Interface in 5 languages', 'home.f2': 'Live 20-cell manuscript grid', 'home.f3': 'Free level estimate',
+      'home.mDesc51': 'Fill two blanks in a short message with one sentence each — polite requests in action.',
+      'home.mDesc52': 'Read the passage and complete both blanks using the clues it gives.',
+      'home.mDesc53': 'Describe a data table in 200–300 characters, with key sentence patterns.',
+      'home.mDesc54': '600–700 character essay: causes, positive/negative effects, solutions and your view.',
+      'qshort.51': 'Practical', 'qshort.52': 'Expository', 'qshort.53': 'Chart', 'qshort.54': 'Essay',
+      'qpts.51': '10 pts', 'qpts.52': '10 pts', 'qpts.53': '30 pts', 'qpts.54': '50 pts',
+      'write.step1': 'Pick prompt', 'write.step2': 'Write answer', 'write.step3': 'See report',
+      'write.photo': 'Photo', 'write.gridBtn': 'Wongoji',
+      'write.goPhrases': 'See Q53 key patterns', 'write.goGuide': 'See Q54 4-block outline',
+      'write.submit': 'See my free diagnosis report', 'write.empty': 'Type an answer first, or tap “Fill sample answer”.', 'write.live': 'Live',
+      'an.title': 'Analyzing your answer',
+      'an.1': 'Reading your manuscript', 'an.2': 'Checking grammar', 'an.3': 'Analyzing vocabulary', 'an.4': 'Calculating estimated level',
+      'an.note': 'Beta demo: scores and feedback are sample data.',
+      'report.emptyTitle': 'No diagnosis report yet',
+      'report.emptyDesc': 'Go to Write, enter your answer (or tap “Fill sample answer”), and submit to see the free summary.',
+      'report.emptyCta': 'Start writing',
+      'report.barsTitle': 'Score breakdown', 'report.scoreLabel': 'Total',
+      'report.unlockCta': 'Unlock the full feedback report',
+      'report.demoOn': 'Demo: preview unlocked', 'report.demoOff': 'Demo: preview after unlock',
+      'sheet.pill': 'Full feedback report', 'sheet.title': 'Unlock your full feedback report',
+      'sheet.sub': 'See your exact score, every point lost, native-language explanations and a model answer.',
+      'sheet.plan1Name': 'Single full unlock', 'sheet.plan1Desc': 'Full feedback for 1 answer: score, sentence-by-sentence fixes, explanations and a model answer.', 'sheet.plan1Meta': 'One-time use · no subscription',
+      'sheet.plan2Name': '30-day sprint pass', 'sheet.plan2Desc': 'Up to 30 full feedbacks within 30 days — best value before the exam.', 'sheet.plan2Meta': 'About $0.33 each · never auto-renews',
+      'sheet.best': 'BEST VALUE',
+      'sheet.noAuto': 'No auto-charge · no auto-renewal · no hidden fees',
+      'sheet.freeCta': 'During Beta · enter your email for 1 free unlock',
+      'sheet.demoCta': 'Demo: preview the unlocked report',
+      'sheet.fine': 'Payments are not open during Beta. Scores and feedback on this page are sample data, not live AI grading.',
+      'sheet.close': 'Close',
+      'phrases.kicker': 'Free phrase bank', 'phrases.title': 'Key expressions & patterns',
+      'phrases.sub': 'Free reference, not linked to your score. Tap to copy, or drop it straight into your answer.',
+      'phrases.tapLead': 'Tap “Copy” to paste it, or “Add” to drop it into your answer.',
+      'phrases.all': 'All', 'phrases.insert': 'Add to answer', 'phrases.inserted': 'Added to your Q{q} answer',
+      'phrases.copiedToast': 'Copied to clipboard',
+      'g54.kicker': 'Q54 scoring structure', 'g54.title': 'The 4-block essay outline',
+      'g54.lead': 'For a 600–700 character essay, fill these four blocks and you will not miss a scoring point.',
+      'g54.s1': 'Introduction', 'g54.s1d': 'State the topic and the current situation, and why it matters now.', 'g54.s1c': 'Topic + situation + why',
+      'g54.s2': 'Causes', 'g54.s2d': 'Give 1–2 causes, then back them up with a concrete example.', 'g54.s2c': 'Cause + 예를 들면 (for example)',
+      'g54.s3': 'Effects', 'g54.s3d': 'Cover both positive and negative effects; contrast them to sharpen your stance.', 'g54.s3c': 'Positive effect + 반면에 negative effect',
+      'g54.s4': 'Your view', 'g54.s4d': 'Offer a concrete plan of use and state your position with “나는 ~ 생각한다”.', 'g54.s4c': 'Solution + 그래서/따라서 + your view',
+      'g54.askLabel': 'Ask yourself as you write', 'g54.ask1': 'Why?', 'g54.ask2': 'For example?', 'g54.ask3': 'So what?',
+      'g54.connLabel': 'Swap your connectors', 'g54.foot': 'This outline is free and not linked to your score or feedback.',
+      'rail.title': '1:1 writing feedback', 'rail.desc': 'Q53 and Q54 fixed sentence by sentence. Classes in Chinese available.',
+      'up2.cta': 'Book a 1:1 lesson →'
+    },
+
+    'ja': {
+      'nav.home': 'ホーム', 'nav.write': '書く', 'nav.phrases': '表現', 'nav.report': 'レポート',
+      'home.kicker': 'TOPIK II 作文 51–54',
+      'home.title': '1 本書いたら、<em>1 分</em>で予想級数がわかる',
+      'home.sub': '登録も支払いも不要。韓国語の解答を入力または写真でアップロードすると、予想級数・直せる文・高得点の語彙がすぐ見られます。',
+      'home.start': '無料で診断スタート',
+      'home.streakLabel': '連続練習', 'home.streakUnit': '日',
+      'home.countLabel': '累計診断', 'home.countUnit': '回',
+      'home.localNote': '練習記録はこの端末にだけ保存されます。',
+      'home.missionKicker': '今日のおすすめ作文', 'home.missionCta': '書きはじめる',
+      'home.quickTitle': '問題を選んで練習', 'home.quickSub': '4 問とも自作の例題です（過去問ではありません）',
+      'home.f1': '5 言語インターフェース', 'home.f2': '20 マス原稿用紙プレビュー', 'home.f3': '予想級数を無料で',
+      'home.mDesc51': 'メッセージの空欄 2 つを一文ずつで埋める。敬語と依頼の言い方を練習。',
+      'home.mDesc52': '説明文を読み、書かれている手がかりから空欄 2 つを埋める。',
+      'home.mDesc53': '200〜300 字で表の変化を説明。核心表現つき。',
+      'home.mDesc54': '600〜700 字の論述：原因、肯定・否定の影響、活用案、自分の見解。',
+      'qshort.51': '実用文', 'qshort.52': '説明文', 'qshort.53': 'グラフ', 'qshort.54': '論述文',
+      'qpts.51': '10 点', 'qpts.52': '10 点', 'qpts.53': '30 点', 'qpts.54': '50 点',
+      'write.step1': '問題を選ぶ', 'write.step2': '解答を書く', 'write.step3': '結果を見る',
+      'write.photo': '写真', 'write.gridBtn': '原稿用紙',
+      'write.goPhrases': '53 問の核心表現へ', 'write.goGuide': '54 問の 4 ブロック骨組みへ',
+      'write.submit': '無料で診断レポートを見る', 'write.empty': '先に解答を入力するか、「例文を入れる」を押してください。', 'write.live': 'リアルタイム',
+      'an.title': '解答を分析中',
+      'an.1': '原稿用紙を認識', 'an.2': '文法をチェック', 'an.3': '語彙を分析', 'an.4': '予想級数を計算',
+      'an.note': 'Beta デモ：点数と添削はサンプルデータです。',
+      'report.emptyTitle': 'まだ診断レポートがありません',
+      'report.emptyDesc': '「書く」で解答を入力（または「例文を入れる」）して送信すると、無料の要約が見られます。',
+      'report.emptyCta': '書きはじめる',
+      'report.barsTitle': '項目別スコア', 'report.scoreLabel': '合計',
+      'report.unlockCta': '添削レポートをすべて見る',
+      'report.demoOn': 'デモ：プレビュー解除中', 'report.demoOff': 'デモ：解除後をプレビュー',
+      'sheet.pill': '添削レポート', 'sheet.title': '添削レポートをすべて見る',
+      'sheet.sub': '正確な点数、失点ポイント、母語での解説、模範解答まで。',
+      'sheet.plan1Name': '1 回だけ完全添削', 'sheet.plan1Desc': '1 本の完全添削：点数、一文ずつの修正、母語解説、模範解答。', 'sheet.plan1Meta': '1 回限り・サブスクなし',
+      'sheet.plan2Name': '30 日間スプリントパス', 'sheet.plan2Desc': '30 日間で最大 30 回の完全添削。試験前の追い込みに最適。', 'sheet.plan2Meta': '1 回あたり約 $0.33・自動更新なし',
+      'sheet.best': '一番お得 BEST',
+      'sheet.noAuto': '自動課金なし・自動更新なし・隠れた料金なし',
+      'sheet.freeCta': 'Beta 期間・メール登録で 1 回無料解除',
+      'sheet.demoCta': 'デモ用：解除後をプレビュー',
+      'sheet.fine': 'Beta 期間は支払い未対応です。このページの点数と添削はサンプルデータで、リアルタイム AI 採点ではありません。',
+      'sheet.close': '閉じる',
+      'phrases.kicker': '無料表現バンク', 'phrases.title': '核心表現・文型',
+      'phrases.sub': '無料の参考資料で、点数とは関係ありません。タップでコピー、そのまま解答に入れることもできます。',
+      'phrases.tapLead': '「コピー」で貼り付け、「入れる」で解答に直接追加。',
+      'phrases.all': 'すべて', 'phrases.insert': '解答に入れる', 'phrases.inserted': '第 {q} 問の解答に入れました',
+      'phrases.copiedToast': 'コピーしました',
+      'g54.kicker': '54 問 高得点の構成', 'g54.title': '4 ブロック作文の骨組み',
+      'g54.lead': '600〜700 字の論述文は、この 4 ブロックを埋めれば評価点を落としません。',
+      'g54.s1': '導入', 'g54.s1d': 'テーマと現状を述べ、なぜ今この問題を論じるのかを示す。', 'g54.s1c': 'テーマ＋現状＋なぜ',
+      'g54.s2': '原因', 'g54.s2d': '原因を 1〜2 個挙げ、具体例で裏づける。', 'g54.s2c': '原因＋예를 들면（例えば）',
+      'g54.s3': '影響', 'g54.s3d': '肯定・否定の影響を両方書き、対比の文型で立場をはっきりさせる。', 'g54.s3c': '肯定＋반면에 否定',
+      'g54.s4': '見解', 'g54.s4d': '具体的な活用案を示し、「나는 ~ 생각한다」ではっきり立場を述べる。', 'g54.s4c': '案＋그래서/따라서＋自分の見解',
+      'g54.askLabel': '書くときに自問する', 'g54.ask1': 'なぜ？', 'g54.ask2': '例えば？', 'g54.ask3': 'だから？',
+      'g54.connLabel': '接続詞の言い換え', 'g54.foot': 'この骨組みカードは無料で、点数や添削結果とは関係ありません。',
+      'rail.title': '1:1 で作文を添削', 'rail.desc': '53・54 問を一文ずつ添削。中国語での受講も可能。',
+      'up2.cta': '1:1 レッスンを予約 →'
+    },
+
+    'ko': {
+      'nav.home': '홈', 'nav.write': '쓰기', 'nav.phrases': '표현', 'nav.report': '리포트',
+      'home.kicker': 'TOPIK II 쓰기 51–54',
+      'home.title': '한 편 쓰면, <em>1분</em> 만에 예상 등급이 보여요',
+      'home.sub': '가입도 결제도 필요 없어요. 한국어 답안을 입력하거나 사진을 올리면 예상 등급, 고칠 수 있는 문장, 고득점 어휘가 바로 나옵니다.',
+      'home.start': '무료 진단 시작하기',
+      'home.streakLabel': '연속 연습', 'home.streakUnit': '일',
+      'home.countLabel': '누적 진단', 'home.countUnit': '회',
+      'home.localNote': '연습 기록은 이 기기에만 저장돼요.',
+      'home.missionKicker': '오늘의 추천 쓰기', 'home.missionCta': '쓰기 시작',
+      'home.quickTitle': '문제 골라 바로 연습', 'home.quickSub': '네 문제 모두 자체 제작 예시 (기출 아님)',
+      'home.f1': '5개 언어 인터페이스', 'home.f2': '20칸 원고지 실시간 미리보기', 'home.f3': '예상 등급 무료 확인',
+      'home.mDesc51': '메시지의 빈칸 두 곳을 한 문장씩 채우며 높임말과 부탁 표현을 연습해요.',
+      'home.mDesc52': '설명문을 읽고 글에 나온 단서로 빈칸 두 곳을 채워요.',
+      'home.mDesc53': '200~300자로 표의 변화를 설명해요. 핵심 표현 포함.',
+      'home.mDesc54': '600~700자 논술: 원인, 긍정·부정 영향, 활용 방안, 자신의 견해.',
+      'qshort.51': '실용문', 'qshort.52': '설명문', 'qshort.53': '표 설명', 'qshort.54': '논술',
+      'qpts.51': '10점', 'qpts.52': '10점', 'qpts.53': '30점', 'qpts.54': '50점',
+      'write.step1': '문제 선택', 'write.step2': '답안 작성', 'write.step3': '리포트 보기',
+      'write.photo': '사진', 'write.gridBtn': '원고지',
+      'write.goPhrases': '53번 핵심 표현 보기', 'write.goGuide': '54번 4칸 뼈대 보기',
+      'write.submit': '무료 진단 리포트 보기', 'write.empty': '먼저 답안을 입력하거나 「예시 답안 채우기」를 눌러 주세요.', 'write.live': '실시간',
+      'an.title': '답안을 분석하고 있어요',
+      'an.1': '원고지 인식', 'an.2': '문법 점검', 'an.3': '어휘 분석', 'an.4': '예상 등급 산출',
+      'an.note': 'Beta 데모: 점수와 첨삭은 예시 데이터예요.',
+      'report.emptyTitle': '아직 진단 리포트가 없어요',
+      'report.emptyDesc': '「쓰기」에서 답안을 입력하거나 「예시 답안 채우기」를 누른 뒤 제출하면 무료 요약을 볼 수 있어요.',
+      'report.emptyCta': '쓰기 시작',
+      'report.barsTitle': '항목별 점수', 'report.scoreLabel': '총점',
+      'report.unlockCta': '전체 첨삭 리포트 잠금 해제',
+      'report.demoOn': '데모: 해제 미리보기 중', 'report.demoOff': '데모: 해제 후 미리보기',
+      'sheet.pill': '전체 첨삭 리포트', 'sheet.title': '전체 첨삭 리포트 잠금 해제',
+      'sheet.sub': '정확한 점수, 감점 포인트마다의 설명, 모국어 해설, 모범 답안을 한 번에.',
+      'sheet.plan1Name': '1회 전체 첨삭', 'sheet.plan1Desc': '답안 1개 전체 첨삭: 점수, 문장별 수정, 모국어 해설, 모범 답안.', 'sheet.plan1Meta': '1회 사용 · 구독 없음',
+      'sheet.plan2Name': '30일 집중 패스', 'sheet.plan2Desc': '30일 내 최대 30회 전체 첨삭, 시험 전 벼락치기에 가장 이득.', 'sheet.plan2Meta': '회당 약 $0.33 · 자동 갱신 없음',
+      'sheet.best': '가장 이득 BEST',
+      'sheet.noAuto': '자동 결제 없음 · 자동 갱신 없음 · 숨은 비용 없음',
+      'sheet.freeCta': 'Beta 기간 · Email 쓰면 무료 1회 잠금 해제',
+      'sheet.demoCta': '데모용: 해제 후 미리보기',
+      'sheet.fine': 'Beta 기간에는 결제가 열리지 않았어요. 이 페이지의 점수와 첨삭은 예시 데이터이며 실시간 AI 채점이 아니에요.',
+      'sheet.close': '닫기',
+      'phrases.kicker': '무료 표현 모음', 'phrases.title': '핵심 표현·문형',
+      'phrases.sub': '점수와 무관한 무료 참고 자료예요. 눌러서 복사하거나 답안에 바로 넣어 보세요.',
+      'phrases.tapLead': '「복사」로 붙여넣고, 「넣기」로 답안에 바로 추가하세요.',
+      'phrases.all': '전체', 'phrases.insert': '답안에 넣기', 'phrases.inserted': '{q}번 답안에 넣었어요',
+      'phrases.copiedToast': '복사했어요',
+      'g54.kicker': '54번 고득점 구조', 'g54.title': '4칸 글쓰기 뼈대',
+      'g54.lead': '600~700자 논술문, 이 4칸을 채우면 채점 포인트를 놓치지 않아요.',
+      'g54.s1': '서론', 'g54.s1d': '주제와 현황을 짚고, 왜 지금 이 문제를 다루는지 밝혀요.', 'g54.s1c': '주제＋현황＋왜',
+      'g54.s2': '원인', 'g54.s2d': '원인 1~2가지를 쓰고 구체적인 예로 뒷받침해요.', 'g54.s2c': '원인＋예를 들면',
+      'g54.s3': '영향', 'g54.s3d': '긍정·부정 영향을 모두 쓰고 대조 문형으로 입장을 분명히 해요.', 'g54.s3c': '긍정＋반면에 부정',
+      'g54.s4': '견해', 'g54.s4d': '구체적인 활용 방안을 제시하고 「나는 ~ 생각한다」로 입장을 밝혀요.', 'g54.s4c': '방안＋그래서/따라서＋자신의 견해',
+      'g54.askLabel': '쓰면서 스스로 묻기', 'g54.ask1': '왜?', 'g54.ask2': '예를 들면?', 'g54.ask3': '그래서?',
+      'g54.connLabel': '접속어 바꿔 쓰기', 'g54.foot': '뼈대 카드는 무료이며 점수·첨삭 결과와 무관해요.',
+      'rail.title': '1:1 선생님 쓰기 첨삭', 'rail.desc': '53·54번을 한 문장씩 고쳐 드려요. 중국어 수업 가능.',
+      'up2.cta': '1:1 수업 예약 →'
+    }
+  };
+
+  /* =========================================================
+     State (v2 app shell)
      ========================================================= */
   var lang = 'zh-TW';
   var currentQ = '51';
   var answers = { '51': '', '52': '', '53': '', '54': '' };
-  var reportShown = { '51': false, '52': false, '53': false, '54': false };
+  var reportQ = null;                 // question whose demo report is shown
   var previewUnlocked = { '51': false, '52': false, '53': false, '54': false };
+  var currentView = 'home';
+  var activeFilter = 'all';
+  var missionQ = '53';
 
   var $ = function (id) { return document.getElementById(id); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
   function t(key) {
+    var p2 = I18N2[lang] || I18N2['zh-TW'];
+    if (has(p2, key)) return p2[key];
     var pack = I18N[lang] || I18N['zh-TW'];
-    return Object.prototype.hasOwnProperty.call(pack, key) ? pack[key] : key;
+    if (has(pack, key)) return pack[key];
+    var p0 = I18N['zh-TW'];
+    if (has(p0, key)) return p0[key];
+    return key;
   }
   function fmt(str, vars) {
     return str.replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
@@ -1065,9 +1369,122 @@
     }
     return { all: all, noSpace: noSpace };
   }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
 
   /* =========================================================
-     Language switching
+     Toast
+     ========================================================= */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* =========================================================
+     Local practice stats (honest: device-only)
+     ========================================================= */
+  var STATS_KEY = 'topiklight.stats.v2';
+  function dateKey(d) {
+    var y = d.getFullYear(), m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+    return y + '-' + m + '-' + dd;
+  }
+  function loadStats() {
+    try {
+      var raw = localStorage.getItem(STATS_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && Object.prototype.toString.call(s.log) === '[object Array]') return s;
+      }
+    } catch (e) {}
+    return { log: [] };
+  }
+  function saveStats(s) {
+    try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function computeStreak(log) {
+    var set = {};
+    log.forEach(function (item) { set[String(item).split(':')[0]] = 1; });
+    var d = new Date();
+    if (!set[dateKey(d)]) {
+      d.setDate(d.getDate() - 1);
+      if (!set[dateKey(d)]) return 0;
+    }
+    var n = 0;
+    while (set[dateKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function recordPractice(q) {
+    var s = loadStats();
+    var key = dateKey(new Date()) + ':' + q;
+    if (s.log.indexOf(key) === -1) { s.log.push(key); saveStats(s); }
+    renderStats();
+  }
+  function renderStats() {
+    var s = loadStats();
+    $('statStreak').textContent = computeStreak(s.log);
+    $('statCount').textContent = s.log.length;
+  }
+
+  /* =========================================================
+     Today's mission (rotates daily, skips what you already did today)
+     ========================================================= */
+  function pickMission() {
+    var now = new Date();
+    var today = dateKey(now);
+    var s = loadStats();
+    if (!s.log.length) { missionQ = '53'; return; }   // first visit: start with the Q53 chart prompt
+    var order = ['53', '54', '52', '51'];
+    var days = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    var start = ((days % order.length) + order.length) % order.length;
+    var pick = null;
+    for (var i = 0; i < order.length; i++) {
+      var q = order[(start + i) % order.length];
+      if (s.log.indexOf(today + ':' + q) === -1) { pick = q; break; }
+    }
+    missionQ = pick || order[start];
+  }
+  function renderMission() {
+    if (!missionQ) pickMission();
+    $('missionBadge').textContent = missionQ;
+    $('missionTitle').textContent = missionQ + ' · ' + t('qshort.' + missionQ);
+    $('missionDesc').textContent = t('home.mDesc' + missionQ);
+    $('missionMeta').textContent = t('qmeta.' + missionQ);
+  }
+
+  /* =========================================================
+     Views (bottom tab bar / desktop rail)
+     ========================================================= */
+  function setDot(on) { $('tabDot').hidden = !on; }
+
+  function showView(name) {
+    currentView = name;
+    $$('.view').forEach(function (v) {
+      var on = v.getAttribute('data-view') === name;
+      if (on) v.removeAttribute('hidden'); else v.setAttribute('hidden', '');
+      v.classList.toggle('is-active', on);
+    });
+    $$('.tab-btn').forEach(function (b) {
+      var on = b.getAttribute('data-view') === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (name === 'home') { pickMission(); renderMission(); renderStats(); }
+    if (name === 'write') { updateCounter(); }
+    if (name === 'phrases') { renderExp53(); }
+    if (name === 'report') { setDot(false); renderReport(); }
+    window.scrollTo(0, 0);
+  }
+
+  /* =========================================================
+     Language
      ========================================================= */
   function applyLang(next) {
     lang = next;
@@ -1078,44 +1495,66 @@
     $$('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
     $('uploadImg').alt = t('editor.uploadTitle');
     $('langSelect').value = lang;
+    $('sheetClose').setAttribute('aria-label', t('sheet.close'));
     updateQMeta();
-    updateCounter();
+    updateHint();
+    renderMission();
+    renderStats();
     renderExp53();
-    syncExp53();
-    if (reportShown[currentQ]) renderReport(currentQ);
-    else resetReportView();
+    updateCounter();
+    updateSteps();
+    if (reportQ) renderReport(); else renderEmpty();
   }
 
   /* =========================================================
-     Question tabs
+     Question selection + problem panel
      ========================================================= */
   function updateQMeta() {
     $('qMeta').textContent = t('qmeta.' + currentQ);
-    $('scoreMax').textContent = '/ ' + QDATA[currentQ].max;
   }
-
+  function updateHint() {
+    var hint = $('hintLink'), txt = $('hintLinkText');
+    if (currentQ === '53') {
+      txt.textContent = t('write.goPhrases');
+      hint.setAttribute('data-target', '53');
+      hint.hidden = false;
+    } else if (currentQ === '54') {
+      txt.textContent = t('write.goGuide');
+      hint.setAttribute('data-target', '54');
+      hint.hidden = false;
+    } else {
+      hint.hidden = true;
+    }
+  }
+  function updateSteps() {
+    $$('.step-pill').forEach(function (el) {
+      var n = el.getAttribute('data-step-pill');
+      var on = (n === '1' || n === '2') ? true : (n === '3' && !!reportQ);
+      el.classList.toggle('is-on', on);
+    });
+  }
   function setQ(q) {
-    if (q === currentQ) return;
-    var ta = $('answer');
-    answers[currentQ] = ta.value;
-
-    currentQ = q;
+    if (!QDATA[q]) return;
+    if (q !== currentQ) {
+      answers[currentQ] = $('answer').value;
+      currentQ = q;
+      $('answer').value = answers[q];
+    }
     $$('.tab').forEach(function (b) {
       var on = b.getAttribute('data-q') === q;
+      b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
     });
     $$('.tabpanel').forEach(function (p) { p.hidden = p.id !== 'panel-' + q; });
-
-    ta.value = answers[q];
     updateQMeta();
+    updateHint();
+    updateSteps();
     updateCounter();
-    syncExp53();
-    syncReportVisibility(true);
   }
 
   /* =========================================================
-     Counter + gauge + manuscript grid
+     Counter + gauge + real-time 20-cell wongoji grid
      ========================================================= */
   function updateCounter() {
     var text = $('answer').value;
@@ -1124,19 +1563,14 @@
     $('countNoSpace').textContent = c.noSpace;
 
     var qd = QDATA[currentQ];
-    var gauge = $('gauge');
-    var note = $('rangeNote');
-    var fill = $('gaugeFill');
-    var zone = $('gaugeZone');
+    var wrap = $('gaugeWrap'), note = $('rangeNote'), fill = $('gaugeFill'), zone = $('gaugeZone');
 
     if (!qd.range) {
-      gauge.hidden = true;
-      note.hidden = true;
+      wrap.hidden = true;
     } else {
       var min = qd.range[0], max = qd.range[1];
       var scale = max * 1.35;
-      gauge.hidden = false;
-      note.hidden = false;
+      wrap.hidden = false;
       zone.style.left = (min / scale * 100) + '%';
       zone.style.width = ((max - min) / scale * 100) + '%';
       fill.style.width = Math.min(100, c.all / scale * 100) + '%';
@@ -1192,12 +1626,6 @@
     host.innerHTML = html;
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (ch) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
-    });
-  }
-
   /* =========================================================
      Word-level diff (LCS) for original vs corrected
      ========================================================= */
@@ -1224,9 +1652,6 @@
     while (x < n) ops.push({ t: 'del', s: A[x++] });
     while (y < m) ops.push({ t: 'ins', s: B[y++] });
 
-    // Group each changed stretch as: removed text first, then inserted text.
-    // A whitespace-only match between two changed words is folded into the stretch,
-    // so "하루도 살기 어렵다" reads as one removed phrase, not word-by-word noise.
     var blocks = [];
     var k = 0;
     while (k < ops.length) {
@@ -1280,7 +1705,6 @@
     });
   }
 
-  // Splits texts into sentences, keeping trailing whitespace so the parts join back exactly
   function splitSentences(text) {
     var out = [];
     var re = /[^.!?\n]+(?:[.!?]+|\n|$)\s*/g, m;
@@ -1291,7 +1715,6 @@
     return out;
   }
 
-  // Free part: diff of the first corrected sentence pair. Locked part: diff of everything after it.
   function splitDiffText(qd) {
     var dS = splitSentences(qd.demo);
     var cS = splitSentences(qd.corrected);
@@ -1317,7 +1740,6 @@
     return n;
   }
 
-  // Number of original sentences that contain at least one correction
   function countChangedSentences(qd) {
     var segs = diffTokens(qd.demo, qd.corrected);
     var text = qd.demo;
@@ -1362,21 +1784,9 @@
     };
   }
 
-  function resetReportView() {
-    $('reportWait').style.display = '';
-    $('reportBody').classList.remove('show');
-    $('scoreTotal').textContent = '–';
-    $('scoreMax').textContent = '/ ' + QDATA[currentQ].max;
-    $('scoreBand').style.display = 'none';
-    $('unlockedBar').hidden = true;
-  }
-
-  function syncReportVisibility(scroll) {
-    if (reportShown[currentQ]) {
-      renderReport(currentQ);
-    } else {
-      resetReportView();
-    }
+  function renderEmpty() {
+    $('reportEmpty').hidden = false;
+    $('reportContent').hidden = true;
   }
 
   function renderBars(qd, unlocked) {
@@ -1390,9 +1800,10 @@
       var top = document.createElement('div');
       top.className = 'bar-top';
       var lab = document.createElement('span');
+      lab.className = 'bar-label';
       lab.textContent = t('crit.' + cat.k);
       var num = document.createElement('span');
-      num.className = 'bar-num';
+      num.className = 'bar-num' + (unlocked ? '' : ' is-masked');
       num.textContent = unlocked ? (cat.got + ' / ' + cat.max) : ('?? / ' + cat.max);
       top.appendChild(lab); top.appendChild(num);
       var track = document.createElement('div');
@@ -1409,16 +1820,17 @@
     });
   }
 
-  function renderReport(q) {
+  function renderReport() {
+    var q = reportQ;
+    if (!q) { renderEmpty(); updateSteps(); return; }
+    $('reportEmpty').hidden = true;
+    $('reportContent').hidden = false;
+
     var qd = QDATA[q];
-    var shown = reportShown[q];
-    if (!shown) { resetReportView(); return; }
     var unlocked = !!previewUnlocked[q];
 
-    $('reportWait').style.display = 'none';
-    $('reportBody').classList.add('show');
-
     $('scoreTotal').textContent = unlocked ? qd.total : '??';
+    $('scoreTotal').classList.toggle('is-locked', !unlocked);
     $('scoreMax').textContent = '/ ' + qd.max;
     var band = $('scoreBand');
     if (unlocked) {
@@ -1426,13 +1838,13 @@
       band.className = 'score-comment';
     } else {
       band.textContent = t('report.lockedPill');
-      band.className = 'score-comment pill-muted';
+      band.className = 'score-comment is-muted';
     }
-    band.style.display = '';
 
     renderBars(qd, unlocked);
+    $('barsLockChip').hidden = unlocked;
 
-    // free teaser: grade band + counts + strength
+    // free teaser: estimated level band + counts + strength
     var g = gradeText(qd);
     var gb = $('gradeBadge');
     gb.innerHTML = '';
@@ -1456,7 +1868,7 @@
       lockedDiff.style.display = 'none';
     }
 
-    // explanation (all inside the locked zone)
+    // explanations (locked zone)
     var ex = $('explainList');
     ex.innerHTML = '';
     var list = (qd.explain[lang] || qd.explain['zh-TW']);
@@ -1487,8 +1899,7 @@
 
     // model answer
     $('modelBody').textContent = qd.model;
-    var mc = countChars(qd.model);
-    $('modelCount').textContent = fmt(t('report.modelCount'), { n: mc.all });
+    $('modelCount').textContent = fmt(t('report.modelCount'), { n: countChars(qd.model).all });
 
     // lock state
     $('lockedZone').classList.toggle('is-unlocked', unlocked);
@@ -1501,92 +1912,110 @@
     $('unlockMore').textContent = fmt(t('unlock.more'), {
       a: countGroups(parts.locked), b: list.length, c: vocabList.length
     });
-    $('btnUnlockBuy').textContent = t('unlock.ctaMain');
-    $('passTag').textContent = t('unlock.passTag');
-    $('unlockPassText').textContent = t('unlock.ctaPass');
-    $('unlockPassNote').textContent = t('unlock.passNote');
-    $('btnUnlockFree').textContent = t('unlock.ctaFree');
-    $('btnPreviewUnlock').textContent = t('unlock.preview');
     $('btnRelock').textContent = t('unlock.relock');
+
+    // demo toggle (only visible while locked)
+    var dt = $('btnDemoToggle');
+    dt.textContent = unlocked ? t('report.demoOn') : t('report.demoOff');
+    dt.parentNode.hidden = unlocked;
 
     // honest note
     $('reportNote').textContent = t('report.note');
+    updateSteps();
   }
 
   /* =========================================================
-     53번 핵심 표현 — show only on Q53, copy to clipboard
+     Phrases — Q54 4-block outline + Q53 chart expressions
      ========================================================= */
-  function syncExp53() {
-    var card = $('exp53Card');
-    if (card) card.hidden = currentQ !== '53';
-  }
-
   function exp53Text(obj) {
     if (!obj) return '';
     return obj[lang] || obj['zh-TW'] || '';
   }
 
   function renderExp53() {
-    var host = $('exp53Groups');
-    if (!host) return;
+    var chips = $('filterChips');
+    var host = $('exp53List');
+    if (!chips || !host) return;
+
+    chips.innerHTML = '';
+    var defs = [{ id: 'all', label: t('phrases.all') }];
+    EXP53.forEach(function (g, i) { defs.push({ id: 'g' + i, label: exp53Text(g.name) }); });
+    if (activeFilter !== 'all' && !/^g\d+$/.test(activeFilter)) activeFilter = 'all';
+    defs.forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fchip' + (activeFilter === d.id ? ' is-active' : '');
+      b.textContent = d.label;
+      b.setAttribute('aria-pressed', activeFilter === d.id ? 'true' : 'false');
+      b.addEventListener('click', function () { activeFilter = d.id; renderExp53(); });
+      chips.appendChild(b);
+    });
+
     host.innerHTML = '';
-    EXP53.forEach(function (group) {
+    EXP53.forEach(function (group, gi) {
+      if (activeFilter !== 'all' && activeFilter !== 'g' + gi) return;
       var wrap = document.createElement('div');
-      wrap.className = 'exp53-group';
-      var h = document.createElement('h4');
-      h.className = 'exp53-gname';
+      wrap.className = 'exp-group';
+      var h = document.createElement('h3');
+      h.className = 'exp-gname';
       h.textContent = exp53Text(group.name);
       wrap.appendChild(h);
 
-      var list = document.createElement('ul');
-      list.className = 'exp53-list';
       group.items.forEach(function (item) {
-        var li = document.createElement('li');
-        li.className = 'exp53-item';
-
-        var top = document.createElement('div');
-        top.className = 'exp53-top';
+        var card = document.createElement('article');
+        card.className = 'exp-card';
 
         var pat = document.createElement('code');
-        pat.className = 'exp53-pat';
+        pat.className = 'exp-pat';
         pat.textContent = item.p;
-        top.appendChild(pat);
-
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'exp53-copy';
-        btn.textContent = t('exp53.copy');
-        btn.setAttribute('aria-label', fmt(t('exp53.aria'), { p: item.p }));
-        btn.addEventListener('click', function () { copyExp53(item.p, btn); });
-        top.appendChild(btn);
+        card.appendChild(pat);
 
         var desc = document.createElement('p');
-        desc.className = 'exp53-desc';
+        desc.className = 'exp-desc';
         desc.textContent = exp53Text(item.d);
+        card.appendChild(desc);
 
         var ex = document.createElement('p');
-        ex.className = 'exp53-ex';
-        var exLabel = document.createElement('span');
-        exLabel.className = 'exp53-exlabel';
-        exLabel.textContent = t('exp53.exLabel');
-        ex.appendChild(exLabel);
-        var exKo = document.createElement('span');
-        exKo.className = 'exp53-exko';
-        exKo.setAttribute('lang', 'ko');
-        exKo.textContent = item.ex;
-        ex.appendChild(exKo);
+        ex.className = 'exp-ex';
+        var lab = document.createElement('span');
+        lab.className = 'exp-exlabel';
+        lab.textContent = t('exp53.exLabel');
+        ex.appendChild(lab);
+        var ko = document.createElement('span');
+        ko.className = 'exp-exko';
+        ko.setAttribute('lang', 'ko');
+        ko.textContent = item.ex;
+        ex.appendChild(ko);
+        card.appendChild(ex);
 
-        li.appendChild(top);
-        li.appendChild(desc);
-        li.appendChild(ex);
-        list.appendChild(li);
+        var row = document.createElement('div');
+        row.className = 'exp-actions';
+
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'exp-btn exp-btn-copy';
+        copyBtn.setAttribute('aria-label', fmt(t('exp53.aria'), { p: item.p }));
+        copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span></span>';
+        copyBtn.querySelector('span').textContent = t('exp53.copy');
+        copyBtn.addEventListener('click', function () { copyPhrase(item.p, copyBtn); });
+        row.appendChild(copyBtn);
+
+        var addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'exp-btn exp-btn-add';
+        addBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span></span>';
+        addBtn.querySelector('span').textContent = t('phrases.insert');
+        addBtn.addEventListener('click', function () { insertPhrase(item.p); });
+        row.appendChild(addBtn);
+
+        card.appendChild(row);
+        wrap.appendChild(card);
       });
-      wrap.appendChild(list);
       host.appendChild(wrap);
     });
   }
 
-  function exp53CopyFallback(text) {
+  function phraseCopyFallback(text) {
     var tmp = document.createElement('textarea');
     tmp.value = text;
     tmp.setAttribute('readonly', '');
@@ -1601,28 +2030,158 @@
     return ok;
   }
 
-  function copyExp53(text, btn) {
+  function copyPhrase(text, btn) {
     var done = function () {
-      if (!btn) return;
-      btn.classList.add('is-copied');
-      btn.textContent = t('exp53.copied');
-      if (btn._t) clearTimeout(btn._t);
-      btn._t = setTimeout(function () {
-        btn.classList.remove('is-copied');
-        btn.textContent = t('exp53.copy');
-      }, 1600);
+      if (btn) {
+        btn.classList.add('is-copied');
+        var lbl = btn.querySelector('span');
+        if (lbl) lbl.textContent = t('exp53.copied');
+        if (btn._t) clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (lbl) lbl.textContent = t('exp53.copy');
+        }, 1600);
+      }
+      showToast(t('phrases.copiedToast'));
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () {
-        if (exp53CopyFallback(text)) done();
+        if (phraseCopyFallback(text)) done();
       });
-    } else if (exp53CopyFallback(text)) {
+    } else if (phraseCopyFallback(text)) {
       done();
     }
   }
 
+  function insertPhrase(p) {
+    var taEl = $('answer');
+    answers[currentQ] = taEl.value;
+    var cur = answers[currentQ];
+    var sep = (cur && !/\s$/.test(cur)) ? ' ' : '';
+    answers[currentQ] = cur + sep + p + ' ';
+    taEl.value = answers[currentQ];
+    if (reportQ === currentQ) {
+      reportQ = null;
+      previewUnlocked[currentQ] = false;
+      setDot(false);
+      updateSteps();
+    }
+    updateCounter();
+    showToast(fmt(t('phrases.inserted'), { q: currentQ }));
+  }
+
   /* =========================================================
-     Events: tabs
+     Analysis overlay (1.2s) → report
+     ========================================================= */
+  var ARC = 2 * Math.PI * 34;
+  var analysisBusy = false;
+
+  function runAnalysis(done) {
+    if (analysisBusy) return;
+    analysisBusy = true;
+    var ov = $('analysisOverlay');
+    var pctEl = $('analysisPct');
+    var steps = $$('.analysis-steps li', ov);
+    var arc = ov.querySelector('.ao-arc');
+    if (arc) { arc.style.strokeDasharray = ARC.toFixed(2); arc.style.strokeDashoffset = ARC.toFixed(2); }
+    steps.forEach(function (li) { li.classList.remove('is-on', 'is-done'); });
+    pctEl.textContent = '0%';
+    ov.hidden = false;
+    document.body.classList.add('is-locked');
+    var total = 1200;
+    var stepTimes = [0, 300, 600, 900];
+    var start = null;
+    function frame(now) {
+      if (start === null) start = now;
+      var elapsed = Math.min(total, now - start);
+      var el = elapsed / total;
+      pctEl.textContent = Math.round(el * 100) + '%';
+      if (arc) arc.style.strokeDashoffset = (ARC * (1 - el)).toFixed(2);
+      steps.forEach(function (li, i) {
+        var on = elapsed >= stepTimes[i];
+        var next = i < 3 ? stepTimes[i + 1] : total + 1;
+        li.classList.toggle('is-on', on);
+        li.classList.toggle('is-done', elapsed >= next);
+      });
+      if (elapsed < total) {
+        requestAnimationFrame(frame);
+      } else {
+        setTimeout(function () {
+          ov.hidden = true;
+          document.body.classList.remove('is-locked');
+          analysisBusy = false;
+          done();
+        }, 60);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* =========================================================
+     Paywall bottom sheet
+     ========================================================= */
+  var sheetLastFocus = null;
+  function openSheet() {
+    if (!reportQ) return;
+    var b = $('sheetBackdrop');
+    if (!b.hidden) return;
+    sheetLastFocus = document.activeElement;
+    b.hidden = false;
+    document.body.classList.add('sheet-open');
+    requestAnimationFrame(function () { b.classList.add('show'); });
+    setTimeout(function () {
+      try { $('sheetClose').focus({ preventScroll: true }); } catch (e) {}
+    }, 60);
+  }
+  function closeSheet() {
+    var b = $('sheetBackdrop');
+    if (b.hidden) return;
+    b.classList.remove('show');
+    document.body.classList.remove('sheet-open');
+    setTimeout(function () { if (!b.classList.contains('show')) b.hidden = true; }, 220);
+    if (sheetLastFocus && sheetLastFocus.focus) {
+      try { sheetLastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function closeSheetNow() {
+    var b = $('sheetBackdrop');
+    b.classList.remove('show');
+    b.hidden = true;
+    document.body.classList.remove('sheet-open');
+  }
+
+  function goBeta() {
+    if (currentView !== 'report') showView('report');
+    var el = $('beta');
+    if (el && el.scrollIntoView) {
+      setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+    }
+    setTimeout(function () {
+      try { $('bEmail').focus({ preventScroll: true }); } catch (e) {}
+    }, 520);
+  }
+
+  /* =========================================================
+     Events — navigation
+     ========================================================= */
+  $$('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
+  });
+  $('homeStart').addEventListener('click', function () { showView('write'); });
+  $('missionStart').addEventListener('click', function () {
+    setQ(missionQ);
+    showView('write');
+  });
+  $('btnEmptyGo').addEventListener('click', function () { showView('write'); });
+  $$('.quick-card').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setQ(b.getAttribute('data-q'));
+      showView('write');
+    });
+  });
+
+  /* =========================================================
+     Events — question tabs
      ========================================================= */
   $$('.tab').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1636,87 +2195,137 @@
     });
   });
 
+  $('hintLink').addEventListener('click', function () {
+    var target = $('hintLink').getAttribute('data-target');
+    activeFilter = 'all';
+    showView('phrases');
+    renderExp53();
+    var el = target === '54' ? $('guide54') : $('exp53Section');
+    if (el && el.scrollIntoView) {
+      setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+  });
+
   /* =========================================================
-     Events: editor
+     Events — editor
      ========================================================= */
   var ta = $('answer');
   ta.addEventListener('input', function () {
     answers[currentQ] = ta.value;
+    if (reportQ === currentQ) {
+      reportQ = null;
+      previewUnlocked[currentQ] = false;
+      setDot(false);
+      updateSteps();
+    }
     updateCounter();
   });
 
   $('btnFill').addEventListener('click', function () {
     ta.value = QDATA[currentQ].demo;
     answers[currentQ] = ta.value;
+    if (reportQ === currentQ) {
+      reportQ = null;
+      previewUnlocked[currentQ] = false;
+      setDot(false);
+      updateSteps();
+    }
     updateCounter();
-    reportShown[currentQ] = false;
-    previewUnlocked[currentQ] = false;
-    resetReportView();
-    ta.focus();
+    try { ta.setSelectionRange(0, 0); } catch (e) {}
+    ta.scrollTop = 0;
+    ta.focus({ preventScroll: true });
   });
 
   $('btnClear').addEventListener('click', function () {
     ta.value = '';
     answers[currentQ] = '';
+    if (reportQ === currentQ) {
+      reportQ = null;
+      previewUnlocked[currentQ] = false;
+      setDot(false);
+      updateSteps();
+    }
     updateCounter();
-    reportShown[currentQ] = false;
-    previewUnlocked[currentQ] = false;
-    resetReportView();
     ta.focus();
   });
 
-  $('btnReport').addEventListener('click', function () {
-    reportShown[currentQ] = true;
-    renderReport(currentQ);
-    if (window.matchMedia('(max-width: 979px)').matches) {
-      $('reportPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  var gridOpen = false;
+  $('btnToggleGrid').addEventListener('click', function () {
+    gridOpen = !gridOpen;
+    $('msPanel').hidden = !gridOpen;
+    $('btnToggleGrid').setAttribute('aria-expanded', gridOpen ? 'true' : 'false');
+    $('btnToggleGrid').classList.toggle('is-on', gridOpen);
+    if (gridOpen) renderManuscript(ta.value);
   });
 
-  $('msDetails').addEventListener('toggle', function () {
-    if ($('msDetails').open) renderManuscript(ta.value);
+  $('btnReport').addEventListener('click', function () {
+    var text = ta.value.trim();
+    if (!text) {
+      showToast(t('write.empty'));
+      try { ta.focus({ preventScroll: false }); } catch (e) { ta.focus(); }
+      return;
+    }
+    var q = currentQ;
+    answers[q] = ta.value;
+    runAnalysis(function () {
+      reportQ = q;
+      previewUnlocked[q] = false;
+      recordPractice(q);
+      closeSheetNow();
+      showView('report');
+      renderReport();
+      setDot(false);
+      setTimeout(function () {
+        if (currentView === 'report' && reportQ === q && !previewUnlocked[q] && $('sheetBackdrop').hidden) openSheet();
+      }, 850);
+    });
   });
 
   /* =========================================================
-     Events: unlock card
+     Events — report actions
      ========================================================= */
-  var toastTimer = null;
-  function showToast(msg) {
-    var el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 4200);
-  }
-  function goBeta() {
-    if ($('beta').scrollIntoView) $('beta').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(function () {
-      try { $('bEmail').focus({ preventScroll: true }); } catch (e) { $('bEmail').focus(); }
-    }, 450);
-  }
-
-  $('btnUnlockBuy').addEventListener('click', function () {
-    showToast(t('toast.beta'));
-    goBeta();
-  });
-  $('btnUnlockPass').addEventListener('click', function () {
-    showToast(t('toast.beta'));
-    goBeta();
-  });
-  $('btnUnlockFree').addEventListener('click', function () {
-    goBeta();
-  });
-  $('btnPreviewUnlock').addEventListener('click', function () {
-    previewUnlocked[currentQ] = true;
-    renderReport(currentQ);
+  $('unlockOverlay').addEventListener('click', function () { openSheet(); });
+  $('btnOpenSheet').addEventListener('click', function (e) { e.stopPropagation(); openSheet(); });
+  $('btnDemoToggle').addEventListener('click', function () {
+    if (!reportQ) return;
+    previewUnlocked[reportQ] = true;
+    renderReport();
   });
   $('btnRelock').addEventListener('click', function () {
-    previewUnlocked[currentQ] = false;
-    renderReport(currentQ);
+    if (!reportQ) return;
+    previewUnlocked[reportQ] = false;
+    renderReport();
+  });
+
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('sheetBackdrop').addEventListener('click', function (e) {
+    if (e.target === $('sheetBackdrop')) closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('sheetBackdrop').hidden) closeSheet();
+  });
+  $('planSingle').addEventListener('click', function () {
+    closeSheet();
+    showToast(t('toast.beta'));
+    goBeta();
+  });
+  $('planPass').addEventListener('click', function () {
+    closeSheet();
+    showToast(t('toast.beta'));
+    goBeta();
+  });
+  $('sheetFree').addEventListener('click', function () {
+    closeSheet();
+    goBeta();
+  });
+  $('sheetDemo').addEventListener('click', function () {
+    if (reportQ) previewUnlocked[reportQ] = true;
+    closeSheet();
+    renderReport();
   });
 
   /* =========================================================
-     Events: photo upload preview (local only)
+     Events — photo upload preview (local only)
      ========================================================= */
   var photoInput = $('photoInput');
   var uploadZone = $('uploadZone');
@@ -1755,7 +2364,7 @@
   });
 
   /* =========================================================
-     Events: beta form — saves the signup to Supabase (insert-only)
+     Events — beta form (saves the signup to Supabase, insert-only)
      ========================================================= */
   var form = $('betaForm');
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -1838,7 +2447,7 @@
   });
 
   /* =========================================================
-     Events: language selector
+     Events — language selector
      ========================================================= */
   $('langSelect').addEventListener('change', function (e) {
     applyLang(e.target.value);
@@ -1864,9 +2473,14 @@
       }
     } catch (err) {}
     var initial = (fromQuery && I18N[fromQuery]) ? fromQuery : ((saved && I18N[saved]) ? saved : 'zh-TW');
+    pickMission();
+    setQ('51');
     applyLang(initial);
-    syncExp53();
+    renderStats();
+    renderMission();
+    renderExp53();
     updateCounter();
-    resetReportView();
+    renderEmpty();
+    showView('home');
   })();
 })();
