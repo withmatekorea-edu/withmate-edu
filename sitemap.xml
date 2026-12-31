@@ -1,38 +1,189 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://withmatekorean.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://withmatekorean.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://withmatekorean.com/zh-tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://withmatekorean.com/"/>
+    <image:image>
+      <image:loc>https://withmatekorean.com/logo.png</image:loc>
+      <image:title>WITHMATE KOREAN (위드메이트 코리안 · 위드메이트에듀) logo</image:title>
+      <image:caption>WITHMATE KOREAN — online Korean school of Withmate Edu (위드메이트에듀)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/logo-mark.png</image:loc>
+      <image:title>WITHMATE KOREAN (위드메이트 코리안) emblem logo</image:title>
+      <image:caption>WITHMATE KOREAN header emblem — online Korean lessons by Withmate Edu (위드메이트에듀)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/hero-lesson.webp</image:loc>
+      <image:title>1:1 online Korean lesson — WITHMATE KOREAN (위드메이트 코리안)</image:title>
+      <image:caption>1:1 online Korean lesson on a laptop in a sunlit Seoul apartment, WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/teacher.webp</image:loc>
+      <image:title>Jun Lee (이인준) — lead Korean instructor at WITHMATE KOREAN</image:title>
+      <image:caption>Jun Lee (이인준), founder and lead Korean instructor at WITHMATE KOREAN (위드메이트 코리안 · 위드메이트에듀)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-conv.webp</image:loc>
+      <image:title>1:1 Korean conversation lesson — WITHMATE KOREAN</image:title>
+      <image:caption>1:1 online Korean conversation class with WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-topik.webp</image:loc>
+      <image:title>TOPIK I · II preparation course — WITHMATE KOREAN</image:title>
+      <image:caption>TOPIK I · II preparation track at WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-biz.webp</image:loc>
+      <image:title>Business Korean for work in Korea — WITHMATE KOREAN</image:title>
+      <image:caption>Business Korean for work in Korea — WITHMATE KOREAN (위드메이트 코리안) online class</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-group.webp</image:loc>
+      <image:title>Small-group Korean class (3–6 students) — WITHMATE KOREAN</image:title>
+      <image:caption>Small-group Korean class for 3–6 students — WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/real-class/tutor-01.webp</image:loc>
+      <image:title>Live 1:1 online Korean class — WITHMATE KOREAN (위드메이트 코리안)</image:title>
+      <image:caption>Tutor on camera in a live 1:1 online Korean lesson — WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/real-class/screen-01.webp</image:loc>
+      <image:title>TOPIK reading passage with blue-pen corrections — WITHMATE KOREAN</image:title>
+      <image:caption>Shared TOPIK reading passage with blue-pen corrections — WITHMATE KOREAN (위드메이트 코리안) 1:1 online class</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/student-work/topik53-109-petfood.webp</image:loc>
+      <image:title>Handwritten TOPIK II 53 answer sheet (109th exam) — WITHMATE KOREAN</image:title>
+      <image:caption>Handwritten TOPIK II 53 answer sheet on a Korean 원고지 grid — 109th exam, WITHMATE KOREAN (위드메이트 코리안) student work</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/student-work/topik54-success-essay.webp</image:loc>
+      <image:title>Handwritten TOPIK II 54 essay draft — WITHMATE KOREAN student work</image:title>
+      <image:caption>Handwritten TOPIK II 54 essay draft about success — WITHMATE KOREAN (위드메이트 코리안) student work</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://withmatekorean.com/zh-tw/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://withmatekorean.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://withmatekorean.com/zh-tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://withmatekorean.com/"/>
+    <image:image>
+      <image:loc>https://withmatekorean.com/logo.png</image:loc>
+      <image:title>WITHMATE KOREAN（위드메이트 코리안 · 위드메이트에듀）標誌</image:title>
+      <image:caption>WITHMATE KOREAN — 線上韓語教學品牌</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/logo-mark.png</image:loc>
+      <image:title>WITHMATE KOREAN（위드메이트 코리안）標誌圖示</image:title>
+      <image:caption>WITHMATE KOREAN 頁首標誌 — 위드메이트에듀 線上韓語教學</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/hero-lesson.webp</image:loc>
+      <image:title>1:1 線上韓語課程 — WITHMATE KOREAN（위드메이트 코리안）</image:title>
+      <image:caption>首爾陽光公寓裡用筆電上 1:1 線上韓語課的畫面 — WITHMATE KOREAN（위드메이트 코리안）</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/teacher.webp</image:loc>
+      <image:title>Jun Lee（이인준）— WITHMATE KOREAN 創辦人暨首席韓語講師</image:title>
+      <image:caption>Jun Lee（이인준），WITHMATE KOREAN（위드메이트 코리안 · 위드메이트에듀）創辦人暨首席韓語講師</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-conv.webp</image:loc>
+      <image:title>1:1 韓語會話課程 — WITHMATE KOREAN（위드메이트 코리안）</image:title>
+      <image:caption>1:1 韓語會話課程 — WITHMATE KOREAN（위드메이트 코리안）線上韓語教學</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-topik.webp</image:loc>
+      <image:title>TOPIK I · II 備考課程 — WITHMATE KOREAN（위드메이트 코리안）</image:title>
+      <image:caption>TOPIK I · II 備考課程 — WITHMATE KOREAN（위드메이트 코리안）線上韓語教學</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-biz.webp</image:loc>
+      <image:title>韓國職場商務韓語課程 — WITHMATE KOREAN（위드메이트 코리안）</image:title>
+      <image:caption>韓國職場商務韓語課程 — WITHMATE KOREAN（위드메이트 코리안）線上韓語教學</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/course-group.webp</image:loc>
+      <image:title>3–6 人小班韓語課程 — WITHMATE KOREAN（위드메이트 코리안）</image:title>
+      <image:caption>3–6 人小班韓語課程 — WITHMATE KOREAN（위드메이트 코리안）</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/real-class/tutor-01.webp</image:loc>
+      <image:title>1:1 線上韓語課程實況 — WITHMATE KOREAN（위드메이트 코리안）</image:title>
+      <image:caption>1:1 線上韓語課程中，老師開著鏡頭上課的畫面 — WITHMATE KOREAN（위드메이트 코리안）</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/real-class/screen-01.webp</image:loc>
+      <image:title>TOPIK 閱讀文章與藍筆批改 — WITHMATE KOREAN</image:title>
+      <image:caption>畫面分享的 TOPIK 閱讀文章，上面有藍筆批改的痕跡 — WITHMATE KOREAN（위드메이트 코리안）1:1 線上課程</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/student-work/topik53-109-petfood.webp</image:loc>
+      <image:title>TOPIK II 53 題手寫答案（第 109 屆）— WITHMATE KOREAN 學生作業</image:title>
+      <image:caption>寫在韓文原稿紙上的 TOPIK II 53 題手寫答案（第 109 屆）— WITHMATE KOREAN（위드메이트 코리안）學生作業</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/student-work/topik54-success-essay.webp</image:loc>
+      <image:title>TOPIK II 54 題手寫論說文原稿 — WITHMATE KOREAN 學生作業</image:title>
+      <image:caption>學生以成功為題的 TOPIK II 54 題手寫論說文原稿 — WITHMATE KOREAN（위드메이트 코리안）學生作業</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://withmatekorean.com/test/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://withmatekorean.com/test/assets/brand-logo.webp</image:loc>
+      <image:title>WITHMATE KOREAN (위드메이트 코리안 · 위드메이트에듀) logo</image:title>
+      <image:caption>Korean level test by WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://withmatekorean.com/group/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://withmatekorean.com/book/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://withmatekorean.com/shop/</loc>
     <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://withmatekorean.com/logo-mark.png</image:loc>
+      <image:title>WITHMATE KOREAN (위드메이트 코리안 · 위드메이트에듀) logo</image:title>
+      <image:caption>WITHMATE KOREAN shop — Korean ebooks and 1:1 lesson passes</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/shop/ebook_kpop_inside_preview.webp</image:loc>
+      <image:title>K-Pop Fan Korean 50 — ebook inside pages, WITHMATE KOREAN</image:title>
+      <image:caption>K-Pop Fan Korean 50 ebook inside pages — WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/shop/ebook_starter_inside_preview.webp</image:loc>
+      <image:title>All-in-One Natural Korean Starter Pack — ebook, WITHMATE KOREAN</image:title>
+      <image:caption>All-in-One Natural Korean Starter Pack ebook inside pages — WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://withmatekorean.com/assets/shop/ebook_advanced_inside_preview.webp</image:loc>
+      <image:title>Advanced Korean: News &amp; Translation Pack — ebook, WITHMATE KOREAN</image:title>
+      <image:caption>Advanced Korean: News &amp; Translation Pack ebook inside pages — WITHMATE KOREAN (위드메이트 코리안)</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://withmatekorean.com/links/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://withmatekorean.com/links/logo.png</image:loc>
+      <image:title>WITHMATE KOREAN (위드메이트 코리안) logo</image:title>
+      <image:caption>WITHMATE KOREAN official links</image:caption>
+    </image:image>
   </url>
 </urlset>
