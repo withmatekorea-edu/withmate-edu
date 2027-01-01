@@ -1597,11 +1597,14 @@
   .paid-card:hover{transform:translateY(-4px);border-color:rgba(201,162,85,.85);box-shadow:0 34px 60px -30px rgba(15,42,34,.68)}
   .paid-card:focus-visible{outline:2px solid #C9A255;outline-offset:3px}
   .paid-card.is-adv{border-color:rgba(201,162,85,.82)}
-  .paid-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+  .paid-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%}
   .paid-card-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(201,162,85,.16);border:1px solid rgba(201,162,85,.55);color:#E4C98F;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
   .paid-card-badge::before{content:"";width:6px;height:6px;transform:rotate(45deg);border:1px solid #C9A255;background:rgba(201,162,85,.3);flex:0 0 auto}
-  .paid-card.is-adv .paid-card-badge{background:#C9A255;border-color:#C9A255;color:#12261F}
-  .paid-card.is-adv .paid-card-badge::before{border-color:#12261F;background:rgba(18,38,31,.25)}
+  .paid-card-flags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+  .paid-card-rec{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#C9A255;color:#12261F;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;white-space:nowrap}
+  .paid-card-rec .icon{width:11px;height:11px;flex:0 0 auto;fill:currentColor;stroke:none}
+  .paid-card.is-adv .paid-card-badge{background:rgba(201,162,85,.14);border-color:rgba(201,162,85,.6);color:#E4C98F}
+  .paid-card.is-adv .paid-card-badge::before{border-color:#C9A255;background:rgba(201,162,85,.3)}
   .paid-card-go{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;font-size:10px;font-weight:500;letter-spacing:.03em;line-height:1;color:rgba(244,239,228,.55)}
   .paid-card-go .icon{width:12px;height:12px;color:#D8BE8A;transition:transform .2s ease}
   .paid-card:hover .paid-card-go .icon{transform:translate(1.5px,-1.5px)}
@@ -1614,7 +1617,15 @@
   .paid-card-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;min-height:50px;padding:15px 22px;border-radius:999px;background:#C9A255;color:#12261F;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;transition:background-color .2s ease}
   .paid-card-cta .icon{width:16px;height:16px}
   .paid-card:hover .paid-card-cta{background:#D8B369}
+  .paid-card-recbar{display:flex;align-items:flex-start;gap:8px;width:100%;margin-top:14px;padding:11px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(201,162,85,.34) 0%,rgba(201,162,85,.13) 100%);border:1px solid rgba(201,162,85,.62);color:#FBEFD2;font-size:12.5px;line-height:1.62;font-weight:600}
+  .paid-card-recbar .icon{width:15px;height:15px;flex:0 0 auto;margin-top:3px;fill:#E4C98F;stroke:none}
+  .paid-card.is-adv .paid-card-title,.paid-card.is-adv .paid-card-desc,.paid-card-recbar{word-break:keep-all;overflow-wrap:anywhere}
+  html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card.is-adv .paid-card-title,
+  html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card.is-adv .paid-card-desc,
+  html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card-recbar{word-break:normal}
+  @media (min-width:961px){.paid-grid{align-items:start}}
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card-badge,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card-rec,
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pc-note{letter-spacing:.05em}
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .paid-card-cta{letter-spacing:.04em}
   @media (max-width:960px){
@@ -1627,6 +1638,8 @@
     .paid-card-title{font-size:22px}
     .paid-card-desc{font-size:13.5px;line-height:1.66}
     .pc-now{font-size:30px}
+    .paid-card-rec{font-size:9.5px;padding:5px 10px}
+    .paid-card-recbar{font-size:12px;padding:10px 12px;margin-top:12px}
     .paid-card-cta{padding:15px 20px;font-size:12px}
   }
   /* ---------- 2027-01-01 4-category top nav: tablet & mobile ---------- */
@@ -3319,18 +3332,22 @@
       </a>
 
       <a class="paid-card is-adv reveal" id="ebook-advanced" style="--d:90ms" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener"
-         data-i18n-aria="gd.eb2Aria" aria-label="Advanced Korean: News &amp; Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (regular $29.99) on Payhip">
+         data-i18n-aria="gd.eb2Aria" aria-label="Advanced Korean: News &amp; Translation Pack — top pick, TOPIK 5+ only, 47 pages, 70 core words, 28 translation drills, $19.99 (regular $29.99) on Payhip">
         <span class="paid-card-top">
-          <span class="paid-card-badge" data-i18n="gd.eb2Badge">TOPIK 5+ ONLY</span>
+          <span class="paid-card-flags">
+            <span class="paid-card-rec"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3 1.1-6.5L2.6 9.3l6.5-.9z"/></svg><span data-i18n="gd.eb2Rec">TOP PICK</span></span>
+            <span class="paid-card-badge" data-i18n="gd.eb2Badge">TOPIK 5+ ONLY</span>
+          </span>
           <span class="paid-card-go" aria-hidden="true">payhip.com<svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
         </span>
         <span class="paid-card-title" data-i18n="gd.eb2Title">Advanced Korean: News &amp; Translation Pack</span>
-        <span class="paid-card-desc" data-i18n="gd.eb2Desc">7 real news and editorial units · 47 pages · 70 core words · 28 translation drills with model answers. For TOPIK Level 5 and above.</span>
+        <span class="paid-card-desc" data-i18n="gd.eb2Desc">Not textbook sentences — real Korean news, editorials and columns. 7 close-reading passages → 70 core words → 28 translation drills → 1:1 model renditions &amp; nuance notes.</span>
         <span class="paid-card-price">
           <span class="pc-now">$19.99</span>
           <s class="pc-was">$29.99</s>
           <span class="pc-note" data-i18n="gd.eb2Note">Launch price</span>
         </span>
+        <span class="paid-card-recbar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3 1.1-6.5L2.6 9.3l6.5-.9z"/></svg><span data-i18n="gd.eb2Recbar">Strongly recommended — the real interpreting &amp; translation instinct to leave literal translation behind, all in one pack.</span></span>
         <span class="paid-card-cta"><span data-i18n="gd.eb2Cta">Get the pack — $19.99</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -4271,12 +4288,14 @@
         eb1Note: "Launch price",
         eb1Cta: "Get the bundle — $7.99",
         eb1Aria: "All-in-One Natural Korean Starter Pack — English + 繁體中文 2-book bundle, 120 pages, $7.99 (regular $12.99) on Payhip",
+        eb2Rec: "TOP PICK",
         eb2Badge: "TOPIK 5+ ONLY",
         eb2Title: "Advanced Korean: News & Translation Pack",
-        eb2Desc: "7 real news and editorial units · 47 pages · 70 core words · 28 translation drills with model answers. For TOPIK Level 5 and above.",
+        eb2Desc: "Not textbook sentences — real Korean news, editorials and columns. 7 close-reading passages → 70 core words → 28 translation drills → 1:1 model renditions & nuance notes.",
         eb2Note: "Launch price",
         eb2Cta: "Get the pack — $19.99",
-        eb2Aria: "Advanced Korean: News & Translation Pack — TOPIK 5+ only, 47 pages, $19.99 (regular $29.99) on Payhip"
+        eb2Recbar: "Strongly recommended — the real interpreting & translation instinct to leave literal translation behind, all in one pack.",
+        eb2Aria: "Advanced Korean: News & Translation Pack — top pick, TOPIK 5+ only, 47 pages, 70 core words, 28 translation drills, $19.99 (regular $29.99) on Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · Local Concierge",
@@ -4587,12 +4606,14 @@
         eb1Note: "開幕特價",
         eb1Cta: "以 $7.99 取得",
         eb1Aria: "All-in-One 韓語入門全能自學包 — 英文＋繁中 2 本合購，120 頁，$7.99（原價 $12.99）・Payhip",
+        eb2Rec: "強力推薦",
         eb2Badge: "僅限 TOPIK 5 級以上",
         eb2Title: "高級韓語｜時事・新聞・口筆譯實戰包",
-        eb2Desc: "7 大真實新聞・社論主題 · 47 頁 · 70 核心詞彙 · 28 題翻譯演練與 1:1 模範譯文。僅限 TOPIK 5 級以上。",
+        eb2Desc: "不是課本假例句，而是用真實韓國新聞・社論・專欄訓練的實戰口筆譯教材。精讀 7 篇 → 核心詞彙 70 → 翻譯演練 28 題 → 1:1 模範譯文與語感解析。",
         eb2Note: "開幕特價",
         eb2Cta: "以 $19.99 取得",
-        eb2Aria: "高級韓語｜時事・新聞・口筆譯實戰包 — 僅限 TOPIK 5 級以上，47 頁，$19.99（原價 $29.99）・Payhip"
+        eb2Recbar: "強力推薦 — 從直譯進階到道地韓↔中翻譯的實戰口筆譯實力，一冊完整收錄。",
+        eb2Aria: "高級韓語｜時事・新聞・口筆譯實戰包 — 強力推薦，僅限 TOPIK 5 級以上，47 頁，核心詞彙 70，翻譯演練 28 題，$19.99（原價 $29.99）・Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 韓國在地服務",
@@ -4904,12 +4925,14 @@
         eb1Note: "开幕特价",
         eb1Cta: "以 $7.99 获取",
         eb1Aria: "All-in-One 韩语入门全能自学包 — 英文＋繁体 2 本合购，120 页，$7.99（原价 $12.99）· Payhip",
+        eb2Rec: "强力推荐",
         eb2Badge: "仅限 TOPIK 5 级以上",
         eb2Title: "高级韩语｜时事・新闻・口笔译实战包",
-        eb2Desc: "7 大真实新闻・社论主题 · 47 页 · 70 核心词汇 · 28 题翻译练习与 1:1 模范译文。仅限 TOPIK 5 级以上。",
+        eb2Desc: "不是课本假例句，而是用真实韩国新闻・社论・专栏训练的实战口笔译教材。精读 7 篇 → 核心词汇 70 → 翻译练习 28 题 → 1:1 模范译文与语感解析。",
         eb2Note: "开幕特价",
         eb2Cta: "以 $19.99 获取",
-        eb2Aria: "高级韩语｜时事・新闻・口笔译实战包 — 仅限 TOPIK 5 级以上，47 页，$19.99（原价 $29.99）· Payhip"
+        eb2Recbar: "强力推荐 — 从直译进阶到地道韩↔中翻译的实战口笔译实力，一册完整收录。",
+        eb2Aria: "高级韩语｜时事・新闻・口笔译实战包 — 强力推荐，仅限 TOPIK 5 级以上，47 页，核心词汇 70，翻译练习 28 题，$19.99（原价 $29.99）· Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 韩国在地服务",
@@ -5221,12 +5244,14 @@
         eb1Note: "Giá ra mắt",
         eb1Cta: "Nhận trọn bộ — $7.99",
         eb1Aria: "All-in-One Natural Korean Starter Pack — 2 cuốn (EN + 繁體中文), 120 trang, $7.99 (gốc $12.99) trên Payhip",
+        eb2Rec: "KHUYÊN DÙNG NHẤT",
         eb2Badge: "CHỈ DÀNH CHO TOPIK 5+",
-        eb2Title: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch",
-        eb2Desc: "7 chuyên đề tin tức, bình luận thực tế · 47 trang · 70 từ vựng cốt lõi · 28 bài dịch kèm bản dịch mẫu. Dành cho TOPIK 5 trở lên.",
+        eb2Title: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Phiên Dịch",
+        eb2Desc: "Không phải câu mẫu trong sách giáo khoa — mà là tin tức, bình luận, chuyên mục Hàn Quốc thật. 7 bài đọc kỹ → 70 từ vựng cốt lõi → 28 bài dịch → bản dịch mẫu 1:1 & giải thích sắc thái.",
         eb2Note: "Giá ra mắt",
         eb2Cta: "Nhận gói — $19.99",
-        eb2Aria: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch — chỉ dành cho TOPIK 5+, 47 trang, $19.99 (gốc $29.99) trên Payhip"
+        eb2Recbar: "Khuyên dùng nhất — thoát khỏi lối dịch sát từng chữ để chuyển nghĩa và sắc thái tự nhiên như người bản xứ, trọn trong một gói.",
+        eb2Aria: "Tiếng Hàn Nâng Cao — Tin Tức & Biên Phiên Dịch — khuyên dùng nhất, chỉ dành cho TOPIK 5+, 47 trang, 70 từ vựng cốt lõi, 28 bài dịch, $19.99 (gốc $29.99) trên Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · Hỗ trợ địa phương",
@@ -5538,12 +5563,14 @@
         eb1Note: "発売記念価格",
         eb1Cta: "$7.99で入手",
         eb1Aria: "All-in-One Natural Korean Starter Pack — 英語＋繁体中文 2冊セット、120ページ、$7.99（通常 $12.99）・Payhip",
+        eb2Rec: "強力おすすめ",
         eb2Badge: "TOPIK 5級以上限定",
         eb2Title: "上級韓国語｜時事・ニュース・通訳翻訳実戦パック",
-        eb2Desc: "実際のニュース・社説7テーマ · 47ページ · 核心語彙70 · 翻訳練習28題と模範訳付き。TOPIK 5級以上限定。",
+        eb2Desc: "教科書の例文ではなく、実際の韓国ニュース・社説・コラムで訓練する実践的な通訳翻訳教材。精読7本 → 核心語彙70 → 翻訳ドリル28題 → 1:1模範訳とニュアンス解説。",
         eb2Note: "発売記念価格",
         eb2Cta: "$19.99で入手",
-        eb2Aria: "上級韓国語｜時事・ニュース・通訳翻訳実戦パック — TOPIK 5級以上限定、47ページ、$19.99（通常 $29.99）・Payhip"
+        eb2Recbar: "強力おすすめ — 直訳から抜け出し、ネイティブのように自然に訳す実践的な通訳翻訳の感覚を一冊に凝縮。",
+        eb2Aria: "上級韓国語｜時事・ニュース・通訳翻訳実戦パック — 強力おすすめ、TOPIK 5級以上限定、47ページ、核心語彙70、翻訳練習28題、$19.99（通常 $29.99）・Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 現地サポート",
@@ -5855,12 +5882,14 @@
         eb1Note: "오픈 특가",
         eb1Cta: "$7.99에 받기",
         eb1Aria: "All-in-One Natural Korean Starter Pack — 영문 + 번체 2권 동봉, 120쪽, $7.99 (정가 $12.99) · Payhip",
+        eb2Rec: "강력 추천",
         eb2Badge: "TOPIK 5급 이상 전용",
-        eb2Title: "고급 한국어 | 시사·뉴스·구술번역 실전팩",
-        eb2Desc: "실제 뉴스·사설 7개 유닛 · 47쪽 · 핵심 어휘 70 · 번역 연습 28문항 + 1:1 모범 답안. TOPIK 5급 이상 전용.",
+        eb2Title: "고급 한국어 | 시사·뉴스·통·번역 실전팩",
+        eb2Desc: "교재용 예문 말고, 실제 한국 뉴스·사설·칼럼으로 훈련하는 진짜 통·번역 실전팩. 정독 지문 7편 → 핵심 어휘 70 → 번역 드릴 28문항 → 1:1 모범 번역·뉘앙스 해설.",
         eb2Note: "오픈 특가",
         eb2Cta: "$19.99에 받기",
-        eb2Aria: "고급 한국어 | 시사·뉴스·구술번역 실전팩 — TOPIK 5급 이상 전용, 47쪽, $19.99 (정가 $29.99) · Payhip"
+        eb2Recbar: "강력 추천 — 직역에서 벗어나 한국인처럼 자연스럽게 옮기는 실제 통·번역 감각을 한 권에 담았습니다.",
+        eb2Aria: "고급 한국어 | 시사·뉴스·통·번역 실전팩 — 강력 추천, TOPIK 5급 이상 전용, 47쪽, 핵심 어휘 70, 번역 드릴 28문항, $19.99 (정가 $29.99) · Payhip"
       },
       kr: {
         eyebrow: "WITHMATE KOREA · 로컬 컨시어지",
