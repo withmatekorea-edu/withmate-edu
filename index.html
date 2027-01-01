@@ -2707,7 +2707,7 @@
     <a href="./test/?lang=en" data-lang-href="test"><span data-i18n="quick.test">Free Test</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     <a href="#about"><span data-i18n="nav.about">About</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     <a href="#reviews"><span data-i18n="nav.reviews">Reviews</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-    <a href="https://withmatekorea.com/?lang=en&amp;utm_source=withmatekorean" target="_blank" rel="noopener" data-lang-href="korea" data-i18n-aria="a11y.koreaSite" aria-label="Open WITHMATE KOREA — withmatekorea.com"><span data-i18n="nav.korea">WITHMATE KOREA</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+    <a href="https://withmatekorea.com/en/?utm_source=withmatekorean" target="_blank" rel="noopener" data-lang-href="korea" data-i18n-aria="a11y.koreaSite" aria-label="Open WITHMATE KOREA — withmatekorea.com"><span data-i18n="nav.korea">WITHMATE KOREA</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
   </nav>
   <div class="mobile-group">
     <p class="mobile-label" data-i18n="a11y.lang">Language</p>
@@ -3924,7 +3924,7 @@
       <h2 class="section-title korea-title" data-i18n="kr.title">Korea travel prices, alerts and bookings — compared in one place.</h2>
       <p class="korea-sub" data-i18n="kr.sub">A comparison and booking platform for travellers to Korea — real prices for personal colour, photo studios and hair salons, the latest entry and visa alerts, and verified partners you can book with confidence.</p>
       <div class="korea-actions">
-        <a class="btn btn-light" href="https://withmatekorea.com/?lang=en&amp;utm_source=withmatekorean" target="_blank" rel="noopener" data-lang-href="korea" data-i18n-aria="a11y.koreaSite" aria-label="Open WITHMATE KOREA — withmatekorea.com">
+        <a class="btn btn-light" href="https://withmatekorea.com/en/?utm_source=withmatekorean" target="_blank" rel="noopener" data-lang-href="korea" data-i18n-aria="a11y.koreaSite" aria-label="Open WITHMATE KOREA — withmatekorea.com">
           <span data-i18n="kr.site">Visit WITHMATE KOREA</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
@@ -3997,7 +3997,7 @@
       <a href="https://www.instagram.com/withmate__korean/" target="_blank" rel="noopener"><span class="fl-name">Instagram</span><span class="fl-handle">@withmate__korean</span></a>
       <a href="https://www.tiktok.com/@withmate_korean" target="_blank" rel="noopener"><span class="fl-name">TikTok</span><span class="fl-handle">@withmate_korean</span></a>
       <a href="https://www.instagram.com/withmate__korea/" target="_blank" rel="noopener"><span class="fl-name" translate="no">WITHMATE KOREA</span><span class="fl-handle">@withmate__korea</span></a>
-      <a class="ft-korea" href="https://withmatekorea.com/?lang=en&amp;utm_source=withmatekorean" target="_blank" rel="noopener" data-lang-href="korea" data-i18n-aria="a11y.koreaSite" aria-label="Open WITHMATE KOREA — withmatekorea.com"><span class="fl-name" translate="no">WITHMATE KOREA</span><span class="fl-handle">withmatekorea.com</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a class="ft-korea" href="https://withmatekorea.com/en/?utm_source=withmatekorean" target="_blank" rel="noopener" data-lang-href="korea" data-i18n-aria="a11y.koreaSite" aria-label="Open WITHMATE KOREA — withmatekorea.com"><span class="fl-name" translate="no">WITHMATE KOREA</span><span class="fl-handle">withmatekorea.com</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -6477,7 +6477,7 @@
       if (a.getAttribute("data-lang-href") === "shop") a.setAttribute("href", "/shop/?lang=" + qLang);
       if (a.getAttribute("data-lang-href") === "topik") a.setAttribute("href", "https://withmatekorean.com/topik/?lang=" + qLang);
       if (a.getAttribute("data-lang-href") === "shoppass") a.setAttribute("href", "/shop/?lang=" + qLang + "#passes");
-      if (a.getAttribute("data-lang-href") === "korea") a.setAttribute("href", "https://withmatekorea.com/?lang=" + qLang + "&utm_source=withmatekorean");
+      if (a.getAttribute("data-lang-href") === "korea") a.setAttribute("href", "https://withmatekorea.com/" + (lang === "zh-Hant" ? "zh-tw/" : lang === "zh-Hans" ? "zh-cn/" : lang === "en" ? "en/" : lang === "ko" ? "ko/" : "") + "?utm_source=withmatekorean");
     });
     renderHeroCard();
     renderPrices();
