@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- language switcher page: block browser/Google auto-translate so the chosen language is never overridden -->
+<meta name="google" content="notranslate">
 <title>WITHMATE KOREAN · Official Links</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -530,9 +532,10 @@
   }
 
   function normLang(v){
-    if(v === "zh" || v === "zh-hant" || v === "zh-hans") return "zh";
-    if(v === "ko" || v === "kr") return "ko";
-    if(v === "vi" || v === "vi-vn" || v === "vietnamese") return "vi";
+    if(v === "zh" || v === "zh-tw" || v === "zh-hant" || v === "zh-hans" || v === "zh-hk" || v === "zh-mo" || v === "zh-cn" || v === "zh-sg" || v === "tw" || v === "hk") return "zh";
+    if(v === "ko" || v === "ko-kr" || v === "kr") return "ko";
+    if(v === "vi" || v === "vi-vn" || v === "vietnamese" || v === "vn") return "vi";
+    if(v === "en" || v === "en-us" || v === "en-gb" || v === "english") return "en";
     return "";
   }
   var q = "";
