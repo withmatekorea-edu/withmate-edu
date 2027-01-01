@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Book a 1:1 Korean lesson online — live 30-day calendar and instant confirmation with a Zoom link.">
 <meta name="theme-color" content="#163F33">
+<meta name="google" content="notranslate">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WITHMATE KOREAN">
@@ -402,6 +403,17 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
   .review-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
   .review-meta b{font-weight:600;color:var(--forest);overflow-wrap:anywhere}
   .review-empty{padding:26px 0 4px;font-size:14px;color:var(--muted)}
+  .reviews-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px}
+  .reviews-badge{display:inline-flex;align-items:center;gap:4px;padding:8px 15px;border:1px solid rgba(184,151,88,.5);border-radius:999px;background:rgba(184,151,88,.08);font-size:12.5px;font-weight:700;line-height:1.3;letter-spacing:.01em;color:var(--forest)}
+  .reviews-note{font-size:12px;line-height:1.5;color:var(--muted)}
+  .review-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .review-filter{appearance:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--forest);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .review-filter:hover{background:rgba(22,63,51,.07)}
+  .review-filter em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted)}
+  .review-filter.is-on{background:var(--forest);border-color:var(--forest);color:#fff}
+  .review-filter.is-on em{color:rgba(255,255,255,.8)}
+  .review-more-wrap{display:flex;justify-content:center;margin-top:28px}
+  .review-more{padding:14px 30px;font-size:13.5px}
 
   /* ---------- Review modal ---------- */
   body.modal-open{overflow:hidden}
@@ -789,8 +801,22 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
           <button type="button" class="btn btn-outline" id="btnOpenReview"><span data-i18n="reviews.cta">⭐ Leave a Review</span></button>
         </div>
       </div>
+      <div class="reviews-summary" id="reviewsSummary" hidden>
+        <span class="reviews-badge" id="reviewsBadge"></span>
+        <span class="reviews-note" id="reviewsNote"></span>
+      </div>
+      <div class="review-filters" id="reviewFilters" role="group" aria-label="Filter reviews by language" data-i18n-aria="reviews.filterAria" hidden>
+        <button type="button" class="review-filter is-on" data-filter="all" aria-pressed="true"><span data-i18n="reviews.filterAll">All</span><em data-count="all">0</em></button>
+        <button type="button" class="review-filter" data-filter="ko" aria-pressed="false"><span translate="no">한국어</span><em data-count="ko">0</em></button>
+        <button type="button" class="review-filter" data-filter="zh" aria-pressed="false"><span translate="no">繁體中文</span><em data-count="zh">0</em></button>
+        <button type="button" class="review-filter" data-filter="en" aria-pressed="false"><span translate="no">English</span><em data-count="en">0</em></button>
+        <button type="button" class="review-filter" data-filter="ja" aria-pressed="false"><span translate="no">日本語</span><em data-count="ja">0</em></button>
+      </div>
       <div class="review-list" id="reviewList"></div>
       <p class="review-empty" id="reviewEmpty" hidden></p>
+      <div class="review-more-wrap" id="reviewMoreWrap" hidden>
+        <button type="button" class="btn btn-outline review-more" id="btnMoreReviews"><span id="reviewMoreText"></span></button>
+      </div>
     </div>
   </section>
 </main>
@@ -823,7 +849,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     </div>
   </div>
   <div class="footer-bottom">
-    <p data-i18n="ft.legal">© 2026 Withmate Edu · Business Reg. 585-66-00773</p>
+    <p data-i18n="ft.legal">© 2027 Withmate Edu · Business Reg. 585-66-00773</p>
     <p class="domain">withmatekorean.com/book</p>
   </div>
 </footer>
@@ -881,7 +907,11 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
   var API_BASE = "https://script.google.com/macros/s/AKfycbyuP9Zv2ELRhVcEVxaYm8t10zLlZ1objQNH4VrvfzFcoMQiTl0xUFORWhR0krCNe_At7w/exec";
   var ZOOM_URL = "https://us05web.zoom.us/j/4409363587?pwd=Q2c1L2dLSW81aDVubXVtME8xNTh2dz09";
   var ZOOM_ID = "440 936 3587";
-  var REVIEW_LIMIT = 6;
+  var REVIEW_LIMIT = 20;
+  var REVIEW_PAGE_FIRST = 12;      // cards shown first
+  var REVIEW_PAGE_STEP = 20;       // cards added per "show more" click
+  var REVIEW_ARCHIVE_URL = "./reviews-archive-masked.json";
+  var REVIEW_TOTAL_RATINGS = 1625; // total ratings on the teacher profile at archive export (2027-01-01)
   var TRIAL_MINUTES = 25;
   var LESSON_MINUTES = 50;
   var DAY_WINDOW = 30;
@@ -1008,7 +1038,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "head.eyebrow": "Reservations",
       "head.title": "Book your <em>1:1</em> Korean lesson.",
       "head.sub": "Choose a date and a time that works for you. Every slot shows Seoul time and your own local time.",
-      "head.window": "Booking window · {range}",
+      "head.window": "Booking window · 30 days from today · {range}",
       "head.tz": "Your time zone · {tz}",
       "a11y.back": "Back to withmatekorean.com",
       "a11y.lang": "Language",
@@ -1138,11 +1168,16 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "reviews.close": "Close",
       "reviews.formTitle": "Leave a quick review",
       "reviews.formHint": "Takes less than a minute — and helps other students.",
+      "reviews.badge": "★ {count} real published reviews · {avg}★ ({pct}%)",
+      "reviews.badgeNote": "Out of {total} total ratings · {count} written reviews are public",
+      "reviews.filterAria": "Filter reviews by language",
+      "reviews.filterAll": "All",
+      "reviews.more": "Show more reviews (+{step}) · {remaining} left",
       "ft.tagline": "Private Korean coaching and local help in Korea.",
       "ft.explore": "WITHMATE KOREAN",
       "ft.help": "Instagram DM",
       "ft.note": "Questions? Message us on Instagram — @withmate__korean",
-      "ft.legal": "© 2026 Withmate Edu · Business Reg. 585-66-00773",
+      "ft.legal": "© 2027 Withmate Edu · Business Reg. 585-66-00773",
       "fallback.help": "Having trouble booking? Message us on Instagram",
       "fallback.classic": "Open the classic booking page"
     },
@@ -1284,11 +1319,16 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "reviews.close": "關閉",
       "reviews.formTitle": "快速留下評價",
       "reviews.formHint": "不到一分鐘，也能幫助其他學生。",
+      "reviews.badge": "★ 真實公開評價 {count} 則 · {avg}★（{pct}%）",
+      "reviews.badgeNote": "共 {total} 則評分，其中公開 {count} 則文字評價",
+      "reviews.filterAria": "依語言篩選評價",
+      "reviews.filterAll": "全部",
+      "reviews.more": "查看更多評價（+{step} 則 · 剩餘 {remaining} 則）",
       "ft.tagline": "一對一韓語教學，以及韓國在地生活協助。",
       "ft.explore": "WITHMATE KOREAN",
       "ft.help": "Instagram 私訊",
       "ft.note": "有問題嗎？用 Instagram 私訊我們 — @withmate__korean",
-      "ft.legal": "© 2026 Withmate Edu · 商業登記 585-66-00773",
+      "ft.legal": "© 2027 Withmate Edu · 商業登記 585-66-00773",
       "fallback.help": "預約遇到問題？請用 Instagram 私訊我們",
       "fallback.classic": "開啟舊版預約頁面"
     },
@@ -1430,11 +1470,16 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "reviews.close": "关闭",
       "reviews.formTitle": "快速留下评价",
       "reviews.formHint": "不到一分钟，也能帮助其他学员。",
+      "reviews.badge": "★ 真实公开评价 {count} 条 · {avg}★（{pct}%）",
+      "reviews.badgeNote": "共 {total} 条评分，其中公开 {count} 条文字评价",
+      "reviews.filterAria": "按语言筛选评价",
+      "reviews.filterAll": "全部",
+      "reviews.more": "查看更多评价（+{step} 条 · 剩余 {remaining} 条）",
       "ft.tagline": "一对一韩语教学，以及韩国本地生活协助。",
       "ft.explore": "WITHMATE KOREAN",
       "ft.help": "Instagram 私信",
       "ft.note": "有问题吗？用 Instagram 私信我们 — @withmate__korean",
-      "ft.legal": "© 2026 Withmate Edu · 商业登记 585-66-00773",
+      "ft.legal": "© 2027 Withmate Edu · 商业登记 585-66-00773",
       "fallback.help": "预约遇到问题？请用 Instagram 私信我们",
       "fallback.classic": "打开旧版预约页面"
     },
@@ -1576,11 +1621,16 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "reviews.close": "Đóng",
       "reviews.formTitle": "Đánh giá nhanh",
       "reviews.formHint": "Chưa đến một phút — và giúp ích cho các học viên khác.",
+      "reviews.badge": "★ {count} đánh giá thật đã công khai · {avg}★ ({pct}%)",
+      "reviews.badgeNote": "Trong tổng {total} lượt đánh giá · {count} đánh giá có nội dung được công khai",
+      "reviews.filterAria": "Lọc đánh giá theo ngôn ngữ",
+      "reviews.filterAll": "Tất cả",
+      "reviews.more": "Xem thêm đánh giá (+{step} · còn {remaining})",
       "ft.tagline": "Học tiếng Hàn 1:1 và hỗ trợ đời sống tại Hàn Quốc.",
       "ft.explore": "WITHMATE KOREAN",
       "ft.help": "Nhắn Instagram",
       "ft.note": "Có câu hỏi? Nhắn Instagram cho chúng tôi — @withmate__korean",
-      "ft.legal": "© 2026 Withmate Edu · ĐKKD 585-66-00773",
+      "ft.legal": "© 2027 Withmate Edu · ĐKKD 585-66-00773",
       "fallback.help": "Gặp lỗi khi đặt lịch? Nhắn Instagram cho chúng tôi",
       "fallback.classic": "Mở trang đặt lịch cũ"
     },
@@ -1722,11 +1772,16 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "reviews.close": "閉じる",
       "reviews.formTitle": "かんたんレビュー",
       "reviews.formHint": "1分もかかりません。他の生徒様の参考になります。",
+      "reviews.badge": "★ 実際の公開レビュー {count}件 · {avg}★（{pct}%）",
+      "reviews.badgeNote": "全 {total} 件の評価のうち、文章付きの公開レビュー {count} 件",
+      "reviews.filterAria": "言語でレビューを絞り込む",
+      "reviews.filterAll": "すべて",
+      "reviews.more": "レビューをもっと見る（+{step}件 · 残り{remaining}件）",
       "ft.tagline": "1対1の韓国語コーチングと、韓国での現地サポート。",
       "ft.explore": "WITHMATE KOREAN",
       "ft.help": "InstagramにDM",
       "ft.note": "ご不明な点はInstagramのDMへ — @withmate__korean",
-      "ft.legal": "© 2026 Withmate Edu · 事業者登録 585-66-00773",
+      "ft.legal": "© 2027 Withmate Edu · 事業者登録 585-66-00773",
       "fallback.help": "予約でお困りの方はInstagramのDMへ",
       "fallback.classic": "旧予約ページを開く"
     },
@@ -1868,11 +1923,16 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "reviews.close": "닫기",
       "reviews.formTitle": "짧은 후기 남기기",
       "reviews.formHint": "1분이면 충분하고, 다른 수강생에게 큰 도움이 됩니다.",
+      "reviews.badge": "★ 실제 공개 후기 {count}건 · {avg}★ ({pct}%)",
+      "reviews.badgeNote": "총 평가 {total}건 중 공개 후기 {count}건",
+      "reviews.filterAria": "언어별 후기 필터",
+      "reviews.filterAll": "전체",
+      "reviews.more": "후기 더 보기 (+{step}건 · {remaining}건 남음)",
       "ft.tagline": "1:1 한국어 코칭, 그리고 한국 현지 라이프 지원.",
       "ft.explore": "WITHMATE KOREAN",
       "ft.help": "인스타그램 DM",
       "ft.note": "궁금한 점은 인스타그램 DM으로 — @withmate__korean",
-      "ft.legal": "© 2026 Withmate Edu · 사업자등록 585-66-00773",
+      "ft.legal": "© 2027 Withmate Edu · 사업자등록 585-66-00773",
       "fallback.help": "예약에 문제가 있나요? 인스타그램 DM으로 알려 주세요",
       "fallback.classic": "기존 예약 페이지 열기"
     }
@@ -1910,8 +1970,13 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     passStatus: "idle", // idle | checking | found | none | zero | invalid | error
     busy: false,
     lastBooking: null,
-    reviews: [],
+    reviews: [],          // merged list: fresh 5★ API reviews first, then the static archive
+    reviewsRealtime: [],
+    reviewsArchive: [],
+    reviewsArchiveLoaded: false,
     reviewsLoaded: false,
+    reviewFilter: "all",  // all | ko | zh | en | ja
+    reviewShown: REVIEW_PAGE_FIRST,
     reviewRating: 5,
     reviewBusy: false,
     coupon: null,        // applied coupon object from COUPONS
@@ -3032,19 +3097,102 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     return s;
   }
 
+  /* Review identity match: the static archive uses masked nicknames (오**, El**),
+     while the older sheet rows keep their original display names (오*영, Elaine W.).
+     So compare the first 20 chars of the comment plus a lenient name prefix. */
+  function reviewCommentKey(text) {
+    return String(text || "").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 20);
+  }
+  function reviewNameKey(n) {
+    var s = String(n || "").toLowerCase().replace(/[\s*.·_\-]/g, "");
+    if (!s || s === "익명" || s === "匿名" || s === "anonymous" || s === "student") return "@anon";
+    return s;
+  }
+  function reviewNameMatches(a, b) {
+    var x = reviewNameKey(a), y = reviewNameKey(b);
+    if (x === y) return true;
+    if (x === "@anon" || y === "@anon") return false;
+    return x.indexOf(y) === 0 || y.indexOf(x) === 0;
+  }
+  function isDuplicateReview(rt, archive) {
+    var key = reviewCommentKey(rt.comment);
+    if (!key) return false;
+    for (var i = 0; i < archive.length; i++) {
+      if (reviewCommentKey(archive[i].comment) !== key) continue;
+      if (reviewNameMatches(rt.nickname, archive[i].nickname)) return true;
+    }
+    return false;
+  }
+
+  function buildReviewList() {
+    var out = [];
+    var rt = state.reviewsRealtime || [];
+    var arch = state.reviewsArchive || [];
+    for (var i = 0; i < rt.length; i++) out.push(rt[i]);
+    for (var j = 0; j < arch.length; j++) out.push(arch[j]);
+    state.reviews = out;
+  }
+
   function renderReviews() {
     if (!el.reviewList) return;
     el.reviewList.innerHTML = "";
+
+    var all = state.reviews || [];
+    var total = all.length;
+    var counts = { all: total, ko: 0, zh: 0, en: 0, ja: 0 };
+    var five = 0, sum = 0;
+    for (var a = 0; a < total; a++) {
+      var rtg = Number(all[a].rating) || 0;
+      if (rtg === 5) five++;
+      sum += rtg;
+      var lg = all[a].lang || "und";
+      if (counts.hasOwnProperty(lg) && lg !== "all") counts[lg]++;
+    }
+
+    if (el.reviewsSummary) {
+      if (total > 0) {
+        el.reviewsSummary.hidden = false;
+        var avg = (sum / total).toFixed(1);
+        var pct = (five / total * 100).toFixed(1);
+        var fmtN = function (n) { return Number(n).toLocaleString("en-US"); };
+        if (el.reviewsBadge) el.reviewsBadge.textContent = t("reviews.badge", { count: fmtN(total), avg: avg, pct: pct });
+        if (el.reviewsNote) el.reviewsNote.textContent = t("reviews.badgeNote", { total: fmtN(Math.max(REVIEW_TOTAL_RATINGS, total)), count: fmtN(total) });
+      } else {
+        el.reviewsSummary.hidden = true;
+      }
+    }
+
+    var filter = state.reviewFilter || "all";
+    if (!counts.hasOwnProperty(filter)) filter = "all";
+
+    if (el.reviewFilters) {
+      el.reviewFilters.hidden = total === 0;
+      el.reviewFilters.querySelectorAll("[data-filter]").forEach(function (btn) {
+        var f = btn.getAttribute("data-filter");
+        btn.classList.toggle("is-on", f === filter);
+        btn.setAttribute("aria-pressed", String(f === filter));
+        var c = btn.querySelector("[data-count]");
+        if (c) c.textContent = Number(counts[f] || 0).toLocaleString("en-US");
+      });
+    }
+
     if (!state.reviewsLoaded) return;
 
-    if (!state.reviews.length) {
+    var filtered = filter === "all" ? all : all.filter(function (r) { return (r.lang || "und") === filter; });
+
+    if (!filtered.length) {
       el.reviewEmpty.hidden = false;
       el.reviewEmpty.textContent = t("reviews.empty");
+      if (el.reviewMoreWrap) el.reviewMoreWrap.hidden = true;
       return;
     }
     el.reviewEmpty.hidden = true;
 
-    state.reviews.forEach(function (r) {
+    var shown = Math.min(Math.max(state.reviewShown || REVIEW_PAGE_FIRST, REVIEW_PAGE_FIRST), filtered.length);
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < shown; k++) {
+      var r = filtered[k];
+
       var fig = document.createElement("figure");
       fig.className = "review";
 
@@ -3059,33 +3207,85 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       p.textContent = "“" + r.comment + "”";
       quote.appendChild(p);
 
+      /* No date or year is shown on review cards (by design). */
       var meta = document.createElement("figcaption");
       meta.className = "review-meta";
       var who = document.createElement("b");
       who.textContent = r.nickname || "Student";
-      var when = document.createElement("span");
-      when.textContent = r.date || "";
       meta.appendChild(who);
-      meta.appendChild(when);
 
       fig.appendChild(stars);
       fig.appendChild(quote);
       fig.appendChild(meta);
-      el.reviewList.appendChild(fig);
+      frag.appendChild(fig);
+    }
+    el.reviewList.appendChild(frag);
+
+    var remaining = filtered.length - shown;
+    if (el.reviewMoreWrap) {
+      if (remaining > 0) {
+        el.reviewMoreWrap.hidden = false;
+        var step = Math.min(REVIEW_PAGE_STEP, remaining);
+        if (el.reviewMoreText) el.reviewMoreText.textContent = t("reviews.more", { step: step, remaining: Number(remaining).toLocaleString("en-US") });
+      } else {
+        el.reviewMoreWrap.hidden = true;
+        if (el.reviewMoreText) el.reviewMoreText.textContent = "";
+      }
+    }
+  }
+
+  function loadReviewArchive() {
+    if (state.reviewsArchiveLoaded) return Promise.resolve();
+    return fetch(REVIEW_ARCHIVE_URL, { cache: "no-cache" }).then(function (res) {
+      if (!res.ok) throw new Error("archive_http_" + res.status);
+      return res.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows)) throw new Error("archive_bad_shape");
+      state.reviewsArchive = rows.filter(function (r) {
+        return r && typeof r.comment === "string" && r.comment.trim() && Number(r.rating) > 0;
+      }).map(function (r) {
+        return {
+          nickname: typeof r.nickname === "string" ? r.nickname : "",
+          rating: Number(r.rating),
+          comment: r.comment,
+          lang: typeof r.lang === "string" ? r.lang : "und",
+          subject: typeof r.subject === "string" ? r.subject : "",
+          source: "archive"
+        };
+      });
+      state.reviewsArchiveLoaded = true;
     });
   }
 
   function loadReviews() {
-    apiGet("reviews", { limit: REVIEW_LIMIT }, 15000).then(function (res) {
-      if (res && res.ok && Array.isArray(res.reviews)) {
-        state.reviews = res.reviews;
-      } else {
-        state.reviews = [];
-      }
-      state.reviewsLoaded = true;
-      renderReviews();
+    var apiP = apiGet("reviews", { limit: REVIEW_LIMIT }, 15000).then(function (res) {
+      var rows = (res && res.ok && Array.isArray(res.reviews)) ? res.reviews : [];
+      state.reviewsRealtime = rows.filter(function (r) {
+        return r && Number(r.rating) === 5 && typeof r.comment === "string" && r.comment.trim();
+      }).map(function (r) {
+        return {
+          nickname: typeof r.nickname === "string" ? r.nickname : "",
+          rating: 5,
+          comment: r.comment,
+          lang: typeof r.lang === "string" ? r.lang : "und",
+          subject: typeof r.subject === "string" ? r.subject : "",
+          source: "realtime"
+        };
+      });
     }).catch(function () {
-      state.reviews = state.reviews || [];
+      state.reviewsRealtime = state.reviewsRealtime || [];
+    });
+
+    var archP = loadReviewArchive().catch(function () {
+      state.reviewsArchive = state.reviewsArchive || [];
+    });
+
+    return Promise.all([apiP, archP]).then(function () {
+      var arch = state.reviewsArchive || [];
+      if (arch.length) {
+        state.reviewsRealtime = (state.reviewsRealtime || []).filter(function (r) { return !isDuplicateReview(r, arch); });
+      }
+      buildReviewList();
       state.reviewsLoaded = true;
       renderReviews();
     });
@@ -3178,6 +3378,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       "formError", "btnSubmit", "btnSubmitText",
       "successBox", "successSub", "successList", "zoomLink", "zoomCopy", "successRemaining", "successWarn", "btnAnother",
       "btnOpenReview", "reviewList", "reviewEmpty",
+      "reviewsSummary", "reviewsBadge", "reviewsNote", "reviewFilters", "reviewMoreWrap", "btnMoreReviews", "reviewMoreText",
       "reviewModal", "reviewBackdrop", "reviewForm", "reviewClose", "reviewStars", "reviewComment",
       "reviewCounter", "reviewNickname", "reviewAllowSns", "reviewError", "reviewThanks", "reviewSubmit"
     ].forEach(function (id) { el[id] = $(id); });
@@ -3414,6 +3615,23 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       el.reviewCounter.textContent = String(el.reviewComment.value.length);
       if (el.reviewError.textContent) el.reviewError.textContent = "";
     });
+    if (el.reviewFilters) {
+      el.reviewFilters.addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest("[data-filter]") : null;
+        if (!btn) return;
+        var f = btn.getAttribute("data-filter") || "all";
+        if (f === state.reviewFilter) return;
+        state.reviewFilter = f;
+        state.reviewShown = REVIEW_PAGE_FIRST;
+        renderReviews();
+      });
+    }
+    if (el.btnMoreReviews) {
+      el.btnMoreReviews.addEventListener("click", function () {
+        state.reviewShown = (state.reviewShown || REVIEW_PAGE_FIRST) + REVIEW_PAGE_STEP;
+        renderReviews();
+      });
+    }
   }
 
   function init() {
