@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1041,6 +1041,12 @@
   /* ---------- Reviews ---------- */
   #reviews{background:linear-gradient(180deg,#F5F8F5 0%,#EEF3EF 100%)}
   .rating-badge{background:#fff;border-color:rgba(20,24,22,.06);box-shadow:var(--shadow-xs);font-weight:700}
+  a.rating-badge{text-decoration:none;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease,transform .2s ease}
+  a.rating-badge:hover{border-color:rgba(184,151,88,.75);background:#FFFDF8;box-shadow:var(--shadow-md);transform:translateY(-1px)}
+  a.rating-badge:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  a.rating-badge .rb-arrow{width:13px;height:13px;color:var(--forest);transition:transform .2s ease}
+  a.rating-badge:hover .rb-arrow{transform:translateX(2px)}
+  @media (max-width:640px){a.rating-badge{min-height:44px;padding:10px 14px}}
   .reviews-grid{gap:16px}
   .review{border-radius:26px;border:1px solid rgba(20,24,22,.06);padding:26px 24px 20px;box-shadow:var(--shadow-sm)}
   .review:hover{transform:translateY(-5px);border-color:rgba(184,151,88,.45);box-shadow:var(--shadow-md)}
@@ -1051,6 +1057,9 @@
   html:is([lang="en"],[lang="vi"]) .review-quote{font-size:15.5px;line-height:1.65;letter-spacing:-.005em}
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .review-quote{font-size:15px;line-height:1.78;margin-top:0}
   .review-meta{border-top:0;padding-top:14px;font-weight:600}
+  .rv-foot{display:flex;justify-content:center;margin-top:30px}
+  .rv-foot .btn{padding:15px 28px;font-size:12.5px;white-space:normal;text-align:center}
+  @media (max-width:640px){.rv-foot .btn{width:100%}}
 
   /* ---------- Korea band ---------- */
   .korea{background:radial-gradient(800px 420px at 86% -6%,#256752 0%,rgba(37,103,82,0) 62%),linear-gradient(160deg,#174234 0%,#143C30 50%,#0B241E 100%)}
@@ -1405,6 +1414,18 @@
   .pkg-student-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(22,63,51,.25);background:var(--surface);color:var(--forest);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
   .pkg-student-btn:hover{background:var(--forest);border-color:var(--forest);color:#fff}
   .pkg-student-btn svg{width:14px;height:14px}
+  /* ---------- Before-you-buy policy links ---------- */
+  .policy-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+  .pb-item{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border:1px solid rgba(22,63,51,.1);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-xs);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .pb-item:hover{border-color:rgba(184,151,88,.55);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .pb-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(22,63,51,.06);color:var(--forest)}
+  .pb-ico .icon{width:17px;height:17px}
+  .pb-copy{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:3px}
+  .pb-t{font-size:13.5px;font-weight:800;line-height:1.35;color:var(--forest);letter-spacing:-.01em}
+  .pb-d{font-size:12px;line-height:1.6;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+  .pb-arrow{flex:0 0 auto;width:13px;height:13px;margin-top:4px;color:var(--gold)}
+  @media (max-width:960px){.policy-bar{grid-template-columns:1fr}}
+  @media (max-width:640px){.pb-item{padding:13px 14px;gap:10px}}
   html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pkg-student-title{letter-spacing:.06em}
   button.pkg-cta{background:transparent;cursor:pointer;font-family:var(--sans)}
   .pkg.featured button.pkg-cta{background:#fff;border-color:#fff;color:var(--forest)}
@@ -2720,16 +2741,16 @@
       <h1 class="hero-title" data-i18n-html="hero.headline">Speak Korean that <em>actually</em> sounds natural.</h1>
       <p class="hero-sub" data-i18n="hero.sub">Private one-to-one lessons shaped around your level and goals — from your first Hangul syllable to confident conversation, TOPIK, study abroad and job interviews in Korea.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold btn-lg hero-cta-shop" href="/shop/?lang=en" data-lang-href="shop">
+        <a class="btn btn-gold btn-lg hero-cta-trial" href="https://withmatekorean.com/book/?type=trial&lang=en" data-book="trial">
+          <span data-i18n="hero.ctaTrial">Book a 25-min free trial</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline btn-lg hero-cta-shop" href="/shop/?lang=en" data-lang-href="shop">
           <span data-i18n="hero.ctaShop">Shop now · Ebooks &amp; 1:1 lessons</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-outline btn-lg hero-cta-book" href="https://withmatekorean.com/book/?lang=en" data-book="book">
-          <span data-i18n="hero.ctaBook">Book a lesson</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
       </div>
-      <p class="hero-trial" data-i18n="hero.shopNote">Instant checkout — ebooks from $7, 1:1 lesson passes from $18.</p>
+      <p class="hero-trial" data-i18n="hero.trialNote">No pass code needed — new students start with a 25-minute free 1:1 trial lesson.</p>
       <p class="hero-links">
         <a class="link-arrow" href="#guides">
           <span data-i18n="hero.guides">Explore Free Guides</span>
@@ -2787,10 +2808,10 @@
         </div>
         <div class="mock-divider"></div>
         <div class="mock-label-row">
-          <span class="mock-label" data-i18n="mock.label">Next available lesson</span>
+          <span class="mock-label" data-i18n="mock.label">Existing students · 50-min regular class</span>
           <a class="mock-rating-pill" href="#reviews">
             <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-i18n="mock.rating">5.0 ★ · 1,623 reviews</span>
+            <span data-i18n="mock.rating">5.0 ★ · 1,625 reviews</span>
           </a>
         </div>
         <div class="mock-date" id="mockDate"></div>
@@ -2812,8 +2833,8 @@
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="mock.focus3">Feedback notes after class</span></li>
           </ul>
         </div>
-        <a class="mock-btn" id="mockBookBtn" href="https://withmatekorean.com/book/?lang=en&mode=pass" data-book="slot">
-          <span data-i18n="mock.btn">Book this slot</span>
+        <a class="mock-btn" id="mockBookBtn" href="https://withmatekorean.com/portal/?lang=en" data-book="portal">
+          <span data-i18n="mock.btn">Book a 50-min class</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
       </div>
@@ -2830,7 +2851,7 @@
 <section class="trust" aria-label="Trust indicators">
   <div class="trust-inner">
     <div class="trust-item">
-      <span class="trust-num">1,623</span>
+      <span class="trust-num">1,625</span>
       <span class="trust-label" data-i18n="trust.l1">Verified reviews</span>
     </div>
     <div class="trust-item">
@@ -3126,6 +3147,24 @@
         </a>
         <p class="pkg-steps" data-i18n="pkg.steps">1. Pay here → 2. Get your pass code by email → 3. Book at /book/</p>
       </article>
+    </div>
+
+    <div class="policy-bar reveal">
+      <a class="pb-item" href="https://withmatekorean.com/portal/terms/" target="_blank" rel="noopener">
+        <span class="pb-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="pb-copy"><span class="pb-t" data-i18n="pbar.t1">Lesson pass terms</span><span class="pb-d" data-i18n="pbar.d1">1 lesson per class · personal use only — not transferable</span></span>
+        <svg class="icon pb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <a class="pb-item" href="https://withmatekorean.com/book/#policy" data-policy="cancel" target="_blank" rel="noopener">
+        <span class="pb-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg></span>
+        <span class="pb-copy"><span class="pb-t" data-i18n="pbar.t2">Cancellation &amp; changes</span><span class="pb-d" data-i18n="pbar.d2">24h before: free · until 1h before: one reschedule · within 1h or no-show: 1 lesson deducted</span></span>
+        <svg class="icon pb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <a class="pb-item" href="https://withmatekorean.com/portal/privacy/" target="_blank" rel="noopener">
+        <span class="pb-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <span class="pb-copy"><span class="pb-t" data-i18n="pbar.t3">Privacy Policy</span><span class="pb-d" data-i18n="pbar.d3">What we collect · how we use it · storage &amp; deletion</span></span>
+        <svg class="icon pb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
     </div>
 
     <div class="pkg-student reveal">
@@ -3781,10 +3820,11 @@
         <h2 class="section-title" data-i18n="rv.title">Real students. Real progress.</h2>
         <p class="section-sub" style="margin-top:16px;max-width:520px;flex:none" data-i18n="rv.sub">Real reviews from actual students, anonymized for privacy.</p>
       </div>
-      <span class="rating-badge">
+      <a class="rating-badge" href="https://withmatekorean.com/book/?lang=en#reviews" data-book="reviews">
         <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        <span data-i18n="rv.badge">1,623 verified reviews · 5.0★ (99.9%)</span>
-      </span>
+        <span data-i18n="rv.badge">1,625 verified reviews · 5.0★ (99.9%)</span>
+        <svg class="icon rb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
     </div>
 
     <div class="reviews-grid">
@@ -3809,9 +3849,9 @@
           <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <h3 class="review-title" data-i18n="rv.t2">Kind Guidance and a Tailored Curriculum</h3>
-        <blockquote class="review-quote"><p data-i18n="rv.q2">“The teacher is very kind and never makes you feel awkward even when you stumble. Lessons and goals are tailored to my level!”</p></blockquote>
-        <figcaption class="review-meta" data-i18n="rv.m2">Anonymous · Intermediate · original in Traditional Chinese</figcaption>
+        <h3 class="review-title" data-i18n="rv.t2">Passionate, Kind Teaching</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q2">“The teacher is so passionate, handsome and kind. You can get a lot of help from his classes.”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m2">Anonymous · Beginner Korean · original in Korean</figcaption>
       </figure>
 
       <figure class="review reveal" style="--d:180ms">
@@ -3822,10 +3862,56 @@
           <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <h3 class="review-title" data-i18n="rv.t3">A Recommendation Without Hesitation</h3>
-        <blockquote class="review-quote"><p data-i18n="rv.q3">“Don't hesitate over which teacher to choose — just book Jun's class and you'll learn so much!”</p></blockquote>
-        <figcaption class="review-meta" data-i18n="rv.m3">Anonymous · Upper-intermediate · original in Traditional Chinese</figcaption>
+        <h3 class="review-title" data-i18n="rv.t3">A Teacher Who Delivers Every Time</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q3">“You teach so well every single time — thank you so much!”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m3">Elaine W. · original in Korean</figcaption>
       </figure>
+
+      <figure class="review reveal" style="--d:270ms">
+        <div class="stars" aria-hidden="true">
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="review-title" data-i18n="rv.t4">Fun Lessons, Real Progress</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q4">“Thank you so much for teaching me 😍 The lessons were so much fun, and my Korean improved a lot!!”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m4">Anonymous · Beginner Korean · original in Korean</figcaption>
+      </figure>
+
+      <figure class="review reveal" style="--d:360ms">
+        <div class="stars" aria-hidden="true">
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="review-title" data-i18n="rv.t5">The Tutor I Was Looking For</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q5">“Even though it was just a short trial lesson, it was still an amazing class. Jun is definitely a tutor I've been looking for… I would highly suggest booking classes with Jun as well!”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m5">Darian · original in English</figcaption>
+      </figure>
+
+      <figure class="review reveal" style="--d:450ms">
+        <div class="stars" aria-hidden="true">
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="review-title" data-i18n="rv.t6">A Recommendation Without Hesitation</h3>
+        <blockquote class="review-quote"><p data-i18n="rv.q6">“Don't hesitate over which teacher to choose — just book Jun's class and you'll learn so much!”</p></blockquote>
+        <figcaption class="review-meta" data-i18n="rv.m6">Anonymous · Upper-intermediate · original in Traditional Chinese</figcaption>
+      </figure>
+    </div>
+
+    <div class="rv-foot reveal">
+      <a class="btn btn-primary" href="https://withmatekorean.com/book/?lang=en#reviews" data-book="reviews">
+        <span data-i18n="rv.cta">See all reviews · Leave a review</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -4051,6 +4137,7 @@
         sub: "Private one-to-one lessons shaped around your level and goals — from your first Hangul syllable to confident conversation, TOPIK, study abroad and job interviews in Korea.",
         cta1: "Book a 25-min free trial",
         cta2: "Free Korean Level Test",
+        ctaTrial: "Book a 25-min free trial",
         ctaShop: "Shop now · Ebooks & 1:1 lessons",
         ctaBook: "Book a lesson",
         shopNote: "Instant checkout — ebooks from $7, 1:1 lesson passes from $18.",
@@ -4060,13 +4147,13 @@
         studentBook: "Class booking (pass code)",
         studentPortal: "Student portal",
         trialNote: "No pass code needed — new students start with a 25-minute free 1:1 trial lesson.",
-        note: "50-min lessons · Zoom · VooV for mainland China"
+        note: "25-min free trial · 50-min regular lessons · Zoom / VooV for mainland China"
       },
       mock: {
-        tag: "1:1 Private Lesson", label: "Next available lesson",
+        tag: "1:1 Private Lesson", label: "Existing students · 50-min regular class",
         dur: "50 minutes", platform: "1:1 · Zoom / VooV", focusTitle: "Today's focus",
         focus1: "Natural pronunciation & rhythm", focus2: "Everyday conversation", focus3: "Feedback notes after class",
-        btn: "Book this slot", rating: "5.0 ★ · 1,623 reviews", instant: "Instant booking · Zoom / VooV"
+        btn: "Book a 50-min class", rating: "5.0 ★ · 1,625 reviews", instant: "Instant booking · Zoom / VooV"
       },
       trust: { l1: "Verified reviews", l2: "Five-star rating", l3: "Returning students", l4: "Live 1:1 lessons" },
       trk: {
@@ -4245,19 +4332,34 @@
         c6d: "Who makes the best impression, and why — the tutor circles the clue in each choice and writes the deciding word right beside it."
       },
 
+      pbar: {
+        t1: "Lesson pass terms", d1: "1 lesson per class · personal use only — not transferable",
+        t2: "Cancellation & changes", d2: "24h before: free · until 1h before: one reschedule · within 1h or no-show: 1 lesson deducted",
+        t3: "Privacy Policy", d3: "What we collect · how we use it · storage & deletion"
+      },
       rv: {
         eyebrow: "Student Reviews", title: "Real students. Real progress.",
         sub: "Real reviews from actual students, anonymized for privacy.",
-        badge: "1,623 verified reviews · 5.0★ (99.9%)",
+        badge: "1,625 verified reviews · 5.0★ (99.9%)",
         t1: "Real Interview Practice in Korean",
         q1: "“Practicing just like a real interview helped me a lot. I highly recommend this class.”",
         m1: "Anonymous · Korean interview",
-        t2: "Kind Guidance and a Tailored Curriculum",
-        q2: "“The teacher is very kind and never makes you feel awkward even when you stumble. Lessons and goals are tailored to my level!”",
-        m2: "Anonymous · Intermediate · original in Traditional Chinese",
-        t3: "A Recommendation Without Hesitation",
-        q3: "“Don't hesitate over which teacher to choose — just book Jun's class and you'll learn so much!”",
-        m3: "Anonymous · Upper-intermediate · original in Traditional Chinese"
+        t2: "Passionate, Kind Teaching",
+        q2: "“The teacher is so passionate, handsome and kind. You can get a lot of help from his classes.”",
+        m2: "Anonymous · Beginner Korean · original in Korean",
+        t3: "A Teacher Who Delivers Every Time",
+        q3: "“You teach so well every single time — thank you so much!”",
+        m3: "Elaine W. · original in Korean",
+        t4: "Fun Lessons, Real Progress",
+        q4: "“Thank you so much for teaching me 😍 The lessons were so much fun, and my Korean improved a lot!!”",
+        m4: "Anonymous · Beginner Korean · original in Korean",
+        t5: "The Tutor I Was Looking For",
+        q5: "“Even though it was just a short trial lesson, it was still an amazing class. Jun is definitely a tutor I've been looking for… I would highly suggest booking classes with Jun as well!”",
+        m5: "Darian · original in English",
+        t6: "A Recommendation Without Hesitation",
+        q6: "“Don't hesitate over which teacher to choose — just book Jun's class and you'll learn so much!”",
+        m6: "Anonymous · Upper-intermediate · original in Traditional Chinese",
+        cta: "See all reviews · Leave a review"
       },
       gd: {
         eyebrow: "Free Guides & Resources", title: "Study material, on the house.",
@@ -4369,6 +4471,7 @@
         sub: "依你的程度與目標量身安排的一對一課程——從第一個韓文字母，到自信對話、TOPIK、留學與韓國求職面試。",
         cta1: "預約 25 分鐘免費體驗",
         cta2: "免費韓語程度測驗",
+        ctaTrial: "預約 25 分鐘免費體驗",
         ctaShop: "立即購買 · 電子書 & 1:1 課程",
         ctaBook: "預約上課時間",
         shopNote: "即時結帳 — 電子書 $7 起，1:1 課程套票 $18 起。",
@@ -4378,13 +4481,13 @@
         studentBook: "預約課程（課程代碼）",
         studentPortal: "學員入口",
         trialNote: "不需課程代碼 — 新生先從 25 分鐘免費 1:1 體驗課開始。",
-        note: "每堂 50 分鐘 · Zoom 上課 · 中國大陸可用 VooV"
+        note: "25 分鐘免費體驗 · 50 分鐘正規課程 · Zoom · 中國大陸可用 VooV"
       },
       mock: {
-        tag: "1:1 私人課程", label: "最近可預約時段",
+        tag: "1:1 私人課程", label: "舊生 · 50 分鐘正規課程",
         dur: "50 分鐘", platform: "1:1 · Zoom / VooV", focusTitle: "今日重點",
         focus1: "自然發音與語調", focus2: "日常會話", focus3: "課後回饋筆記",
-        btn: "預約這個時段", rating: "5.0 ★ · 1,623 則評價", instant: "即時預約 · Zoom / VooV"
+        btn: "預約 50 分鐘課程", rating: "5.0 ★ · 1,625 則評價", instant: "即時預約 · Zoom / VooV"
       },
       trust: { l1: "實際學員評價", l2: "五星評價比例", l3: "回購率", l4: "線上 1:1 私人課程" },
       trk: {
@@ -4563,19 +4666,34 @@
         c6d: "哪一位給人的印象最好、為什麼——每個選項的線索都圈起來，決定答案的關鍵字就寫在旁邊。"
       },
 
+      pbar: {
+        t1: "課程套票規定", d1: "每堂扣 1 次 · 僅限本人使用，不可轉讓",
+        t2: "取消・更改規定", d2: "24 小時前免費 · 1 小時前可協調 1 次 · 1 小時內或無故缺席扣 1 堂",
+        t3: "隱私權政策", d3: "收集項目 · 使用目的 · 保存與刪除"
+      },
       rv: {
         eyebrow: "學員評價", title: "真實的學生，真實的進步。",
         sub: "實際學員的真實評價，為保護隱私已匿名處理。",
-        badge: "1,623 則實際學員評價 · 5.0★ (99.9%)",
+        badge: "1,625 則實際學員評價 · 5.0★ (99.9%)",
         t1: "韓語面試實戰練習",
         q1: "「老師帶我像真實面試一樣練習，幫了非常大的忙，非常推薦這堂課！」",
         m1: "匿名 · 韓語面試",
-        t2: "溫柔引導・量身訂做的課程",
-        q2: "「老師很溫柔，上課時候就算說得不好也不會讓人覺得尷尬，而且會根據我的程度制訂適合我的內容和目標，推薦喔！」",
-        m2: "匿名 · 中級 · 繁體原文",
-        t3: "毫不猶豫的直接推薦",
-        q3: "「千萬不要猶豫到底要選哪個老師，直接選준쌤的課，你一定可以學到很多！」",
-        m3: "匿名 · 中高級 · 繁體原文"
+        t2: "充滿熱情又親切的老師",
+        q2: "「老師非常有熱情、很帥又很親切，上他的課能得到很多幫助。」",
+        m2: "匿名 · 入門韓語 · 韓文原文",
+        t3: "每次都教得這麼好",
+        q3: "「老師每次都教得很好～非常感謝您！」",
+        m3: "Elaine W. · 韓文原文",
+        t4: "上課好開心，韓文也進步了",
+        q4: "「老師～～謝謝您教我😍 上課真的太開心了，我的韓文實力也進步了好多！！」",
+        m4: "匿名 · 入門韓語 · 韓文原文",
+        t5: "尋覓已久的那位老師",
+        q5: "「雖然只是一堂短短的體驗課，卻已經是一堂很棒的課。Jun 老師就是我一直想找的老師……非常推薦預約 Jun 老師的課！」",
+        m5: "Darian · 英文原文",
+        t6: "毫不猶豫的直接推薦",
+        q6: "「千萬不要猶豫到底要選哪個老師，直接選준쌤的課，你一定可以學到很多！」",
+        m6: "匿名 · 中高級 · 繁體原文",
+        cta: "查看全部評價 · 留下評價"
       },
       gd: {
         eyebrow: "免費教材與資源", title: "免費下載的學習講義。",
@@ -4688,6 +4806,7 @@
         sub: "根据你的水平和目标量身安排的一对一课程——从第一个韩文字母，到自信对话、TOPIK、留学与韩国求职面试。",
         cta1: "预约 25 分钟免费体验",
         cta2: "免费韩语水平测试",
+        ctaTrial: "预约 25 分钟免费体验",
         ctaShop: "立即购买 · 电子书 & 1:1 课程",
         ctaBook: "预约上课时间",
         shopNote: "即时结账 — 电子书 $7 起，1:1 课程套票 $18 起。",
@@ -4697,13 +4816,13 @@
         studentBook: "预约课程（课程代码）",
         studentPortal: "学员门户",
         trialNote: "无需课程代码 — 新生先从 25 分钟免费 1:1 体验课开始。",
-        note: "每节 50 分钟 · Zoom 上课 · 中国大陆可用 VooV"
+        note: "25 分钟免费体验 · 50 分钟正式课程 · Zoom · 中国大陆可用 VooV"
       },
       mock: {
-        tag: "1:1 私人课程", label: "最近可预约时段",
+        tag: "1:1 私人课程", label: "老学员 · 50 分钟正式课程",
         dur: "50 分钟", platform: "1:1 · Zoom / VooV", focusTitle: "今日重点",
         focus1: "自然发音与语调", focus2: "日常会话", focus3: "课后反馈笔记",
-        btn: "预约这个时段", rating: "5.0 ★ · 1,623 条评价", instant: "即时预约 · Zoom / VooV"
+        btn: "预约 50 分钟课程", rating: "5.0 ★ · 1,625 条评价", instant: "即时预约 · Zoom / VooV"
       },
       trust: { l1: "真实学员评价", l2: "五星评价比例", l3: "复购率", l4: "线上 1:1 私人课程" },
       trk: {
@@ -4882,19 +5001,34 @@
         c6d: "哪一位给人印象最好、为什么——每个选项的线索都圈起来，决定答案的关键词就写在旁边。"
       },
 
+      pbar: {
+        t1: "课程套票规定", d1: "每节扣 1 次 · 仅限本人使用，不可转让",
+        t2: "取消·更改规定", d2: "24 小时前免费 · 1 小时前可协调 1 次 · 1 小时内或无故缺席扣 1 节",
+        t3: "隐私权政策", d3: "收集项目 · 使用目的 · 保存与删除"
+      },
       rv: {
         eyebrow: "学员评价", title: "真实的学生，真实的进步。",
         sub: "实际学员的真实评价，为保护隐私已匿名处理。",
-        badge: "1,623 条真实学员评价 · 5.0★ (99.9%)",
+        badge: "1,625 条真实学员评价 · 5.0★ (99.9%)",
         t1: "韩语面试实战练习",
         q1: "“老师带我像真实面试一样练习，帮了非常大的忙，非常推荐这节课！”",
         m1: "匿名 · 韩语面试",
-        t2: "温柔引导・量身定制的课程",
-        q2: "“老师很温柔，上课时就算说得不好也不会让人觉得尴尬，而且会根据我的水平制定适合我的内容和目标，推荐哦！”",
-        m2: "匿名 · 中级 · 繁体原文",
-        t3: "毫不犹豫的直接推荐",
-        q3: "“千万不要犹豫到底要选哪个老师，直接选준쌤的课，你一定能学到很多！”",
-        m3: "匿名 · 中高级 · 繁体原文"
+        t2: "充满热情又亲切的老师",
+        q2: "“老师非常有热情、很帅又很亲切，上他的课能得到很多帮助。”",
+        m2: "匿名 · 入门韩语 · 韩文原文",
+        t3: "每次都教得这么好",
+        q3: "“老师每次都教得很好～非常感谢您！”",
+        m3: "Elaine W. · 韩文原文",
+        t4: "上课好开心，韩语也进步了",
+        q4: "“老师～～谢谢您教我😍 上课真的太开心了，我的韩语实力也进步了好多！！”",
+        m4: "匿名 · 入门韩语 · 韩文原文",
+        t5: "寻觅已久的那位老师",
+        q5: "“虽然只是一节短短的体验课，却已经是一节很棒的课。Jun 老师就是我一直想找的老师……非常推荐预约 Jun 老师的课！”",
+        m5: "Darian · 英文原文",
+        t6: "毫不犹豫的直接推荐",
+        q6: "“千万不要犹豫到底要选哪个老师，直接选준쌤的课，你一定能学到很多！”",
+        m6: "匿名 · 中高级 · 繁体原文",
+        cta: "查看全部评价 · 留下评价"
       },
       gd: {
         eyebrow: "免费资料与资源", title: "免费下载的学习讲义。",
@@ -5007,6 +5141,7 @@
         sub: "Các lớp 1:1 riêng tư được thiết kế theo trình độ và mục tiêu của bạn — từ chữ Hangul đầu tiên đến giao tiếp tự tin, TOPIK, du học và phỏng vấn xin việc tại Hàn Quốc.",
         cta1: "Đặt học thử miễn phí 25 phút",
         cta2: "Kiểm tra trình độ tiếng Hàn miễn phí",
+        ctaTrial: "Đặt học thử miễn phí 25 phút",
         ctaShop: "Mua ngay · Sách điện tử & lớp 1:1",
         ctaBook: "Đặt lịch học",
         shopNote: "Thanh toán ngay — sách điện tử từ $7, gói lớp 1:1 từ $18.",
@@ -5016,13 +5151,13 @@
         studentBook: "Đặt lịch học (mã khóa học)",
         studentPortal: "Cổng học viên",
         trialNote: "Không cần mã học — học viên mới bắt đầu bằng buổi học thử 1:1 miễn phí 25 phút.",
-        note: "Mỗi buổi 50 phút · Zoom · VooV cho Trung Quốc đại lục"
+        note: "Học thử 25 phút · Lớp chính thức 50 phút · Zoom · VooV cho Trung Quốc đại lục"
       },
       mock: {
-        tag: "Lớp riêng 1:1", label: "Buổi học trống gần nhất",
+        tag: "Lớp riêng 1:1", label: "Học viên hiện tại · Lớp chính thức 50 phút",
         dur: "50 phút", platform: "1:1 · Zoom / VooV", focusTitle: "Trọng tâm hôm nay",
         focus1: "Phát âm & nhịp điệu tự nhiên", focus2: "Giao tiếp hằng ngày", focus3: "Ghi chú phản hồi sau buổi học",
-        btn: "Đặt buổi này", rating: "5.0 ★ · 1,623 đánh giá", instant: "Đặt lịch ngay · Zoom / VooV"
+        btn: "Đặt lớp 50 phút", rating: "5.0 ★ · 1,625 đánh giá", instant: "Đặt lịch ngay · Zoom / VooV"
       },
       trust: { l1: "Đánh giá đã xác minh", l2: "Tỷ lệ đánh giá 5 sao", l3: "Tỷ lệ học lại", l4: "Lớp 1:1 trực tuyến" },
       trk: {
@@ -5201,19 +5336,34 @@
         c6d: "Ai gây ấn tượng tốt nhất và vì sao — giáo viên khoanh gợi ý trong từng đáp án và ghi từ quyết định ngay bên cạnh."
       },
 
+      pbar: {
+        t1: "Điều khoản gói bài học", d1: "Mỗi buổi trừ 1 buổi · chỉ dùng cho chính bạn, không chuyển nhượng",
+        t2: "Hủy & thay đổi lịch", d2: "Trước 24 giờ: miễn phí · trước 1 giờ: điều chỉnh 1 lần · trong 1 giờ hoặc vắng mặt: trừ 1 buổi",
+        t3: "Chính sách riêng tư", d3: "Thông tin thu thập · mục đích · lưu trữ & xóa"
+      },
       rv: {
         eyebrow: "Đánh giá học viên", title: "Học viên thật, tiến bộ thật.",
         sub: "Đánh giá thật từ học viên, đã ẩn danh để bảo vệ quyền riêng tư.",
-        badge: "1,623 đánh giá đã xác minh · 5.0★ (99.9%)",
+        badge: "1,625 đánh giá đã xác minh · 5.0★ (99.9%)",
         t1: "Luyện phỏng vấn tiếng Hàn thực tế",
         q1: "“Thầy cho mình luyện tập giống hệt buổi phỏng vấn thật nên mình đã được giúp rất nhiều. Mình xin giới thiệu lớp học này!”",
         m1: "Ẩn danh · Phỏng vấn tiếng Hàn",
-        t2: "Giải thích tận tình và lộ trình riêng",
-        q2: "“Thầy rất tận tình, nói chưa trôi chảy cũng không làm mình thấy ngại. Thầy còn đặt nội dung và mục tiêu phù hợp với trình độ của mình nên mình rất khuyên các bạn học!”",
-        m2: "Ẩn danh · Trung cấp · nguyên văn tiếng Trung phồn thể",
-        t3: "Lời khuyên chọn ngay không do dự",
-        q3: "“Đừng bao giờ do dự chọn giáo viên nào nữa — chọn ngay lớp của thầy Jun là bạn chắc chắn học được rất nhiều!”",
-        m3: "Ẩn danh · Trung cao cấp · nguyên văn tiếng Trung phồn thể"
+        t2: "Nhiệt huyết và tận tâm",
+        q2: "“Thầy rất nhiệt huyết, đẹp trai và tận tình. Học lớp của thầy mình được giúp đỡ rất nhiều.”",
+        m2: "Ẩn danh · Tiếng Hàn nhập môn · nguyên văn tiếng Hàn",
+        t3: "Lần nào cũng dạy rất hay",
+        q3: "“Lần nào thầy cũng dạy rất tốt ạ~ Cảm ơn thầy nhiều lắm!”",
+        m3: "Elaine W. · nguyên văn tiếng Hàn",
+        t4: "Học vui, tiến bộ thật",
+        q4: "“Cảm ơn thầy đã dạy em nhiều lắm 😍 Lớp học rất vui và trình độ tiếng Hàn của em đã tăng lên rất nhiều!!”",
+        m4: "Ẩn danh · Tiếng Hàn nhập môn · nguyên văn tiếng Hàn",
+        t5: "Đúng người thầy mình đang tìm",
+        q5: "“Dù chỉ là một buổi học thử ngắn, đây vẫn là một lớp học tuyệt vời. Thầy Jun đúng là người thầy mình đang tìm… Mình rất khuyên các bạn nên đặt lớp của thầy Jun!”",
+        m5: "Darian · nguyên văn tiếng Anh",
+        t6: "Lời khuyên chọn ngay không do dự",
+        q6: "“Đừng bao giờ do dự chọn giáo viên nào nữa — chọn ngay lớp của thầy Jun là bạn chắc chắn học được rất nhiều!”",
+        m6: "Ẩn danh · Trung cao cấp · nguyên văn tiếng Trung phồn thể",
+        cta: "Xem tất cả đánh giá · Viết đánh giá"
       },
       gd: {
         eyebrow: "Tài liệu & nguồn học miễn phí", title: "Tài liệu học, miễn phí.",
@@ -5326,6 +5476,7 @@
         sub: "レベルと目標に合わせて組む1対1のレッスン — 最初のハングルから、自信を持った会話、TOPIK、留学、韓国での就職面接まで。",
         cta1: "25分無料体験を申し込む",
         cta2: "無料韓国語レベルチェック",
+        ctaTrial: "25分無料体験を予約",
         ctaShop: "今すぐ購入 · 電子書籍 & 1:1レッスン",
         ctaBook: "レッスンを予約",
         shopNote: "即時決済 — 電子書籍 $7〜、1:1 レッスン回数券 $18〜。",
@@ -5335,13 +5486,13 @@
         studentBook: "レッスン予約（パスコード）",
         studentPortal: "生徒ポータル",
         trialNote: "パスコード不要 — 新規の方は25分の無料体験（1対1）から始められます。",
-        note: "1回50分 · Zoom · 中国大陸からはVooV"
+        note: "25分無料体験 · 50分の通常レッスン · Zoom · 中国大陸からはVooV"
       },
       mock: {
-        tag: "1対1レッスン", label: "次に空いている枠",
+        tag: "1対1レッスン", label: "既存の生徒 · 50分の通常レッスン",
         dur: "50分", platform: "1:1 · Zoom / VooV", focusTitle: "今日のポイント",
         focus1: "自然な発音とリズム", focus2: "日常会話", focus3: "レッスン後のフィードバックノート",
-        btn: "この枠を予約", rating: "5.0 ★ · 1,623件のレビュー", instant: "即時予約 · Zoom / VooV"
+        btn: "50分レッスンを予約", rating: "5.0 ★ · 1,625件のレビュー", instant: "即時予約 · Zoom / VooV"
       },
       trust: { l1: "受講生のレビュー", l2: "5つ星の割合", l3: "リピート率", l4: "オンライン1対1レッスン" },
       trk: {
@@ -5520,19 +5671,34 @@
         c6d: "誰が一番印象が良いか、その理由は何か——選択肢ごとに手がかりを丸で囲み、答えの決め手の単語を横に書いていきます。"
       },
 
+      pbar: {
+        t1: "レッスンパス規約", d1: "1レッスンにつき1回分消費 · 本人のみ利用可、譲渡不可",
+        t2: "キャンセル・変更規定", d2: "24時間前まで無料 · 1時間前まで1回調整可 · それ以降・無断欠席は1回消費",
+        t3: "プライバシーポリシー", d3: "取得情報 · 利用目的 · 保存と削除"
+      },
       rv: {
         eyebrow: "受講生の声", title: "本当の受講生、本当の成長。",
         sub: "実際の受講生によるレビューです。プライバシー保護のため匿名にしています。",
-        badge: "1,623件のレビュー · 5.0★ (99.9%)",
+        badge: "1,625件のレビュー · 5.0★ (99.9%)",
         t1: "韓国語の面接を実践練習",
         q1: "「先生が本番の面接と同じように練習させてくれたので、とても助かりました。このレッスンをおすすめします！」",
         m1: "匿名 · 韓国語面接",
-        t2: "やさしい導きとオーダーメイドのカリキュラム",
-        q2: "「先生がとても親切で、うまく話せなくても恥ずかしくならないようにしてくれます。私のレベルに合った内容と目標を立ててくれておすすめです！」",
-        m2: "匿名 · 中級 · 繁体中文の原文",
-        t3: "迷わずおすすめできるレッスン",
-        q3: "「どの先生を選ぶか絶対に迷わないで。Jun先生のレッスンを選べば、きっとたくさん学べます！」",
-        m3: "匿名 · 中上級 · 繁体中文の原文"
+        t2: "情熱的でやさしいレッスン",
+        q2: "「先生はとても情熱的で、かっこよくて親切です。先生のレッスンでたくさん助けてもらえます。」",
+        m2: "匿名 · 入門韓国語 · 韓国語の原文",
+        t3: "毎回しっかり教えてくれる先生",
+        q3: "「先生、毎回とても丁寧に教えてくださいますね〜本当にありがとうございます！」",
+        m3: "Elaine W. · 韓国語の原文",
+        t4: "楽しい授業で実力アップ",
+        q4: "「先生～～教えてくださって本当にありがとうございます😍 授業がとても楽しくて、韓国語の実力がたくさん伸びました！！」",
+        m4: "匿名 · 入門韓国語 · 韓国語の原文",
+        t5: "ずっと探していた先生",
+        q5: "「短い体験レッスンでしたが、それでも本当に素晴らしい授業でした。Jun先生はまさに私が探していた先生です…Jun先生のレッスンをぜひおすすめします！」",
+        m5: "Darian · 英語の原文",
+        t6: "迷わずおすすめできるレッスン",
+        q6: "「どの先生を選ぶか絶対に迷わないで。Jun先生のレッスンを選べば、きっとたくさん学べます！」",
+        m6: "匿名 · 中上級 · 繁体中文の原文",
+        cta: "すべてのレビューを見る · レビューを書く"
       },
       gd: {
         eyebrow: "無料教材・リソース", title: "学習教材を無料で。",
@@ -5645,6 +5811,7 @@
         sub: "수준과 목표에 맞춘 1:1 프라이빗 수업 — 첫 한글부터 자신감 있는 대화, TOPIK, 유학·취업 면접 준비까지.",
         cta1: "25분 무료 체험 문의",
         cta2: "무료 한국어 테스트",
+        ctaTrial: "25분 무료 체험 예약",
         ctaShop: "바로구매 · 전자책 & 1:1 수업",
         ctaBook: "수업 일정 예약",
         shopNote: "바로 결제 — 전자책 $7부터, 1:1 수업 패스 $18부터.",
@@ -5654,13 +5821,13 @@
         studentBook: "수업 예약 (수강권 코드)",
         studentPortal: "수강생 포털",
         trialNote: "수강권 코드 없이 25분 무료 체험(1:1)부터 시작할 수 있어요.",
-        note: "회당 50분 · 온라인 Zoom · 중국 본토는 VooV"
+        note: "25분 무료 체험 · 50분 정규 수업 · Zoom · 중국 본토는 VooV"
       },
       mock: {
-        tag: "1:1 프라이빗 수업", label: "다음 예약 가능 시간",
+        tag: "1:1 프라이빗 수업", label: "기존 수강생 · 50분 정규 수업",
         dur: "50분", platform: "1:1 · Zoom / VooV", focusTitle: "오늘의 수업 포인트",
         focus1: "자연스러운 발음과 리듬", focus2: "일상 대화", focus3: "수업 후 피드백 노트",
-        btn: "이 시간 예약하기", rating: "5.0 ★ · 후기 1,623개", instant: "즉시 예약 · Zoom / VooV"
+        btn: "50분 수업 예약하기", rating: "5.0 ★ · 후기 1,625개", instant: "즉시 예약 · Zoom / VooV"
       },
       trust: { l1: "실제 수강생 후기", l2: "5점 평가 비율", l3: "재등록률", l4: "온라인 1:1 수업" },
       trk: {
@@ -5839,19 +6006,34 @@
         c6d: "누가 가장 인상이 좋은지, 이유는 무엇인지 — 보기마다 단서에 동그라미를 치고 정답을 가르는 단어를 옆에 적어 둡니다."
       },
 
+      pbar: {
+        t1: "수강권 이용 규정", d1: "수업 1회 = 1회 차감 · 본인만 사용, 양도 불가",
+        t2: "취소·변경 규정", d2: "24시간 전 무료 · 1시간 전까지 1회 조율 · 이후·노쇼 1회 차감",
+        t3: "개인정보 처리방침", d3: "수집 항목 · 이용 목적 · 보관 및 삭제"
+      },
       rv: {
         eyebrow: "수강생 후기", title: "실제 학생, 실제 변화.",
         sub: "실제 수강생의 후기입니다. 개인정보 보호를 위해 익명 처리했습니다.",
-        badge: "실제 후기 1,623개 · 5.0★ (99.9%)",
+        badge: "실제 후기 1,625개 · 5.0★ (99.9%)",
         t1: "한국어 면접 실전 연습",
         q1: "선생님께서 실제 면접처럼 연습할 수 있어서 많은 도움을 받았습니다. 수업을 추천하겠습니다.",
         m1: "익명 · 한국어 면접",
-        t2: "친절한 설명과 맞춤 커리큘럼",
-        q2: "선생님이 정말 친절하시고 말하기가 서툴러도 민망하지 않게 해 주세요. 제 수준에 맞는 내용과 목표를 세워 주셔서 추천해요!",
-        m2: "익명 · 중급 · 번체 원문",
-        t3: "주저 없이 추천하는 수업",
-        q3: "어느 선생님을 고를지 절대 망설이지 마세요. 바로 준쌤 수업을 고르면 분명히 많이 배울 수 있어요!",
-        m3: "익명 · 중고급 · 번체 원문"
+        t2: "열정 가득한 친절한 수업",
+        q2: "선생님이 너무 열정 있고 잘생기셨고 친절해요. 수업에 따르면 많은 도움을 받을 수 있습니다.",
+        m2: "익명 · 입문 한국어 원문",
+        t3: "매번 잘 가르쳐 주시는 선생님",
+        q3: "선생님 매번 잘 가르쳐주시네요~ 너무 감사합니다",
+        m3: "Elaine W. · 한국어 원문",
+        t4: "즐거운 수업, 쑥쑥 느는 실력",
+        q4: "선생님～～가르쳐주셔서 정말 감사합니다😍수업이 너무 즐거웠고 제 한국어 실력이 많이 늘었어요!!",
+        m4: "익명 · 입문 한국어 원문",
+        t5: "제가 찾던 바로 그 선생님",
+        q5: "준선생님의 수업이 정말 재미있어요. 준선생님 감사합니다! ^^ 짧은 체험 수업이었지만 정말 훌륭한 수업이었어요. 준 선생님은 제가 찾던 바로 그 선생님이에요… 준 선생님 수업을 적극 추천합니다!",
+        m5: "Darian · 영문 원문",
+        t6: "주저 없이 추천하는 수업",
+        q6: "어느 선생님을 고를지 절대 망설이지 마세요. 바로 준쌤 수업을 고르면 분명히 많이 배울 수 있어요!",
+        m6: "익명 · 중고급 · 번체 원문",
+        cta: "전체 후기 보기 · 후기 남기기"
       },
       gd: {
         eyebrow: "무료 자료 · 리소스", title: "학습 자료는 무료로.",
@@ -6050,7 +6232,7 @@
       c.setAttribute("aria-pressed", String(on));
     }
     var btn = document.getElementById("mockBookBtn");
-    if (btn) btn.setAttribute("href", heroBookUrl());
+    if (btn) btn.setAttribute("href", "https://withmatekorean.com/portal/?lang=" + encodeURIComponent(state.lang));
   }
   function applyHeroAvailability(row){
     if (!row || !row.days || typeof row.days !== "object") return;
@@ -6118,6 +6300,35 @@
       try { sessionStorage.setItem(PROMO_SESSION_KEY, "1"); } catch (e2) {}
     }
     closePromo(false);
+  }
+
+  /* Promo is shown only after 15s on the page or 45% scroll — whichever comes first (once per session). */
+  var PROMO_DELAY_MS = 15000;
+  var PROMO_SCROLL_RATIO = 0.45;
+  function schedulePromo(){
+    if (!promoEl || promoIsSuppressed()) return;
+    var done = false, timer = null;
+    function cleanup(){
+      if (timer) { window.clearTimeout(timer); timer = null; }
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    }
+    function fire(){
+      if (done) return;
+      done = true;
+      cleanup();
+      openPromo();
+    }
+    function onScroll(){
+      if (done) return;
+      var doc = document.documentElement;
+      var max = Math.max(1, (doc.scrollHeight || document.body.scrollHeight || 0) - window.innerHeight);
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      if (y / max >= PROMO_SCROLL_RATIO) fire();
+    }
+    timer = window.setTimeout(fire, PROMO_DELAY_MS);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   }
 
   /* ====== Package inquiry modal (new-student "Ask to buy" · no pass code) ====== */
@@ -6255,6 +6466,10 @@
       else if (kind === "portal") a.setAttribute("href", "https://withmatekorean.com/portal/?lang=" + qLang);
       else if (kind === "slot") a.setAttribute("href", heroBookUrl());
       else if (kind === "book") a.setAttribute("href", "https://withmatekorean.com/book/?lang=" + qLang);
+      else if (kind === "reviews") a.setAttribute("href", "https://withmatekorean.com/book/?lang=" + qLang + "#reviews");
+    });
+    document.querySelectorAll("a[data-policy]").forEach(function(a){
+      if (a.getAttribute("data-policy") === "cancel") a.setAttribute("href", "https://withmatekorean.com/book/?lang=" + qLang + "#policy");
     });
     document.querySelectorAll("a[data-lang-href]").forEach(function(a){
       if (a.getAttribute("data-lang-href") === "group") a.setAttribute("href", "./group/?lang=" + qLang);
@@ -6714,7 +6929,7 @@
     fetchHeroAvailability();
     initReveal();
     initCurve();
-    if (!params.has("nopromo")) window.setTimeout(openPromo, 380);
+    if (!params.has("nopromo")) schedulePromo();
   }
   init();
 })();
