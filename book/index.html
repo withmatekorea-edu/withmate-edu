@@ -2588,6 +2588,11 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     var d = new Date(Date.now() + 9 * 3600 * 1000);
     return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
   }
+  // A snapshot/response whose today is before today in KST belongs to a past day: discard it
+  // and wait for the live Apps Script answer (never paint yesterday's window/slots).
+  function isStaleDayStr(dayStr) {
+    return typeof dayStr !== "string" || !dayStr || dayStr < kstTodayStr();
+  }
 
   /* ── localStorage cache (wm_book_avail_v1): { today, days, savedAt, updatedAt } ── */
   function readAvailCache(maxAgeMs) {
@@ -2615,6 +2620,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
     if (pre && typeof pre.then === "function") {
       return pre.then(function (row) {
         if (!row || typeof row.today !== "string" || !row.days || typeof row.days !== "object") throw new Error("no_row");
+        if (isStaleDayStr(row.today)) throw new Error("stale_snapshot");
         return row;
       });
     }
@@ -2634,6 +2640,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
       }).then(function (rows) {
         var row = Array.isArray(rows) ? rows[0] : null;
         if (!row || typeof row.today !== "string" || !row.days || typeof row.days !== "object") throw new Error("no_row");
+        if (isStaleDayStr(row.today)) throw new Error("stale_snapshot");
         finish(resolve, row);
       }).catch(function (err) { finish(reject, err); });
     });
@@ -2774,6 +2781,7 @@ window.__wmAvailFast = fetch("https://fzgidwqczzsookivmjef.supabase.co/rest/v1/b
   }
 
   function applyAvailability(today, days) {
+    if (isStaleDayStr(today)) return false; // stale snapshot/live day from yesterday KST — keep loading instead of painting it
     state.today = today;
     state.lastDate = addDays(today, DAY_WINDOW - 1);
     state.days = days;
