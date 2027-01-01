@@ -1134,6 +1134,35 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
 .foot-biz a{color:inherit;border-bottom:1px solid rgba(247,245,239,.22)}
 .foot-biz a:hover{color:#fff}
 
+/* ---------- Featured ebook card (TOPIK 5+ signature pack) ---------- */
+.card.is-featured{border:1.5px solid var(--gold);box-shadow:0 0 0 1px rgba(184,151,88,.3),0 30px 56px -28px rgba(184,151,88,.6),0 6px 16px -8px rgba(14,43,35,.16)}
+.card.is-featured:hover{border-color:#A9873F;box-shadow:0 0 0 1px rgba(184,151,88,.4),0 36px 64px -28px rgba(184,151,88,.68),var(--shadow-md)}
+.badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.badge-rec{gap:5px;background:var(--grad-gold);border-color:transparent;color:#12261F;box-shadow:0 8px 18px -10px rgba(184,151,88,.85)}
+.badge-rec .ic{width:11px;height:11px;flex:0 0 auto}
+.eb-checks{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.eb-checks li{position:relative;padding-left:24px;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.eb-checks li::before{content:"✓";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:rgba(184,151,88,.18);border:1px solid rgba(184,151,88,.55);color:var(--gold-deep);font-size:9.5px;font-weight:800;line-height:15px;text-align:center}
+.eb-for{margin-top:2px;padding:9px 12px;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:rgba(22,63,51,.045);font-size:12px;line-height:1.6;color:var(--forest);word-break:keep-all;overflow-wrap:anywhere}
+.eb-for strong{display:block;margin-bottom:1px;font-size:9.5px;font-weight:800;letter-spacing:.09em;color:var(--gold-deep);text-transform:uppercase}
+html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .eb-for strong{letter-spacing:.04em}
+.card-foot{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.eb-rec-strip{display:flex;gap:8px;align-items:flex-start;padding:12px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(226,203,153,.46) 0%,rgba(184,151,88,.2) 100%);border:1px solid rgba(184,151,88,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);font-size:12.5px;line-height:1.64;font-weight:700;color:#12261F;word-break:keep-all;overflow-wrap:anywhere}
+.eb-rec-strip .ic{width:15px;height:15px;flex:0 0 auto;margin-top:2px;color:var(--gold-deep)}
+.eb-trust{text-align:center;word-break:keep-all}
+html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .card.is-featured .desc,
+html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .card.is-featured .eb-checks li,
+html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .card.is-featured .eb-for,
+html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .card.is-featured .eb-rec-strip,
+html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .card.is-featured .eb-trust{word-break:normal}
+@media (min-width:921px){
+  .ebook-grid{align-items:start}
+}
+@media (max-width:620px){
+  .eb-checks li{font-size:12.5px}
+  .eb-rec-strip{font-size:12.5px;padding:11px 12px}
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width:1020px){
   .pass-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
@@ -1266,23 +1295,38 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
           </a>
         </div>
       </article>
-      <article class="card" id="ebook-advanced">
+      <article class="card is-featured" id="ebook-advanced">
         <a class="card-media" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="/assets/shop/ebook_advanced_inside_preview.webp" alt="Advanced Korean: News &amp; Translation Pack ebook inside pages — WITHMATE KOREAN (위드메이트 코리안)" width="960" height="720" loading="lazy" decoding="async">
         </a>
         <div class="card-body">
-          <span class="badge" data-i18n="eb3.badge">TOPIK 5+ ONLY</span>
+          <div class="badge-row">
+            <span class="badge badge-rec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3 1.1-6.5L2.6 9.3l6.5-.9z" fill="currentColor" stroke="none"/></svg><span data-i18n="eb3.rec">TOP PICK</span></span>
+            <span class="badge" data-i18n="eb3.badge">TOPIK 5+ ONLY</span>
+          </div>
           <h3 data-i18n="eb3.title">Advanced Korean: News &amp; Translation Pack</h3>
-          <p class="desc" data-i18n="eb3.desc">7 real news and editorial units · 47 pages · 70 core words · 28 translation drills with model answers. For TOPIK Level 5 and above.</p>
+          <p class="desc" data-i18n="eb3.desc">Not textbook sentences — real Korean news, editorials and columns. Seven units built from real interpreting &amp; translation classes, rewritten in authentic news register.</p>
+          <ul class="eb-checks">
+            <li data-i18n="eb3.f1">7 close-reading passages from real news, editorials &amp; columns</li>
+            <li data-i18n="eb3.f2">70 core words — 10 per unit + high-frequency collocations</li>
+            <li data-i18n="eb3.f3">28 translation drills (KR↔EN or KR↔Chinese), literal → model</li>
+            <li data-i18n="eb3.f4">1:1 model rendition + nuance &amp; trap notes: why it is translated this way</li>
+            <li data-i18n="eb3.f5">5-level self-check rubric (100 pts) + 4-week study plan</li>
+          </ul>
+          <p class="eb-for"><strong data-i18n="eb3.forLabel">FOR</strong><span data-i18n="eb3.for">TOPIK 5+ learners who want to finish real translation and advanced news reading properly</span></p>
           <div class="price-row">
             <span class="price-now">$19.99</span>
             <s class="price-was">$29.99</s>
             <span class="price-note" data-i18n="eb3.note">Launch price</span>
           </div>
-          <a class="btn btn-forest btn-block card-cta" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener">
-            <span data-i18n="eb3.cta">Get the pack — $19.99</span>
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
+          <div class="card-foot">
+            <p class="eb-rec-strip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3 1.1-6.5L2.6 9.3l6.5-.9z" fill="currentColor" stroke="none"/></svg><span data-i18n="eb3.recStrip">Strongly recommended — leave word-for-word translation behind and carry meaning and tone like a native. The signature pack for TOPIK 5+.</span></p>
+            <a class="btn btn-forest btn-block card-cta" href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener">
+              <span data-i18n="eb3.cta">Get the pack — $19.99</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <p class="fineprint eb-trust" data-i18n="eb3.trust">Instant PDF download after checkout · yours to keep · choose English Edition (KR↔EN) or 繁體中文版 (KR↔繁中)</p>
+          </div>
         </div>
       </article>
     </div>
@@ -1477,11 +1521,21 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
   "eb2.desc": "Two books in one bundle — English + Traditional Chinese editions, 120 pages and 180+ essentials, from absolute basics to TOPIK 3.",
   "eb2.note": "Launch price",
   "eb2.cta": "Get the bundle — $7.99",
+  "eb3.rec": "TOP PICK",
   "eb3.badge": "TOPIK 5+ ONLY",
   "eb3.title": "Advanced Korean: News & Translation Pack",
-  "eb3.desc": "7 real news and editorial units · 47 pages · 70 core words · 28 translation drills with model answers. For TOPIK Level 5 and above.",
+  "eb3.desc": "Not textbook sentences — real Korean news, editorials and columns. Seven units built from real interpreting & translation classes, rewritten in authentic news register.",
+  "eb3.f1": "7 close-reading passages from real news, editorials & columns",
+  "eb3.f2": "70 core words — 10 per unit + high-frequency collocations",
+  "eb3.f3": "28 translation drills (KR↔EN or KR↔Chinese), literal → model",
+  "eb3.f4": "1:1 model rendition + nuance & trap notes: why it is translated this way",
+  "eb3.f5": "5-level self-check rubric (100 pts) + 4-week study plan",
+  "eb3.forLabel": "FOR",
+  "eb3.for": "TOPIK 5+ learners who want to finish real translation and advanced news reading properly",
+  "eb3.recStrip": "Strongly recommended — leave word-for-word translation behind and carry meaning and tone like a native. The signature pack for TOPIK 5+.",
   "eb3.note": "Launch price",
   "eb3.cta": "Get the pack — $19.99",
+  "eb3.trust": "Instant PDF download after checkout · yours to keep · choose English Edition (KR↔EN) or 繁體中文版 (KR↔繁中)",
   "ps.eyebrow": "B · 1:1 LESSON PASSES",
   "ps.title": "1:1 lesson passes — private, 50 minutes",
   "ps.sub": "Every lesson is 1:1 and 50 minutes online. Save 13%–23% off the standard $20.70 single-lesson rate — pay instantly with PayPal, Apple Pay or credit/debit card.",
@@ -1557,11 +1611,21 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
   "eb2.desc": "英文＋繁體中文 2 本合購 — 120 頁、180+ 必備內容，從零基礎直達 TOPIK 3 級。",
   "eb2.note": "開幕特價",
   "eb2.cta": "以 $7.99 取得",
+  "eb3.rec": "強力推薦",
   "eb3.badge": "僅限 TOPIK 5 級以上",
   "eb3.title": "高級韓語｜時事・新聞・口筆譯實戰包",
-  "eb3.desc": "7 大真實新聞・社論主題 · 47 頁 · 70 核心詞彙 · 28 題翻譯演練與 1:1 模範譯文。僅限 TOPIK 5 級以上。",
+  "eb3.desc": "不是課本假例句，而是用真實韓國新聞・社論・專欄訓練的實戰口筆譯教材。7 大單元全數取材自講師實際口筆譯課程與實務主題，以新聞、社論、專欄語體全新撰寫。",
+  "eb3.f1": "真實新聞・社論・專欄精讀 7 篇",
+  "eb3.f2": "核心詞彙 70（每單元 10 個＋高頻搭配）",
+  "eb3.f3": "韓↔繁中翻譯演練 28 題（直譯 → 模範譯文）",
+  "eb3.f4": "1:1 模範譯文＋語感解析：為什麼這樣翻（四層對照）",
+  "eb3.f5": "5 級自評量表（100 分）＋4 週學習計畫",
+  "eb3.forLabel": "推薦給",
+  "eb3.for": "TOPIK 5 級以上，想把高級時事閱讀與實戰口筆譯真正練到底的學習者",
+  "eb3.recStrip": "強力推薦 — 從直譯進階到道地韓↔中翻譯，完整收錄 1:1 對照範譯與語感解析，適合 TOPIK 5 級以上、想紮實練好時事閱讀與口筆譯實力的學習者。",
   "eb3.note": "開幕特價",
   "eb3.cta": "以 $19.99 取得",
+  "eb3.trust": "付款後立即下載 PDF · 永久保存 · PDF 可選 English Edition（韓↔英）或 繁體中文版（韓↔繁中）",
   "ps.eyebrow": "B · 1:1 課程套票",
   "ps.title": "1:1 課程套票 — 一對一・每堂 50 分鐘",
   "ps.sub": "所有課程皆為線上 1:1、每堂 50 分鐘。比標準單堂價 US$20.70 省 13%–23% — 直接以 PayPal、Apple Pay 或信用卡付款即可。",
@@ -1637,11 +1701,21 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
   "eb2.desc": "英文＋繁体中文 2 本合购 — 120 页、180+ 必备内容，从零基础最短路径直达 TOPIK 3 级。",
   "eb2.note": "开幕特价",
   "eb2.cta": "以 $7.99 获取",
+  "eb3.rec": "强力推荐",
   "eb3.badge": "仅限 TOPIK 5 级以上",
   "eb3.title": "高级韩语｜时事・新闻・口笔译实战包",
-  "eb3.desc": "7 大真实新闻・社论主题 · 47 页 · 70 核心词汇 · 28 题翻译练习与 1:1 模范译文。仅限 TOPIK 5 级以上。",
+  "eb3.desc": "不是课本假例句，而是用真实韩国新闻・社论・专栏训练的实战口笔译教材。7 大单元全部取材自讲师实际口笔译课程与实务主题，以新闻、社论、专栏语体全新撰写。",
+  "eb3.f1": "真实新闻・社论・专栏精读 7 篇",
+  "eb3.f2": "核心词汇 70（每单元 10 个＋高频搭配）",
+  "eb3.f3": "韩↔中翻译练习 28 题（直译 → 模范译文）",
+  "eb3.f4": "1:1 模范译文＋语感解析：为什么这样翻（四层对照）",
+  "eb3.f5": "5 级自评量表（100 分）＋4 周学习计划",
+  "eb3.forLabel": "推荐给",
+  "eb3.for": "TOPIK 5 级以上，想把高级时事阅读与实战口笔译真正练到底的学习者",
+  "eb3.recStrip": "强力推荐 — 从直译进阶到地道韩↔中翻译，完整收录 1:1 对照范文与语感解析，适合 TOPIK 5 级以上、想扎实练好时事阅读与口笔译实力的学习者。",
   "eb3.note": "开幕特价",
   "eb3.cta": "以 $19.99 获取",
+  "eb3.trust": "付款后立即下载 PDF · 永久保存 · PDF 可选 English Edition（韩↔英）或 繁體中文版（韩↔繁中）",
   "ps.eyebrow": "B · 1:1 课程套票",
   "ps.title": "1:1 课程套票 — 一对一・每节 50 分钟",
   "ps.sub": "所有课程均为线上 1:1、每节 50 分钟。比标准单节价 US$20.70 省 13%–23% — 直接用 PayPal、Apple Pay 或信用卡付款即可。",
@@ -1717,11 +1791,21 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
   "eb2.desc": "Trọn bộ 2 cuốn — bản tiếng Anh + bản 繁體中文: 120 trang, 180+ nội dung thiết yếu, từ con số 0 đến TOPIK 3.",
   "eb2.note": "Giá ra mắt",
   "eb2.cta": "Nhận trọn bộ — $7.99",
+  "eb3.rec": "KHUYÊN DÙNG NHẤT",
   "eb3.badge": "CHỈ DÀNH CHO TOPIK 5+",
-  "eb3.title": "Tiếng Hàn Nâng Cao — Tin Tức & Biên Dịch",
-  "eb3.desc": "7 chuyên đề tin tức, bình luận thực tế · 47 trang · 70 từ vựng cốt lõi · 28 bài dịch kèm bản dịch mẫu. Dành cho TOPIK 5 trở lên.",
+  "eb3.title": "Tiếng Hàn Nâng Cao — Tin Tức & Biên Phiên Dịch",
+  "eb3.desc": "Không phải câu mẫu sách giáo khoa — mà là tin tức, bình luận, chuyên mục Hàn Quốc thật. 7 chuyên đề từ lớp biên phiên dịch thực tế, viết mới theo văn phong báo chí.",
+  "eb3.f1": "7 bài đọc kỹ từ tin tức, bình luận, chuyên mục thực tế",
+  "eb3.f2": "70 từ vựng cốt lõi (10 từ/chuyên đề + kết hợp từ)",
+  "eb3.f3": "28 bài dịch Hàn↔Trung・Hàn↔Anh (dịch sát → bản dịch mẫu)",
+  "eb3.f4": "Bản dịch mẫu 1:1 + giải thích sắc thái: vì sao dịch như vậy (4 lớp)",
+  "eb3.f5": "Bảng tự chấm 5 mức (100 điểm) + lộ trình 4 tuần",
+  "eb3.forLabel": "DÀNH CHO",
+  "eb3.for": "Học viên TOPIK 5+ muốn luyện trọn vẹn đọc hiểu thời sự nâng cao và biên phiên dịch thực chiến",
+  "eb3.recStrip": "Khuyên dùng nhất — vượt lối dịch sát từng chữ để chuyển nghĩa và sắc thái tự nhiên như người bản xứ. Trọn trong một gói.",
   "eb3.note": "Giá ra mắt",
   "eb3.cta": "Nhận gói — $19.99",
+  "eb3.trust": "Tải PDF ngay sau khi thanh toán · sở hữu trọn đời · chọn English Edition (Hàn↔Anh) hoặc 繁體中文版 (Hàn↔Trung)",
   "ps.eyebrow": "B · GÓI LỚP 1:1",
   "ps.title": "Gói lớp 1:1 — riêng tư, 50 phút",
   "ps.sub": "Mọi buổi học đều 1:1, 50 phút, trực tuyến. Tiết kiệm 13%–23% so với giá tiêu chuẩn US$20.70 mỗi buổi — thanh toán ngay bằng PayPal, Apple Pay hoặc thẻ.",
@@ -1797,11 +1881,21 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
   "eb2.desc": "英語版＋繁体中文版の2冊セット — 120ページ・180以上の必須項目。ゼロから最短でTOPIK 3級へ。",
   "eb2.note": "発売記念価格",
   "eb2.cta": "$7.99で入手",
+  "eb3.rec": "強力おすすめ",
   "eb3.badge": "TOPIK 5級以上限定",
   "eb3.title": "上級韓国語｜時事・ニュース・通訳翻訳実戦パック",
-  "eb3.desc": "実際のニュース・社説7テーマ · 47ページ · 核心語彙70 · 翻訳練習28題と模範訳付き。TOPIK 5級以上限定。",
+  "eb3.desc": "教科書の例文ではなく、実際の韓国ニュース・社説・コラムで訓練する実践的な通訳翻訳教材。講師の実際の通訳翻訳クラス・実務のテーマを、ニュース・社説・コラムの文体のまま7ユニットに書き下ろしました。",
+  "eb3.f1": "実際のニュース・社説・コラム精読 7本",
+  "eb3.f2": "核心語彙 70（ユニットごと10語＋頻出コロケーション）",
+  "eb3.f3": "韓↔中・韓↔英の翻訳ドリル 28題（直訳 → 模範訳）",
+  "eb3.f4": "1:1 模範訳＋ニュアンス解説：なぜそう訳すのか（4層対照）",
+  "eb3.f5": "5段階セルフ採点表（100点）＋4週間学習プラン",
+  "eb3.forLabel": "こんな方に",
+  "eb3.for": "TOPIK 5級以上で、実践的な通訳翻訳と上級時事読解を本気で仕上げたい方",
+  "eb3.recStrip": "強力おすすめ — 直訳から抜け出し、ネイティブのように自然に訳す通訳翻訳の感覚を一冊に凝縮。TOPIK 5級以上の実践派に。",
   "eb3.note": "発売記念価格",
   "eb3.cta": "$19.99で入手",
+  "eb3.trust": "決済後すぐに PDF ダウンロード · ずっと保存可能 · English Edition（韓↔英）または 繁體中文版（韓↔中）を選択",
   "ps.eyebrow": "B · 1:1レッスン回数券",
   "ps.title": "1:1レッスン回数券 — マンツーマン・1回50分",
   "ps.sub": "すべてのレッスンはオンライン1対1・50分。標準料金 US$20.70／回から13%〜23%お得 — PayPal・Apple Pay・カードですぐに支払えます。",
@@ -1877,11 +1971,21 @@ html:is([lang="ko"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"]) .pass-tag{let
   "eb2.desc": "영문판 + 번체중국어판 2권 동봉 — 120쪽, 180+ 필수 항목. 기초부터 TOPIK 3급까지 최단 압축.",
   "eb2.note": "오픈 특가",
   "eb2.cta": "$7.99에 받기",
+  "eb3.rec": "강력 추천",
   "eb3.badge": "TOPIK 5급 이상 전용",
-  "eb3.title": "고급 한국어 | 시사·뉴스·구술번역 실전팩",
-  "eb3.desc": "실제 뉴스·사설 7개 유닛 · 47쪽 · 핵심 어휘 70 · 번역 연습 28문항 + 1:1 모범 답안. TOPIK 5급 이상 전용.",
+  "eb3.title": "고급 한국어 | 시사·뉴스·통·번역 실전팩",
+  "eb3.desc": "교재용 예문 말고, 실제 한국 뉴스·사설·칼럼으로 훈련하는 진짜 통·번역 실전팩. 실제 통·번역 수업과 실무에서 고른 시사 주제만 뉴스·사설·칼럼 문체로 새로 집필했습니다.",
+  "eb3.f1": "실제 뉴스·사설·칼럼 정독 지문 7편",
+  "eb3.f2": "핵심 어휘 70개 — 유닛별 10개 + 고급 콜로케이션",
+  "eb3.f3": "번역 드릴 28문항 (한↔중·한↔영) · 직역 → 모범 번역",
+  "eb3.f4": "1:1 모범 번역 + 왜 이렇게 옮기는지 뉘앙스·함정 해설",
+  "eb3.f5": "5단계 자가 점검표(100점) + 4주 학습 플랜",
+  "eb3.forLabel": "이런 분께",
+  "eb3.for": "TOPIK 5급 이상 — 실전 통·번역과 고급 시사 독해를 제대로 끝내고 싶은 분",
+  "eb3.recStrip": "강력 추천 — 직역에서 벗어나 한국인처럼 자연스럽게 옮기는 실제 통·번역 감각을 한 권에 담았습니다. TOPIK 5급 이상, 실전 통·번역이나 고급 시사 독해를 제대로 끝내고 싶은 분께 대표로 추천합니다.",
   "eb3.note": "오픈 특가",
   "eb3.cta": "$19.99에 받기",
+  "eb3.trust": "결제 즉시 PDF 다운로드 · 평생 소장 · PDF 선택: English Edition / 繁體中文版 (한국어 원문 수록)",
   "ps.eyebrow": "B · 1:1 수업 패스",
   "ps.title": "1:1 수업 패스 — 일대일·회당 50분",
   "ps.sub": "모든 수업은 온라인 1:1, 50분입니다. 기준 단가 US$20.70에서 13%~23% 할인 — PayPal·Apple Pay·카드로 바로 결제할 수 있습니다.",
