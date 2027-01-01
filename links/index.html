@@ -107,6 +107,63 @@
   html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .hero-kicker,
   html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .hero-cta{letter-spacing:.08em}
 
+  /* #1 conversion: free 25-min trial (gold card) */
+  .trial{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
+    margin-top:14px;padding:22px 20px 20px;border-radius:22px;
+    background:radial-gradient(120% 130% at 100% 0%, #F3DFB4 0%, #E3C78F 42%, #CBA75E 100%);
+    color:#17271F;border:1px solid rgba(138,106,44,.55);
+    box-shadow:0 28px 46px -28px rgba(138,106,44,.7),0 2px 6px rgba(20,24,22,.05);
+    transition:transform .15s ease,filter .2s ease,box-shadow .2s ease;
+  }
+  .trial:hover{filter:brightness(1.03)}
+  .trial:active{transform:scale(.992)}
+  .trial-kicker{display:inline-flex;align-items:center;gap:8px;font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;line-height:1.2;color:#5E4717}
+  .trial-kicker::before{content:"";width:16px;height:1px;background:rgba(94,71,23,.6);flex:0 0 auto}
+  .trial-title{margin-top:9px;font-size:clamp(21px,6.2vw,26px);font-weight:800;line-height:1.18;letter-spacing:-.02em;color:#142019}
+  .trial-sub{margin-top:7px;font-size:12.5px;font-weight:500;line-height:1.45;color:rgba(20,32,25,.76)}
+  .trial-cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:15px;
+    background:#16362C;color:#F4E7C6;border-radius:999px;padding:13px 18px;min-height:48px;
+    font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1;
+  }
+  .trial:hover .trial-cta{background:#1B4235}
+  .trial-cta .icon{width:15px;height:15px;stroke-width:1.9}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .trial-kicker,
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .trial-cta{letter-spacing:.05em}
+  html:is([lang="ko"],[lang="zh-Hant"]) .trial-title,
+  html:is([lang="ko"],[lang="zh-Hant"]) .trial-sub,
+  html:is([lang="ko"],[lang="zh-Hant"]) .pass-title{word-break:keep-all;overflow-wrap:anywhere}
+
+  /* #2: 1:1 regular lesson pass */
+  .pass{
+    display:flex;align-items:center;gap:12px;margin-top:10px;padding:15px 15px 15px 17px;border-radius:18px;
+    background:radial-gradient(120% 130% at 100% 0%, #24503F 0%, #16362C 60%, #102A22 100%);
+    color:#F7F5EE;border:1px solid rgba(223,196,143,.5);
+    box-shadow:0 20px 32px -26px rgba(22,54,44,.75);
+    transition:transform .15s ease,box-shadow .2s ease;
+  }
+  .pass:hover{box-shadow:0 24px 38px -26px rgba(22,54,44,.85)}
+  .pass:active{transform:scale(.992)}
+  .pass-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-align:left}
+  .pass-kicker{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.2;color:var(--gold-soft)}
+  .pass-title{margin-top:5px;font-size:16.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#F7F5F0}
+  .pass-sub{margin-top:3px;font-size:11.5px;font-weight:400;line-height:1.4;color:rgba(247,245,238,.72)}
+  .pass-arrow{flex:0 0 auto;width:16px;height:16px;color:var(--gold-soft);stroke-width:1.9}
+  html:is([lang="ko"],[lang="zh-Hant"],[lang="vi"]) .pass-kicker{letter-spacing:.1em}
+
+  /* #3: official site — slim one-line link */
+  .site-line{
+    display:flex;align-items:center;gap:9px;margin-top:10px;padding:11px 13px 11px 15px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 8px 20px -20px rgba(22,54,44,.4);
+    transition:border-color .2s ease,background-color .2s ease;
+  }
+  .site-line:hover{border-color:rgba(197,162,93,.7);background:#FBFAF5}
+  .site-line-k{flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .site-line-d{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;letter-spacing:-.005em;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .site-line-arrow{flex:0 0 auto;width:14px;height:14px;color:#9AA69F;stroke-width:1.9}
+
   /* section label */
   .label{
     display:flex;align-items:center;gap:9px;margin:20px 2px 8px;
@@ -182,8 +239,6 @@
   .korea-l{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-align:left}
   .korea-name{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.14em;line-height:1.2;color:#8A6A2C;text-transform:uppercase}
   .korea-name::before{content:"";flex:0 0 auto;width:5px;height:5px;transform:rotate(45deg);background:var(--gold);border-radius:1px}
-  .korea-role{font-weight:600;letter-spacing:.06em;color:#74633F}
-  .korea-role::before{content:"·";margin-right:4px;color:var(--gold)}
   .korea-desc{margin-top:3px;font-size:11.5px;font-weight:500;line-height:1.35;color:#4A544E}
   .korea-arrow{flex:0 0 auto;width:15px;height:15px;color:#8A6A2C;stroke-width:1.9}
 
@@ -231,16 +286,35 @@
   </header>
 
   <main>
-    <!-- #1 PRIORITY: official site -->
-    <a class="hero" id="site-card" href="https://withmatekorean.com/" target="_blank" rel="noopener"
-       data-i18n-aria="siteAria" aria-label="Visit the official WITHMATE KOREAN site — withmatekorean.com">
-      <span class="hero-kicker" data-i18n="siteKicker">OFFICIAL SITE</span>
-      <span class="hero-domain">withmatekorean.com</span>
-      <span class="hero-sub" data-i18n="siteSub">1:1 Classes · /shop/ · Free Guides</span>
-      <span class="hero-cta">
-        <span data-i18n="siteCta">Visit Official Site</span>
+    <!-- #1 PRIORITY: free 25-min 1:1 trial (gold CTA) -->
+    <a class="trial" id="trial-card" href="https://withmatekorean.com/book/?type=trial&lang=en" target="_blank" rel="noopener"
+       data-i18n-aria="trialAria" aria-label="Book a free 25-minute 1:1 trial lesson — withmatekorean.com/book/">
+      <span class="trial-kicker" data-i18n="trialKicker">FREE 25-MIN TRIAL</span>
+      <span class="trial-title" data-i18n="trialTitle">Book a free 25-min 1:1 trial lesson</span>
+      <span class="trial-sub" data-i18n="trialSub">5.0★ · 871 public reviews · 25 min · 1:1 online</span>
+      <span class="trial-cta">
+        <span data-i18n="trialCta">Book my free trial</span>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </span>
+    </a>
+
+    <!-- #2: 1:1 regular lesson pass -->
+    <a class="pass" id="pass-card" href="https://withmatekorean.com/shop/?lang=en#passes" target="_blank" rel="noopener"
+       data-i18n-aria="passAria" aria-label="1:1 Korean lesson pass — from $18 on withmatekorean.com/shop/">
+      <span class="pass-main">
+        <span class="pass-kicker" data-i18n="passKicker">1:1 REGULAR LESSONS</span>
+        <span class="pass-title" data-i18n="passTitle">1:1 Lesson Pass — from $18</span>
+        <span class="pass-sub" data-i18n="passSub">Single $18 · 5 / 10 / 20-lesson passes from $16 per lesson</span>
+      </span>
+      <svg class="icon pass-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+
+    <!-- #3: official site (slim link) -->
+    <a class="site-line" id="site-card" href="https://withmatekorean.com/" target="_blank" rel="noopener"
+       data-i18n-aria="siteAria" aria-label="Visit the official WITHMATE KOREAN site — withmatekorean.com">
+      <span class="site-line-k" data-i18n="siteKicker">OFFICIAL SITE</span>
+      <span class="site-line-d">withmatekorean.com</span>
+      <svg class="icon site-line-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
     </a>
 
     <!-- EBOOKS: one slim list group -->
@@ -330,10 +404,10 @@
 
     <!-- sister brand: WITHMATE KOREA -->
     <a class="korea" id="korea-card" href="https://withmatekorea.com/?lang=en&utm_source=withmatekorean" target="_blank" rel="noopener"
-       data-i18n-aria="koreaAria" aria-label="WITHMATE KOREA — concierge help in Korea · withmatekorea.com">
+       data-i18n-aria="koreaAria" aria-label="WITHMATE KOREA — price comparison, Korea news &amp; booking · withmatekorea.com">
       <span class="korea-l">
-        <span class="korea-name" translate="no">WITHMATE KOREA <span class="korea-role" data-i18n="koreaRole">Concierge</span></span>
-        <span class="korea-desc" data-i18n="koreaDesc">Lost items · Bookings · Hospital · Delivery</span>
+        <span class="korea-name" translate="no">WITHMATE KOREA</span>
+        <span class="korea-desc" data-i18n="koreaDesc">Price Compare · Korea News · Booking</span>
       </span>
       <svg class="icon korea-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
     </a>
@@ -373,10 +447,20 @@
       tlAria: "TopikLight — free TOPIK II Writing 51–54 diagnosis (Beta) — withmatekorean.com/topik/",
       tlHref: "https://withmatekorean.com/topik/?lang=en",
       socialAria: "Social channels",
-      koreaRole: "Concierge",
-      koreaDesc: "Lost items · Bookings · Hospital · Delivery",
-      koreaAria: "WITHMATE KOREA — concierge help in Korea · withmatekorea.com",
-      koreaHref: "https://withmatekorea.com/?lang=en&utm_source=withmatekorean"
+      koreaDesc: "Price Compare · Korea News · Booking",
+      koreaAria: "WITHMATE KOREA — price comparison, Korea news & booking · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=en&utm_source=withmatekorean",
+      trialKicker: "FREE 25-MIN TRIAL",
+      trialTitle: "Book a free 25-min 1:1 trial lesson",
+      trialSub: "5.0★ · 871 public reviews · 25 min · 1:1 online",
+      trialCta: "Book my free trial",
+      trialAria: "Book a free 25-minute 1:1 trial lesson — withmatekorean.com/book/",
+      trialHref: "https://withmatekorean.com/book/?type=trial&lang=en",
+      passKicker: "1:1 REGULAR LESSONS",
+      passTitle: "1:1 Lesson Pass — from $18",
+      passSub: "Single $18 · 5 / 10 / 20-lesson passes from $16 per lesson",
+      passAria: "1:1 Korean lesson pass — from $18 on withmatekorean.com/shop/",
+      passHref: "https://withmatekorean.com/shop/?lang=en#passes"
     },
     zh: {
       htmlLang: "zh-Hant",
@@ -406,10 +490,20 @@
       tlAria: "TopikLight — TOPIK II 寫作 51～54 免費寫作診斷（Beta）— withmatekorean.com/topik/",
       tlHref: "https://withmatekorean.com/topik/?lang=zh-Hant",
       socialAria: "社群平台",
-      koreaRole: "韓國禮賓",
-      koreaDesc: "失物協尋 · 預約代訂 · 陪同翻譯 · 國際寄送",
-      koreaAria: "WITHMATE KOREA — 韓國禮賓服務 · withmatekorea.com",
-      koreaHref: "https://withmatekorea.com/?lang=zh-Hant&utm_source=withmatekorean"
+      koreaDesc: "價格比較 · 韓國最新消息 · 預約",
+      koreaAria: "WITHMATE KOREA — 價格比較・韓國最新消息・預約 · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=zh-Hant&utm_source=withmatekorean",
+      trialKicker: "免費 · 25 分鐘一對一體驗",
+      trialTitle: "預約 25 分鐘免費一對一體驗課",
+      trialSub: "5.0★ · 871 則公開評價 · 25 分鐘 · 一對一線上",
+      trialCta: "立即預約免費體驗",
+      trialAria: "預約 25 分鐘免費一對一體驗課 — withmatekorean.com/book/",
+      trialHref: "https://withmatekorean.com/book/?type=trial&lang=zh-Hant",
+      passKicker: "1:1 正規課程",
+      passTitle: "1:1 課程套票 — $18 起",
+      passSub: "單堂 $18 · 5／10／20 堂套票，每堂 $16 起",
+      passAria: "1:1 韓語課程套票 — $18 起，withmatekorean.com/shop/",
+      passHref: "https://withmatekorean.com/shop/?lang=zh-Hant#passes"
     },
     ko: {
       htmlLang: "ko",
@@ -439,10 +533,20 @@
       tlAria: "TopikLight — TOPIK II 쓰기 51~54 무료 쓰기 진단(Beta) — withmatekorean.com/topik/",
       tlHref: "https://withmatekorean.com/topik/?lang=ko",
       socialAria: "SNS 채널",
-      koreaRole: "컨시어지",
-      koreaDesc: "분실물 · 예약 대행 · 병원 동행 · 국제 발송",
-      koreaAria: "WITHMATE KOREA — 한국 생활·여행 컨시어지 · withmatekorea.com",
-      koreaHref: "https://withmatekorea.com/?lang=ko&utm_source=withmatekorean"
+      koreaDesc: "가격 비교 · 한국 소식 · 예약",
+      koreaAria: "WITHMATE KOREA — 가격 비교·한국 소식·예약 · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=ko&utm_source=withmatekorean",
+      trialKicker: "무료 · 25분 무료 체험",
+      trialTitle: "25분 무료 체험 예약",
+      trialSub: "5.0★ · 공개 후기 871건 · 25분 · 1:1 온라인",
+      trialCta: "무료 체험 예약하기",
+      trialAria: "25분 무료 체험 예약 — withmatekorean.com/book/",
+      trialHref: "https://withmatekorean.com/book/?type=trial&lang=ko",
+      passKicker: "1:1 정규 수업",
+      passTitle: "1:1 정규 수업 수강권 ($18~)",
+      passSub: "1회 $18 · 5/10/20회 패스 회당 $16부터",
+      passAria: "1:1 한국어 수업 수강권 — $18부터, withmatekorean.com/shop/",
+      passHref: "https://withmatekorean.com/shop/?lang=ko#passes"
     },
     vi: {
       htmlLang: "vi",
@@ -472,10 +576,20 @@
       tlAria: "TopikLight — chẩn đoán viết TOPIK II câu 51–54 miễn phí (Beta) — withmatekorean.com/topik/",
       tlHref: "https://withmatekorean.com/topik/?lang=vi",
       socialAria: "Các kênh mạng xã hội",
-      koreaRole: "Dịch vụ hỗ trợ",
-      koreaDesc: "Đồ thất lạc · Đặt chỗ · Bệnh viện · Gửi hàng",
-      koreaAria: "WITHMATE KOREA — dịch vụ hỗ trợ tại Hàn Quốc · withmatekorea.com",
-      koreaHref: "https://withmatekorea.com/?lang=vi&utm_source=withmatekorean"
+      koreaDesc: "So sánh giá · Tin tức Hàn Quốc · Đặt chỗ",
+      koreaAria: "WITHMATE KOREA — so sánh giá, tin tức Hàn Quốc & đặt chỗ · withmatekorea.com",
+      koreaHref: "https://withmatekorea.com/?lang=vi&utm_source=withmatekorean",
+      trialKicker: "MIỄN PHÍ · HỌC THỬ 25 PHÚT",
+      trialTitle: "Đặt buổi học thử 25 phút miễn phí",
+      trialSub: "5.0★ · 871 đánh giá công khai · 25 phút · 1:1 trực tuyến",
+      trialCta: "Đặt lịch học thử miễn phí",
+      trialAria: "Đặt buổi học thử 25 phút miễn phí — withmatekorean.com/book/",
+      trialHref: "https://withmatekorean.com/book/?type=trial&lang=vi",
+      passKicker: "LỚP 1:1 CHÍNH THỨC",
+      passTitle: "Gói lớp 1:1 — từ $18",
+      passSub: "1 buổi $18 · gói 5/10/20 buổi từ $16 mỗi buổi",
+      passAria: "Gói lớp tiếng Hàn 1:1 — từ $18, withmatekorean.com/shop/",
+      passHref: "https://withmatekorean.com/shop/?lang=vi#passes"
     }
   };
 
@@ -488,6 +602,8 @@
   var diagCard = document.getElementById("diag-card");
   var topikCard = document.getElementById("topik-card");
   var koreaCard = document.getElementById("korea-card");
+  var trialCard = document.getElementById("trial-card");
+  var passCard = document.getElementById("pass-card");
 
   function apply(lang){
     if(!I18N[lang]) lang = "en";
@@ -511,6 +627,8 @@
     if(diagCard) diagCard.href = t.diagHref;
     if(topikCard) topikCard.href = t.tlHref;
     if(koreaCard) koreaCard.href = t.koreaHref;
+    if(trialCard) trialCard.href = t.trialHref;
+    if(passCard) passCard.href = t.passHref;
     for(var b=0;b<btns.length;b++){
       btns[b].setAttribute("aria-pressed", btns[b].getAttribute("data-lang") === lang ? "true" : "false");
     }
