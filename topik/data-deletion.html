@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>資料刪除｜TopikLight</title>
+<meta name="description" content="TopikLight（Beta）資料刪除：如何申請刪除 Beta 表單資料與處理時間。">
+<meta name="theme-color" content="#F7F8FC">
+<link rel="canonical" href="https://withmatekorean.com/topik/data-deletion.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#F7F8FC;--card:#fff;--ink:#0F172A;--ink-2:#334155;--ink-3:#51607A;--line:#E6E9F2;--brand:#4F46E5;--brand-deep:#3730A3;--brand-soft:#EEF0FF;--brand-line:#D9DCFF;--font:'Pretendard Variable',Pretendard,'Inter','Noto Sans TC','Noto Sans JP','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--font);font-size:15px;line-height:1.62;color:var(--ink);background:radial-gradient(900px 520px at 92% -120px,rgba(99,102,241,.16),transparent 62%),radial-gradient(760px 460px at -10% 24%,rgba(49,94,251,.10),transparent 60%),var(--bg)}
+a{color:inherit;text-decoration:none}
+.lg-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(247,248,252,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,230,242,.7)}
+.lg-brand{display:flex;align-items:center;gap:9px;min-height:44px;min-width:0}
+.lg-brand img{width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 4px 10px -4px rgba(79,70,229,.5)}
+.lg-brand span{display:flex;flex-direction:column;line-height:1.12}
+.lg-brand b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.lg-brand small{font-size:8.5px;font-weight:700;letter-spacing:.09em;color:var(--ink-3);white-space:nowrap}
+.lang-pill{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 9px 0 11px;min-height:44px;color:var(--ink-2);box-shadow:0 1px 2px rgba(15,23,42,.04),0 2px 10px -2px rgba(15,23,42,.05)}
+.lang-pill svg{width:15px;height:15px;flex:none;color:var(--ink-3)}
+.lang-select{appearance:none;-webkit-appearance:none;border:0;background:transparent;outline:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);padding:0 2px 0 0;height:44px;cursor:pointer}
+.lg-wrap{max-width:760px;margin:0 auto;padding:6px 16px 40px}
+.lg-back{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:800;color:var(--brand-deep)}
+.lg-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 2px 10px -2px rgba(15,23,42,.05)}
+.lg-card h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+.lg-upd{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.lg-intro{margin-top:14px;padding:12px 13px;border-radius:14px;background:#FAFBFF;border:1px solid var(--line);font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.lg-card h2{margin:22px 0 0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;color:var(--ink)}
+.lg-card p{margin:6px 0 0;font-size:13.5px;line-height:1.78;color:var(--ink-2);word-break:keep-all}
+.lg-card ul{margin:6px 0 0;padding-left:19px;list-style:disc}
+.lg-card li{margin:3px 0;font-size:13.5px;line-height:1.78;color:var(--ink-2);word-break:keep-all}
+.lg-cta{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:18px;padding:0 20px;border-radius:999px;background:linear-gradient(135deg,#4F46E5 0%,#4F5BF0 55%,#315EFB 100%);color:#fff;font-size:15px;font-weight:800;text-align:center;box-shadow:0 12px 26px -12px rgba(79,70,229,.75)}
+.lg-cta:active{transform:scale(.98)}
+.lg-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:14px;font-size:12.5px;font-weight:700;color:var(--brand-deep)}
+.lg-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px}
+.lg-foot span{color:#5F6F86;line-height:1}
+.lg-copy{margin-top:6px;text-align:center;font-size:11.5px;line-height:1.65;color:#5F6F86}
+@media (min-width:720px){.lg-card{padding:30px 32px 32px}.lg-card h1{font-size:28px}.lg-bar{padding:12px 28px}.lg-wrap{padding-top:10px}}
+</style>
+</head>
+<body>
+<header class="lg-bar">
+  <a class="lg-brand" href="./" aria-label="TopikLight by WITHMATE KOREAN">
+    <img src="favicon.svg" alt="" width="34" height="34">
+    <span><b>TopikLight</b><small>BY WITHMATE KOREAN</small></span>
+  </a>
+  <label class="lang-pill" aria-label="Language">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>
+    <select id="langSelect" class="lang-select"><option value="zh-TW">繁體中文</option><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+  </label>
+</header>
+<main class="lg-wrap">
+  <a class="lg-back" id="backLink" href="./" data-back-zh-TW="← 返回 TopikLight" data-back-vi="← Về TopikLight" data-back-en="← Back to TopikLight" data-back-ja="← TopikLight に戻る" data-back-ko="← TopikLight로 돌아가기">← 返回 TopikLight</a>
+  <article class="lg-card">
+<div data-lang="zh-TW" data-title="資料刪除｜TopikLight">
+<h1>資料刪除</h1>
+<p class="lg-upd">最後更新：2027 年 1 月 1 日</p>
+<p class="lg-intro">你可以隨時要求刪除你在 TopikLight（Beta）留下的資料。聯絡信箱：withmate.korea@gmail.com。</p>
+<h2>1. 我們會刪除哪些資料</h2>
+<p>Beta 申請表填寫的電子郵件、母語、目標級數、想批改的題目與介面語言，以及由此產生的名單紀錄。</p>
+<h2>2. 怎麼申請</h2>
+<p>方式一：按下方按鈕寄信給我們（主旨已填好），寫上你申請時使用的電子郵件。方式二：直接寄信到 withmate.korea@gmail.com，主旨寫「TopikLight 資料刪除請求」。</p>
+<h2>3. 處理時間</h2>
+<p>我們在收到請求後 7 天內完成刪除，並回信確認。若需要確認身分（例如確認是本人信箱），會先回信詢問。</p>
+<h2>4. 你在裝置上的資料</h2>
+<p>練習紀錄（連續天數、累計次數）與介面語言只存在你的瀏覽器裡，我們沒有這些資料。你可以在瀏覽器設定中清除此網站的資料，或使用無痕模式。</p>
+<h2>5. 備份</h2>
+<p>我們的資料庫會保留定期備份；刪除後，備份中的資料會在備份週期（最長 30 天）內自動覆蓋消失。</p>
+<h2>6. 無法立即刪除的情況</h2>
+<p>法律要求保留的紀錄（例如未來的付款紀錄）會依法律規定期間保存；目前 Beta 期間沒有付款紀錄。</p>
+<h2>7. 其他權利</h2>
+<p>你也可以要求查閱或更正資料，來信與刪除相同信箱即可。</p>
+<a class="lg-cta" href="mailto:withmate.korea@gmail.com?subject=TopikLight%20%E8%B3%87%E6%96%99%E5%88%AA%E9%99%A4%E8%AB%8B%E6%B1%82&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%88%AA%E9%99%A4%E6%88%91%E5%9C%A8%20TopikLight%20Beta%20%E7%95%99%E4%B8%8B%E7%9A%84%E8%B3%87%E6%96%99%E3%80%82%0A%E7%94%B3%E8%AB%8B%E6%99%82%E4%BD%BF%E7%94%A8%E7%9A%84%E9%9B%BB%E5%AD%90%E9%83%B5%E4%BB%B6%EF%BC%9A%0A">以 Email 申請資料刪除</a>
+</div>
+<div data-lang="vi" data-title="Xóa dữ liệu｜TopikLight">
+<h1>Xóa dữ liệu</h1>
+<p class="lg-upd">Cập nhật: 1 tháng 1, 2027</p>
+<p class="lg-intro">Bạn có thể yêu cầu xóa dữ liệu đã để lại trên TopikLight (Beta) bất cứ lúc nào. Email liên hệ: withmate.korea@gmail.com.</p>
+<h2>1. Dữ liệu được xóa</h2>
+<p>Email, tiếng mẹ đẻ, cấp độ mục tiêu, câu hỏi và ngôn ngữ giao diện bạn đã điền trong biểu mẫu Beta, cùng bản ghi danh sách liên quan.</p>
+<h2>2. Cách yêu cầu</h2>
+<p>Cách 1: nhấn nút bên dưới để gửi email cho chúng tôi (tiêu đề đã điền sẵn) và ghi rõ email bạn đã dùng khi điền biểu mẫu Beta. Cách 2: gửi email tới withmate.korea@gmail.com với tiêu đề "Yêu cầu xóa dữ liệu TopikLight".</p>
+<h2>3. Thời gian xử lý</h2>
+<p>Chúng tôi xóa trong vòng 7 ngày kể từ khi nhận yêu cầu và trả lời xác nhận. Nếu cần xác minh (ví dụ xác nhận địa chỉ email), chúng tôi sẽ hỏi trước.</p>
+<h2>4. Dữ liệu trên thiết bị của bạn</h2>
+<p>Lịch sử luyện tập (chuỗi ngày, số lần) và ngôn ngữ giao diện chỉ nằm trong trình duyệt của bạn; chúng tôi không giữ. Bạn có thể xóa dữ liệu trang web này trong cài đặt trình duyệt hoặc dùng chế độ ẩn danh.</p>
+<h2>5. Sao lưu</h2>
+<p>Cơ sở dữ liệu có sao lưu định kỳ; sau khi xóa, dữ liệu trong bản sao lưu sẽ bị ghi đè trong chu kỳ sao lưu (tối đa 30 ngày).</p>
+<h2>6. Trường hợp chưa thể xóa ngay</h2>
+<p>Hồ sơ pháp luật yêu cầu lưu giữ (ví dụ hồ sơ thanh toán trong tương lai) được lưu theo thời hạn luật định; giai đoạn Beta hiện không có hồ sơ thanh toán.</p>
+<h2>7. Quyền khác</h2>
+<p>Bạn cũng có thể yêu cầu truy cập hoặc chỉnh sửa qua cùng địa chỉ email.</p>
+<a class="lg-cta" href="mailto:withmate.korea@gmail.com?subject=Y%C3%AAu%20c%E1%BA%A7u%20x%C3%B3a%20d%E1%BB%AF%20li%E1%BB%87u%20TopikLight&amp;body=Xin%20ch%C3%A0o%2C%20h%C3%A3y%20x%C3%B3a%20d%E1%BB%AF%20li%E1%BB%87u%20t%C3%B4i%20%C4%91%C3%A3%20%C4%91%E1%BB%83%20l%E1%BA%A1i%20tr%C3%AAn%20TopikLight%20Beta.%0AEmail%20%C4%91%C3%A3%20d%C3%B9ng%20cho%20bi%E1%BB%83u%20m%E1%BA%ABu%20Beta%3A%0A">Yêu cầu xóa dữ liệu qua email</a>
+</div>
+<div data-lang="en" data-title="Data Deletion｜TopikLight">
+<h1>Data Deletion</h1>
+<p class="lg-upd">Last updated: January 1, 2027</p>
+<p class="lg-intro">You can ask us to delete the data you left on TopikLight (Beta) at any time. Contact: withmate.korea@gmail.com.</p>
+<h2>1. What we delete</h2>
+<p>The email address, native language, target level, question and interface language you entered on the Beta signup form, and the resulting list record.</p>
+<h2>2. How to request</h2>
+<p>Option 1: press the button below to email us (the subject is pre-filled) and include the email address you used for the Beta form. Option 2: email withmate.korea@gmail.com with the subject "TopikLight data deletion request".</p>
+<h2>3. How long it takes</h2>
+<p>We delete within 7 days of receiving your request and confirm by reply. If we need to verify the request (for example, confirm the email address), we will ask first.</p>
+<h2>4. Data on your device</h2>
+<p>Your practice history (streak, count) and interface language stay only in your browser; we do not hold them. You can clear this site's data in your browser settings or use a private window.</p>
+<h2>5. Backups</h2>
+<p>Our database keeps periodic backups; after deletion, the data in backups is overwritten within the backup cycle (at most 30 days).</p>
+<h2>6. When we cannot delete immediately</h2>
+<p>Records we are required by law to keep (for example, future payment records) are retained for the period the law requires. There are no payment records during Beta.</p>
+<h2>7. Other rights</h2>
+<p>You can also request access or correction at the same address.</p>
+<a class="lg-cta" href="mailto:withmate.korea@gmail.com?subject=TopikLight%20data%20deletion%20request&amp;body=Hello%2C%20please%20delete%20the%20data%20I%20left%20on%20TopikLight%20Beta.%0AEmail%20used%20for%20the%20Beta%20form%3A%0A">Request data deletion by email</a>
+</div>
+<div data-lang="ja" data-title="データ削除｜TopikLight">
+<h1>データ削除</h1>
+<p class="lg-upd">最終更新：2027 年 1 月 1 日</p>
+<p class="lg-intro">TopikLight（Beta）に残したデータはいつでも削除を請求できます。連絡先：withmate.korea@gmail.com。</p>
+<h2>1. 削除するデータ</h2>
+<p>Beta 登録フォームで入力したメールアドレス、母語、目標級数、添削してほしい問題、表示言語、およびそれに伴う名簿の記録。</p>
+<h2>2. 請求方法</h2>
+<p>方法 1：下のボタンからメールを送信し（件名は入力済み）、登録したメールアドレスを書いてください。方法 2：withmate.korea@gmail.com に件名「TopikLight データ削除請求」で直接メールしてください。</p>
+<h2>3. 処理期間</h2>
+<p>請求を受けてから 7 日以内に削除し、返信でお知らせします。本人確認（登録メールアドレスの確認など）が必要な場合は先にご連絡します。</p>
+<h2>4. 端末内のデータ</h2>
+<p>練習履歴（連続日数・回数）と表示言語はブラウザ内にのみ保存され、当方は保有していません。ブラウザの設定から本サイトのデータを削除するか、シークレットウィンドウをご利用ください。</p>
+<h2>5. バックアップ</h2>
+<p>データベースは定期バックアップを保持しています。削除後、バックアップ内のデータはバックアップ周期（最長 30 日）で上書きされます。</p>
+<h2>6. すぐに削除できない場合</h2>
+<p>法令により保存が義務付けられた記録（将来の決済記録など）は法定の期間保存します。Beta 期間中は決済記録はありません。</p>
+<h2>7. その他の権利</h2>
+<p>開示・訂正の請求も同じメールアドレスで受け付けます。</p>
+<a class="lg-cta" href="mailto:withmate.korea@gmail.com?subject=TopikLight%20%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8A%E9%99%A4%E8%AB%8B%E6%B1%82&amp;body=TopikLight%20Beta%20%E3%81%AB%E6%AE%8B%E3%81%97%E3%81%9F%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%89%8A%E9%99%A4%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E7%99%BB%E9%8C%B2%E3%81%97%E3%81%9F%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%EF%BC%9A%0A">メールでデータ削除を請求</a>
+</div>
+<div data-lang="ko" data-title="데이터 삭제｜TopikLight">
+<h1>데이터 삭제</h1>
+<p class="lg-upd">최종 업데이트: 2027년 1월 1일</p>
+<p class="lg-intro">TopikLight(Beta)에 남긴 데이터의 삭제를 언제든 요청할 수 있습니다. 연락처: withmate.korea@gmail.com.</p>
+<h2>1. 삭제하는 데이터</h2>
+<p>Beta 신청 양식에 입력한 이메일, 모국어, 목표 급수, 첨삭받고 싶은 문제, 화면 언어와 이에 따른 명단 기록.</p>
+<h2>2. 요청 방법</h2>
+<p>방법 1: 아래 버튼으로 메일을 보내며(제목 입력됨) 신청할 때 쓴 이메일 주소를 적어 주세요. 방법 2: withmate.korea@gmail.com 으로 제목 'TopikLight 데이터 삭제 요청'으로 직접 보내 주세요.</p>
+<h2>3. 처리 기간</h2>
+<p>요청을 받은 뒤 7일 이내에 삭제하고 회신으로 알려 드립니다. 본인 확인(등록한 이메일 확인 등)이 필요하면 먼저 연락드립니다.</p>
+<h2>4. 기기에 있는 데이터</h2>
+<p>연습 기록(연속 일수, 횟수)과 화면 언어는 브라우저에만 저장되며 우리는 갖고 있지 않습니다. 브라우저 설정에서 이 사이트의 데이터를 지우거나 시크릿 창을 이용하세요.</p>
+<h2>5. 백업</h2>
+<p>데이터베이스는 정기 백업을 보관하며, 삭제 후 백업 안의 데이터는 백업 주기(최대 30일) 안에 덮어써져 사라집니다.</p>
+<h2>6. 바로 삭제할 수 없는 경우</h2>
+<p>법령상 보관 의무가 있는 기록(향후 결제 기록 등)은 법정 기간 동안 보관합니다. 현재 Beta 기간에는 결제 기록이 없습니다.</p>
+<h2>7. 그 밖의 권리</h2>
+<p>열람·정정 요청도 같은 이메일로 받습니다.</p>
+<a class="lg-cta" href="mailto:withmate.korea@gmail.com?subject=TopikLight%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20TopikLight%20Beta%EC%97%90%20%EB%82%A8%EA%B8%B4%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%82%AD%EC%A0%9C%EB%A5%BC%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%EC%8B%A0%EC%B2%AD%ED%95%A0%20%EB%95%8C%20%EC%93%B4%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0A">이메일로 데이터 삭제 요청</a>
+</div>
+  </article>
+  <nav class="lg-foot" aria-label="TopikLight legal">
+    <a href="./" data-foot="home" data-foot-zh-TW="TopikLight 首頁" data-foot-vi="Trang chủ TopikLight" data-foot-en="TopikLight home" data-foot-ja="TopikLight ホーム" data-foot-ko="TopikLight 홈">TopikLight</a>
+    <span aria-hidden="true">·</span><a href="privacy.html" data-foot="privacy" data-foot-zh-TW="隱私政策" data-foot-vi="Chính sách riêng tư" data-foot-en="Privacy Policy" data-foot-ja="プライバシーポリシー" data-foot-ko="개인정보처리방침">隱私政策</a>
+    <span aria-hidden="true">·</span><a href="terms.html" data-foot="terms" data-foot-zh-TW="服務條款" data-foot-vi="Điều khoản dịch vụ" data-foot-en="Terms of Service" data-foot-ja="利用規約" data-foot-ko="이용약관">服務條款</a>
+    <span aria-hidden="true">·</span><a href="data-deletion.html" data-foot="deletion" data-foot-zh-TW="資料刪除" data-foot-vi="Xóa dữ liệu" data-foot-en="Data Deletion" data-foot-ja="データ削除" data-foot-ko="데이터 삭제">資料刪除</a>
+  </nav>
+  <p class="lg-copy">WITHMATE EDU · withmate.korea@gmail.com · https://withmatekorean.com/</p>
+</main>
+<script>
+(function(){
+  var MAP={'zh-tw':'zh-TW','zh-hant':'zh-TW','zh':'zh-TW','zh-hans':'zh-TW','tw':'zh-TW','vi':'vi','vi-vn':'vi','en':'en','en-us':'en','ja':'ja','ja-jp':'ja','ko':'ko','kr':'ko'};
+  var HL={'zh-TW':'zh-Hant','vi':'vi','en':'en','ja':'ja','ko':'ko'};
+  function pick(){
+    var q=null; try{ q=new URLSearchParams(location.search).get('lang'); }catch(e){}
+    if(q && MAP[q.toLowerCase()]) return MAP[q.toLowerCase()];
+    var s=null; try{ s=localStorage.getItem('topiklight.lang'); }catch(e){}
+    if(s && HL[s]) return s;
+    var n=(navigator.language||'').toLowerCase();
+    if(n.indexOf('vi')===0) return 'vi';
+    if(n.indexOf('ja')===0) return 'ja';
+    if(n.indexOf('ko')===0) return 'ko';
+    if(n.indexOf('en')===0) return 'en';
+    return 'zh-TW';
+  }
+  function apply(code){
+    var blocks=document.querySelectorAll('[data-lang]');
+    for(var i=0;i<blocks.length;i++){ blocks[i].hidden = blocks[i].getAttribute('data-lang') !== code; }
+    document.documentElement.lang = HL[code] || 'zh-Hant';
+    var cur=document.querySelector('[data-lang="'+code+'"]');
+    if(cur && cur.getAttribute('data-title')) document.title=cur.getAttribute('data-title');
+    var sel=document.getElementById('langSelect'); if(sel) sel.value=code;
+    var foot=document.querySelectorAll('[data-foot]');
+    for(var j=0;j<foot.length;j++){ var v=foot[j].getAttribute('data-foot-'+code); if(v) foot[j].textContent=v; }
+    var back=document.getElementById('backLink'); if(back){ var bv=back.getAttribute('data-back-'+code); if(bv) back.textContent=bv; }
+  }
+  document.getElementById('langSelect').addEventListener('change',function(e){ apply(e.target.value); try{ localStorage.setItem('topiklight.lang', e.target.value); }catch(err){} });
+  apply(pick());
+})();
+</script>
+</body>
+</html>

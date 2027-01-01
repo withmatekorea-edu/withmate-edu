@@ -1105,7 +1105,17 @@
       'teacher.b2': '母語老師的自然表達',
       'teacher.b3': '24 小時內回覆・可接 1:1 課程',
       'teacher.cta': '預約老師親批 $12.99 →',
-      'teacher.note': 'Beta：付款尚未開放。按下按鈕會帶你到預約頁，由老師直接確認。'
+      'teacher.note': 'Beta：付款尚未開放。按下按鈕會帶你到預約頁，由老師直接確認。',
+      'home.step1': '寫下答案',
+      'home.step2': '1 分鐘看預估級數',
+      'home.step3': '解鎖完整批改',
+      'home.micro': '5 種語言介面・免註冊・Beta 免費',
+      'editor.gridFoot': '每行 20 格・共 {r} 行・{n} 格',
+      'footer.privacy': '隱私政策',
+      'footer.terms': '服務條款',
+      'footer.deletion': '資料刪除',
+      'sheet.selNote': '已選擇：{plan}。Beta 期間尚未開放付款，可先填 Email 免費解鎖 1 次。',
+      'sheet.selTeacher': '已選擇：老師親自精批 $12.99 — 前往預約頁，由老師確認時段與付款。'
     },
 
     'vi': {
@@ -1174,7 +1184,17 @@
       'teacher.b2': 'Cách diễn đạt tự nhiên như người bản xứ',
       'teacher.b3': 'Phản hồi trong 24 giờ · kết nối lớp 1:1',
       'teacher.cta': 'Đặt giáo viên chấm $12.99 →',
-      'teacher.note': 'Beta: chưa mở thanh toán. Nút này đưa bạn đến trang đặt lịch để giáo viên xác nhận trực tiếp.'
+      'teacher.note': 'Beta: chưa mở thanh toán. Nút này đưa bạn đến trang đặt lịch để giáo viên xác nhận trực tiếp.',
+      'home.step1': 'Viết hoặc dán bài làm',
+      'home.step2': 'Xem trình độ dự đoán trong 1 phút',
+      'home.step3': 'Mở khóa nhận xét đầy đủ',
+      'home.micro': '5 ngôn ngữ · Không cần đăng ký · Miễn phí giai đoạn Beta',
+      'editor.gridFoot': '20 ô mỗi dòng · {r} dòng · {n} ô',
+      'footer.privacy': 'Chính sách riêng tư',
+      'footer.terms': 'Điều khoản dịch vụ',
+      'footer.deletion': 'Xóa dữ liệu',
+      'sheet.selNote': 'Đã chọn: {plan}. Giai đoạn Beta chưa mở thanh toán — hãy để lại email để được mở khóa miễn phí 1 lần.',
+      'sheet.selTeacher': 'Đã chọn: Giáo viên chấm kỹ $12.99 — trang đặt lịch để giáo viên xác nhận thời gian và thanh toán.'
     },
 
     'en': {
@@ -1243,7 +1263,17 @@
       'teacher.b2': 'Natural native phrasing',
       'teacher.b3': 'Reply within 24h · 1:1 lesson available',
       'teacher.cta': 'Book teacher review $12.99 →',
-      'teacher.note': 'Beta: payments are not open yet. The button takes you to the booking page so the teacher can confirm directly.'
+      'teacher.note': 'Beta: payments are not open yet. The button takes you to the booking page so the teacher can confirm directly.',
+      'home.step1': 'Write or paste your answer',
+      'home.step2': 'See your estimated level in 1 min',
+      'home.step3': 'Unlock the full review',
+      'home.micro': '5 languages · No sign-up · Free in Beta',
+      'editor.gridFoot': '20 cells per line · {r} lines · {n} cells',
+      'footer.privacy': 'Privacy Policy',
+      'footer.terms': 'Terms of Service',
+      'footer.deletion': 'Data Deletion',
+      'sheet.selNote': 'Selected: {plan}. Payments aren\'t open during Beta — leave your email for one free unlock.',
+      'sheet.selTeacher': 'Selected: Teacher review $12.99 — the booking page lets the teacher confirm the time and payment.'
     },
 
     'ja': {
@@ -1312,7 +1342,17 @@
       'teacher.b2': 'ネイティブらしい自然な表現',
       'teacher.b3': '24 時間以内に返信・1:1 レッスン相談可',
       'teacher.cta': '先生の添削を予約 $12.99 →',
-      'teacher.note': 'Beta：支払いはまだ未開放です。ボタンを押すと予約ページに移動し、先生が直接確認します。'
+      'teacher.note': 'Beta：支払いはまだ未開放です。ボタンを押すと予約ページに移動し、先生が直接確認します。',
+      'home.step1': '解答を入力・貼り付け',
+      'home.step2': '1 分で予想級数をチェック',
+      'home.step3': '添削全文を解放',
+      'home.micro': '5 言語対応・登録不要・Beta 無料',
+      'editor.gridFoot': '1 行 20 マス・全 {r} 行・{n} マス',
+      'footer.privacy': 'プライバシーポリシー',
+      'footer.terms': '利用規約',
+      'footer.deletion': 'データ削除',
+      'sheet.selNote': '選択中：{plan}。Beta 期間は支払い未開放です。メールを残すと無料で 1 回解放できます。',
+      'sheet.selTeacher': '選択中：先生の添削 $12.99 — 予約ページで先生が日時と支払いを確認します。'
     },
 
     'ko': {
@@ -1381,7 +1421,17 @@
       'teacher.b2': '원어민 자연스러운 표현',
       'teacher.b3': '24시간 내 회신 · 1:1 수업 연결',
       'teacher.cta': '선생님 첨삭 예약 $12.99 →',
-      'teacher.note': 'Beta: 아직 결제 전이에요. 버튼을 누르면 예약 페이지로 이동해 선생님이 직접 확인합니다.'
+      'teacher.note': 'Beta: 아직 결제 전이에요. 버튼을 누르면 예약 페이지로 이동해 선생님이 직접 확인합니다.',
+      'home.step1': '답안 쓰기·붙여넣기',
+      'home.step2': '1분 만에 예상 등급 보기',
+      'home.step3': '전체 첨삭 잠금 해제',
+      'home.micro': '5개 언어 · 가입 없음 · Beta 무료',
+      'editor.gridFoot': '한 줄 20칸 · 총 {r}행 · {n}칸',
+      'footer.privacy': '개인정보처리방침',
+      'footer.terms': '이용약관',
+      'footer.deletion': '데이터 삭제',
+      'sheet.selNote': '선택: {plan}. Beta 기간에는 결제가 열려 있지 않아요. 이메일을 남기면 무료로 1회 잠금 해제됩니다.',
+      'sheet.selTeacher': '선택: 선생님 직접 첨삭 $12.99 — 예약 페이지에서 선생님이 일정과 결제를 확인합니다.'
     }
   };
 
@@ -1549,6 +1599,14 @@
     var u = bookUrl();
     $$('[data-book-link]').forEach(function (a) { a.setAttribute('href', u); });
   }
+  function syncLegalLinks() {
+    $$('.footer-legal a').forEach(function (a) {
+      var base = a.getAttribute('data-href') || (a.getAttribute('href') || '').split('?')[0];
+      if (!base) return;
+      a.setAttribute('data-href', base);
+      a.setAttribute('href', base + '?lang=' + encodeURIComponent(lang));
+    });
+  }
 
   function applyLang(next) {
     lang = next;
@@ -1561,6 +1619,7 @@
     $('langSelect').value = lang;
     $('sheetClose').setAttribute('aria-label', t('sheet.close'));
     syncBookLinks();
+    syncLegalLinks();
     updateQMeta();
     updateHint();
     renderMission();
@@ -1568,6 +1627,7 @@
     renderExp53();
     updateCounter();
     updateSteps();
+    renderSheetSelection();
     if (reportQ) renderReport(); else renderEmpty();
   }
 
@@ -1656,11 +1716,13 @@
   function renderManuscript(text) {
     var host = $('manuscript');
     var empty = $('msEmpty');
+    var foot = $('msFoot');
     var clean = text.replace(/\r/g, '');
     if (!clean.trim()) {
       host.innerHTML = '';
       host.style.display = 'none';
       empty.style.display = '';
+      if (foot) { foot.hidden = true; foot.textContent = ''; }
       return;
     }
     host.style.display = '';
@@ -1669,26 +1731,44 @@
     var rows = [];
     var cur = [];
     var maxRows = 60;
+    var curCol = 0;
     for (var i = 0; i < clean.length && rows.length < maxRows; i++) {
       var ch = clean[i];
-      if (ch === '\n') { rows.push(cur); cur = []; continue; }
+      if (ch === '\n') { rows.push(cur); cur = []; curCol = 0; continue; }
       cur.push(ch);
-      if (cur.length === 20) { rows.push(cur); cur = []; }
+      curCol++;
+      if (cur.length === 20) { rows.push(cur); cur = []; curCol = 0; }
     }
     if (cur.length) rows.push(cur);
 
+    // cursor = the next empty cell right after the last character
+    var cursorRow, cursorCol;
+    if (curCol === 0) { cursorRow = rows.length; cursorCol = 0; }
+    else { cursorRow = rows.length - 1; cursorCol = curCol; }
+    var totalRows = Math.min(maxRows, rows.length + (cursorRow >= rows.length ? 1 : 0));
+
     var html = '';
-    for (var r = 0; r < rows.length; r++) {
+    for (var r = 0; r < totalRows; r++) {
+      var row = rows[r] || [];
       html += '<div class="ms-row"><div class="ms-num">' + (r * 20 + 1) + '</div>';
       for (var c = 0; c < 20; c++) {
-        var elem = rows[r][c];
-        if (elem === undefined) html += '<div class="ms-cell blank"></div>';
-        else if (elem === ' ' || elem === '\u3000') html += '<div class="ms-cell blank"> </div>';
-        else html += '<div class="ms-cell">' + escapeHtml(elem) + '</div>';
+        var elem = row[c];
+        var cls = 'ms-cell';
+        var content = '';
+        if (elem === undefined) cls += ' blank';
+        else if (elem === ' ' || elem === '\u3000') { cls += ' blank'; content = ' '; }
+        else content = escapeHtml(elem);
+        if (r === cursorRow && c === cursorCol) cls += ' is-cursor';
+        html += '<div class="' + cls + '">' + content + '</div>';
       }
       html += '</div>';
     }
     host.innerHTML = html;
+
+    if (foot) {
+      foot.textContent = fmt(t('editor.gridFoot'), { r: rows.length, n: countChars(clean).all });
+      foot.hidden = false;
+    }
   }
 
   /* =========================================================
@@ -2230,17 +2310,44 @@
   /* =========================================================
      Teacher precision review tier (3rd plan)
      ========================================================= */
-  var teacherSelected = false;
-  function setTeacherSelected(on) {
-    teacherSelected = !!on;
-    var card = $('planTeacher');
-    if (card) {
-      card.classList.toggle('is-selected', teacherSelected);
-      card.setAttribute('aria-pressed', teacherSelected ? 'true' : 'false');
+  var selectedPlan = null;   // null | 'single' | 'pass' | 'teacher'
+  var PLAN_IDS = { single: 'planSingle', pass: 'planPass', teacher: 'planTeacher' };
+  function planLabel(plan) {
+    if (plan === 'single') return t('sheet.plan1Name') + ' $1.99';
+    if (plan === 'pass') return t('sheet.plan2Name') + ' $9.99';
+    if (plan === 'teacher') return t('sheet.plan3Name') + ' $12.99';
+    return '';
+  }
+  function renderSheetSelection() {
+    Object.keys(PLAN_IDS).forEach(function (k) {
+      var card = $(PLAN_IDS[k]);
+      if (!card) return;
+      var on = selectedPlan === k;
+      card.classList.toggle('is-selected', on);
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var teacher = selectedPlan === 'teacher';
+    $('sheetFree').hidden = teacher;
+    $('sheetDemo').hidden = teacher;
+    $('sheetTeacherGo').hidden = !teacher;
+    var note = $('sheetSelNote');
+    if (note) {
+      if (selectedPlan) {
+        note.textContent = teacher ? t('sheet.selTeacher') : fmt(t('sheet.selNote'), { plan: planLabel(selectedPlan) });
+        note.hidden = false;
+      } else {
+        note.textContent = '';
+        note.hidden = true;
+      }
     }
-    $('sheetFree').hidden = teacherSelected;
-    $('sheetDemo').hidden = teacherSelected;
-    $('sheetTeacherGo').hidden = !teacherSelected;
+  }
+  function setSelectedPlan(plan) {
+    selectedPlan = (selectedPlan === plan) ? null : plan;
+    renderSheetSelection();
+  }
+  function setTeacherSelected(on) {
+    selectedPlan = on ? 'teacher' : null;
+    renderSheetSelection();
   }
 
   /* =========================================================
@@ -2387,17 +2494,13 @@
     if (e.key === 'Escape' && !$('sheetBackdrop').hidden) closeSheet();
   });
   $('planSingle').addEventListener('click', function () {
-    closeSheet();
-    showToast(t('toast.beta'));
-    goBeta();
+    setSelectedPlan('single');
   });
   $('planPass').addEventListener('click', function () {
-    closeSheet();
-    showToast(t('toast.beta'));
-    goBeta();
+    setSelectedPlan('pass');
   });
   $('planTeacher').addEventListener('click', function () {
-    setTeacherSelected(!teacherSelected);
+    setSelectedPlan('teacher');
   });
   $('sheetFree').addEventListener('click', function () {
     closeSheet();
@@ -2426,6 +2529,7 @@
     uploadImg.src = objectUrl;
     uploadName.textContent = file.name;
     preview.classList.add('show');
+    showToast(t('editor.uploadReady'));
   }
   function clearPhoto() {
     if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }

@@ -96,15 +96,16 @@
           <span class="pill pill-glass" data-i18n="home.kicker">TOPIK II 寫作 51–54</span>
           <h1 class="hero-title" data-i18n-html="home.title">寫完一篇，<em>1 分鐘</em>看懂你的預估級數</h1>
           <p class="hero-sub" data-i18n="home.sub">不用註冊、不用付費。輸入或上傳你的韓文作答，馬上看到預估級數、可修正的句子與高分詞彙。</p>
+          <div class="hero-steps">
+            <span class="hero-step"><b>1</b><span data-i18n="home.step1">寫下答案</span></span>
+            <span class="hero-step"><b>2</b><span data-i18n="home.step2">1 分鐘看預估級數</span></span>
+            <span class="hero-step"><b>3</b><span data-i18n="home.step3">解鎖完整批改</span></span>
+          </div>
           <button type="button" class="btn btn-white btn-lg hero-cta" id="homeStart">
             <span data-i18n="home.start">免費開始診斷</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <div class="hero-feats">
-            <span class="hero-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="home.f1">5 種語言介面</span></span>
-            <span class="hero-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="home.f2">20 格原稿紙即時預覽</span></span>
-            <span class="hero-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="home.f3">免費看預估級數</span></span>
-          </div>
+          <p class="hero-micro" data-i18n="home.micro">5 種語言介面・免註冊・Beta 免費</p>
         </div>
 
         <div class="home-side">
@@ -356,6 +357,7 @@
               <span class="ms-live"><i></i><span data-i18n="write.live">即時</span></span>
             </div>
             <div class="manuscript" id="manuscript"></div>
+            <p class="ms-foot" id="msFoot" hidden></p>
             <p class="ms-empty" id="msEmpty" data-i18n="editor.gridEmpty">開始輸入答案後，這裡會即時顯示原稿紙格線。</p>
           </div>
         </article>
@@ -654,19 +656,22 @@
             </div>
           </div>
         </section>
-
-        <footer class="app-footer">
-          <div class="footer-brand">WITHMATE EDU · TopikLight (Beta Prototype)</div>
-          <div class="footer-links">
-            <a href="https://withmatekorean.com/" target="_blank" rel="noopener">withmatekorean.com</a>
-            <a href="https://withmatekorean.com/links/" target="_blank" rel="noopener" data-i18n="footer.links">Link Hub</a>
-            <a href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener">TOPIK 5+ eBook</a>
-          </div>
-          <p class="footer-disc" data-i18n="footer.disc">「預估分數」僅供學習參考，與官方 TOPIK 成績無關。本頁 51～54 題皆為自製範例題，未使用國立國際教育院考古題。</p>
-        </footer>
       </section>
 
     </main>
+
+    <footer class="app-footer">
+      <div class="footer-brand">WITHMATE EDU · TopikLight (Beta Prototype)</div>
+      <div class="footer-links">
+        <a href="https://withmatekorean.com/" target="_blank" rel="noopener">withmatekorean.com</a>
+        <a href="https://withmatekorean.com/links/" target="_blank" rel="noopener" data-i18n="footer.links">Link Hub</a>
+        <a href="https://payhip.com/b/jyzWF" target="_blank" rel="noopener">TOPIK 5+ eBook</a>
+      </div>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="privacy.html" data-i18n="footer.privacy">隱私政策</a><span aria-hidden="true">·</span><a href="terms.html" data-i18n="footer.terms">服務條款</a><span aria-hidden="true">·</span><a href="data-deletion.html" data-i18n="footer.deletion">資料刪除</a>
+      </nav>
+      <p class="footer-disc" data-i18n="footer.disc">「預估分數」僅供學習參考，與官方 TOPIK 成績無關。本頁 51～54 題皆為自製範例題，未使用國立國際教育院考古題。</p>
+    </footer>
   </div>
 </div>
 
@@ -705,7 +710,7 @@
     </div>
 
     <div class="plans">
-      <button type="button" class="plan" id="planSingle">
+      <button type="button" class="plan" id="planSingle" aria-pressed="false">
         <span class="plan-radio" aria-hidden="true"></span>
         <span class="plan-main">
           <span class="plan-top"><b data-i18n="sheet.plan1Name">單次完整解鎖</b><span class="plan-price">$1.99</span></span>
@@ -714,7 +719,7 @@
         </span>
       </button>
 
-      <button type="button" class="plan plan-best" id="planPass">
+      <button type="button" class="plan plan-best" id="planPass" aria-pressed="false">
         <span class="plan-best-tag" data-i18n="sheet.best">最划算 BEST</span>
         <span class="plan-radio" aria-hidden="true"></span>
         <span class="plan-main">
@@ -734,6 +739,8 @@
         </span>
       </button>
     </div>
+
+    <p class="sheet-sel" id="sheetSelNote" hidden></p>
 
     <p class="sheet-noauto">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
